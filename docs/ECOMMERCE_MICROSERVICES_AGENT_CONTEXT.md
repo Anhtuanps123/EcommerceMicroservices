@@ -219,12 +219,13 @@ Project dùng **pnpm workspace / monorepo style**.
 
 ```text
 apps/api-gateway   :3000  → proxy /auth/* sang Auth Service      ✅
+apps/product-service :3002 → model Category + Product, chưa có API  🔄
 apps/auth-service  :3001  → register / login / JWT / me / forgot+reset password / Google OAuth ✅
 infrastructure     → Postgres(5433) + Redis + RabbitMQ (Docker)  ✅
 postman            → collection auth, 9 request PASS              ✅
 ```
 
-Chưa có: product-service, order-service, realtime-service, packages/shared, frontend.
+Chưa có: order-service, realtime-service, packages/shared, frontend.
 
 **Current target: Product Service** (Auth Service đã ổn)
 
@@ -614,6 +615,26 @@ api-gateway:  @nestjs/config
 
 Chỉ cài package thực sự dùng.
 
+# PRODUCT SERVICE
+
+## Prisma models (product_db)
+
+```prisma
+model Category {
+  id, name @unique, createdAt, updatedAt
+  products Product[]
+}
+
+model Product {
+  id, name, description?, price Decimal(12,2), stock Int @default(0), imageUrl?
+  sellerId   String   // User.id bên auth-service, không FK chéo DB
+  categoryId String?  // xoá Category → SET NULL
+  index: sellerId, categoryId, name
+}
+```
+
+`.env`: `PORT=3002`, `DATABASE_URL=.../product_db`, `JWT_SECRET` (trùng auth-service để verify token).
+
 ---
 
 # CODING RULES
@@ -812,6 +833,8 @@ Còn treo:
 - Forgot password: chưa gửi email thật (đang log token)
 - `ObserveModule` còn placeholder `YOUR_APP_KEY` (cả 2 app)
 - Đổi `JWT_SECRET` thật
+
+Repo: https://github.com/Anhtuanps123/EcommerceMicroservices (branch `main`)
 
 ---
 

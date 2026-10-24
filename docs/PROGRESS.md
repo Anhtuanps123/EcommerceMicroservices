@@ -3,6 +3,8 @@
 > File này ghi **đang làm gì, làm tới đâu, còn gì phải làm**.
 > Agent phải cập nhật file này **trước khi bắt đầu** (đánh dấu 🔄) và **sau khi xong** (✅ + ghi nhật ký) mỗi task.
 > Ngữ cảnh kỹ thuật (kiến trúc, port, DB, API) xem `docs/ECOMMERCE_MICROSERVICES_AGENT_CONTEXT.md`.
+> Việc phát sinh, hoặc việc chưa có trong danh sách: **thêm task mới vào đúng Phase trước khi làm**, rồi theo dõi như các task khác.
+> ⚠️ **Agent KHÔNG tự commit/push.** Người dùng tự tay push. Agent chỉ làm khi được cho phép rõ ràng.
 
 Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 
@@ -15,7 +17,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 0 | Hạ tầng Docker (Postgres/Redis/RabbitMQ) | ✅ |
 | 1 | Auth Service | ✅ chức năng chính (còn việc phụ 1.10–1.13) |
 | 2 | API Gateway | 🔄 (mới proxy /auth) |
-| 3 | Product Service | ⬜ |
+| 3 | Product Service | 🔄 |
 | 4 | Order Service + RabbitMQ | ⬜ |
 | 5 | Realtime Service | ⬜ |
 | 6 | packages/shared | ⬜ |
@@ -24,7 +26,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 9 | CI, load test, deploy, báo cáo | ⬜ |
 
 **Đang làm:** —
-**Task kế tiếp:** Phase 3 – Product Service
+**Task kế tiếp:** 3.3 CRUD Category (ADMIN)
 
 ---
 
@@ -34,7 +36,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 - ✅ 0.1 docker-compose: Postgres (5433), Redis (6379), RabbitMQ (5672/15672)
 - ✅ 0.2 `postgres-init.sql` tạo `auth_db`, `product_db`, `order_db`
 - ✅ 0.3 pnpm workspace (`apps/*`, `packages/*`)
-- ⬜ 0.4 Commit Git đầu tiên (repo chưa có commit nào)
+- ✅ 0.4 Commit đầu tiên + push lên GitHub (`Anhtuanps123/EcommerceMicroservices`, private)
 
 ### Phase 1 – Auth Service (:3001, auth_db) 🔄
 - ✅ 1.1 Setup Prisma 7 + adapter-pg
@@ -69,9 +71,9 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 - ⬜ 2.6 Logging request
 - ⬜ 2.7 CORS cho frontend
 
-### Phase 3 – Product Service (:3002, product_db) ⬜
-- ⬜ 3.1 Scaffold NestJS + Prisma (giống auth-service)
-- ⬜ 3.2 Model Category, Product (sellerId, price, stock)
+### Phase 3 – Product Service (:3002, product_db) 🔄
+- ✅ 3.1 Scaffold NestJS + Prisma (copy khung auth-service, port 3002, `product_db`, `JWT_SECRET` trùng auth để verify token)
+- ✅ 3.2 Model Category, Product (sellerId, price Decimal(12,2), stock) + migration `init`
 - ⬜ 3.3 CRUD Category (ADMIN)
 - ⬜ 3.4 CRUD Product (SELLER chỉ sửa sản phẩm của mình)
 - ⬜ 3.5 List: phân trang, lọc category, search theo tên
@@ -124,7 +126,6 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 - Forgot password chưa gửi email thật (đang log token ra console)
 - `JWT_SECRET` còn giá trị mẫu
 - `ObserveModule` còn placeholder `YOUR_APP_KEY` (auth-service, api-gateway)
-- Repo chưa có commit Git nào
 - Google OAuth: callback đang trả JSON; khi có frontend cần redirect về frontend kèm token
 - Google OAuth: state chưa gắn cookie trình duyệt (chống login-CSRF chưa đầy đủ)
 
@@ -133,6 +134,11 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 ## 4. Nhật ký (mới nhất ở trên)
 
 ### 2026-10-24
+- ✅ 3.2 Model Category + Product, migration `init` apply vào `product_db`
+- ✅ 3.1 Scaffold product-service: build PASS, chạy :3002 PASS, Prisma kết nối `product_db` OK
+- Thêm rule: việc phát sinh phải thêm task vào PROGRESS trước khi làm
+- Thêm rule: agent không tự commit/push (CLAUDE.md + PROGRESS.md)
+- ✅ 0.4 Push code lên GitHub (commit `d286624`)
 - ✅ 1.9 Google OAuth: test thật trên trình duyệt PASS
 - 1.9 Google OAuth: code xong `GET /auth/google` + callback, migration `google_oauth`, Gateway hỗ trợ redirect; test lỗi PASS, chờ Client ID để test thật
 - Tạo file PROGRESS.md, chia task toàn dự án
