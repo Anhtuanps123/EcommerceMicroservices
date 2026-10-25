@@ -201,7 +201,8 @@ EcommerceMicroservices/
 │   ├── docker-compose.yml
 │   └── postgres-init.sql
 ├── postman/
-│   └── auth-service.postman_collection.json
+│   ├── auth-service.postman_collection.json
+│   └── product-service.postman_collection.json
 ├── docs/
 │   └── ECOMMERCE_MICROSERVICES_AGENT_CONTEXT.md
 ├── package.json
@@ -215,34 +216,38 @@ Project dùng **pnpm workspace / monorepo style**.
 
 ## 7. Trạng thái hiện tại
 
-Đã có (cập nhật 2026-10-24):
+Đã có (cập nhật 2026-10-25):
 
 ```text
-apps/api-gateway   :3000  → proxy /auth/* sang Auth Service      ✅
-apps/product-service :3002 → model Category + Product, chưa có API  🔄
+apps/api-gateway   :3000  → proxy /auth/* → Auth, /products, /categories → Product ✅
+apps/product-service :3002 → Category CRUD (ADMIN) ✅, Product CRUD + list + detail ✅, Redis cache ✅, API stock nội bộ ✅
+apps/order-service :3003  → model Cart/Order, Cart API, Create order, đổi trạng thái, xem đơn, RabbitMQ event ✅ 🔄
 apps/auth-service  :3001  → register / login / JWT / me / forgot+reset password / Google OAuth ✅
 infrastructure     → Postgres(5433) + Redis + RabbitMQ (Docker)  ✅
-postman            → collection auth, 9 request PASS              ✅
+postman            → auth 9/9, product 30/30 PASS (newman)         ✅
 ```
 
-Chưa có: order-service, realtime-service, packages/shared, frontend.
+Chưa có: realtime-service, packages/shared, frontend.
 
-**Current target: Product Service** (Auth Service đã ổn)
+**Current target: Order Service** (Auth, Product Service đã xong)
 
 ### API Gateway (đã làm)
 
 ```text
 Client → Gateway :3000 /auth/* → AUTH_SERVICE_URL (:3001) /auth/*
+Client → Gateway :3000 /products{/*path}, /categories{/*path} → PRODUCT_SERVICE_URL (:3002)
 ```
 
 - `src/proxy/proxy.service.ts`: forward method + body JSON + header `Authorization` bằng `fetch`, trả nguyên status/body
 - `src/auth/auth.controller.ts`: `@All('*path')` (Express 5 wildcard)
+- `src/product/product.controller.ts`: `@All(['products{/*path}', 'categories{/*path}'])` (`{/*path}` = khớp cả `/products` lẫn `/products/:id`)
 - Upstream chết → `503 Service unavailable`
 - `.env`:
 
 ```env
 PORT=3000
 AUTH_SERVICE_URL="http://localhost:3001"
+PRODUCT_SERVICE_URL="http://localhost:3002"
 ```
 
 ### Lưu ý chạy local
@@ -255,7 +260,7 @@ cd apps/auth-service && pnpm start:dev
 cd apps/api-gateway  && pnpm start:dev
 ```
 
-- Postman: đổi biến `baseUrl` → `http://localhost:3000` để test qua Gateway
+- Postman: auth collection đổi `baseUrl` → `http://localhost:3000` để test qua Gateway; product collection mặc định qua Gateway. Chạy CLI: `pnpm dlx newman run postman/<file>` (chạy ngoài thư mục repo nếu bị `EBADDEVENGINES`)
 - Dùng pnpm (repo có `devEngines`), `npx` trong repo sẽ lỗi `EBADDEVENGINES`
 
 ---
@@ -463,8 +468,7 @@ Body:
 {
   "email": "user@example.com",
   "password": "123456",
-  "fullName": "Test User",
-  "role": "BUYER"
+  "fullName": "Test User"
 }
 ```
 
@@ -578,7 +582,7 @@ Register:
 - email hợp lệ
 - password >= 6 ký tự
 - fullName optional
-- role optional enum
+- không nhận `role` (luôn BUYER; ADMIN/SELLER hiện chỉ set tay trong DB)
 
 Login:
 - email hợp lệ
@@ -610,6 +614,8 @@ Không hard-code secret. `JWT_SECRET` hiện vẫn là giá trị mẫu → đ�
 auth-service: @nestjs/config @nestjs/jwt @prisma/client @prisma/adapter-pg
               bcrypt class-validator class-transformer dotenv
               dev: prisma @types/bcrypt
+product-service: như auth-service (trừ bcrypt) + @nestjs/mapped-types ioredis
+order-service: như product-service (trừ ioredis, mapped-types) + amqplib amqp-connection-manager
 api-gateway:  @nestjs/config
 ```
 
@@ -633,7 +639,141 @@ model Product {
 }
 ```
 
-`.env`: `PORT=3002`, `DATABASE_URL=.../product_db`, `JWT_SECRET` (trùng auth-service để verify token).
+`.env`: `PORT=3002`, `DATABASE_URL=.../product_db`, `JWT_SECRET` (trùng auth-service để verify token), `REDIS_URL="redis://localhost:6379"`, `INTERNAL_API_KEY` (key cho API nội bộ, Order Service dùng cùng giá trị).
+
+Auth trong product-service (`src/auth/`):
+- `jwt-auth.guard.ts` copy từ auth-service, `AuthModule` đăng ký `JwtModule` global
+- `roles.guard.ts`: `@Roles('ADMIN', ...)` = JWT guard + kiểm tra role (sai role → 403)
+
+## Category APIs
+
+```http
+GET    /categories        public, sort theo name
+POST   /categories        ADMIN  { "name": "..." }
+PATCH  /categories/:id    ADMIN  { "name": "..." }
+DELETE /categories/:id    ADMIN  → 204, product của category → categoryId = null
+```
+
+Tên trùng → 409 (P2002), id không tồn tại → 404 (P2025), id không phải uuid → 400.
+
+## Product APIs
+
+```http
+GET    /products        public  ?page=1&limit=20(max 100)&categoryId&sellerId&search
+                        → { items (kèm category {id,name}), total, page, limit }, mới nhất trước
+GET    /products/:id    public  → product kèm category {id,name}, không có → 404
+POST   /products        SELLER/ADMIN  { name, price, description?, stock?, imageUrl?, categoryId? }
+PATCH  /products/:id    SELLER (chủ sp) / ADMIN, body như POST nhưng tất cả optional
+DELETE /products/:id    SELLER (chủ sp) / ADMIN → 204
+```
+
+- `sellerId` lấy từ JWT (`sub`), client không được gửi
+- Không phải chủ → 403, không có → 404, `categoryId` không tồn tại → 400 (P2003), `categoryId: null` → bỏ category
+- `price` trả về dạng string (Decimal), vd `"999.99"`
+- `UpdateProductDto = PartialType(CreateProductDto)` (`@nestjs/mapped-types`)
+- `search`: `name` ILIKE `%...%` (không dùng được btree index, sau cân nhắc pg_trgm)
+- Global `ValidationPipe` bật `transform: true` (query string → number, DTO có default)
+
+## Internal stock APIs (cho Order Service, Gateway không proxy `/internal`)
+
+```http
+POST /internal/products/reserve   header x-internal-key   { "items": [{ "productId", "quantity" }] }
+     → 200 [{ id, name, price, sellerId, stock }]   (giá để Order lưu snapshot)
+POST /internal/products/release   cùng body → 204 (hoàn stock khi huỷ đơn / tạo đơn lỗi)
+```
+
+- Reserve: 1 transaction, mỗi item `updateMany where stock >= qty → decrement` (atomic, không oversell), thiếu → 409 rollback toàn bộ, không có → 404
+- Release: product đã xoá thì bỏ qua
+- Sai/thiếu key → 401 (`src/auth/internal.guard.ts`); cả 2 đều `cache.invalidate()`
+
+## Redis cache (`src/cache/`, global `CacheService`)
+
+```text
+GET list/detail → cache.wrap(key, load) → key = products:v{version}:list:{query} | detail:{id}, TTL 60s
+create/update/delete product, update/delete category → cache.invalidate() = INCR products:version
+```
+
+- Tăng version thay cho xoá từng key (không cần SCAN), key cũ tự hết hạn
+- Redis lỗi → bỏ qua cache, đọc DB (`enableOfflineQueue: false` để không treo request)
+
+---
+
+# ORDER SERVICE
+
+`.env`: `PORT=3003`, `DATABASE_URL=.../order_db`, `JWT_SECRET` (trùng auth), `INTERNAL_API_KEY` (trùng product-service), `PRODUCT_SERVICE_URL="http://localhost:3002"` (gọi thẳng, không qua Gateway), `RABBITMQ_URL="amqp://guest:guest@localhost:5672"`.
+
+`src/auth/`: `jwt-auth.guard.ts`, `roles.guard.ts` copy từ product-service.
+
+## Prisma models (order_db)
+
+```prisma
+enum OrderStatus { PENDING CONFIRMED SHIPPING DELIVERED CANCELLED }
+
+model Cart      { id, userId @unique, items CartItem[] }
+model CartItem  { id, cartId, productId, quantity   @@unique([cartId, productId]) }
+model Order     { id, buyerId, sellerId, status @default(PENDING), total Decimal(12,2), items OrderItem[]
+                  @@index([buyerId, createdAt]) @@index([sellerId, createdAt]) }
+model OrderItem { id, orderId, productId, name, price Decimal(12,2), quantity }   // snapshot lúc đặt
+```
+
+- userId/buyerId/sellerId/productId: id bên service khác, không FK chéo DB
+- Mỗi Order thuộc **1 seller**: checkout giỏ nhiều seller → tách nhiều Order (seller chỉ thấy/cập nhật đơn của mình)
+
+`src/product/product.client.ts` (global `ProductClient`): `findOne(id)` → `GET PRODUCT_SERVICE_URL/products/:id`, 404 → null; `reserve/release(items)` → `/internal/products/*` + `x-internal-key` (404/409 trả nguyên lỗi, release lỗi chỉ log); không kết nối được → 503.
+
+## Cart APIs (JWT, mọi role)
+
+```http
+GET    /cart                       → { items: [{ productId, quantity, product | null }] }  (null = sp đã xoá)
+POST   /cart/items                 { productId, quantity(1..1000) } → cộng dồn, trả giỏ (201)
+PATCH  /cart/items/:productId      { quantity } → trả giỏ
+DELETE /cart/items/:productId      → 204
+DELETE /cart                       → 204
+```
+
+- Giỏ tạo tự động khi thêm item đầu tiên (upsert theo userId)
+- Sp không tồn tại → 404, vượt stock → 400 `Only N in stock`, item không có trong giỏ → 404
+- Stock chỉ kiểm tra tạm ở giỏ, trừ thật khi tạo đơn (reserve)
+
+## Order APIs (JWT)
+
+```http
+POST  /orders              → 201 [Order kèm items]   (1 Order / seller)
+PATCH /orders/:id/status   { status } → Order kèm items
+GET   /orders              ?page&limit(max 100)&status → đơn của buyer { items, total, page, limit }
+GET   /orders/seller       SELLER/ADMIN, cùng query → đơn có sellerId = mình
+GET   /orders/:id          buyer / seller của đơn / ADMIN, khác → 403
+```
+
+```text
+cartItems (rỗng → 400)
+→ ProductClient.reserve (thiếu stock 409 / sp không có 404, Product tự rollback)
+→ group theo sellerId
+→ transaction: deleteMany cartItems (count ≠ số item → 409 checkout trùng) + create Order (PENDING, total) + OrderItem (snapshot)
+→ lỗi sau reserve → release
+```
+
+Đổi trạng thái:
+
+```text
+PENDING → CONFIRMED | CANCELLED,  CONFIRMED → SHIPPING | CANCELLED,  SHIPPING → DELIVERED
+```
+
+- ADMIN / seller chủ đơn: mọi bước hợp lệ; buyer chủ đơn: chỉ huỷ khi PENDING; còn lại 403
+- Bước không hợp lệ → 400; updateMany `where status = cũ` → đổi đồng thời 409
+- CANCELLED → `ProductClient.release` hoàn stock
+
+## RabbitMQ events (`src/events/`, global `EventsService`)
+
+```text
+exchange: orders (topic, durable), message JSON persistent
+order.created          payload = Order kèm items (1 event / đơn), sau transaction tạo đơn
+order.status_changed   { orderId, buyerId, sellerId, from, to, changedBy }, sau đổi trạng thái
+```
+
+- `amqp-connection-manager`: tự reconnect, RabbitMQ chết → message chờ trong RAM, gửi bù khi kết nối lại
+- `publish()` không await → request không chậm/lỗi vì RabbitMQ
+- Consumer (Realtime) tự tạo queue và bind routing key (`order.*`)
 
 ---
 
@@ -817,14 +957,26 @@ Lưu ý:
 9. Gateway → Auth Service (test qua :3000 PASS)    ✅
 10. Forgot / reset password (token log ra console) ✅
 11. Login with Google (test thật PASS)             ✅
+12a. Product Service: Category CRUD (ADMIN)        ✅
+12b. Product create/update/delete (chủ sp / ADMIN)  ✅
+12c. Product list: phân trang, lọc, search         ✅
+12d. Product detail                                ✅
+13. Gateway → Product Service                      ✅
+14. Redis cache cho Product                        ✅
+14a. API stock nội bộ (reserve/release)           ✅
+14b. Postman Product (30/30 PASS)                  ✅
+15a. Order Service: scaffold (:3003, order_db)      ✅
+15b. Order models + migration init                ✅
+15c. Cart API                                      ✅
+15d. Create order (reserve → tách theo seller)      ✅
+15e. Cập nhật trạng thái đơn                       ✅
+15f. Lịch sử đơn buyer / seller / chi tiết         ✅
+15g. Publish event RabbitMQ                        ✅
 ```
 
 Tiếp theo:
 
 ```text
-12. Product Service (:3002, product_db): Product, Category, CRUD
-13. Gateway → Product Service
-14. Redis cache cho Product
 15. Order Service + RabbitMQ
 16. Realtime Service
 ```
@@ -832,7 +984,7 @@ Tiếp theo:
 Còn treo:
 - Forgot password: chưa gửi email thật (đang log token)
 - `ObserveModule` còn placeholder `YOUR_APP_KEY` (cả 2 app)
-- Đổi `JWT_SECRET` thật
+- Đổi `JWT_SECRET`, `INTERNAL_API_KEY` thật
 
 Repo: https://github.com/Anhtuanps123/EcommerceMicroservices (branch `main`)
 
