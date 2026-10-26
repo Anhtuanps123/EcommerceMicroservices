@@ -202,7 +202,8 @@ EcommerceMicroservices/
 │   └── postgres-init.sql
 ├── postman/
 │   ├── auth-service.postman_collection.json
-│   └── product-service.postman_collection.json
+│   ├── product-service.postman_collection.json
+│   └── order-service.postman_collection.json
 ├── docs/
 │   └── ECOMMERCE_MICROSERVICES_AGENT_CONTEXT.md
 ├── package.json
@@ -216,31 +217,33 @@ Project dùng **pnpm workspace / monorepo style**.
 
 ## 7. Trạng thái hiện tại
 
-Đã có (cập nhật 2026-10-25):
+Đã có (cập nhật 2026-10-26):
 
 ```text
-apps/api-gateway   :3000  → proxy /auth/* → Auth, /products, /categories → Product ✅
+apps/api-gateway   :3000  → proxy /auth/* → Auth, /products, /categories → Product, /cart, /orders → Order ✅
 apps/product-service :3002 → Category CRUD (ADMIN) ✅, Product CRUD + list + detail ✅, Redis cache ✅, API stock nội bộ ✅
-apps/order-service :3003  → model Cart/Order, Cart API, Create order, đổi trạng thái, xem đơn, RabbitMQ event ✅ 🔄
+apps/order-service :3003  → model Cart/Order, Cart API, Create order, đổi trạng thái, xem đơn, RabbitMQ event ✅
 apps/auth-service  :3001  → register / login / JWT / me / forgot+reset password / Google OAuth ✅
 infrastructure     → Postgres(5433) + Redis + RabbitMQ (Docker)  ✅
-postman            → auth 9/9, product 30/30 PASS (newman)         ✅
+postman            → auth 9/9, product 30/30, order 44/44 PASS (newman, qua Gateway) ✅
 ```
 
 Chưa có: realtime-service, packages/shared, frontend.
 
-**Current target: Order Service** (Auth, Product Service đã xong)
+**Current target: Realtime Service** (Auth, Product, Order Service đã xong). Làm hết backend trước, việc cần UI để sau.
 
 ### API Gateway (đã làm)
 
 ```text
 Client → Gateway :3000 /auth/* → AUTH_SERVICE_URL (:3001) /auth/*
 Client → Gateway :3000 /products{/*path}, /categories{/*path} → PRODUCT_SERVICE_URL (:3002)
+Client → Gateway :3000 /cart{/*path}, /orders{/*path} → ORDER_SERVICE_URL (:3003)
 ```
 
 - `src/proxy/proxy.service.ts`: forward method + body JSON + header `Authorization` bằng `fetch`, trả nguyên status/body
 - `src/auth/auth.controller.ts`: `@All('*path')` (Express 5 wildcard)
 - `src/product/product.controller.ts`: `@All(['products{/*path}', 'categories{/*path}'])` (`{/*path}` = khớp cả `/products` lẫn `/products/:id`)
+- `src/order/order.controller.ts`: `@All(['cart{/*path}', 'orders{/*path}'])`
 - Upstream chết → `503 Service unavailable`
 - `.env`:
 
@@ -248,6 +251,7 @@ Client → Gateway :3000 /products{/*path}, /categories{/*path} → PRODUCT_SERV
 PORT=3000
 AUTH_SERVICE_URL="http://localhost:3001"
 PRODUCT_SERVICE_URL="http://localhost:3002"
+ORDER_SERVICE_URL="http://localhost:3003"
 ```
 
 ### Lưu ý chạy local
@@ -260,7 +264,7 @@ cd apps/auth-service && pnpm start:dev
 cd apps/api-gateway  && pnpm start:dev
 ```
 
-- Postman: auth collection đổi `baseUrl` → `http://localhost:3000` để test qua Gateway; product collection mặc định qua Gateway. Chạy CLI: `pnpm dlx newman run postman/<file>` (chạy ngoài thư mục repo nếu bị `EBADDEVENGINES`)
+- Postman: auth collection đổi `baseUrl` → `http://localhost:3000` để test qua Gateway; product, order collection mặc định qua Gateway. Chạy CLI: `pnpm dlx newman run postman/<file>` (chạy ngoài thư mục repo nếu bị `EBADDEVENGINES`)
 - Dùng pnpm (repo có `devEngines`), `npx` trong repo sẽ lỗi `EBADDEVENGINES`
 
 ---
@@ -972,13 +976,16 @@ Lưu ý:
 15e. Cập nhật trạng thái đơn                       ✅
 15f. Lịch sử đơn buyer / seller / chi tiết         ✅
 15g. Publish event RabbitMQ                        ✅
+15h. Postman Order (44/44 PASS)                    ✅
+15i. Gateway → Order Service                       ✅
 ```
 
 Tiếp theo:
 
 ```text
-15. Order Service + RabbitMQ
-16. Realtime Service
+16. Realtime Service (consume RabbitMQ → Socket.IO)
+17. Gateway: verify JWT, rate limit, logging, CORS
+18. packages/shared, Docker hoá toàn bộ app
 ```
 
 Còn treo:

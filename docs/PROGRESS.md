@@ -16,9 +16,9 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 |---|---|---|
 | 0 | Hạ tầng Docker (Postgres/Redis/RabbitMQ) | ✅ |
 | 1 | Auth Service | ✅ chức năng chính (còn việc phụ 1.10–1.13) |
-| 2 | API Gateway | 🔄 (xong 2.1–2.2: proxy auth, product) |
+| 2 | API Gateway | 🔄 (xong 2.1–2.3: proxy auth, product, order) |
 | 3 | Product Service | ✅ |
-| 4 | Order Service + RabbitMQ | 🔄 |
+| 4 | Order Service + RabbitMQ | ✅ |
 | 5 | Realtime Service | ⬜ |
 | 6 | packages/shared | ⬜ |
 | 7 | Frontend Next.js | ⬜ |
@@ -26,22 +26,15 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 9 | CI, load test, deploy, báo cáo | ⬜ |
 
 **Đang làm:** —
-**Task kế tiếp:** 4.8 Postman collection Order Service
+**Task kế tiếp:** 5.1 Scaffold Realtime Service (NestJS + Socket.IO, :3004)
 
-### ▶️ Làm tiếp từ đây (dừng 2026-10-25, mai làm tiếp 4.8)
-**👉 Mai bắt đầu: 4.8 Postman collection Order Service** → xong là hết Phase 4.
-- Tạo `postman/order-service.postman_collection.json` (sinh bằng script giống product: scratchpad `gen_postman.py` không còn ở phiên mới → viết lại).
-- `baseUrl` = `http://localhost:3003` (Gateway chưa proxy `/cart`, `/orders` → task 2.3 làm sau, rồi đổi sang :3000).
-- Cần chạy: auth (3001), product (3002), order (3003) + Docker. Cần sẵn `admin@test.com` / `seller@test.com` (pass `123456`, role đã set trong `auth_db`).
-- Luồng dự kiến: login seller/admin → register+login buyer → seller tạo 2 sp, admin tạo 1 sp (qua :3002) → cart (add/cộng dồn/vượt stock 400/patch/delete/404) → `POST /orders` (2 seller → 2 đơn, giỏ rỗng 400) → `GET /orders`, `/orders/seller`, `/orders/:id` (403 khi người khác) → status (sai bước 400, buyer confirm 403, CONFIRMED → SHIPPING → DELIVERED, huỷ PENDING hoàn stock) → cleanup xoá sp.
-- Kiểm tra bằng `pnpm dlx newman run` (chạy ngoài repo nếu `EBADDEVENGINES`). Sau đó cập nhật context + PROGRESS (Phase 4 ✅).
+**Hướng đi (người dùng chốt 2026-10-26):** làm xong toàn bộ backend trước (Phase 5, 2.4–2.7, 6, 8); việc phụ / lỗi cần UI (1.10–1.13, OAuth redirect về frontend...) để sau khi có UI mới fix.
 
-Tóm tắt đã xong (tất cả chưa commit, người dùng tự commit):
-- Phase 3 + 2.2: product-service (CRUD, list, detail, Redis cache, internal reserve/release), Gateway proxy product/category, Postman product 30/30.
-- 4.1–4.7: `apps/order-service` (:3003, `order_db`): Cart API, `POST /orders` (reserve → tách đơn theo seller), `PATCH /orders/:id/status`, `GET /orders`, `/orders/seller`, `/orders/:id`, RabbitMQ event `order.created` / `order.status_changed` (exchange `orders`). `.env`: `JWT_SECRET`, `INTERNAL_API_KEY` (trùng product), `PRODUCT_SERVICE_URL`, `RABBITMQ_URL`.
-- Tắt service: `pkill -f "EcommerceMicroservices/.*@nestjs\+cli"` (`pkill -f "nest start"` KHÔNG khớp, watcher cũ tồn đọng làm hết file descriptor).
-- Test: tạo user rồi set role SELLER/ADMIN bằng SQL trong `auth_db` (register không nhận role).
-- Chạy local: bật Docker (`docker compose -f infrastructure/docker-compose.yml up -d`), rồi `cd apps/<service> && pnpm start:dev`.
+Ghi chú chạy test:
+- Bật Docker (`docker compose -f infrastructure/docker-compose.yml up -d`), rồi `cd apps/<service> && pnpm start:dev` (hoặc `pnpm build && node "$PWD/dist/main.js"`).
+- Tắt service: `pkill -f "EcommerceMicroservices/.*@nestjs\+cli"` (`pkill -f "nest start"` KHÔNG khớp); service chạy bằng `node dist/main.js` (đường dẫn tương đối) → tắt theo port: `kill $(lsof -ti tcp:3000 -sTCP:LISTEN)`.
+- User test: `admin@test.com` / `seller@test.com` (pass `123456`, role set bằng SQL trong `auth_db`, register không nhận role).
+- Postman: `pnpm dlx newman run postman/<file>` (chạy ngoài repo nếu `EBADDEVENGINES`); cả 3 collection chạy qua Gateway :3000.
 
 ---
 
@@ -80,7 +73,7 @@ Tóm tắt đã xong (tất cả chưa commit, người dùng tự commit):
 ### Phase 2 – API Gateway (:3000) 🔄
 - ✅ 2.1 Proxy `/auth/*` → Auth Service, upstream chết → 503
 - ✅ 2.2 Proxy `/products/*`, `/categories/*` → Product Service
-- ⬜ 2.3 Proxy `/cart/*`, `/orders/*` → Order Service
+- ✅ 2.3 Proxy `/cart/*`, `/orders/*` → Order Service
 - ⬜ 2.4 Verify JWT tại Gateway, truyền user (id/role) xuống service
 - ⬜ 2.5 Rate limit
 - ⬜ 2.6 Logging request
@@ -98,7 +91,7 @@ Tóm tắt đã xong (tất cả chưa commit, người dùng tự commit):
 - ✅ 3.8 API nội bộ kiểm tra/trừ stock (cho Order Service)
 - ✅ 3.9 Postman collection
 
-### Phase 4 – Order Service (:3003, order_db) 🔄
+### Phase 4 – Order Service (:3003, order_db) ✅
 - ✅ 4.1 Scaffold NestJS + Prisma (copy khung product-service, port 3003, `order_db`)
 - ✅ 4.2 Model Cart, CartItem, Order, OrderItem, OrderStatus
 - ✅ 4.3 Cart API (thêm/sửa/xoá item)
@@ -106,7 +99,7 @@ Tóm tắt đã xong (tất cả chưa commit, người dùng tự commit):
 - ✅ 4.5 Cập nhật trạng thái đơn (SELLER/ADMIN, buyer huỷ đơn PENDING)
 - ✅ 4.6 Lịch sử đơn của buyer / đơn của seller
 - ✅ 4.7 Publish `OrderCreated`, `OrderStatusChanged` lên RabbitMQ
-- ⬜ 4.8 Postman collection
+- ✅ 4.8 Postman collection
 
 ### Phase 5 – Realtime Service (:3004) ⬜
 - ⬜ 5.1 Scaffold NestJS + Socket.IO
@@ -153,6 +146,11 @@ Tóm tắt đã xong (tất cả chưa commit, người dùng tự commit):
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-10-26
+- ✅ 2.3 Gateway proxy `cart{/*path}`, `orders{/*path}` → Order Service (`ORDER_SERVICE_URL`); Order Service tắt → 503 PASS; regression auth 9/9, product 30/30 qua Gateway PASS
+- ✅ 4.8 Postman collection Order (`postman/order-service.postman_collection.json`, 44 request qua Gateway: cart, tạo đơn 2 seller, list/detail/403, đổi trạng thái đủ luồng, hoàn stock, cleanup), newman 44/44 (60 assertion) PASS → Phase 4 xong
+- Build lại 4 app PASS
 
 ### 2026-10-25
 - ✅ 4.7 RabbitMQ: `amqplib` + `amqp-connection-manager` (auto reconnect), global `EventsService`, topic exchange `orders` (durable), message JSON persistent; `order.created` (payload = Order kèm items, 1 event/đơn) sau transaction tạo đơn, `order.status_changed` `{orderId,buyerId,sellerId,from,to,changedBy}` sau đổi trạng thái; publish không await (không làm chậm/lỗi request). Test PASS: queue bind `#` nhận đủ 2 created + 2 status_changed, đổi sai (400) không có event, RabbitMQ stop → POST /orders vẫn 201 (15ms), start lại → event được gửi bù
