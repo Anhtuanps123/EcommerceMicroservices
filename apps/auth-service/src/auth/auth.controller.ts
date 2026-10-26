@@ -3,7 +3,8 @@ import { AuthService } from './auth.service.js';
 import { LoginDto } from './dto/login.dto.js';
 import { ForgotPasswordDto, ResetPasswordDto } from './dto/password.dto.js';
 import { RegisterDto } from './dto/register.dto.js';
-import { JwtAuthGuard, type JwtPayload } from './jwt-auth.guard.js';
+import type { JwtPayload } from '@ecommerce/shared';
+import { JwtAuthGuard } from './jwt-auth.guard.js';
 
 @Controller('auth')
 export class AuthController {

@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Query, Req } from '@nestjs/common';
-import type { JwtPayload } from '../auth/jwt-auth.guard.js';
+import type { JwtPayload } from '@ecommerce/shared';
 import { Roles } from '../auth/roles.guard.js';
 import { CreateProductDto, ListProductsQuery, UpdateProductDto } from './dto/product.dto.js';
 import { ProductService } from './product.service.js';

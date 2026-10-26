@@ -1,8 +1,8 @@
 import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
-import type { JwtPayload } from '../auth/jwt-auth.guard.js';
+import { type JwtPayload, ORDER_CREATED, ORDER_STATUS_CHANGED, type OrderStatusChangedEvent } from '@ecommerce/shared';
 import { OrderStatus } from '../generated/prisma/enums.js';
 import { ListOrdersQuery } from './dto/order.dto.js';
-import { EventsService, ORDER_CREATED, ORDER_STATUS_CHANGED } from '../events/events.service.js';
+import { EventsService } from '../events/events.service.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { ProductClient } from '../product/product.client.js';
@@ -115,7 +115,7 @@ export class OrderService {
       from: order.status,
       to: status,
       changedBy: user.sub,
-    });
+    } satisfies OrderStatusChangedEvent);
     return { ...order, status };
   }
 }

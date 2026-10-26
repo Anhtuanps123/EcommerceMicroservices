@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+**/.env
+**/*.tsbuildinfo
+**/coverage
+**/src/generated
+.git
+.claude
+.agents
+.vscode
+docs
+postman
+infrastructure

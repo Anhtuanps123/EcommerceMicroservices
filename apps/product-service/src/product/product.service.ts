@@ -1,5 +1,5 @@
 import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
-import type { JwtPayload } from '../auth/jwt-auth.guard.js';
+import type { JwtPayload } from '@ecommerce/shared';
 import { CacheService } from '../cache/cache.service.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';

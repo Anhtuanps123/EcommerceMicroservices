@@ -1,6 +1,7 @@
 import { BadRequestException, ConflictException, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
+import type { JwtPayload, Role } from '@ecommerce/shared';
 import * as bcrypt from 'bcrypt';
 import { createHash, randomBytes } from 'node:crypto';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -118,8 +119,9 @@ export class AuthService {
     return this.signToken(user);
   }
 
-  private async signToken(user: { id: string; email: string; role: string }) {
-    return { accessToken: await this.jwt.signAsync({ sub: user.id, email: user.email, role: user.role }) };
+  private async signToken(user: { id: string; email: string; role: Role }) {
+    const payload: JwtPayload = { sub: user.id, email: user.email, role: user.role };
+    return { accessToken: await this.jwt.signAsync(payload) };
   }
 }
 

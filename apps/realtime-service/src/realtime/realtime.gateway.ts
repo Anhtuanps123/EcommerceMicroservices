@@ -2,10 +2,10 @@ import { Logger } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { type OnGatewayConnection, type OnGatewayInit, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
 import type { Server, Socket } from 'socket.io';
-import type { JwtPayload } from '../auth/jwt-payload.js';
+import type { JwtPayload } from '@ecommerce/shared';
 
-// Socket.IO: client gửi token qua `auth.token` hoặc header Authorization, mỗi user join room `user:{id}`
-@WebSocketGateway({ cors: true })
+// Socket.IO: browser kết nối qua Gateway (CORS ở Gateway); client gửi token qua `auth.token` hoặc header Authorization, mỗi user join room `user:{id}`
+@WebSocketGateway()
 export class RealtimeGateway implements OnGatewayInit, OnGatewayConnection {
   private readonly logger = new Logger(RealtimeGateway.name);
   @WebSocketServer() private readonly server: Server;
