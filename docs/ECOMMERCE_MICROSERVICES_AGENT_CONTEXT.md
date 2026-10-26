@@ -220,17 +220,18 @@ Project dùng **pnpm workspace / monorepo style**.
 Đã có (cập nhật 2026-10-26):
 
 ```text
-apps/api-gateway   :3000  → proxy /auth/* → Auth, /products, /categories → Product, /cart, /orders → Order ✅
+apps/api-gateway   :3000  → proxy /auth/* → Auth, /products, /categories → Product, /cart, /orders → Order, /socket.io → Realtime ✅
 apps/product-service :3002 → Category CRUD (ADMIN) ✅, Product CRUD + list + detail ✅, Redis cache ✅, API stock nội bộ ✅
 apps/order-service :3003  → model Cart/Order, Cart API, Create order, đổi trạng thái, xem đơn, RabbitMQ event ✅
+apps/realtime-service :3004 → Socket.IO + JWT, consume order.* → push buyer/seller ✅
 apps/auth-service  :3001  → register / login / JWT / me / forgot+reset password / Google OAuth ✅
 infrastructure     → Postgres(5433) + Redis + RabbitMQ (Docker)  ✅
 postman            → auth 9/9, product 30/30, order 44/44 PASS (newman, qua Gateway) ✅
 ```
 
-Chưa có: realtime-service, packages/shared, frontend.
+Chưa có: packages/shared, frontend.
 
-**Current target: Realtime Service** (Auth, Product, Order Service đã xong). Làm hết backend trước, việc cần UI để sau.
+**Current target: Gateway (JWT, rate limit, logging, CORS)** (Auth, Product, Order, Realtime đã xong). Làm hết backend trước, việc cần UI để sau.
 
 ### API Gateway (đã làm)
 
@@ -238,12 +239,14 @@ Chưa có: realtime-service, packages/shared, frontend.
 Client → Gateway :3000 /auth/* → AUTH_SERVICE_URL (:3001) /auth/*
 Client → Gateway :3000 /products{/*path}, /categories{/*path} → PRODUCT_SERVICE_URL (:3002)
 Client → Gateway :3000 /cart{/*path}, /orders{/*path} → ORDER_SERVICE_URL (:3003)
+Client → Gateway :3000 /socket.io (polling + WebSocket) → REALTIME_SERVICE_URL (:3004)
 ```
 
 - `src/proxy/proxy.service.ts`: forward method + body JSON + header `Authorization` bằng `fetch`, trả nguyên status/body
 - `src/auth/auth.controller.ts`: `@All('*path')` (Express 5 wildcard)
 - `src/product/product.controller.ts`: `@All(['products{/*path}', 'categories{/*path}'])` (`{/*path}` = khớp cả `/products` lẫn `/products/:id`)
 - `src/order/order.controller.ts`: `@All(['cart{/*path}', 'orders{/*path}'])`
+- `main.ts`: `http-proxy-middleware` `pathFilter: '/socket.io'` + `server.on('upgrade', ...)` (proxy fetch không hỗ trợ WebSocket), Realtime tắt → 504
 - Upstream chết → `503 Service unavailable`
 - `.env`:
 
@@ -252,6 +255,7 @@ PORT=3000
 AUTH_SERVICE_URL="http://localhost:3001"
 PRODUCT_SERVICE_URL="http://localhost:3002"
 ORDER_SERVICE_URL="http://localhost:3003"
+REALTIME_SERVICE_URL="http://localhost:3004"
 ```
 
 ### Lưu ý chạy local
@@ -620,7 +624,9 @@ auth-service: @nestjs/config @nestjs/jwt @prisma/client @prisma/adapter-pg
               dev: prisma @types/bcrypt
 product-service: như auth-service (trừ bcrypt) + @nestjs/mapped-types ioredis
 order-service: như product-service (trừ ioredis, mapped-types) + amqplib amqp-connection-manager
-api-gateway:  @nestjs/config
+realtime-service: @nestjs/config @nestjs/jwt @nestjs/websockets @nestjs/platform-socket.io socket.io
+                  amqplib amqp-connection-manager   dev: socket.io-client (test:flow)
+api-gateway:  @nestjs/config http-proxy-middleware
 ```
 
 Chỉ cài package thực sự dùng.
@@ -778,6 +784,22 @@ order.status_changed   { orderId, buyerId, sellerId, from, to, changedBy }, sau 
 - `amqp-connection-manager`: tự reconnect, RabbitMQ chết → message chờ trong RAM, gửi bù khi kết nối lại
 - `publish()` không await → request không chậm/lỗi vì RabbitMQ
 - Consumer (Realtime) tự tạo queue và bind routing key (`order.*`)
+
+---
+
+# REALTIME SERVICE
+
+Port `3004`, không DB. `.env`: `PORT=3004`, `JWT_SECRET` (trùng auth), `RABBITMQ_URL`.
+
+```text
+Order Service → RabbitMQ exchange `orders` → queue exclusive (bind order.*) → RealtimeGateway → room user:{buyerId}, user:{sellerId}
+```
+
+- `src/realtime/realtime.gateway.ts`: `@WebSocketGateway({ cors: true })`, middleware `server.use` verify JWT (`handshake.auth.token` hoặc header `Authorization: Bearer`), sai → `connect_error` "Unauthorized"; connect → join `user:{sub}`
+- `src/realtime/order-events.consumer.ts`: `amqp-connection-manager` (tự reconnect, setup chạy lại → tạo lại queue), `noAck`, emit tên event = routing key (`order.created`, `order.status_changed`), payload giữ nguyên từ Order Service
+- Queue exclusive mỗi instance → scale nhiều instance vẫn đủ event; event lúc client offline thì mất → client reconnect gọi lại API
+- Client: `io('http://localhost:3000', { auth: { token } })` → `socket.on('order.created' | 'order.status_changed', ...)`
+- Test: `cd apps/realtime-service && pnpm test:flow` (11 check, cần chạy đủ service)
 
 ---
 
@@ -978,12 +1000,13 @@ Lưu ý:
 15g. Publish event RabbitMQ                        ✅
 15h. Postman Order (44/44 PASS)                    ✅
 15i. Gateway → Order Service                       ✅
+16a. Realtime Service: Socket.IO + JWT + consume RabbitMQ ✅
+16b. Gateway proxy WebSocket /socket.io             ✅
 ```
 
 Tiếp theo:
 
 ```text
-16. Realtime Service (consume RabbitMQ → Socket.IO)
 17. Gateway: verify JWT, rate limit, logging, CORS
 18. packages/shared, Docker hoá toàn bộ app
 ```

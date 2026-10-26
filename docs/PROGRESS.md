@@ -16,17 +16,17 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 |---|---|---|
 | 0 | Hạ tầng Docker (Postgres/Redis/RabbitMQ) | ✅ |
 | 1 | Auth Service | ✅ chức năng chính (còn việc phụ 1.10–1.13) |
-| 2 | API Gateway | 🔄 (xong 2.1–2.3: proxy auth, product, order) |
+| 2 | API Gateway | 🔄 (xong 2.1–2.3 + WebSocket: proxy auth, product, order, realtime) |
 | 3 | Product Service | ✅ |
 | 4 | Order Service + RabbitMQ | ✅ |
-| 5 | Realtime Service | ⬜ |
+| 5 | Realtime Service | ✅ |
 | 6 | packages/shared | ⬜ |
 | 7 | Frontend Next.js | ⬜ |
 | 8 | Docker hoá toàn bộ app | ⬜ |
 | 9 | CI, load test, deploy, báo cáo | ⬜ |
 
 **Đang làm:** —
-**Task kế tiếp:** 5.1 Scaffold Realtime Service (NestJS + Socket.IO, :3004)
+**Task kế tiếp:** 2.4 Verify JWT tại Gateway, truyền user (id/role) xuống service
 
 **Hướng đi (người dùng chốt 2026-10-26):** làm xong toàn bộ backend trước (Phase 5, 2.4–2.7, 6, 8); việc phụ / lỗi cần UI (1.10–1.13, OAuth redirect về frontend...) để sau khi có UI mới fix.
 
@@ -101,11 +101,13 @@ Ghi chú chạy test:
 - ✅ 4.7 Publish `OrderCreated`, `OrderStatusChanged` lên RabbitMQ
 - ✅ 4.8 Postman collection
 
-### Phase 5 – Realtime Service (:3004) ⬜
-- ⬜ 5.1 Scaffold NestJS + Socket.IO
-- ⬜ 5.2 Xác thực JWT khi connect socket
-- ⬜ 5.3 Consume event từ RabbitMQ
-- ⬜ 5.4 Push thông báo đơn hàng tới đúng buyer/seller
+### Phase 5 – Realtime Service (:3004) ✅
+- ✅ 5.1 Scaffold NestJS + Socket.IO
+- ✅ 5.2 Xác thực JWT khi connect socket
+- ✅ 5.3 Consume event từ RabbitMQ
+- ✅ 5.4 Push thông báo đơn hàng tới đúng buyer/seller
+- ✅ 5.5 Gateway proxy WebSocket `/socket.io` → Realtime (proxy hiện tại dùng fetch, không hỗ trợ upgrade)
+- ✅ 5.6 Test end-to-end: tạo/đổi trạng thái đơn → buyer/seller nhận event qua socket
 
 ### Phase 6 – packages/shared ⬜
 - ⬜ 6.1 Type chung: JWT payload, Role, tên event RabbitMQ
@@ -131,6 +133,7 @@ Ghi chú chạy test:
 ---
 
 ## 3. Vấn đề còn treo
+- Realtime: event phát lúc client mất kết nối / realtime-service tắt thì mất (queue exclusive) → frontend reconnect nên gọi lại API lấy đơn; chạy nhiều instance realtime vẫn đúng (mỗi instance nhận đủ event)
 - Event RabbitMQ: khi RabbitMQ chết, message chờ trong RAM của order-service → order-service restart lúc đó thì mất event (cân nhắc outbox pattern nếu cần)
 
 - Forgot password chưa gửi email thật (đang log token ra console)
@@ -148,6 +151,10 @@ Ghi chú chạy test:
 ## 4. Nhật ký (mới nhất ở trên)
 
 ### 2026-10-26
+- ✅ 5.6 Script `apps/realtime-service/test/realtime-flow.mjs` (`pnpm test:flow`): 11 check PASS cả trực tiếp :3004 lẫn qua Gateway, transport websocket + polling, sau restart RabbitMQ vẫn nhận event; regression newman auth 9/9, product 30/30, order 44/44 PASS
+- ✅ 5.5 Gateway proxy `/socket.io` (polling + upgrade) bằng `http-proxy-middleware` → `REALTIME_SERVICE_URL`; Realtime tắt → 504
+- ✅ 5.1–5.4 realtime-service (:3004, không DB): Socket.IO gateway, middleware verify JWT (`auth.token` hoặc header `Authorization`, sai → connect_error `Unauthorized`), join room `user:{id}`; consumer RabbitMQ (queue exclusive riêng mỗi instance, bind `order.*`) → emit `order.created` / `order.status_changed` tới room buyer + seller của đơn
+- Push code commit `c490f24` (4.8 + 2.3)
 - ✅ 2.3 Gateway proxy `cart{/*path}`, `orders{/*path}` → Order Service (`ORDER_SERVICE_URL`); Order Service tắt → 503 PASS; regression auth 9/9, product 30/30 qua Gateway PASS
 - ✅ 4.8 Postman collection Order (`postman/order-service.postman_collection.json`, 44 request qua Gateway: cart, tạo đơn 2 seller, list/detail/403, đổi trạng thái đủ luồng, hoàn stock, cleanup), newman 44/44 (60 assertion) PASS → Phase 4 xong
 - Build lại 4 app PASS
