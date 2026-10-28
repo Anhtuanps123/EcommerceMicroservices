@@ -25,7 +25,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 8 | Docker hoá toàn bộ app | ⬜ |
 | 9 | CI, load test, deploy, báo cáo | ⬜ |
 
-**Đang làm:** —
+**Đang làm:** 7.0a Thiết kế UI Figma — chờ duyệt Homepage, sau đó làm 7.0a-b
 **Task kế tiếp:** 2.4 Verify JWT tại Gateway, truyền user (id/role) xuống service
 
 **Hướng đi (người dùng chốt 2026-10-26):** làm xong toàn bộ backend trước (Phase 5, 2.4–2.7, 6, 8); việc phụ / lỗi cần UI (1.10–1.13, OAuth redirect về frontend...) để sau khi có UI mới fix.
@@ -114,7 +114,16 @@ Ghi chú chạy test:
 
 ### Phase 7 – Frontend Next.js ⬜
 - ✅ 7.0 Tạo `docs/FIGMA_UI.md` (khung trống thiết kế UI Figma) + hướng dẫn kết nối Figma MCP
-- ⬜ 7.0a Thiết kế UI trên Figma (người dùng điền `docs/FIGMA_UI.md`)
+- 🔄 7.0a Thiết kế UI trên Figma theo workflow trong `docs/FIGMA_UI.md` (mục 7), từng giai đoạn chờ duyệt
+  - ✅ a. Lưu workflow + ràng buộc backend vào `docs/FIGMA_UI.md`, design system + Homepage desktop (chờ người dùng duyệt)
+  - ⬜ b. Search / category listing
+  - ⬜ c. Product detail
+  - ⬜ d. Seller storefront
+  - ⬜ e. Cart nhiều seller
+  - ⬜ f. Checkout + xác nhận đơn
+  - ⬜ g. Lịch sử đơn + chi tiết
+  - ⬜ h. Seller: quản lý sản phẩm + đơn
+  - ⬜ i. Auth screens
 - ⬜ 7.1 Setup Next.js + Tailwind
 - ⬜ 7.2 Auth: login/register/Google/quên mật khẩu
 - ⬜ 7.3 Danh sách + chi tiết sản phẩm
@@ -153,6 +162,7 @@ Ghi chú chạy test:
 ## 4. Nhật ký (mới nhất ở trên)
 
 ### 2026-10-28
+- ✅ 7.0a-a Figma (file AtzitVsFhYGlEBL0l0mgm6): page `00 Design System` (20 biến màu, 12 biến spacing/radius, 11 text style Be Vietnam Pro, 2 shadow, component Icon/Button/Badge/Input/Category Chip/Product Card/Header) + page `01 Homepage` (desktop 1440, chỉ dùng field backend có); lưu workflow vào `docs/FIGMA_UI.md`
 - ✅ 7.0 Tạo `docs/FIGMA_UI.md` (khung trống để thiết kế UI bằng Figma trước khi code frontend)
 
 ### 2026-10-26
