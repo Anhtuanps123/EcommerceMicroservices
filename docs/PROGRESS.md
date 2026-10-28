@@ -25,7 +25,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 8 | Docker hoá toàn bộ app | ⬜ |
 | 9 | CI, load test, deploy, báo cáo | ⬜ |
 
-**Đang làm:** 7.0a Thiết kế UI Figma — chờ duyệt Homepage, sau đó làm 7.0a-b
+**Đang làm:** — (Figma MCP hết lượt gói Starter; 7.0a-d→g đã có spec, chờ vẽ)
 **Task kế tiếp:** 2.4 Verify JWT tại Gateway, truyền user (id/role) xuống service
 
 **Hướng đi (người dùng chốt 2026-10-26):** làm xong toàn bộ backend trước (Phase 5, 2.4–2.7, 6, 8); việc phụ / lỗi cần UI (1.10–1.13, OAuth redirect về frontend...) để sau khi có UI mới fix.
@@ -115,13 +115,13 @@ Ghi chú chạy test:
 ### Phase 7 – Frontend Next.js ⬜
 - ✅ 7.0 Tạo `docs/FIGMA_UI.md` (khung trống thiết kế UI Figma) + hướng dẫn kết nối Figma MCP
 - 🔄 7.0a Thiết kế UI trên Figma theo workflow trong `docs/FIGMA_UI.md` (mục 7), từng giai đoạn chờ duyệt
-  - ✅ a. Lưu workflow + ràng buộc backend vào `docs/FIGMA_UI.md`, design system + Homepage desktop (chờ người dùng duyệt)
-  - ⬜ b. Search / category listing
-  - ⬜ c. Product detail
-  - ⬜ d. Seller storefront
-  - ⬜ e. Cart nhiều seller
-  - ⬜ f. Checkout + xác nhận đơn
-  - ⬜ g. Lịch sử đơn + chi tiết
+  - ✅ a. Lưu workflow + ràng buộc backend vào `docs/FIGMA_UI.md`, design system + Homepage desktop (người dùng duyệt 2026-10-28)
+  - ✅ b. Search / category listing + empty (chờ duyệt)
+  - ✅ c. Product detail (chờ duyệt)
+  - ⏸️ d. Seller storefront (d–g: đã viết spec trong FIGMA_UI.md, chờ lượt Figma MCP để vẽ)
+  - ⏸️ e. Cart nhiều seller
+  - ⏸️ f. Checkout + xác nhận đơn
+  - ⏸️ g. Lịch sử đơn + chi tiết
   - ⬜ h. Seller: quản lý sản phẩm + đơn
   - ⬜ i. Auth screens
 - ⬜ 7.1 Setup Next.js + Tailwind
@@ -144,6 +144,7 @@ Ghi chú chạy test:
 ---
 
 ## 3. Vấn đề còn treo
+- Figma MCP gói Starter: giới hạn lượt gọi + tối đa 3 page → cần chờ reset hoặc nâng gói để vẽ tiếp (7.0a d–i)
 - Realtime: event phát lúc client mất kết nối / realtime-service tắt thì mất (queue exclusive) → frontend reconnect nên gọi lại API lấy đơn; chạy nhiều instance realtime vẫn đúng (mỗi instance nhận đủ event)
 - Event RabbitMQ: khi RabbitMQ chết, message chờ trong RAM của order-service → order-service restart lúc đó thì mất event (cân nhắc outbox pattern nếu cần)
 
@@ -162,6 +163,7 @@ Ghi chú chạy test:
 ## 4. Nhật ký (mới nhất ở trên)
 
 ### 2026-10-28
+- ✅ 7.0a-b, c Figma: component Pagination Item, Quantity Stepper, Tab, Empty State, Toast, Status Step, Footer; màn Search (+ empty), Product Detail. Gói Starter giới hạn 3 page (gộp màn buyer vào page `01 Buyer`) và hết lượt MCP → d–g viết spec trong `docs/FIGMA_UI.md`
 - ✅ 7.0a-a Figma (file AtzitVsFhYGlEBL0l0mgm6): page `00 Design System` (20 biến màu, 12 biến spacing/radius, 11 text style Be Vietnam Pro, 2 shadow, component Icon/Button/Badge/Input/Category Chip/Product Card/Header) + page `01 Homepage` (desktop 1440, chỉ dùng field backend có); lưu workflow vào `docs/FIGMA_UI.md`
 - ✅ 7.0 Tạo `docs/FIGMA_UI.md` (khung trống để thiết kế UI bằng Figma trước khi code frontend)
 
