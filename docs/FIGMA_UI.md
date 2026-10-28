@@ -83,14 +83,14 @@ Page `00 Design System` (variables + text/effect styles local trong file).
 - Component bổ sung: Pagination Item, Quantity Stepper, Tab, Empty State, Toast (realtime), Status Step, Footer
 - Mọi màn: frame 1440, Header (Logged in) + Main 1200 (padding top 16–24, bottom 48) + Footer
 
-### 4.4 Spec — Gian hàng seller (chưa vẽ)
+### 4.4 Spec — Gian hàng seller (đã vẽ)
 
 - Shop Header (card trắng): avatar tròn 72 (Icon/Store trên nền brand/subtle) · `Người bán #<6 ký tự sellerId>` (H2) · `<total> sản phẩm` · Input "Tìm trong shop..." (→ `search` + `sellerId`)
 - Hàng Category Chip (Tất cả active) → `categoryId` + `sellerId`
 - Product Grid 6 cột × 2 hàng (`limit=12`), Pagination theo `total/limit`
 - Không có tên shop, mô tả shop, rating, follower (backend chưa có)
 
-### 4.5 Spec — Giỏ hàng nhiều seller (chưa vẽ)
+### 4.5 Spec — Giỏ hàng nhiều seller (đã vẽ)
 
 - Tiêu đề H1 "Giỏ hàng (N sản phẩm)"
 - Table Header (card): Sản phẩm (fill) · Đơn giá 150 · Số lượng 150 · Thành tiền 160 · Thao tác 80
@@ -100,14 +100,14 @@ Page `00 Design System` (variables + text/effect styles local trong file).
 - Checkout Bar (card): "Xoá tất cả" (DELETE /cart) · Tổng thanh toán (Price/Large) · note "Sẽ tạo K đơn hàng — mỗi người bán 1 đơn" · Button Primary "Đặt hàng" 200×48
 - Giỏ trống: Empty State "Giỏ hàng của bạn đang trống" + Button "Tiếp tục mua sắm"
 
-### 4.6 Spec — Checkout + xác nhận đơn (chưa vẽ)
+### 4.6 Spec — Checkout + xác nhận đơn (đã vẽ)
 
 - Backend **không có** địa chỉ, phí ship, thanh toán, voucher → không vẽ các khối này
 - Checkout = modal/trang xác nhận từ giỏ: danh sách nhóm theo seller (tên sp, SL, thành tiền) + tổng + Button "Xác nhận đặt hàng" → `POST /orders`
 - Lỗi: 409 thiếu stock / checkout trùng → banner đỏ + quay lại giỏ; 404 sp không còn → banner; 400 giỏ rỗng → Empty State
 - Xác nhận thành công: icon check xanh, "Đặt hàng thành công", danh sách đơn vừa tạo (mỗi đơn: `#<6 ký tự id>` · Người bán · tổng · Badge Warning "Chờ xác nhận"), Button "Xem đơn hàng" (Primary) + "Tiếp tục mua sắm" (Ghost)
 
-### 4.7 Spec — Lịch sử đơn + chi tiết (chưa vẽ)
+### 4.7 Spec — Lịch sử đơn + chi tiết (đã vẽ)
 
 - Tab: Tất cả · Chờ xác nhận (PENDING) · Đã xác nhận (CONFIRMED) · Đang giao (SHIPPING) · Đã giao (DELIVERED) · Đã huỷ (CANCELLED) → `GET /orders?status=`
 - Order Card: header `Người bán #...` · `#<id>` · ngày tạo · Badge status (map ở bảng Component); list item (thumb, tên, xSL, giá snapshot); footer: Tổng tiền + "Xem chi tiết" (Ghost) + "Huỷ đơn" (Secondary, **chỉ khi PENDING**)
@@ -124,10 +124,10 @@ Page `00 Design System` (variables + text/effect styles local trong file).
 | 1 | Homepage | Public | [Homepage](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=8-31) | `GET /categories`, `GET /products?page=1&limit=18`, `GET /cart` | ✅ duyệt |
 | 2 | Tìm kiếm / danh mục | Public | [Search](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=11-279), [Empty](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=11-628) | `GET /products?search&categoryId&page&limit=20` | 🔄 chờ duyệt |
 | 3 | Chi tiết sản phẩm | Public | [Product Detail](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=12-618) | `GET /products/:id`, `POST /cart/items`, `GET /products?categoryId&limit=6` | 🔄 chờ duyệt |
-| 4 | Gian hàng seller | Public | spec 4.4 | `GET /products?sellerId&search&categoryId&page` | 📝 spec, chưa vẽ |
-| 5 | Giỏ hàng (nhiều seller) | Buyer | spec 4.5 | `GET /cart`, `PATCH/DELETE /cart/items/:productId`, `DELETE /cart` | 📝 spec, chưa vẽ |
-| 6 | Checkout + xác nhận đơn | Buyer | spec 4.6 | `POST /orders` | 📝 spec, chưa vẽ |
-| 7 | Lịch sử đơn + chi tiết | Buyer | spec 4.7 | `GET /orders?status&page`, `GET /orders/:id`, `PATCH /orders/:id/status` | 📝 spec, chưa vẽ |
+| 4 | Gian hàng seller | Public | [Storefront](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-990) | `GET /products?sellerId&search&categoryId&page` | 🔄 chờ duyệt |
+| 5 | Giỏ hàng (nhiều seller) | Buyer | [Cart](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1228), [Empty](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1410) | `GET /cart`, `PATCH/DELETE /cart/items/:productId`, `DELETE /cart` | 🔄 chờ duyệt |
+| 6 | Checkout + xác nhận đơn | Buyer | [Checkout](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1475), [Lỗi](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1610), [Success](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1622) | `POST /orders` | 🔄 chờ duyệt |
+| 7 | Lịch sử đơn + chi tiết | Buyer | [History](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1708), [Empty](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1912), [Detail](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1924), [Cancelled](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-2081) | `GET /orders?status&page`, `GET /orders/:id`, `PATCH /orders/:id/status` | 🔄 chờ duyệt |
 | 8 | Seller: sản phẩm + đơn | Seller | | `POST/PATCH/DELETE /products`, `GET /orders/seller` | ⬜ |
 | 9 | Auth: login / register / quên mật khẩu | Public | | `/auth/*` | ⬜ |
 
@@ -147,6 +147,11 @@ Page `00 Design System` (variables + text/effect styles local trong file).
 - Ảnh sản phẩm: dùng placeholder icon; khi có `imageUrl` thì hiển thị ảnh tỉ lệ 1:1
 - Cần backend nếu muốn: rating, đã bán, giảm giá, tên shop (Seller storefront cần API public lấy tên seller)
 - Chưa làm: responsive tablet/mobile cho Homepage
+- Giỏ hàng: item `product = null` vẫn nằm trong giỏ → `POST /orders` trả 404 → hiện banner cảnh báo "xoá trước khi đặt"; tổng tiền không tính item này
+- Chi tiết đơn: không có `updatedAt`/lịch sử thời gian từng bước → Status Step chỉ hiện tên bước, không hiện giờ
+- Toast realtime vẽ dạng overlay rời (node `Toast (realtime overlay)` cạnh màn Order Detail)
+- figma-ui-mcp v2.1 không có `swapComponent` → Empty State giỏ hàng ẩn icon Search, đặt Icon/Cart lên trên (wrapper frame); component Toast master cao 26px (lỗi), instance đang resize tay 64px
+- Khi tạo TEXT bằng figma-ui-mcp phải truyền `textAutoResize: "WIDTH_AND_HEIGHT"`, nếu không chữ bị xuống dòng sau khi áp text style
 
 ---
 
