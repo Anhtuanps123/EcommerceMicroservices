@@ -25,7 +25,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 8 | Docker hoá toàn bộ app | ⬜ |
 | 9 | CI, load test, deploy, báo cáo | ⬜ |
 
-**Đang làm:** — (7.0a b–g chờ người dùng duyệt; kế tiếp h. Seller, i. Auth trên page `02 Seller & Auth`)
+**Đang làm:** — (7.0a h, i chờ người dùng duyệt; còn: responsive, prototype seller/auth)
 **Task kế tiếp:** 2.4 Verify JWT tại Gateway, truyền user (id/role) xuống service
 
 **Hướng đi (người dùng chốt 2026-10-26):** làm xong toàn bộ backend trước (Phase 5, 2.4–2.7, 6, 8); việc phụ / lỗi cần UI (1.10–1.13, OAuth redirect về frontend...) để sau khi có UI mới fix.
@@ -116,14 +116,14 @@ Ghi chú chạy test:
 - ✅ 7.0 Tạo `docs/FIGMA_UI.md` (khung trống thiết kế UI Figma) + hướng dẫn kết nối Figma MCP
 - 🔄 7.0a Thiết kế UI trên Figma theo workflow trong `docs/FIGMA_UI.md` (mục 7), từng giai đoạn chờ duyệt
   - ✅ a. Lưu workflow + ràng buộc backend vào `docs/FIGMA_UI.md`, design system + Homepage desktop (người dùng duyệt 2026-10-28)
-  - ✅ b. Search / category listing + empty (chờ duyệt)
-  - ✅ c. Product detail (chờ duyệt)
-  - ✅ d. Seller storefront (chờ duyệt)
-  - ✅ e. Cart nhiều seller + giỏ trống (chờ duyệt)
-  - ✅ f. Checkout + lỗi + xác nhận đơn (chờ duyệt)
-  - ✅ g. Lịch sử đơn (+ rỗng) + chi tiết (+ huỷ, toast realtime) (chờ duyệt)
-  - ⬜ h. Seller: quản lý sản phẩm + đơn
-  - ⬜ i. Auth screens
+  - ✅ b. Search / category listing + empty (duyệt 2026-10-28)
+  - ✅ c. Product detail (duyệt 2026-10-28)
+  - ✅ d. Seller storefront (duyệt 2026-10-28)
+  - ✅ e. Cart nhiều seller + giỏ trống (duyệt 2026-10-28)
+  - ✅ f. Checkout + lỗi + xác nhận đơn (duyệt 2026-10-28)
+  - ✅ g. Lịch sử đơn (+ rỗng) + chi tiết (+ huỷ, toast realtime) (duyệt 2026-10-28)
+  - ✅ h. Seller: quản lý sản phẩm (+ form, modal xoá) + đơn (chờ duyệt)
+  - ✅ i. Auth: đăng ký, quên mật khẩu (+ đã gửi), đặt lại mật khẩu (+ hết hạn / thành công) (chờ duyệt)
   - ✅ k. Prototype luồng buyer: đăng nhập → mua hàng → hoàn thành đơn (vẽ màn Login + Order Detail Delivered trên `01 Buyer`)
   - ✅ j. Checklist task Figma (tick việc đã làm) trong `docs/FIGMA_UI.md`
 - ⬜ 7.1 Setup Next.js + Tailwind
@@ -165,6 +165,7 @@ Ghi chú chạy test:
 ## 4. Nhật ký (mới nhất ở trên)
 
 ### 2026-10-28
+- ✅ 7.0a-h, i Figma page `02 Seller & Auth`: Seller Products, Product Form, Delete Modal, Seller Orders (+ toast `order.created`), Register, Forgot Password (+ Sent), Reset Password (+ States); người dùng duyệt màn 2–7
 - ✅ 7.0a-k Prototype Figma: vẽ Login + Order Detail — Delivered, toast realtime vào trong frame, 28 link + flow start "Buyer: Đăng nhập → Mua hàng → Hoàn thành đơn"; nâng plugin figma-ui-mcp lên 2.5.30 (bản 2.1 không có setReactions; Figma MCP chính thức hết lượt)
 - ✅ 7.0a-j Thêm mục "Checklist task Figma" vào `docs/FIGMA_UI.md`
 - ✅ 7.0a-d–g Figma (figma-ui-mcp) page `01 Buyer`, xếp ngang sau Product Detail: Seller Storefront, Cart (+ Empty), Checkout (+ Error Banners 409/404), Order Success, Order History (+ Empty), Order Detail (+ Cancelled) + Toast realtime; dùng component/variables/text style của `00 Design System`, chỉ field backend có
