@@ -124,6 +124,7 @@ Ghi chú chạy test:
   - ✅ g. Lịch sử đơn (+ rỗng) + chi tiết (+ huỷ, toast realtime) (chờ duyệt)
   - ⬜ h. Seller: quản lý sản phẩm + đơn
   - ⬜ i. Auth screens
+  - ✅ j. Checklist task Figma (tick việc đã làm) trong `docs/FIGMA_UI.md`
 - ⬜ 7.1 Setup Next.js + Tailwind
 - ⬜ 7.2 Auth: login/register/Google/quên mật khẩu
 - ⬜ 7.3 Danh sách + chi tiết sản phẩm
@@ -163,6 +164,7 @@ Ghi chú chạy test:
 ## 4. Nhật ký (mới nhất ở trên)
 
 ### 2026-10-28
+- ✅ 7.0a-j Thêm mục "Checklist task Figma" vào `docs/FIGMA_UI.md`
 - ✅ 7.0a-d–g Figma (figma-ui-mcp) page `01 Buyer`, xếp ngang sau Product Detail: Seller Storefront, Cart (+ Empty), Checkout (+ Error Banners 409/404), Order Success, Order History (+ Empty), Order Detail (+ Cancelled) + Toast realtime; dùng component/variables/text style của `00 Design System`, chỉ field backend có
 - ✅ 7.0a-b, c Figma: component Pagination Item, Quantity Stepper, Tab, Empty State, Toast, Status Step, Footer; màn Search (+ empty), Product Detail. Gói Starter giới hạn 3 page (gộp màn buyer vào page `01 Buyer`) và hết lượt MCP → d–g viết spec trong `docs/FIGMA_UI.md`
 - ✅ 7.0a-a Figma (file AtzitVsFhYGlEBL0l0mgm6): page `00 Design System` (20 biến màu, 12 biến spacing/radius, 11 text style Be Vietnam Pro, 2 shadow, component Icon/Button/Badge/Input/Category Chip/Product Card/Header) + page `01 Homepage` (desktop 1440, chỉ dùng field backend có); lưu workflow vào `docs/FIGMA_UI.md`

@@ -13,6 +13,52 @@
 
 ---
 
+## Checklist task Figma
+
+> Tick `[x]` khi xong. "Chờ duyệt" = đã vẽ, chưa được người dùng duyệt.
+
+### A. Setup
+- [x] Tạo file Figma, kết nối MCP (figma-ui-mcp plugin bridge)
+- [x] Lưu workflow + ràng buộc backend vào file này (mục 2, 7)
+- [x] Chia page: `00 Design System`, `01 Buyer`, `02 Seller & Auth` (gói Starter tối đa 3 page)
+
+### B. Design system (`00 Design System`) — ✅ đã duyệt
+- [x] Variables màu (20) + spacing/radius (12)
+- [x] Text style Be Vietnam Pro (11) + effect style Shadow/Card, Shadow/Popover
+- [x] Icon/* (Search, Cart, User, Bell, Image, Bag, ChevronRight, Store)
+- [x] Button, Badge, Input, Category Chip, Product Card, Header
+- [x] Pagination Item, Quantity Stepper, Tab, Empty State, Toast, Status Step, Footer
+- [ ] Sửa Toast master (đang cố định cao 26px → hug content)
+- [ ] Empty State: thêm slot đổi icon (hiện cố định Icon/Search)
+- [ ] Shop Card, Modal (workflow 7.4 yêu cầu, chưa cần cho màn hiện tại)
+
+### C. Màn Buyer (`01 Buyer`)
+- [x] 1. Homepage — ✅ đã duyệt
+- [x] 2. Tìm kiếm / danh mục + rỗng — chờ duyệt
+- [x] 3. Chi tiết sản phẩm — chờ duyệt
+- [x] 4. Gian hàng seller — chờ duyệt
+- [x] 5. Giỏ hàng nhiều seller (vượt stock, sp không còn bán) + giỏ trống — chờ duyệt
+- [x] 6. Checkout + banner lỗi 409/404 + đặt hàng thành công — chờ duyệt
+- [x] 7. Lịch sử đơn + rỗng, chi tiết đơn + CANCELLED, Toast realtime — chờ duyệt
+- [ ] Người dùng duyệt màn 2–7
+
+### D. Màn Seller & Auth (`02 Seller & Auth`)
+- [ ] 8a. Seller: danh sách sản phẩm của mình (`GET /products?sellerId`)
+- [ ] 8b. Seller: form tạo / sửa sản phẩm (`POST/PATCH /products`), xoá (`DELETE`)
+- [ ] 8c. Seller: danh sách đơn (`GET /orders/seller`) + đổi trạng thái (`PATCH /orders/:id/status`)
+- [ ] 9a. Đăng nhập (email/password + Google)
+- [ ] 9b. Đăng ký
+- [ ] 9c. Quên mật khẩu + đặt lại mật khẩu
+
+### E. Hoàn thiện
+- [ ] Responsive tablet / mobile (bắt đầu từ Homepage)
+- [ ] Prototype nối các màn (link mục 1)
+- [ ] Chốt đơn vị tiền / format giá
+- [ ] Ghi quyết định đã duyệt vào mục 5
+- [ ] Handoff frontend (mục 7.7) sau khi duyệt hết
+
+---
+
 ## 2. Ràng buộc từ backend (vẽ đúng dữ liệu API có)
 
 Chỉ vẽ field backend trả về. Field chưa có → không vẽ, ghi vào mục 6 nếu muốn bổ sung backend sau.
