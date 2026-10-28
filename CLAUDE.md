@@ -14,6 +14,5 @@
 
 # Git
 
-- **KHÔNG tự `git commit` / `git push`.** Người dùng tự tay commit và push.
-- Chỉ làm khi người dùng cho phép rõ ràng trong lần đó. Được phép một lần không có nghĩa là được phép cho các lần sau.
-- Xong việc: báo file đã sửa và gợi ý lệnh git. Không tự chạy.
+- Xong mỗi task (đã test PASS, đã cập nhật docs): tự `git commit` + `git push origin main` (người dùng cho phép từ 2026-10-26).
+- Trước khi commit kiểm tra không có `.env` / secret. Không force push, không rewrite history.
