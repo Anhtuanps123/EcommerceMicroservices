@@ -10,6 +10,7 @@
 
 - File Figma: https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled
 - Prototype: flow `Buyer: Đăng nhập → Mua hàng → Hoàn thành đơn` (page `01 Buyer`, bắt đầu từ [Login](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=15-2100)) — mở bằng nút ▶ Present
+- Prototype page `02 Seller & Auth`: flow `Seller: Đăng nhập → Quản lý sản phẩm → Xử lý đơn` (bắt đầu [Login (Seller)](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=18-2304)) và `Auth: Đăng ký / Quên mật khẩu / Đặt lại mật khẩu` (bắt đầu [Register](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=18-2077))
 
 ---
 
@@ -55,7 +56,8 @@
 ### E. Hoàn thiện
 - [ ] Responsive tablet / mobile (bắt đầu từ Homepage)
 - [x] Prototype luồng buyer: Login → Homepage → Product Detail → Cart → Checkout → Success → History → Order Detail → Delivered (link mục 1)
-- [ ] Prototype luồng seller, auth phụ (đăng ký, quên mật khẩu), search, giỏ trống
+- [x] Prototype luồng seller + auth phụ (đăng ký, quên mật khẩu, đặt lại mật khẩu) trên `02 Seller & Auth` (link mục 1)
+- [ ] Prototype search, giỏ trống
 - [ ] Chốt đơn vị tiền / format giá
 - [ ] Ghi quyết định đã duyệt vào mục 5
 - [ ] Handoff frontend (mục 7.7) sau khi duyệt hết
@@ -193,7 +195,7 @@ Page `00 Design System` (variables + text/effect styles local trong file).
 | 5 | Giỏ hàng (nhiều seller) | Buyer | [Cart](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1228), [Empty](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1410) | `GET /cart`, `PATCH/DELETE /cart/items/:productId`, `DELETE /cart` | ✅ duyệt |
 | 6 | Checkout + xác nhận đơn | Buyer | [Checkout](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1475), [Lỗi](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1610), [Success](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1622) | `POST /orders` | ✅ duyệt |
 | 7 | Lịch sử đơn + chi tiết | Buyer | [History](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1708), [Empty](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1912), [Detail](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1924), [Cancelled](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-2081), [Delivered](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=15-2173) | `GET /orders?status&page`, `GET /orders/:id`, `PATCH /orders/:id/status` | ✅ duyệt |
-| 8 | Seller: sản phẩm + đơn | Seller | [Products](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=18-1521), [Form](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=18-1735), [Delete Modal](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=18-1866), [Orders](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=18-1875) | `GET /products?sellerId`, `POST/PATCH/DELETE /products`, `GET /categories`, `GET /orders/seller?status`, `PATCH /orders/:id/status` | 🔄 chờ duyệt |
+| 8 | Seller: sản phẩm + đơn | Seller | [Products](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=18-1521), [Form](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=18-1735), [Delete Modal](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=18-1866), [Orders](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=18-1875), [Orders Confirmed](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=18-2376) | `GET /products?sellerId`, `POST/PATCH/DELETE /products`, `GET /categories`, `GET /orders/seller?status`, `PATCH /orders/:id/status` | 🔄 chờ duyệt |
 | 9 | Auth: login / register / quên mật khẩu | Public | [Login](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=15-2100) (page `01 Buyer`), [Register](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=18-2077), [Forgot](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=18-2154), [Sent](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=18-2214), [Reset](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=18-2225), [Reset states](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=18-2289) | `/auth/*` | 🔄 chờ duyệt |
 
 ---
@@ -218,6 +220,8 @@ Page `00 Design System` (variables + text/effect styles local trong file).
 - Prototype buyer (28 link, transition Dissolve 300ms): Login (Đăng nhập / Google) → Homepage → Product Card → Product Detail (Thêm vào giỏ / Mua ngay) → Cart (Đặt hàng) → Checkout (Xác nhận / Quay lại giỏ) → Order Success (Xem đơn hàng / Tiếp tục mua sắm) → Order History (Xem chi tiết đơn #A1B2C3) → Order Detail; bấm Toast = giả lập realtime `order.status_changed` → Order Detail — Delivered; Header: logo → Homepage, giỏ → Cart
 - Login đặt trên `01 Buyer` (prototype không nối được giữa các page); Register / Forgot / Reset ở `02 Seller & Auth`
 - Quên mật khẩu: backend đang log token ra console, chưa gửi email thật → màn "Kiểm tra email" dùng khi có gửi mail
+- Prototype seller (31 link + 5 overlay): Login (Seller) → Sản phẩm; sidebar Sản phẩm ⇄ Đơn hàng; "+ Thêm sản phẩm" / Sửa → Form → Huỷ / Lưu → Sản phẩm; Xoá → overlay Delete Modal (Huỷ / Xoá = đóng); Đơn hàng: "Xác nhận đơn" #D4E5F6 → frame `Seller Orders — Confirmed` (badge Đã xác nhận, nút Bắt đầu giao, toast status_changed)
+- Prototype auth: Login ⇄ Đăng ký, Quên mật khẩu → Đã gửi → bấm banner (giả lập mở link email) → Đặt lại → Trạng thái (thành công / hết hạn) → Đăng nhập; Login (Seller) là bản sao Login của `01 Buyer` (prototype không nối xuyên page)
 - Seller: Header chưa có link vào Kênh người bán (role SELLER) → frontend thêm mục trong menu user
 - figma-ui-mcp: plugin trong Figma phải import lại từ gói 2.5.30 (cài npm chỉ cập nhật server); v2.5.30 có `setReactions`, `swapComponent`, `setPage({ flowStartingPoints })`; `modify` không hỗ trợ `layoutPositioning`
 - figma-ui-mcp v2.1 không có `swapComponent` → Empty State giỏ hàng ẩn icon Search, đặt Icon/Cart lên trên (wrapper frame); component Toast master cao 26px (lỗi), instance đang resize tay 64px

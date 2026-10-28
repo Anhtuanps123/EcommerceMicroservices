@@ -25,7 +25,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 8 | Docker hoá toàn bộ app | ⬜ |
 | 9 | CI, load test, deploy, báo cáo | ⬜ |
 
-**Đang làm:** — (7.0a h, i chờ người dùng duyệt; còn: responsive, prototype seller/auth)
+**Đang làm:** — (7.0a h, i chờ người dùng duyệt; còn: responsive, prototype search/giỏ trống)
 **Task kế tiếp:** 2.4 Verify JWT tại Gateway, truyền user (id/role) xuống service
 
 **Hướng đi (người dùng chốt 2026-10-26):** làm xong toàn bộ backend trước (Phase 5, 2.4–2.7, 6, 8); việc phụ / lỗi cần UI (1.10–1.13, OAuth redirect về frontend...) để sau khi có UI mới fix.
@@ -125,6 +125,7 @@ Ghi chú chạy test:
   - ✅ h. Seller: quản lý sản phẩm (+ form, modal xoá) + đơn (chờ duyệt)
   - ✅ i. Auth: đăng ký, quên mật khẩu (+ đã gửi), đặt lại mật khẩu (+ hết hạn / thành công) (chờ duyệt)
   - ✅ k. Prototype luồng buyer: đăng nhập → mua hàng → hoàn thành đơn (vẽ màn Login + Order Detail Delivered trên `01 Buyer`)
+  - ✅ l. Prototype seller + auth phụ trên `02 Seller & Auth`
   - ✅ j. Checklist task Figma (tick việc đã làm) trong `docs/FIGMA_UI.md`
 - ⬜ 7.1 Setup Next.js + Tailwind
 - ⬜ 7.2 Auth: login/register/Google/quên mật khẩu
@@ -165,6 +166,7 @@ Ghi chú chạy test:
 ## 4. Nhật ký (mới nhất ở trên)
 
 ### 2026-10-28
+- ✅ 7.0a-l Prototype `02 Seller & Auth`: clone Login (Seller), frame Seller Orders — Confirmed, Delete Modal làm overlay; 2 flow (Seller, Auth), 36 link + 5 overlay
 - ✅ 7.0a-h, i Figma page `02 Seller & Auth`: Seller Products, Product Form, Delete Modal, Seller Orders (+ toast `order.created`), Register, Forgot Password (+ Sent), Reset Password (+ States); người dùng duyệt màn 2–7
 - ✅ 7.0a-k Prototype Figma: vẽ Login + Order Detail — Delivered, toast realtime vào trong frame, 28 link + flow start "Buyer: Đăng nhập → Mua hàng → Hoàn thành đơn"; nâng plugin figma-ui-mcp lên 2.5.30 (bản 2.1 không có setReactions; Figma MCP chính thức hết lượt)
 - ✅ 7.0a-j Thêm mục "Checklist task Figma" vào `docs/FIGMA_UI.md`
