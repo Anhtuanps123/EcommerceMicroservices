@@ -143,6 +143,7 @@ Ghi chú chạy test:
   - ✅ w. Prototype buyer thiếu Quên mật khẩu / Đăng ký (màn auth ở page `02`, không nối xuyên page) → sao chép màn auth sang `01 Buyer` và nối lại
   - ⬜ v. Responsive tablet / mobile
   - ✅ j. Checklist task Figma (tick việc đã làm) trong `docs/FIGMA_UI.md`
+- ⬜ 7.0b Phân tích luồng web Shopee bằng REA (giỏ nhiều shop → checkout, search, chi tiết, giỏ, trạng thái đơn), kế hoạch + kết quả ở `docs/SHOPEE_FLOW_ANALYSIS.md`
 - ⬜ 7.1 Setup Next.js + Tailwind
 - ⬜ 7.2 Auth: login/register/Google/quên mật khẩu
 - ⬜ 7.3 Danh sách + chi tiết sản phẩm
@@ -182,6 +183,7 @@ Ghi chú chạy test:
 ## 4. Nhật ký (mới nhất ở trên)
 
 ### 2026-10-28
+- ⬜ 7.0b Lên kế hoạch phân tích luồng Shopee bằng REA (`docs/SHOPEE_FLOW_ANALYSIS.md`), làm tiếp sau
 - ✅ 7.0a-w Sao chép Register, Forgot (+ Sent), Reset (+ States) sang `01 Buyer` (x âm, trái Login), nối lại 16 link + Login buyer: Quên mật khẩu, Đăng ký, Header Đăng ký; Tài khoản: Đổi mật khẩu → Forgot
 - ✅ 7.0a-o–u Figma: Seller Products/Orders rỗng, Seller Order Detail, Account + User Menu (overlay), Admin Categories (+ form/xoá modal), caption "Mua ngay", Empty State thêm property `Icon`, Toast master cao 62px; prototype page `01` +14 link, page `02` +47 link/overlay + flow Admin
 - ✅ 7.0a-n Rà soát UI Figma ↔ backend: thêm checklist F (task UI) vào `FIGMA_UI.md`; thêm task backend 1.14 (bug OAuth callback trả JSON), 1.15 (trở thành SELLER), 1.16 (API tên user), 3.10 (upload ảnh), 4.9 (Mua ngay); `CLAUDE.md` bỏ quyền tự push
