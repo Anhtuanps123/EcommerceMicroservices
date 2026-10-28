@@ -9,7 +9,7 @@
 ## 1. Link Figma
 
 - File Figma: https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled
-- Prototype:
+- Prototype: flow `Buyer: Đăng nhập → Mua hàng → Hoàn thành đơn` (page `01 Buyer`, bắt đầu từ [Login](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=15-2100)) — mở bằng nút ▶ Present
 
 ---
 
@@ -39,20 +39,21 @@
 - [x] 4. Gian hàng seller — chờ duyệt
 - [x] 5. Giỏ hàng nhiều seller (vượt stock, sp không còn bán) + giỏ trống — chờ duyệt
 - [x] 6. Checkout + banner lỗi 409/404 + đặt hàng thành công — chờ duyệt
-- [x] 7. Lịch sử đơn + rỗng, chi tiết đơn + CANCELLED, Toast realtime — chờ duyệt
+- [x] 7. Lịch sử đơn + rỗng, chi tiết đơn + CANCELLED + Delivered, Toast realtime — chờ duyệt
 - [ ] Người dùng duyệt màn 2–7
 
 ### D. Màn Seller & Auth (`02 Seller & Auth`)
 - [ ] 8a. Seller: danh sách sản phẩm của mình (`GET /products?sellerId`)
 - [ ] 8b. Seller: form tạo / sửa sản phẩm (`POST/PATCH /products`), xoá (`DELETE`)
 - [ ] 8c. Seller: danh sách đơn (`GET /orders/seller`) + đổi trạng thái (`PATCH /orders/:id/status`)
-- [ ] 9a. Đăng nhập (email/password + Google)
+- [x] 9a. Đăng nhập (email/password + Google) — vẽ trên `01 Buyer` để nối prototype, chờ duyệt
 - [ ] 9b. Đăng ký
 - [ ] 9c. Quên mật khẩu + đặt lại mật khẩu
 
 ### E. Hoàn thiện
 - [ ] Responsive tablet / mobile (bắt đầu từ Homepage)
-- [ ] Prototype nối các màn (link mục 1)
+- [x] Prototype luồng buyer: Login → Homepage → Product Detail → Cart → Checkout → Success → History → Order Detail → Delivered (link mục 1)
+- [ ] Prototype luồng seller, auth phụ (đăng ký, quên mật khẩu), search, giỏ trống
 - [ ] Chốt đơn vị tiền / format giá
 - [ ] Ghi quyết định đã duyệt vào mục 5
 - [ ] Handoff frontend (mục 7.7) sau khi duyệt hết
@@ -173,9 +174,9 @@ Page `00 Design System` (variables + text/effect styles local trong file).
 | 4 | Gian hàng seller | Public | [Storefront](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-990) | `GET /products?sellerId&search&categoryId&page` | 🔄 chờ duyệt |
 | 5 | Giỏ hàng (nhiều seller) | Buyer | [Cart](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1228), [Empty](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1410) | `GET /cart`, `PATCH/DELETE /cart/items/:productId`, `DELETE /cart` | 🔄 chờ duyệt |
 | 6 | Checkout + xác nhận đơn | Buyer | [Checkout](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1475), [Lỗi](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1610), [Success](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1622) | `POST /orders` | 🔄 chờ duyệt |
-| 7 | Lịch sử đơn + chi tiết | Buyer | [History](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1708), [Empty](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1912), [Detail](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1924), [Cancelled](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-2081) | `GET /orders?status&page`, `GET /orders/:id`, `PATCH /orders/:id/status` | 🔄 chờ duyệt |
+| 7 | Lịch sử đơn + chi tiết | Buyer | [History](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1708), [Empty](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1912), [Detail](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-1924), [Cancelled](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=14-2081), [Delivered](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=15-2173) | `GET /orders?status&page`, `GET /orders/:id`, `PATCH /orders/:id/status` | 🔄 chờ duyệt |
 | 8 | Seller: sản phẩm + đơn | Seller | | `POST/PATCH/DELETE /products`, `GET /orders/seller` | ⬜ |
-| 9 | Auth: login / register / quên mật khẩu | Public | | `/auth/*` | ⬜ |
+| 9 | Auth: login / register / quên mật khẩu | Public | [Login](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=15-2100) (page `01 Buyer`) | `/auth/*` | ⬜ |
 
 ---
 
@@ -195,7 +196,10 @@ Page `00 Design System` (variables + text/effect styles local trong file).
 - Chưa làm: responsive tablet/mobile cho Homepage
 - Giỏ hàng: item `product = null` vẫn nằm trong giỏ → `POST /orders` trả 404 → hiện banner cảnh báo "xoá trước khi đặt"; tổng tiền không tính item này
 - Chi tiết đơn: không có `updatedAt`/lịch sử thời gian từng bước → Status Step chỉ hiện tên bước, không hiện giờ
-- Toast realtime vẽ dạng overlay rời (node `Toast (realtime overlay)` cạnh màn Order Detail)
+- Toast realtime nằm trong frame Order Detail (frame gốc bỏ auto-layout để đặt toast tuyệt đối góc phải trên)
+- Prototype buyer (28 link, transition Dissolve 300ms): Login (Đăng nhập / Google) → Homepage → Product Card → Product Detail (Thêm vào giỏ / Mua ngay) → Cart (Đặt hàng) → Checkout (Xác nhận / Quay lại giỏ) → Order Success (Xem đơn hàng / Tiếp tục mua sắm) → Order History (Xem chi tiết đơn #A1B2C3) → Order Detail; bấm Toast = giả lập realtime `order.status_changed` → Order Detail — Delivered; Header: logo → Homepage, giỏ → Cart
+- Login đặt trên `01 Buyer` (prototype không nối được giữa các page)
+- figma-ui-mcp: plugin trong Figma phải import lại từ gói 2.5.30 (cài npm chỉ cập nhật server); v2.5.30 có `setReactions`, `swapComponent`, `setPage({ flowStartingPoints })`; `modify` không hỗ trợ `layoutPositioning`
 - figma-ui-mcp v2.1 không có `swapComponent` → Empty State giỏ hàng ẩn icon Search, đặt Icon/Cart lên trên (wrapper frame); component Toast master cao 26px (lỗi), instance đang resize tay 64px
 - Khi tạo TEXT bằng figma-ui-mcp phải truyền `textAutoResize: "WIDTH_AND_HEIGHT"`, nếu không chữ bị xuống dòng sau khi áp text style
 

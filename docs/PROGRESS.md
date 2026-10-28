@@ -124,6 +124,7 @@ Ghi chú chạy test:
   - ✅ g. Lịch sử đơn (+ rỗng) + chi tiết (+ huỷ, toast realtime) (chờ duyệt)
   - ⬜ h. Seller: quản lý sản phẩm + đơn
   - ⬜ i. Auth screens
+  - ✅ k. Prototype luồng buyer: đăng nhập → mua hàng → hoàn thành đơn (vẽ màn Login + Order Detail Delivered trên `01 Buyer`)
   - ✅ j. Checklist task Figma (tick việc đã làm) trong `docs/FIGMA_UI.md`
 - ⬜ 7.1 Setup Next.js + Tailwind
 - ⬜ 7.2 Auth: login/register/Google/quên mật khẩu
@@ -145,7 +146,7 @@ Ghi chú chạy test:
 ---
 
 ## 3. Vấn đề còn treo
-- Figma: gói Starter tối đa 3 page; vẽ bằng figma-ui-mcp (plugin bridge, không tính lượt MCP chính thức); plugin v2.1 thiếu `swapComponent`/`setComponentProperties`
+- Figma: gói Starter tối đa 3 page; vẽ bằng figma-ui-mcp (plugin bridge 2.5.30, không tính lượt MCP chính thức; Figma MCP chính thức gói Starter đã hết lượt)
 - Realtime: event phát lúc client mất kết nối / realtime-service tắt thì mất (queue exclusive) → frontend reconnect nên gọi lại API lấy đơn; chạy nhiều instance realtime vẫn đúng (mỗi instance nhận đủ event)
 - Event RabbitMQ: khi RabbitMQ chết, message chờ trong RAM của order-service → order-service restart lúc đó thì mất event (cân nhắc outbox pattern nếu cần)
 
@@ -164,6 +165,7 @@ Ghi chú chạy test:
 ## 4. Nhật ký (mới nhất ở trên)
 
 ### 2026-10-28
+- ✅ 7.0a-k Prototype Figma: vẽ Login + Order Detail — Delivered, toast realtime vào trong frame, 28 link + flow start "Buyer: Đăng nhập → Mua hàng → Hoàn thành đơn"; nâng plugin figma-ui-mcp lên 2.5.30 (bản 2.1 không có setReactions; Figma MCP chính thức hết lượt)
 - ✅ 7.0a-j Thêm mục "Checklist task Figma" vào `docs/FIGMA_UI.md`
 - ✅ 7.0a-d–g Figma (figma-ui-mcp) page `01 Buyer`, xếp ngang sau Product Detail: Seller Storefront, Cart (+ Empty), Checkout (+ Error Banners 409/404), Order Success, Order History (+ Empty), Order Detail (+ Cancelled) + Toast realtime; dùng component/variables/text style của `00 Design System`, chỉ field backend có
 - ✅ 7.0a-b, c Figma: component Pagination Item, Quantity Stepper, Tab, Empty State, Toast, Status Step, Footer; màn Search (+ empty), Product Detail. Gói Starter giới hạn 3 page (gộp màn buyer vào page `01 Buyer`) và hết lượt MCP → d–g viết spec trong `docs/FIGMA_UI.md`
