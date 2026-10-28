@@ -113,6 +113,8 @@ Ghi chú chạy test:
 - ⬜ 6.1 Type chung: JWT payload, Role, tên event RabbitMQ
 
 ### Phase 7 – Frontend Next.js ⬜
+- ✅ 7.0 Tạo `docs/FIGMA_UI.md` (khung trống thiết kế UI Figma) + hướng dẫn kết nối Figma MCP
+- ⬜ 7.0a Thiết kế UI trên Figma (người dùng điền `docs/FIGMA_UI.md`)
 - ⬜ 7.1 Setup Next.js + Tailwind
 - ⬜ 7.2 Auth: login/register/Google/quên mật khẩu
 - ⬜ 7.3 Danh sách + chi tiết sản phẩm
@@ -149,6 +151,9 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-10-28
+- ✅ 7.0 Tạo `docs/FIGMA_UI.md` (khung trống để thiết kế UI bằng Figma trước khi code frontend)
 
 ### 2026-10-26
 - ✅ 5.6 Script `apps/realtime-service/test/realtime-flow.mjs` (`pnpm test:flow`): 11 check PASS cả trực tiếp :3004 lẫn qua Gateway, transport websocket + polling, sau restart RabbitMQ vẫn nhận event; regression newman auth 9/9, product 30/30, order 44/44 PASS
