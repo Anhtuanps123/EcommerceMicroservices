@@ -15,7 +15,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | Phase | Nội dung | Trạng thái |
 |---|---|---|
 | 0 | Hạ tầng Docker (Postgres/Redis/RabbitMQ) | ✅ |
-| 1 | Auth Service | ✅ chức năng chính (còn việc phụ 1.10–1.13) |
+| 1 | Auth Service | ✅ chức năng chính (còn việc phụ 1.10–1.16, bug 1.14) |
 | 2 | API Gateway | 🔄 (xong 2.1–2.3 + WebSocket: proxy auth, product, order, realtime) |
 | 3 | Product Service | ✅ |
 | 4 | Order Service + RabbitMQ | ✅ |
@@ -25,7 +25,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 8 | Docker hoá toàn bộ app | ⬜ |
 | 9 | CI, load test, deploy, báo cáo | ⬜ |
 
-**Đang làm:** — (7.0a h, i chờ người dùng duyệt; còn: responsive, prototype search/giỏ trống)
+**Đang làm:** 7.0a o–u xong, chờ người dùng duyệt màn 8–12; còn v (responsive)
 **Task kế tiếp:** 2.4 Verify JWT tại Gateway, truyền user (id/role) xuống service
 
 **Hướng đi (người dùng chốt 2026-10-26):** làm xong toàn bộ backend trước (Phase 5, 2.4–2.7, 6, 8); việc phụ / lỗi cần UI (1.10–1.13, OAuth redirect về frontend...) để sau khi có UI mới fix.
@@ -69,6 +69,9 @@ Ghi chú chạy test:
 - ⬜ 1.11 Refresh token (tuỳ chọn)
 - ⬜ 1.12 Đổi `JWT_SECRET` thật
 - ⬜ 1.13 Xử lý `ObserveModule` placeholder `YOUR_APP_KEY` (auth + gateway)
+- ⬜ 1.14 🐞 Google callback trả JSON `{ accessToken }` tại Gateway → trình duyệt kẹt ở trang JSON, frontend không lấy được token; sửa: redirect về `FRONTEND_URL/auth/callback#token=...` (phát hiện khi rà UI 2026-10-28)
+- ⬜ 1.15 Cách trở thành SELLER: register luôn BUYER, role chỉ set tay trong DB → API đăng ký bán hàng / ADMIN đổi role + seed ADMIN (UI Kênh người bán cần)
+- ⬜ 1.16 API public thông tin user (`fullName`) theo id → UI hiện tên shop / tên người mua thay cho `#<6 ký tự id>`
 
 ### Phase 2 – API Gateway (:3000) 🔄
 - ✅ 2.1 Proxy `/auth/*` → Auth Service, upstream chết → 503
@@ -90,6 +93,7 @@ Ghi chú chạy test:
 - ✅ 3.7 Redis cache list/detail + xoá cache khi sửa
 - ✅ 3.8 API nội bộ kiểm tra/trừ stock (cho Order Service)
 - ✅ 3.9 Postman collection
+- ⬜ 3.10 Upload ảnh sản phẩm (tuỳ chọn; hiện form seller chỉ nhập link `imageUrl`)
 
 ### Phase 4 – Order Service (:3003, order_db) ✅
 - ✅ 4.1 Scaffold NestJS + Prisma (copy khung product-service, port 3003, `order_db`)
@@ -100,6 +104,7 @@ Ghi chú chạy test:
 - ✅ 4.6 Lịch sử đơn của buyer / đơn của seller
 - ✅ 4.7 Publish `OrderCreated`, `OrderStatusChanged` lên RabbitMQ
 - ✅ 4.8 Postman collection
+- ⬜ 4.9 "Mua ngay": `POST /orders` luôn đặt cả giỏ → thêm đặt theo danh sách item / 1 sản phẩm (tuỳ chọn; nếu không làm thì UI đổi nút, xem `FIGMA_UI.md`)
 
 ### Phase 5 – Realtime Service (:3004) ✅
 - ✅ 5.1 Scaffold NestJS + Socket.IO
@@ -127,6 +132,16 @@ Ghi chú chạy test:
   - ✅ k. Prototype luồng buyer: đăng nhập → mua hàng → hoàn thành đơn (vẽ màn Login + Order Detail Delivered trên `01 Buyer`)
   - ✅ l. Prototype seller + auth phụ trên `02 Seller & Auth`
   - ✅ m. Fix prototype nút Google: thêm màn `Google OAuth — Redirect` (2 page)
+  - ✅ n. Rà soát UI Figma ↔ backend: ghi task UI vào `FIGMA_UI.md` (checklist F), bug/thiếu backend vào 1.14–1.16, 3.10, 4.9
+  - ✅ o. Seller: trạng thái rỗng (chưa có sản phẩm / chưa có đơn)
+  - ✅ p. Seller: chi tiết đơn (`GET /orders/:id`)
+  - ✅ q. Header menu user (link Kênh người bán khi SELLER) + màn Tài khoản (`GET /auth/me`)
+  - ✅ r. Admin: quản lý danh mục (`/categories`)
+  - ✅ s. Product Detail: sửa nút "Mua ngay" (= thêm vào giỏ + mở giỏ)
+  - ✅ t. Design system: Toast master hug content, Empty State đổi icon
+  - ✅ u. Prototype: search, giỏ trống, nối các màn mới
+  - ✅ w. Prototype buyer thiếu Quên mật khẩu / Đăng ký (màn auth ở page `02`, không nối xuyên page) → sao chép màn auth sang `01 Buyer` và nối lại
+  - ⬜ v. Responsive tablet / mobile
   - ✅ j. Checklist task Figma (tick việc đã làm) trong `docs/FIGMA_UI.md`
 - ⬜ 7.1 Setup Next.js + Tailwind
 - ⬜ 7.2 Auth: login/register/Google/quên mật khẩu
@@ -155,8 +170,8 @@ Ghi chú chạy test:
 - Forgot password chưa gửi email thật (đang log token ra console)
 - `JWT_SECRET` còn giá trị mẫu
 - `ObserveModule` còn placeholder `YOUR_APP_KEY` (auth-service, api-gateway, product-service)
-- Google OAuth: callback đang trả JSON; khi có frontend cần redirect về frontend kèm token
-- Chưa có cách tạo ADMIN/SELLER qua API (register luôn BUYER) → đang set tay trong DB; cần seed admin hoặc API đổi role
+- Google OAuth: callback đang trả JSON; khi có frontend cần redirect về frontend kèm token (task 1.14)
+- Chưa có cách tạo ADMIN/SELLER qua API (register luôn BUYER) → đang set tay trong DB; cần seed admin hoặc API đổi role (task 1.15)
 - `INTERNAL_API_KEY` đang là giá trị mẫu → đổi trước khi deploy; Docker hoá thì không public port 3002 ra ngoài
 - Cache: Redis chết lúc ghi → không tăng được version → sau khi Redis sống lại có thể trả dữ liệu cũ tối đa 60s (TTL)
 - Search sản phẩm dùng ILIKE `%...%`, index `name` (btree) không có tác dụng → cân nhắc pg_trgm khi load test (9.2)
@@ -167,6 +182,9 @@ Ghi chú chạy test:
 ## 4. Nhật ký (mới nhất ở trên)
 
 ### 2026-10-28
+- ✅ 7.0a-w Sao chép Register, Forgot (+ Sent), Reset (+ States) sang `01 Buyer` (x âm, trái Login), nối lại 16 link + Login buyer: Quên mật khẩu, Đăng ký, Header Đăng ký; Tài khoản: Đổi mật khẩu → Forgot
+- ✅ 7.0a-o–u Figma: Seller Products/Orders rỗng, Seller Order Detail, Account + User Menu (overlay), Admin Categories (+ form/xoá modal), caption "Mua ngay", Empty State thêm property `Icon`, Toast master cao 62px; prototype page `01` +14 link, page `02` +47 link/overlay + flow Admin
+- ✅ 7.0a-n Rà soát UI Figma ↔ backend: thêm checklist F (task UI) vào `FIGMA_UI.md`; thêm task backend 1.14 (bug OAuth callback trả JSON), 1.15 (trở thành SELLER), 1.16 (API tên user), 3.10 (upload ảnh), 4.9 (Mua ngay); `CLAUDE.md` bỏ quyền tự push
 - ✅ 7.0a-m Prototype: nút Google thiếu bước OAuth redirect → thêm frame `Google OAuth — Redirect` trên `01 Buyer` và `02 Seller & Auth` (After delay 1.5s → trang đích, Huỷ → Login)
 - ✅ 7.0a-l Prototype `02 Seller & Auth`: clone Login (Seller), frame Seller Orders — Confirmed, Delete Modal làm overlay; 2 flow (Seller, Auth), seller 18 link + 5 overlay + 2 close, auth 19 link
 - ✅ 7.0a-h, i Figma page `02 Seller & Auth`: Seller Products, Product Form, Delete Modal, Seller Orders (+ toast `order.created`), Register, Forgot Password (+ Sent), Reset Password (+ States); người dùng duyệt màn 2–7

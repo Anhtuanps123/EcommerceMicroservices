@@ -14,5 +14,5 @@
 
 # Git
 
-- Xong mỗi task (đã test PASS, đã cập nhật docs): tự `git commit` + `git push origin main` (người dùng cho phép từ 2026-10-26).
+- Không tự `git push` (người dùng thu hồi quyền từ 2026-10-28). Chỉ push khi người dùng yêu cầu trong tin nhắn.
 - Trước khi commit kiểm tra không có `.env` / secret. Không force push, không rewrite history.
