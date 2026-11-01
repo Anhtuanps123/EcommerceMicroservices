@@ -15,18 +15,18 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | Phase | Nội dung | Trạng thái |
 |---|---|---|
 | 0 | Hạ tầng Docker (Postgres/Redis/RabbitMQ) | ✅ |
-| 1 | Auth Service | ✅ chức năng chính (còn việc phụ 1.10–1.13) |
-| 2 | API Gateway | ✅ (proxy, verify JWT, rate limit, logging, CORS) |
+| 1 | Auth Service | ✅ chức năng chính (còn việc phụ 1.10–1.16, bug 1.14) |
+| 2 | API Gateway | 🔄 (xong 2.1–2.3 + WebSocket: proxy auth, product, order, realtime) |
 | 3 | Product Service | ✅ |
 | 4 | Order Service + RabbitMQ | ✅ |
 | 5 | Realtime Service | ✅ |
-| 6 | packages/shared | ✅ |
+| 6 | packages/shared | ⬜ |
 | 7 | Frontend Next.js | ⬜ |
-| 8 | Docker hoá toàn bộ app | 🔄 |
+| 8 | Docker hoá toàn bộ app | ⬜ |
 | 9 | CI, load test, deploy, báo cáo | ⬜ |
 
-**Đang làm:** —
-**Task kế tiếp:** 8.2 docker compose chạy toàn bộ hệ thống
+**Đang làm:** 7.0a o–u xong, chờ người dùng duyệt màn 8–12; còn v (responsive)
+**Task kế tiếp:** 2.4 Verify JWT tại Gateway, truyền user (id/role) xuống service
 
 **Hướng đi (người dùng chốt 2026-10-26):** làm xong toàn bộ backend trước (Phase 5, 2.4–2.7, 6, 8); việc phụ / lỗi cần UI (1.10–1.13, OAuth redirect về frontend...) để sau khi có UI mới fix.
 
@@ -34,7 +34,6 @@ Ghi chú chạy test:
 - Bật Docker (`docker compose -f infrastructure/docker-compose.yml up -d`), rồi `cd apps/<service> && pnpm start:dev` (hoặc `pnpm build && node "$PWD/dist/main.js"`).
 - Tắt service: `pkill -f "EcommerceMicroservices/.*@nestjs\+cli"` (`pkill -f "nest start"` KHÔNG khớp); service chạy bằng `node dist/main.js` (đường dẫn tương đối) → tắt theo port: `kill $(lsof -ti tcp:3000 -sTCP:LISTEN)`.
 - User test: `admin@test.com` / `seller@test.com` (pass `123456`, role set bằng SQL trong `auth_db`, register không nhận role).
-- Clone mới / sửa `packages/shared`: chạy `pnpm build:shared` (service import `dist/`); `pnpm build` ở root build tất cả theo thứ tự phụ thuộc
 - Postman: `pnpm dlx newman run postman/<file>` (chạy ngoài repo nếu `EBADDEVENGINES`); cả 3 collection chạy qua Gateway :3000.
 
 ---
@@ -70,15 +69,18 @@ Ghi chú chạy test:
 - ⬜ 1.11 Refresh token (tuỳ chọn)
 - ⬜ 1.12 Đổi `JWT_SECRET` thật
 - ⬜ 1.13 Xử lý `ObserveModule` placeholder `YOUR_APP_KEY` (auth + gateway)
+- ⬜ 1.14 🐞 Google callback trả JSON `{ accessToken }` tại Gateway → trình duyệt kẹt ở trang JSON, frontend không lấy được token; sửa: redirect về `FRONTEND_URL/auth/callback#token=...` (phát hiện khi rà UI 2026-10-28)
+- ⬜ 1.15 Cách trở thành SELLER: register luôn BUYER, role chỉ set tay trong DB → API đăng ký bán hàng / ADMIN đổi role + seed ADMIN (UI Kênh người bán cần)
+- ⬜ 1.16 API public thông tin user (`fullName`) theo id → UI hiện tên shop / tên người mua thay cho `#<6 ký tự id>`
 
-### Phase 2 – API Gateway (:3000) ✅
+### Phase 2 – API Gateway (:3000) 🔄
 - ✅ 2.1 Proxy `/auth/*` → Auth Service, upstream chết → 503
 - ✅ 2.2 Proxy `/products/*`, `/categories/*` → Product Service
 - ✅ 2.3 Proxy `/cart/*`, `/orders/*` → Order Service
-- ✅ 2.4 Verify JWT tại Gateway, truyền user (id/role) xuống service
-- ✅ 2.5 Rate limit
-- ✅ 2.6 Logging request
-- ✅ 2.7 CORS cho frontend
+- ⬜ 2.4 Verify JWT tại Gateway, truyền user (id/role) xuống service
+- ⬜ 2.5 Rate limit
+- ⬜ 2.6 Logging request
+- ⬜ 2.7 CORS cho frontend
 
 ### Phase 3 – Product Service (:3002, product_db) ✅
 - ✅ 3.1 Scaffold NestJS + Prisma (copy khung auth-service, port 3002, `product_db`, `JWT_SECRET` trùng auth để verify token)
@@ -91,6 +93,7 @@ Ghi chú chạy test:
 - ✅ 3.7 Redis cache list/detail + xoá cache khi sửa
 - ✅ 3.8 API nội bộ kiểm tra/trừ stock (cho Order Service)
 - ✅ 3.9 Postman collection
+- ⬜ 3.10 Upload ảnh sản phẩm (tuỳ chọn; hiện form seller chỉ nhập link `imageUrl`)
 
 ### Phase 4 – Order Service (:3003, order_db) ✅
 - ✅ 4.1 Scaffold NestJS + Prisma (copy khung product-service, port 3003, `order_db`)
@@ -101,6 +104,7 @@ Ghi chú chạy test:
 - ✅ 4.6 Lịch sử đơn của buyer / đơn của seller
 - ✅ 4.7 Publish `OrderCreated`, `OrderStatusChanged` lên RabbitMQ
 - ✅ 4.8 Postman collection
+- ⬜ 4.9 "Mua ngay": `POST /orders` luôn đặt cả giỏ → thêm đặt theo danh sách item / 1 sản phẩm (tuỳ chọn; nếu không làm thì UI đổi nút, xem `FIGMA_UI.md`)
 
 ### Phase 5 – Realtime Service (:3004) ✅
 - ✅ 5.1 Scaffold NestJS + Socket.IO
@@ -110,10 +114,36 @@ Ghi chú chạy test:
 - ✅ 5.5 Gateway proxy WebSocket `/socket.io` → Realtime (proxy hiện tại dùng fetch, không hỗ trợ upgrade)
 - ✅ 5.6 Test end-to-end: tạo/đổi trạng thái đơn → buyer/seller nhận event qua socket
 
-### Phase 6 – packages/shared ✅
-- ✅ 6.1 Type chung: JWT payload, Role, tên event RabbitMQ
+### Phase 6 – packages/shared ⬜
+- ⬜ 6.1 Type chung: JWT payload, Role, tên event RabbitMQ
 
 ### Phase 7 – Frontend Next.js ⬜
+- ✅ 7.0 Tạo `docs/FIGMA_UI.md` (khung trống thiết kế UI Figma) + hướng dẫn kết nối Figma MCP
+- 🔄 7.0a Thiết kế UI trên Figma theo workflow trong `docs/FIGMA_UI.md` (mục 7), từng giai đoạn chờ duyệt
+  - ✅ a. Lưu workflow + ràng buộc backend vào `docs/FIGMA_UI.md`, design system + Homepage desktop (người dùng duyệt 2026-10-28)
+  - ✅ b. Search / category listing + empty (duyệt 2026-10-28)
+  - ✅ c. Product detail (duyệt 2026-10-28)
+  - ✅ d. Seller storefront (duyệt 2026-10-28)
+  - ✅ e. Cart nhiều seller + giỏ trống (duyệt 2026-10-28)
+  - ✅ f. Checkout + lỗi + xác nhận đơn (duyệt 2026-10-28)
+  - ✅ g. Lịch sử đơn (+ rỗng) + chi tiết (+ huỷ, toast realtime) (duyệt 2026-10-28)
+  - ✅ h. Seller: quản lý sản phẩm (+ form, modal xoá) + đơn (chờ duyệt)
+  - ✅ i. Auth: đăng ký, quên mật khẩu (+ đã gửi), đặt lại mật khẩu (+ hết hạn / thành công) (chờ duyệt)
+  - ✅ k. Prototype luồng buyer: đăng nhập → mua hàng → hoàn thành đơn (vẽ màn Login + Order Detail Delivered trên `01 Buyer`)
+  - ✅ l. Prototype seller + auth phụ trên `02 Seller & Auth`
+  - ✅ m. Fix prototype nút Google: thêm màn `Google OAuth — Redirect` (2 page)
+  - ✅ n. Rà soát UI Figma ↔ backend: ghi task UI vào `FIGMA_UI.md` (checklist F), bug/thiếu backend vào 1.14–1.16, 3.10, 4.9
+  - ✅ o. Seller: trạng thái rỗng (chưa có sản phẩm / chưa có đơn)
+  - ✅ p. Seller: chi tiết đơn (`GET /orders/:id`)
+  - ✅ q. Header menu user (link Kênh người bán khi SELLER) + màn Tài khoản (`GET /auth/me`)
+  - ✅ r. Admin: quản lý danh mục (`/categories`)
+  - ✅ s. Product Detail: sửa nút "Mua ngay" (= thêm vào giỏ + mở giỏ)
+  - ✅ t. Design system: Toast master hug content, Empty State đổi icon
+  - ✅ u. Prototype: search, giỏ trống, nối các màn mới
+  - ✅ w. Prototype buyer thiếu Quên mật khẩu / Đăng ký (màn auth ở page `02`, không nối xuyên page) → sao chép màn auth sang `01 Buyer` và nối lại
+  - ⬜ v. Responsive tablet / mobile
+  - ✅ j. Checklist task Figma (tick việc đã làm) trong `docs/FIGMA_UI.md`
+- ⬜ 7.0b Phân tích luồng web Shopee bằng REA (giỏ nhiều shop → checkout, search, chi tiết, giỏ, trạng thái đơn), kế hoạch + kết quả ở `docs/SHOPEE_FLOW_ANALYSIS.md`
 - ⬜ 7.1 Setup Next.js + Tailwind
 - ⬜ 7.2 Auth: login/register/Google/quên mật khẩu
 - ⬜ 7.3 Danh sách + chi tiết sản phẩm
@@ -122,7 +152,7 @@ Ghi chú chạy test:
 - ⬜ 7.6 Thông báo realtime
 
 ### Phase 8 – Docker hoá ⬜
-- ✅ 8.1 Dockerfile cho từng service
+- ⬜ 8.1 Dockerfile cho từng service
 - ⬜ 8.2 docker-compose chạy toàn bộ hệ thống
 
 ### Phase 9 – CI / Hiệu năng / Deploy ⬜
@@ -134,20 +164,15 @@ Ghi chú chạy test:
 ---
 
 ## 3. Vấn đề còn treo
-- Image service có Prisma ~880MB: Prisma CLI (peer của `@prisma/client`) vẫn nằm trong node_modules prod → tối ưu sau nếu cần
-- CORS chỉ chặn trình duyệt đọc response; WebSocket không bị CORS → an toàn nhờ JWT (token không nằm trong cookie)
-- ObserveModule tự thêm "Trace ID" vào log và lấy `x-request-id` client gửi (không phải rid của Gateway) → xử lý cùng 1.13
-- Service chưa log theo `x-request-id` (chỉ Gateway log)
-- Rate limit theo `req.ip`: deploy sau proxy/load balancer phải bật `trust proxy`, không thì mọi user chung 1 IP; `/socket.io` không qua rate limit (proxy đăng ký trước)
-- Service vẫn tự verify JWT, chưa dùng `x-user-*` từ Gateway; muốn chỉ tin header thì phải chặn truy cập trực tiếp service (Docker network, task 8)
+- Figma: gói Starter tối đa 3 page; vẽ bằng figma-ui-mcp (plugin bridge 2.5.30, không tính lượt MCP chính thức; Figma MCP chính thức gói Starter đã hết lượt)
 - Realtime: event phát lúc client mất kết nối / realtime-service tắt thì mất (queue exclusive) → frontend reconnect nên gọi lại API lấy đơn; chạy nhiều instance realtime vẫn đúng (mỗi instance nhận đủ event)
 - Event RabbitMQ: khi RabbitMQ chết, message chờ trong RAM của order-service → order-service restart lúc đó thì mất event (cân nhắc outbox pattern nếu cần)
 
 - Forgot password chưa gửi email thật (đang log token ra console)
 - `JWT_SECRET` còn giá trị mẫu
 - `ObserveModule` còn placeholder `YOUR_APP_KEY` (auth-service, api-gateway, product-service)
-- Google OAuth: callback đang trả JSON; khi có frontend cần redirect về frontend kèm token
-- Chưa có cách tạo ADMIN/SELLER qua API (register luôn BUYER) → đang set tay trong DB; cần seed admin hoặc API đổi role
+- Google OAuth: callback đang trả JSON; khi có frontend cần redirect về frontend kèm token (task 1.14)
+- Chưa có cách tạo ADMIN/SELLER qua API (register luôn BUYER) → đang set tay trong DB; cần seed admin hoặc API đổi role (task 1.15)
 - `INTERNAL_API_KEY` đang là giá trị mẫu → đổi trước khi deploy; Docker hoá thì không public port 3002 ra ngoài
 - Cache: Redis chết lúc ghi → không tăng được version → sau khi Redis sống lại có thể trả dữ liệu cũ tối đa 60s (TTL)
 - Search sản phẩm dùng ILIKE `%...%`, index `name` (btree) không có tác dụng → cân nhắc pg_trgm khi load test (9.2)
@@ -157,13 +182,22 @@ Ghi chú chạy test:
 
 ## 4. Nhật ký (mới nhất ở trên)
 
+### 2026-10-28
+- ⬜ 7.0b Lên kế hoạch phân tích luồng Shopee bằng REA (`docs/SHOPEE_FLOW_ANALYSIS.md`), làm tiếp sau
+- ✅ 7.0a-w Sao chép Register, Forgot (+ Sent), Reset (+ States) sang `01 Buyer` (x âm, trái Login), nối lại 16 link + Login buyer: Quên mật khẩu, Đăng ký, Header Đăng ký; Tài khoản: Đổi mật khẩu → Forgot
+- ✅ 7.0a-o–u Figma: Seller Products/Orders rỗng, Seller Order Detail, Account + User Menu (overlay), Admin Categories (+ form/xoá modal), caption "Mua ngay", Empty State thêm property `Icon`, Toast master cao 62px; prototype page `01` +14 link, page `02` +47 link/overlay + flow Admin
+- ✅ 7.0a-n Rà soát UI Figma ↔ backend: thêm checklist F (task UI) vào `FIGMA_UI.md`; thêm task backend 1.14 (bug OAuth callback trả JSON), 1.15 (trở thành SELLER), 1.16 (API tên user), 3.10 (upload ảnh), 4.9 (Mua ngay); `CLAUDE.md` bỏ quyền tự push
+- ✅ 7.0a-m Prototype: nút Google thiếu bước OAuth redirect → thêm frame `Google OAuth — Redirect` trên `01 Buyer` và `02 Seller & Auth` (After delay 1.5s → trang đích, Huỷ → Login)
+- ✅ 7.0a-l Prototype `02 Seller & Auth`: clone Login (Seller), frame Seller Orders — Confirmed, Delete Modal làm overlay; 2 flow (Seller, Auth), seller 18 link + 5 overlay + 2 close, auth 19 link
+- ✅ 7.0a-h, i Figma page `02 Seller & Auth`: Seller Products, Product Form, Delete Modal, Seller Orders (+ toast `order.created`), Register, Forgot Password (+ Sent), Reset Password (+ States); người dùng duyệt màn 2–7
+- ✅ 7.0a-k Prototype Figma: vẽ Login + Order Detail — Delivered, toast realtime vào trong frame, 28 link + flow start "Buyer: Đăng nhập → Mua hàng → Hoàn thành đơn"; nâng plugin figma-ui-mcp lên 2.5.30 (bản 2.1 không có setReactions; Figma MCP chính thức hết lượt)
+- ✅ 7.0a-j Thêm mục "Checklist task Figma" vào `docs/FIGMA_UI.md`
+- ✅ 7.0a-d–g Figma (figma-ui-mcp) page `01 Buyer`, xếp ngang sau Product Detail: Seller Storefront, Cart (+ Empty), Checkout (+ Error Banners 409/404), Order Success, Order History (+ Empty), Order Detail (+ Cancelled) + Toast realtime; dùng component/variables/text style của `00 Design System`, chỉ field backend có
+- ✅ 7.0a-b, c Figma: component Pagination Item, Quantity Stepper, Tab, Empty State, Toast, Status Step, Footer; màn Search (+ empty), Product Detail. Gói Starter giới hạn 3 page (gộp màn buyer vào page `01 Buyer`) và hết lượt MCP → d–g viết spec trong `docs/FIGMA_UI.md`
+- ✅ 7.0a-a Figma (file AtzitVsFhYGlEBL0l0mgm6): page `00 Design System` (20 biến màu, 12 biến spacing/radius, 11 text style Be Vietnam Pro, 2 shadow, component Icon/Button/Badge/Input/Category Chip/Product Card/Header) + page `01 Homepage` (desktop 1440, chỉ dùng field backend có); lưu workflow vào `docs/FIGMA_UI.md`
+- ✅ 7.0 Tạo `docs/FIGMA_UI.md` (khung trống để thiết kế UI bằng Figma trước khi code frontend)
+
 ### 2026-10-26
-- ✅ 8.1 1 `Dockerfile` ở root dùng chung (`--build-arg APP=<service>`), multi-stage `node:24-slim` + pnpm 12.10.1: build (install `--filter APP...` + shared, `prisma generate` nếu có schema, build, `pnpm deploy --prod --legacy /out`) → runtime (chỉ `dist` + node_modules prod, user `node`, `node dist/main.js`); target `migrate` chạy `prisma migrate deploy`. `.dockerignore` loại `.env`, node_modules, dist, generated. Thêm `"files": ["dist"]` cho 5 app + shared (deploy chỉ copy dist). Build 5/5 OK (gateway/realtime ~430MB, auth/product/order ~880MB, migrate 2.2GB); chạy container trỏ infra máy host: register (bcrypt)/login/products/socket.io qua gateway container OK, migrate "No pending migrations"
-- ✅ 6.1 `packages/shared` (`@ecommerce/shared`, build tsc → `dist/`): `Role`, `JwtPayload` (role: Role), `ORDER_EXCHANGE`, `ORDER_CREATED`, `ORDER_STATUS_CHANGED`, `OrderStatus`, `OrderEvent`, `OrderStatusChangedEvent`; 5 service dùng `workspace:*`, bỏ 5 bản copy `JwtPayload` + hằng số event ở order/realtime; `@Roles(...)` kiểm tra kiểu `Role`, publish `order.status_changed` `satisfies OrderStatusChangedEvent`. Root script `build` (`pnpm -r build`, shared build trước) + `build:shared` (`prepare` không chạy khi `pnpm install` "up to date" → không dùng). Build 6/6 PASS, regression auth 9/9, product 30/30, order 44/44, realtime 11/11 PASS
-- ✅ 2.7 CORS Gateway: `app.enableCors` whitelist `CORS_ORIGINS` (dev `http://localhost:3005`, Next.js phải đổi port vì 3000 là Gateway), allow `Authorization, Content-Type`, expose `x-request-id, X-RateLimit-*, Retry-After`, preflight 204 tại Gateway (không proxy, không tính rate limit); áp cả `/socket.io` → bỏ `cors: true` ở Realtime. Test curl (origin lạ không có `Access-Control-Allow-Origin`) + Chrome headless thật: trang :3005 login/orders/socket OK, trang :3006 bị chặn; regression auth 9/9, product 30/30, order 44/44, realtime 11/11 PASS → Phase 2 xong
-- ✅ 2.6 Gateway log request (`src/logging/request-logger.ts`, `app.use` đầu tiên nên log cả 404/429/socket.io): 1 dòng/request khi xong `METHOD path status ms ip user rid`, ≥500 error, ≥400 warn; không log query string; `x-request-id` luôn tạo mới, trả về client + forward xuống service. Test: rid upstream nhận = rid log = header client, client gửi `x-request-id` giả bị bỏ; log đủ 200/401/404/429/503/socket.io; regression auth 9/9, product 30/30, order 44/44, realtime 11/11 PASS
-- ✅ 2.5 Rate limit Gateway: middleware fixed window 60s theo IP, đếm bằng Redis (`INCR` + `EXPIRE`, nhiều instance dùng chung); chung `RATE_LIMIT` (mặc định 300/phút), `/auth/login|register|forgot-password|reset-password` riêng `AUTH_RATE_LIMIT` (mặc định 20, `.env` dev = 100 để chạy hết test); vượt → 429 + `Retry-After`, luôn trả `X-RateLimit-Limit/Remaining`; Redis chết → không chặn. Fix khi test: `req.path` trong middleware không phải path đầy đủ → dùng `originalUrl`; chuẩn hoá lowercase + bỏ `/` cuối (trước đó `/Auth/login/` lách được). Test limit nhỏ PASS; regression auth 9/9, product 30/30, order 44/44, realtime 11/11 PASS
-- ✅ 2.4 Gateway verify JWT (`@nestjs/jwt`, `JWT_SECRET` trùng auth) trong `ProxyService`: không token → cho qua (route public, service tự chặn), token sai/hết hạn/không phải Bearer → 401 ngay tại Gateway (không gọi service); hợp lệ → forward `Authorization` + `x-user-id/email/role`; client tự gửi `x-user-*` bị bỏ. Service vẫn tự verify JWT (chưa tin header). Test: echo server thấy đúng header, product tắt + token sai → 401; regression auth 9/9, product 30/30, order 44/44, realtime 11/11 PASS
 - ✅ 5.6 Script `apps/realtime-service/test/realtime-flow.mjs` (`pnpm test:flow`): 11 check PASS cả trực tiếp :3004 lẫn qua Gateway, transport websocket + polling, sau restart RabbitMQ vẫn nhận event; regression newman auth 9/9, product 30/30, order 44/44 PASS
 - ✅ 5.5 Gateway proxy `/socket.io` (polling + upgrade) bằng `http-proxy-middleware` → `REALTIME_SERVICE_URL`; Realtime tắt → 504
 - ✅ 5.1–5.4 realtime-service (:3004, không DB): Socket.IO gateway, middleware verify JWT (`auth.token` hoặc header `Authorization`, sai → connect_error `Unauthorized`), join room `user:{id}`; consumer RabbitMQ (queue exclusive riêng mỗi instance, bind `order.*`) → emit `order.created` / `order.status_changed` tới room buyer + seller của đơn
