@@ -97,7 +97,7 @@ export class AuthService implements OnApplicationBootstrap {
         data: { userId: user.id, tokenHash: hashToken(token), expiresAt: new Date(Date.now() + 15 * 60_000) },
       });
       // TODO: gửi email thay vì log
-      this.logger.log(`Reset token for ${user.email}: ${token}`);
+      this.logger.log(`Reset link for ${user.email}: ${this.frontendUrl}/reset-password?token=${token}`);
     }
     return { message: 'If the email exists, a reset link has been sent' };
   }
@@ -126,6 +126,16 @@ export class AuthService implements OnApplicationBootstrap {
       scope: 'openid email profile',
       state,
     })}`;
+  }
+
+  // Callback → về frontend, token để sau # (không gửi lên server, không lọt log); lỗi / huỷ → login?error=google
+  async googleRedirectUrl(code?: string, state?: string) {
+    const result = await this.googleLogin(code, state).catch(() => null);
+    return result ? `${this.frontendUrl}/auth/callback#token=${result.accessToken}` : `${this.frontendUrl}/login?error=google`;
+  }
+
+  private get frontendUrl() {
+    return this.config.get('FRONTEND_URL', 'http://localhost:3005');
   }
 
   async googleLogin(code?: string, state?: string) {

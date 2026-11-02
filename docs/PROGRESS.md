@@ -15,18 +15,18 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | Phase | Nội dung | Trạng thái |
 |---|---|---|
 | 0 | Hạ tầng Docker (Postgres/Redis/RabbitMQ) | ✅ |
-| 1 | Auth Service | ✅ chức năng chính (còn việc phụ 1.10–1.16, bug 1.14) |
+| 1 | Auth Service | ✅ chức năng chính (còn việc phụ 1.10–1.13, 1.15) |
 | 2 | API Gateway | ✅ |
 | 3 | Product Service | ✅ |
 | 4 | Order Service + RabbitMQ | ✅ |
 | 5 | Realtime Service | ✅ |
 | 6 | packages/shared | ✅ |
-| 7 | Frontend Next.js | 🔄 (Figma gần xong, chưa code) |
+| 7 | Frontend Next.js | 🔄 (Figma xong, 7.1–7.3 xong) |
 | 8 | Docker hoá toàn bộ app | ✅ |
 | 9 | CI, load test, deploy, báo cáo | ⬜ |
 
-**Đang làm:** 7.0a o–u xong, chờ người dùng duyệt màn 8–12; còn v (responsive)
-**Task kế tiếp:** 9.1 CI GitHub Actions → 9.2 load test k6
+**Đang làm:** Phase 7 frontend (đọc Figma qua figma-ui-mcp); 7.0a còn v (responsive)
+**Task kế tiếp:** 7.4 Giỏ hàng + đặt hàng → 7.5 → 7.6; sau đó 9.1 CI → 9.2 k6
 
 **Hướng đi (người dùng chốt 2026-10-26):** làm xong toàn bộ backend trước (Phase 5, 2.4–2.7, 6, 8); việc phụ / lỗi cần UI (1.10–1.13, OAuth redirect về frontend...) để sau khi có UI mới fix.
 
@@ -70,7 +70,7 @@ Ghi chú chạy test:
 - ⬜ 1.11 Refresh token (tuỳ chọn)
 - ⬜ 1.12 Đổi `JWT_SECRET` thật
 - ⬜ 1.13 Xử lý `ObserveModule` placeholder `YOUR_APP_KEY` (auth + gateway)
-- ⬜ 1.14 🐞 Google callback trả JSON `{ accessToken }` tại Gateway → trình duyệt kẹt ở trang JSON, frontend không lấy được token; sửa: redirect về `FRONTEND_URL/auth/callback#token=...` (phát hiện khi rà UI 2026-10-28)
+- ✅ 1.14 🐞 Google callback trả JSON `{ accessToken }` tại Gateway → trình duyệt kẹt ở trang JSON, frontend không lấy được token; sửa: redirect về `FRONTEND_URL/auth/callback#token=...` (phát hiện khi rà UI 2026-10-28)
 - ✅ 1.15 Cách trở thành SELLER: register luôn BUYER, role chỉ set tay trong DB → API đăng ký bán hàng / ADMIN đổi role + seed ADMIN (UI Kênh người bán cần)
 - ✅ 1.16 API public thông tin user (`fullName`) theo id → UI hiện tên shop / tên người mua thay cho `#<6 ký tự id>`
 
@@ -144,10 +144,10 @@ Ghi chú chạy test:
   - ✅ w. Prototype buyer thiếu Quên mật khẩu / Đăng ký (màn auth ở page `02`, không nối xuyên page) → sao chép màn auth sang `01 Buyer` và nối lại
   - ⬜ v. Responsive tablet / mobile
   - ✅ j. Checklist task Figma (tick việc đã làm) trong `docs/FIGMA_UI.md`
-- ⬜ 7.0b Phân tích luồng web Shopee bằng REA (giỏ nhiều shop → checkout, search, chi tiết, giỏ, trạng thái đơn), kế hoạch + kết quả ở `docs/SHOPEE_FLOW_ANALYSIS.md`
-- ⬜ 7.1 Setup Next.js + Tailwind
-- ⬜ 7.2 Auth: login/register/Google/quên mật khẩu
-- ⬜ 7.3 Danh sách + chi tiết sản phẩm
+- ✅ 7.0b Phân tích luồng web Shopee bằng REA (giỏ nhiều shop → checkout, search, chi tiết, giỏ, trạng thái đơn), kế hoạch + kết quả ở `docs/SHOPEE_FLOW_ANALYSIS.md`
+- ✅ 7.1 Setup Next.js + Tailwind (`apps/web` :3005, design token từ Figma, API client qua Gateway :3000)
+- ✅ 7.2 Auth: login/register/Google/quên mật khẩu (+ Header đăng nhập, menu user, trang Tài khoản)
+- ✅ 7.3 Danh sách + chi tiết sản phẩm (trang chủ, tìm kiếm, chi tiết + thêm vào giỏ, gian hàng seller)
 - ⬜ 7.4 Giỏ hàng + đặt hàng
 - ⬜ 7.5 Trang seller: quản lý sản phẩm, đơn hàng
 - ⬜ 7.6 Thông báo realtime
@@ -169,10 +169,9 @@ Ghi chú chạy test:
 - Realtime: event phát lúc client mất kết nối / realtime-service tắt thì mất (queue exclusive) → frontend reconnect nên gọi lại API lấy đơn; chạy nhiều instance realtime vẫn đúng (mỗi instance nhận đủ event)
 - Event RabbitMQ: khi RabbitMQ chết, message chờ trong RAM của order-service → order-service restart lúc đó thì mất event (cân nhắc outbox pattern nếu cần)
 
-- Forgot password chưa gửi email thật (đang log token ra console)
+- Forgot password chưa gửi email thật (đang log link `FRONTEND_URL/reset-password?token=...` ra console)
 - `JWT_SECRET` còn giá trị mẫu
 - `ObserveModule` còn placeholder `YOUR_APP_KEY` (auth-service, api-gateway, product-service)
-- Google OAuth: callback đang trả JSON; khi có frontend cần redirect về frontend kèm token (task 1.14)
 - Đổi role: token cũ vẫn mang role cũ tới khi hết hạn (1d), chưa có refresh/revoke (1.11)
 - `INTERNAL_API_KEY` đang là giá trị mẫu → đổi trước khi deploy (compose đã không public 3002)
 - Postman product: 4 request `/internal` gọi thẳng :3002 → fail khi chạy bằng compose (đúng thiết kế, order collection đã cover reserve/release)
@@ -186,6 +185,14 @@ Ghi chú chạy test:
 ## 4. Nhật ký (mới nhất ở trên)
 
 ### 2026-11-02
+- ✅ 7.3 FE theo Figma: trang chủ (hero tĩnh, chip danh mục, 18 sp mới + "Xem thêm" tải trang kế ở client), `/search` (sidebar danh mục, `?search&categoryId&page`, 20/trang, rỗng → Empty State + gợi ý danh mục), `/products/[id]` (breadcrumb, giá, stepper, tên seller qua `/auth/users/:id`, mô tả, 6 sp cùng danh mục, Thêm vào giỏ / Mua ngay → Server Action `POST /cart/items`, chưa đăng nhập → login `?next`, 400 → "Chỉ còn N"), `/shop/[sellerId]` (tìm trong shop, chip danh mục, 12/trang); component ProductCard, Pagination, EmptyState, Breadcrumb, QuantityStepper, ô tìm kiếm Header giữ từ khoá; `not-found.tsx`, `error.tsx`; build PASS, test trình duyệt PASS (seed 36 sp: 3 user demo `*@demo.com`/123456, admin nâng role bằng SQL)
+- ⚠️ Chạy `next build` khi `next dev` đang chạy từng làm dev server lỗi "Jest worker ... child process exceptions" → restart `pnpm dev`
+- ✅ 7.2 Auth FE: login / register / quên + đặt lại mật khẩu / Google callback theo Figma; JWT lưu cookie httpOnly qua Server Action (`lib/auth-actions.ts`, `lib/session.ts`), Header Guest/Logged in (Suspense), menu user theo role, trang `/account` (chưa đăng nhập → `/login?next=`); test trình duyệt PASS: đăng ký, 409 email trùng, sai mật khẩu, `?next`, đăng xuất, quên → link log → đặt lại (không khớp / thành công / token sai), callback token sai → `/login?error=google`
+- ✅ 1.14 Google callback redirect `FRONTEND_URL/auth/callback#token=...` (lỗi/huỷ → `/login?error=google`), forgot password log link reset đầy đủ; compose thêm `FRONTEND_URL`; build PASS, rebuild container, callback sai → 302 PASS
+- ✅ 7.1 `apps/web`: Next.js 16.4 + Tailwind 4 (create-next-app, gộp vào pnpm workspace, port 3005), token Figma → `@theme`, font Be Vietnam Pro, Header (guest) + Footer theo Figma, component Button/Input/Badge/Chip, `api()` + types + `formatPrice`; build PASS, chụp màn hình so Figma khớp; chưa test gọi API thật (Docker tắt) → test ở 7.2/7.3
+- ✅ 7.0a Người dùng duyệt màn 8–12 (seller, tài khoản, admin, auth)
+- ✅ 7.0b xong luồng 4 Giỏ (`cart/update` + `action_type`, giỏ nhóm theo shop, chọn item để mua), luồng 1 Checkout (`place_order` trả 1 `checkoutid` + nhiều `orderids` = 1 đơn / shop, khớp thiết kế project), luồng 5 Đơn mua (tab theo `list_type`, API đếm badge, thông báo polling); đề xuất (chưa thêm task): sort `GET /products`, mua 1 phần giỏ, `GET /orders/count`; làm sau (người dùng chốt): biến thể sp, voucher, địa chỉ + phí ship, thanh toán online
+- 🔄 7.0b Shopee bằng REA (gắn Chrome người dùng qua CDP :9222): xong luồng 2 Search (`search_items` sort `by`/offset `newest`, filter động, shop liên quan), gợi ý thêm sort cho `GET /products`; luồng 3 tự động bị Shopee chặn anti-bot (`/verify/traffic/error`) → dừng, luồng 1, 3, 4, 5 chuyển sang người dùng tự ghi HAR; xong luồng 3 Chi tiết sp từ HAR (`pdp/get_pc` BFF, biến thể `models`, `select_variation_pc`)
 - ✅ 1.16 `GET /auth/users/:id` + `GET /auth/users?ids=a,b` (public, tối đa 100, trả `{ id, fullName, role }`, không email). Test 8 case PASS trực tiếp :3001 và qua Gateway (Docker), newman auth 9/9
 
 ### 2026-11-01

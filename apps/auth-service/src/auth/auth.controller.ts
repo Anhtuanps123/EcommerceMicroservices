@@ -72,7 +72,8 @@ export class AuthController {
   }
 
   @Get('google/callback')
-  googleCallback(@Query('code') code?: string, @Query('state') state?: string) {
-    return this.authService.googleLogin(code, state);
+  @Redirect()
+  async googleCallback(@Query('code') code?: string, @Query('state') state?: string) {
+    return { url: await this.authService.googleRedirectUrl(code, state) };
   }
 }

@@ -194,7 +194,8 @@ EcommerceMicroservices/
 │   ├── auth-service/
 │   ├── product-service/
 │   ├── order-service/
-│   └── realtime-service/
+│   ├── realtime-service/
+│   └── web/               # Frontend Next.js :3005
 ├── packages/
 │   └── shared/            # @ecommerce/shared: Role, JwtPayload, tên exchange/event + payload RabbitMQ
 ├── infrastructure/
@@ -227,11 +228,12 @@ apps/realtime-service :3004 → Socket.IO + JWT, consume order.* → push buyer/
 apps/auth-service  :3001  → register / login / JWT / me / forgot+reset password / Google OAuth ✅
 infrastructure     → Postgres(5433) + Redis + RabbitMQ (Docker)  ✅
 postman            → auth 9/9, product 30/30, order 44/44 PASS (newman, qua Gateway) ✅
+apps/web           :3005  → Next.js 16 + Tailwind 4, design token Figma, Header/Footer, API client (7.1), Auth + Tài khoản (7.2), sản phẩm (7.3) ✅, 7.4–7.6 đang làm
 ```
 
-Chưa có: frontend, CI, load test, deploy.
+Chưa có: CI, load test, deploy.
 
-**Current target: Phase 9 (CI GitHub Actions, load test k6)** (Phase 0–6, 8 xong). Làm hết backend trước, việc cần UI để sau.
+**Current target: Phase 7 frontend (7.4 → 7.6)**, sau đó Phase 9 (CI, load test k6). Phase 0–6, 8 xong.
 
 ### API Gateway (đã làm)
 
@@ -558,7 +560,7 @@ POST /auth/forgot-password   { "email": "..." }
 
 ```text
 find user → xoá token cũ → tạo token random → lưu sha256(token), hết hạn 15 phút
-→ (dev) log token ra console, sau này gửi email
+→ (dev) log link FRONTEND_URL/reset-password?token=... ra console, sau này gửi email
 ```
 
 Luôn trả `200` dù email có tồn tại hay không (chống dò email).
@@ -578,7 +580,7 @@ tìm token theo hash → hết hạn/không có: 400
 
 ```http
 GET /auth/google            → 302 sang Google (state = JWT ký bằng GOOGLE_CLIENT_SECRET, 10 phút)
-GET /auth/google/callback   ?code&state → { accessToken }
+GET /auth/google/callback   ?code&state → 302 FRONTEND_URL/auth/callback#token=<JWT> (lỗi/huỷ → FRONTEND_URL/login?error=google)
 ```
 
 ```text
@@ -648,6 +650,7 @@ JWT_EXPIRES_IN="1d"
 GOOGLE_CLIENT_ID=""
 GOOGLE_CLIENT_SECRET=""
 GOOGLE_CALLBACK_URL="http://localhost:3000/auth/google/callback"
+FRONTEND_URL="http://localhost:3005"   # tuỳ chọn (mặc định này): redirect Google callback, link reset password
 ADMIN_EMAIL="admin@test.com"   # tuỳ chọn: seed ADMIN khi khởi động
 ADMIN_PASSWORD="123456"
 ```
@@ -873,6 +876,20 @@ docker compose --profile app up -d --build        # + migrate + 5 service
 - Đang chạy service local thì tắt trước (trùng port 3000)
 
 ---
+
+# FRONTEND (apps/web)
+
+Next.js 16.4 (App Router, Turbopack, `cacheComponents: true`) + Tailwind 4 + `lucide-react` (icon). Port `3005`, gọi API qua Gateway (`NEXT_PUBLIC_API_URL`, mặc định `http://localhost:3000`).
+
+- Next 16 khác bản cũ: đọc `apps/web/node_modules/next/dist/docs/` trước khi code (xem `apps/web/AGENTS.md`). Server Component đọc dữ liệu động phải nằm trong `<Suspense>`.
+- `src/app/globals.css`: `@theme` = token Figma → class `bg-brand`, `text-fg-secondary`, `border-border`, `rounded-sm|md|lg`, `shadow-card|popover`, `text-display|h1|h2|h3|body|caption|price|price-lg|button`, `max-w-page` (1200)
+- `src/lib/api.ts`: `api<T>(path, { method, body, token })` → JSON, lỗi → `ApiError(status, message)`; `src/lib/types.ts` kiểu response (Role, OrderStatus từ `@ecommerce/shared`); `src/lib/format.ts` `formatPrice` (VND `1.290.000 ₫`), `displayName`
+- `src/components/ui.tsx`: Button + `buttonClass()` (dùng cho Link dạng nút), Input, Field (label + hint/error), Banner, Badge (tone), Chip; `header.tsx` (Guest / Logged in), `user-menu.tsx`, `footer.tsx`
+- Auth: JWT lưu cookie httpOnly `token` (1 ngày), đặt/xoá trong Server Action `src/lib/auth-actions.ts` (login, register → tự login, forgotPassword, resetPassword, googleSession, logout); `src/lib/session.ts` `getToken()`, `getCurrentUser()` (`/auth/me`, React `cache`) → đọc cookie nên component phải nằm trong `<Suspense>`
+- Trang: `(auth)/login` (`?next=` chỉ path nội bộ, `?error=google`), `register`, `forgot-password`, `reset-password?token=`; `auth/callback` (đọc `#token` → `googleSession`); `account` (chưa đăng nhập → `/login?next=/account`)
+- Sản phẩm (7.3): `src/lib/catalog.ts` (`getProducts/getProduct/getCategories/getSeller`, `pageParam/textParam/idParam` — categoryId không phải UUID bị bỏ qua), `api.ts` thêm `query()` + `errorMessage()`; trang `/` (LoadMore client), `/search?search&categoryId&page` (20/trang), `/products/[id]`, `/shop/[sellerId]` (12/trang); `components/product-card.tsx`, `pagination.tsx`, `search-box.tsx`; ui thêm `chipClass`, EmptyState, Breadcrumb, QuantityStepper; `lib/cart-actions.ts` `addToCart` (Server Action, chưa đăng nhập → login `?next`)
+- Tên shop = `fullName` của seller (`format.ts` `shopName`), null → `Người bán #<6 ký tự id>`
+- Cần `pnpm build:shared` trước khi build/dev lần đầu; không chạy `next build` song song `next dev` (dev server có thể hỏng worker → restart)
 
 # CODING RULES
 
