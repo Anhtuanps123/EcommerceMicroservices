@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { Bell, ShoppingBag, ShoppingCart } from 'lucide-react';
-import { getCurrentUser } from '@/lib/session';
+import { api } from '@/lib/api';
+import { getCurrentUser, getToken } from '@/lib/session';
+import type { Cart } from '@/lib/types';
 import { SearchBox, SearchForm } from './search-box';
 import { UserMenu } from './user-menu';
 
-// Header (Figma: Header State=Guest / Logged in). Số lượng giỏ, thông báo: làm ở 7.4 / 7.6
+// Header (Figma: Header State=Guest / Logged in). Thông báo: làm ở 7.6
 export function Header() {
   return (
     <header className="bg-brand px-6 py-4 text-on-brand">
@@ -18,8 +20,11 @@ export function Header() {
         <Suspense fallback={<SearchForm />}>
           <SearchBox />
         </Suspense>
-        <Link href="/cart" className="flex size-10 items-center justify-center" aria-label="Giỏ hàng">
+        <Link href="/cart" className="relative flex size-10 items-center justify-center" aria-label="Giỏ hàng">
           <ShoppingCart className="size-7" />
+          <Suspense>
+            <CartCount />
+          </Suspense>
         </Link>
         {/* Đọc cookie → phải nằm trong Suspense (cacheComponents), phần còn lại của Header vẫn static */}
         <Suspense fallback={<div className="w-40" />}>
@@ -45,5 +50,17 @@ async function Account() {
       <Bell className="size-6" />
       <UserMenu user={user} />
     </div>
+  );
+}
+
+// Số dòng trong giỏ (cập nhật khi Server Action giỏ gọi refresh())
+async function CartCount() {
+  const token = await getToken();
+  const cart = token ? await api<Cart>('/cart', { token }).catch(() => null) : null;
+  if (!cart?.items.length) return null;
+  return (
+    <span className="absolute -top-0.5 -right-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full border border-brand bg-surface px-1 text-[11px] font-semibold text-brand">
+      {cart.items.length > 99 ? '99+' : cart.items.length}
+    </span>
   );
 }

@@ -3,7 +3,7 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { api, ApiError, errorMessage } from './api';
-import { TOKEN_COOKIE } from './session';
+import { authed, TOKEN_COOKIE } from './session';
 import type { User } from './types';
 
 export interface FormState {
@@ -90,6 +90,13 @@ export async function googleSession(token: string) {
   if (!user) redirect('/login?error=google');
   await saveToken(token);
   redirect('/');
+}
+
+// BUYER → SELLER: backend trả token mới mang role SELLER → thay cookie
+export async function becomeSeller() {
+  const { accessToken } = await authed('/account', (token) => api<{ accessToken: string }>('/auth/become-seller', { method: 'POST', token }));
+  await saveToken(accessToken);
+  redirect('/seller/products');
 }
 
 export async function logout() {

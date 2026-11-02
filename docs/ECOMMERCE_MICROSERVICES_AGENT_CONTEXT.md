@@ -228,12 +228,12 @@ apps/realtime-service :3004 → Socket.IO + JWT, consume order.* → push buyer/
 apps/auth-service  :3001  → register / login / JWT / me / forgot+reset password / Google OAuth ✅
 infrastructure     → Postgres(5433) + Redis + RabbitMQ (Docker)  ✅
 postman            → auth 9/9, product 30/30, order 44/44 PASS (newman, qua Gateway) ✅
-apps/web           :3005  → Next.js 16 + Tailwind 4, design token Figma, Header/Footer, API client (7.1), Auth + Tài khoản (7.2), sản phẩm (7.3) ✅, 7.4–7.6 đang làm
+apps/web           :3005  → Next.js 16 + Tailwind 4, design token Figma, Header/Footer, API client (7.1), Auth + Tài khoản (7.2), sản phẩm (7.3), giỏ + đặt hàng + đơn của tôi (7.4), kênh người bán (7.5) ✅, 7.6 đang làm
 ```
 
 Chưa có: CI, load test, deploy.
 
-**Current target: Phase 7 frontend (7.4 → 7.6)**, sau đó Phase 9 (CI, load test k6). Phase 0–6, 8 xong.
+**Current target: Phase 7 frontend (7.6)**, sau đó Phase 9 (CI, load test k6). Phase 0–6, 8 xong.
 
 ### API Gateway (đã làm)
 
@@ -888,7 +888,9 @@ Next.js 16.4 (App Router, Turbopack, `cacheComponents: true`) + Tailwind 4 + `lu
 - Auth: JWT lưu cookie httpOnly `token` (1 ngày), đặt/xoá trong Server Action `src/lib/auth-actions.ts` (login, register → tự login, forgotPassword, resetPassword, googleSession, logout); `src/lib/session.ts` `getToken()`, `getCurrentUser()` (`/auth/me`, React `cache`) → đọc cookie nên component phải nằm trong `<Suspense>`
 - Trang: `(auth)/login` (`?next=` chỉ path nội bộ, `?error=google`), `register`, `forgot-password`, `reset-password?token=`; `auth/callback` (đọc `#token` → `googleSession`); `account` (chưa đăng nhập → `/login?next=/account`)
 - Sản phẩm (7.3): `src/lib/catalog.ts` (`getProducts/getProduct/getCategories/getSeller`, `pageParam/textParam/idParam` — categoryId không phải UUID bị bỏ qua), `api.ts` thêm `query()` + `errorMessage()`; trang `/` (LoadMore client), `/search?search&categoryId&page` (20/trang), `/products/[id]`, `/shop/[sellerId]` (12/trang); `components/product-card.tsx`, `pagination.tsx`, `search-box.tsx`; ui thêm `chipClass`, EmptyState, Breadcrumb, QuantityStepper; `lib/cart-actions.ts` `addToCart` (Server Action, chưa đăng nhập → login `?next`)
-- Tên shop = `fullName` của seller (`format.ts` `shopName`), null → `Người bán #<6 ký tự id>`
+- Giỏ + đơn (7.4): `lib/session.ts` `authed(next, token => ...)` (chưa đăng nhập / API 401 → `/login?next=`); `lib/cart.ts` `getCart`, `splitCart` (nhóm theo seller, tách item `product = null`); Server Action `lib/cart-actions.ts` (add/update/remove/clear), `lib/order-actions.ts` (`placeOrder` → `/checkout/success?ids=`, `cancelOrder`) gọi `refresh()` để cập nhật trang + số giỏ Header; trang `/cart`, `/checkout`, `/checkout/success`, `/orders?status&page` (10/trang), `/orders/[id]`; `components/order.tsx` (OrderCard, StatusBadge, StatusSteps, ItemThumb, OrderStatusCard, OrderInfo, OrderItems) + `order-buttons.tsx` (nút đổi trạng thái theo luồng, `seller` prop) → `order-actions.changeOrderStatus`; `catalog.ts` `getUsers(ids)`; `format.ts` `orderCode`, `formatDateTime`, `ORDER_STATUS` (nhãn + tone Badge)
+- Kênh người bán (7.5): `app/seller/` layout + sidebar, `session.requireSeller(next)` (chưa đăng nhập → login, BUYER → `/account`); `/seller/products?search&categoryId&page` (10/trang, `sellerId` = mình), `/seller/products/new`, `/seller/products/[id]/edit` (`product-form.tsx` + `lib/product-actions.ts` `saveProduct`/`deleteProduct`, sp người khác → 404), `/seller/orders?status&page` (`GET /orders/seller`), `/seller/orders/[id]`; `/account` có nút Trở thành người bán (`auth-actions.becomeSeller` → thay cookie token mới)
+- Tên shop = `fullName` của seller (`format.ts` `shopName`), null → `Người bán #<6 ký tự id>`; người mua `format.ts` `buyerName` → `Người mua #...`
 - Cần `pnpm build:shared` trước khi build/dev lần đầu; không chạy `next build` song song `next dev` (dev server có thể hỏng worker → restart)
 
 # CODING RULES

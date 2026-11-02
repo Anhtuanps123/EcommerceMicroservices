@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { Suspense } from 'react';
 import { User as UserIcon } from 'lucide-react';
-import { logout } from '@/lib/auth-actions';
+import { becomeSeller, logout } from '@/lib/auth-actions';
 import { getCurrentUser } from '@/lib/session';
 import { Badge, buttonClass } from '@/components/ui';
 
@@ -52,6 +52,15 @@ async function Profile() {
         ))}
       </div>
       <div className="flex w-45 flex-col gap-3">
+        {user.role === 'BUYER' ? (
+          <form action={becomeSeller}>
+            <button className={buttonClass('primary', 'h-10 w-full')}>Trở thành người bán</button>
+          </form>
+        ) : (
+          <Link href="/seller/products" className={buttonClass('primary', 'h-10')}>
+            Kênh người bán
+          </Link>
+        )}
         <Link href="/forgot-password" className={buttonClass('secondary', 'h-10')}>
           Đổi mật khẩu
         </Link>
