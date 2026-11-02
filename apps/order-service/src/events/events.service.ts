@@ -1,10 +1,7 @@
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { ORDER_EXCHANGE } from '@ecommerce/shared';
 import amqp, { type AmqpConnectionManager, type Channel, type ChannelWrapper } from 'amqp-connection-manager';
-
-export const EXCHANGE = 'orders';
-export const ORDER_CREATED = 'order.created';
-export const ORDER_STATUS_CHANGED = 'order.status_changed';
 
 // Publish event lên topic exchange `orders`; tự reconnect, RabbitMQ chết thì message chờ trong RAM
 @Injectable()
@@ -19,7 +16,7 @@ export class EventsService implements OnModuleDestroy {
     this.channel = this.connection.createChannel({
       json: true,
       setup: async (ch: Channel) => {
-        await ch.assertExchange(EXCHANGE, 'topic', { durable: true });
+        await ch.assertExchange(ORDER_EXCHANGE, 'topic', { durable: true });
       },
     });
   }
@@ -27,7 +24,7 @@ export class EventsService implements OnModuleDestroy {
   // Không await: request không bị chậm/lỗi vì RabbitMQ
   publish(routingKey: string, payload: object) {
     this.channel
-      .publish(EXCHANGE, routingKey, payload, { persistent: true, contentType: 'application/json' })
+      .publish(ORDER_EXCHANGE, routingKey, payload, { persistent: true, contentType: 'application/json' })
       .catch((err: Error) => this.logger.error(`Publish ${routingKey} failed: ${err.message}`));
   }
 

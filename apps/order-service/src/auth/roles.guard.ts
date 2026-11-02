@@ -1,6 +1,7 @@
 import { CanActivate, ExecutionContext, ForbiddenException, Injectable, SetMetadata, UseGuards, applyDecorators } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { JwtAuthGuard, type JwtPayload } from './jwt-auth.guard.js';
+import type { JwtPayload, Role } from '@ecommerce/shared';
+import { JwtAuthGuard } from './jwt-auth.guard.js';
 
 const ROLES_KEY = 'roles';
 
@@ -9,7 +10,7 @@ export class RolesGuard implements CanActivate {
   constructor(private readonly reflector: Reflector) {}
 
   canActivate(context: ExecutionContext) {
-    const roles = this.reflector.get<string[]>(ROLES_KEY, context.getHandler());
+    const roles = this.reflector.get<Role[]>(ROLES_KEY, context.getHandler());
     const user: JwtPayload = context.switchToHttp().getRequest().user;
     if (!roles.includes(user.role)) throw new ForbiddenException();
     return true;
@@ -17,5 +18,5 @@ export class RolesGuard implements CanActivate {
 }
 
 // Require JWT + one of the given roles
-export const Roles = (...roles: string[]) =>
+export const Roles = (...roles: Role[]) =>
   applyDecorators(SetMetadata(ROLES_KEY, roles), UseGuards(JwtAuthGuard, RolesGuard));

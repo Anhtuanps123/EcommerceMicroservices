@@ -1,9 +1,8 @@
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { ORDER_EXCHANGE, type OrderEvent } from '@ecommerce/shared';
 import amqp, { type AmqpConnectionManager, type Channel } from 'amqp-connection-manager';
 import { RealtimeGateway } from './realtime.gateway.js';
-
-const EXCHANGE = 'orders';
 
 // Nhận event order.* từ RabbitMQ → push tới buyer + seller của đơn.
 // Queue exclusive riêng từng instance: mỗi instance nhận đủ event để push cho socket của nó.
@@ -17,15 +16,15 @@ export class OrderEventsConsumer implements OnModuleDestroy {
     this.connection.on('disconnect', ({ err }) => this.logger.warn(`RabbitMQ disconnected: ${err?.message}`));
     this.connection.createChannel({
       setup: async (ch: Channel) => {
-        await ch.assertExchange(EXCHANGE, 'topic', { durable: true });
+        await ch.assertExchange(ORDER_EXCHANGE, 'topic', { durable: true });
         const { queue } = await ch.assertQueue('', { exclusive: true });
-        await ch.bindQueue(queue, EXCHANGE, 'order.*');
+        await ch.bindQueue(queue, ORDER_EXCHANGE, 'order.*');
         await ch.consume(
           queue,
           (msg) => {
             if (!msg) return;
             try {
-              const event = JSON.parse(msg.content.toString());
+              const event: OrderEvent = JSON.parse(msg.content.toString());
               gateway.notify([event.buyerId, event.sellerId], msg.fields.routingKey, event);
             } catch (err) {
               this.logger.error(`Invalid message ${msg.fields.routingKey}: ${(err as Error).message}`);

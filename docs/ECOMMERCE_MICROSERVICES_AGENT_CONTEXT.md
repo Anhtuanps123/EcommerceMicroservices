@@ -177,10 +177,10 @@ Docker:
 ```
 
 Không cần chạy toàn bộ app bằng Docker khi code thường ngày.
-Integration test mới dùng:
+Integration test chạy toàn bộ bằng Docker (mục DOCKER):
 
 ```bash
-docker compose up --build
+docker compose -f infrastructure/docker-compose.yml --profile app up -d --build
 ```
 
 ---
@@ -196,7 +196,7 @@ EcommerceMicroservices/
 │   ├── order-service/
 │   └── realtime-service/
 ├── packages/
-│   └── shared/
+│   └── shared/            # @ecommerce/shared: Role, JwtPayload, tên exchange/event + payload RabbitMQ
 ├── infrastructure/
 │   ├── docker-compose.yml
 │   └── postgres-init.sql
@@ -229,9 +229,9 @@ infrastructure     → Postgres(5433) + Redis + RabbitMQ (Docker)  ✅
 postman            → auth 9/9, product 30/30, order 44/44 PASS (newman, qua Gateway) ✅
 ```
 
-Chưa có: packages/shared, frontend.
+Chưa có: frontend, CI, load test, deploy.
 
-**Current target: Gateway (JWT, rate limit, logging, CORS)** (Auth, Product, Order, Realtime đã xong). Làm hết backend trước, việc cần UI để sau.
+**Current target: Phase 9 (CI GitHub Actions, load test k6)** (Phase 0–6, 8 xong). Làm hết backend trước, việc cần UI để sau.
 
 ### API Gateway (đã làm)
 
@@ -248,6 +248,10 @@ Client → Gateway :3000 /socket.io (polling + WebSocket) → REALTIME_SERVICE_U
 - `src/order/order.controller.ts`: `@All(['cart{/*path}', 'orders{/*path}'])`
 - `main.ts`: `http-proxy-middleware` `pathFilter: '/socket.io'` + `server.on('upgrade', ...)` (proxy fetch không hỗ trợ WebSocket), Realtime tắt → 504
 - Upstream chết → `503 Service unavailable`
+- Verify JWT (`ProxyService.verify`, `JWT_SECRET` trùng auth): không token → cho qua; token sai/hết hạn → 401 tại Gateway; hợp lệ → forward `Authorization` + `x-user-id`, `x-user-email`, `x-user-role` (header client tự gửi không được forward). Service vẫn tự verify JWT
+- Rate limit (`src/rate-limit/rate-limit.middleware.ts`, áp mọi route trừ `/socket.io`): fixed window 60s theo IP, đếm trong Redis `ratelimit:{all|auth}:{ip}:{window}`; `RATE_LIMIT` (300) chung, `AUTH_RATE_LIMIT` (20) cho login/register/forgot/reset; vượt → 429 + `Retry-After`; Redis lỗi → cho qua
+- CORS (`main.ts` `enableCors`): chỉ origin trong `CORS_ORIGINS` (phẩy ngăn cách), allow `Authorization, Content-Type`, expose `x-request-id, X-RateLimit-*, Retry-After`, preflight 204 tại Gateway; áp cả `/socket.io`
+- Log (`src/logging/request-logger.ts`, `app.use` đầu tiên trong `main.ts`): 1 dòng/request `GET /products 200 12ms ip=... user=<id|-> rid=<uuid>`, ≥400 warn, ≥500 error, không log query; `x-request-id` tạo mới mỗi request → header response + forward xuống service
 - `.env`:
 
 ```env
@@ -256,6 +260,11 @@ AUTH_SERVICE_URL="http://localhost:3001"
 PRODUCT_SERVICE_URL="http://localhost:3002"
 ORDER_SERVICE_URL="http://localhost:3003"
 REALTIME_SERVICE_URL="http://localhost:3004"
+JWT_SECRET="..."   # trùng auth-service
+REDIS_URL="redis://localhost:6379"
+RATE_LIMIT=300
+AUTH_RATE_LIMIT=100   # dev; production 20
+CORS_ORIGINS="http://localhost:3005"   # frontend Next.js (không dùng 3000)
 ```
 
 ### Lưu ý chạy local
@@ -297,6 +306,12 @@ allowBuilds:
 ```
 
 Stack thực tế: pnpm 12, NestJS 12 (Express 5), TypeScript 6, ESM (import có đuôi `.js`).
+
+### packages/shared (`@ecommerce/shared`)
+
+- Chỉ type + hằng số, không logic: `Role`, `JwtPayload`, `ORDER_EXCHANGE`, `ORDER_CREATED`, `ORDER_STATUS_CHANGED`, `OrderStatus`, `OrderEvent`, `OrderStatusChangedEvent`
+- Service khai báo `"@ecommerce/shared": "workspace:*"`, import `from '@ecommerce/shared'`
+- Build tsc → `dist/` (gitignore): clone mới hoặc sửa shared → `pnpm build:shared`; `pnpm build` ở root = `pnpm -r build` (shared build trước)
 
 ---
 
@@ -404,11 +419,14 @@ apps/auth-service/
 │   │   ├── dto/
 │   │   │   ├── register.dto.ts
 │   │   │   ├── login.dto.ts
-│   │   │   └── password.dto.ts
+│   │   │   ├── password.dto.ts
+│   │   │   ├── role.dto.ts
+│   │   │   └── users.dto.ts
 │   │   ├── auth.controller.ts
 │   │   ├── auth.service.ts
 │   │   ├── auth.module.ts
-│   │   └── jwt-auth.guard.ts
+│   │   ├── jwt-auth.guard.ts
+│   │   └── roles.guard.ts      # @Roles(...) copy từ product-service
 │   ├── generated/prisma/   # Prisma client (generate)
 │   ├── prisma/
 │   │   ├── prisma.module.ts
@@ -570,6 +588,26 @@ verify state → đổi code lấy access_token → userinfo (email_verified)
 
 User chỉ có Google (password null) login thường → 401. Gateway proxy dùng `redirect: 'manual'` để trả 302.
 
+### Thông tin user public (tên shop / người mua)
+
+```http
+GET /auth/users/:id          public → { id, fullName, role }, không có → 404
+GET /auth/users?ids=a,b,c    public → [{ id, fullName, role }] (tối đa 100 uuid, id không có thì bỏ qua)
+```
+
+Không trả email. `fullName` có thể null → UI fallback `#<6 ký tự id>`. Query dùng `ValidationPipe({ transform: true })` riêng (global không bật transform).
+
+### Role
+
+```http
+POST  /auth/become-seller    JWT → { accessToken } mới (role SELLER)
+PATCH /auth/users/:id/role   ADMIN  { "role": "BUYER" | "SELLER" | "ADMIN" } → user (không password)
+```
+
+- become-seller: chỉ BUYER (`updateMany where role = BUYER`), khác → 400; client phải thay token cũ bằng token mới
+- Đổi role: không đổi được role chính mình → 400, id không phải uuid → 400, không có → 404; token cũ của user bị đổi vẫn mang role cũ tới khi hết hạn (chưa có refresh/revoke)
+- Seed ADMIN (`onApplicationBootstrap`): có `ADMIN_EMAIL` + `ADMIN_PASSWORD` → upsert user ADMIN (đã có → chỉ nâng role, giữ mật khẩu)
+
 ## 15. JWT payload
 
 ```ts
@@ -590,7 +628,7 @@ Register:
 - email hợp lệ
 - password >= 6 ký tự
 - fullName optional
-- không nhận `role` (luôn BUYER; ADMIN/SELLER hiện chỉ set tay trong DB)
+- không nhận `role` (luôn BUYER; lên SELLER qua `become-seller`, ADMIN seed từ env hoặc ADMIN đổi role)
 
 Login:
 - email hợp lệ
@@ -610,6 +648,8 @@ JWT_EXPIRES_IN="1d"
 GOOGLE_CLIENT_ID=""
 GOOGLE_CLIENT_SECRET=""
 GOOGLE_CALLBACK_URL="http://localhost:3000/auth/google/callback"
+ADMIN_EMAIL="admin@test.com"   # tuỳ chọn: seed ADMIN khi khởi động
+ADMIN_PASSWORD="123456"
 ```
 
 Không hard-code secret. `JWT_SECRET` hiện vẫn là giá trị mẫu → đổi trước khi deploy.
@@ -626,7 +666,7 @@ product-service: như auth-service (trừ bcrypt) + @nestjs/mapped-types ioredis
 order-service: như product-service (trừ ioredis, mapped-types) + amqplib amqp-connection-manager
 realtime-service: @nestjs/config @nestjs/jwt @nestjs/websockets @nestjs/platform-socket.io socket.io
                   amqplib amqp-connection-manager   dev: socket.io-client (test:flow)
-api-gateway:  @nestjs/config http-proxy-middleware
+api-gateway:  @nestjs/config @nestjs/jwt http-proxy-middleware ioredis
 ```
 
 Chỉ cài package thực sự dùng.
@@ -795,11 +835,42 @@ Port `3004`, không DB. `.env`: `PORT=3004`, `JWT_SECRET` (trùng auth), `RABBIT
 Order Service → RabbitMQ exchange `orders` → queue exclusive (bind order.*) → RealtimeGateway → room user:{buyerId}, user:{sellerId}
 ```
 
-- `src/realtime/realtime.gateway.ts`: `@WebSocketGateway({ cors: true })`, middleware `server.use` verify JWT (`handshake.auth.token` hoặc header `Authorization: Bearer`), sai → `connect_error` "Unauthorized"; connect → join `user:{sub}`
+- `src/realtime/realtime.gateway.ts`: `@WebSocketGateway()` (không CORS, browser đi qua Gateway), middleware `server.use` verify JWT (`handshake.auth.token` hoặc header `Authorization: Bearer`), sai → `connect_error` "Unauthorized"; connect → join `user:{sub}`
 - `src/realtime/order-events.consumer.ts`: `amqp-connection-manager` (tự reconnect, setup chạy lại → tạo lại queue), `noAck`, emit tên event = routing key (`order.created`, `order.status_changed`), payload giữ nguyên từ Order Service
 - Queue exclusive mỗi instance → scale nhiều instance vẫn đủ event; event lúc client offline thì mất → client reconnect gọi lại API
 - Client: `io('http://localhost:3000', { auth: { token } })` → `socket.on('order.created' | 'order.status_changed', ...)`
 - Test: `cd apps/realtime-service && pnpm test:flow` (11 check, cần chạy đủ service)
+
+---
+
+# DOCKER
+
+`Dockerfile` ở root dùng chung cho mọi service, `.dockerignore` loại `.env`, node_modules, dist, `src/generated`.
+
+```bash
+docker build --build-arg APP=order-service -t ecommerce/order-service .                    # runtime
+docker build --build-arg APP=order-service --target migrate -t ecommerce/order-migrate .   # prisma migrate deploy
+```
+
+- Stage `build`: `pnpm install --filter "APP..."` (kèm `@ecommerce/shared`) → `prisma generate` (nếu có `prisma/schema.prisma`) → build → `pnpm deploy --prod --legacy /out`
+- Stage `runtime`: `node:24-slim`, chỉ `dist` + node_modules prod (`"files": ["dist"]`), user `node`, `CMD node dist/main.js`
+- Config hoàn toàn qua biến môi trường (không copy `.env`)
+- Kích thước: gateway/realtime ~430MB, service Prisma ~880MB (Prisma CLI là peer của `@prisma/client`), image migrate ~2.1GB
+- Stage `base` cài `openssl` (Prisma engine cần khi generate/migrate)
+
+## docker-compose (`infrastructure/docker-compose.yml`)
+
+```bash
+docker compose up -d                              # chỉ Postgres / Redis / RabbitMQ (dev)
+docker compose --profile app up -d --build        # + migrate + 5 service
+```
+
+- Profile `app`: `auth|product|order-migrate` (target `migrate`, chạy xong thoát) → service tương ứng (`depends_on: service_completed_successfully`), Postgres có healthcheck
+- Chỉ Gateway public `:3000`; service gọi nhau bằng tên (`http://product-service:3002`, `redis`, `rabbitmq`, `postgres:5432`)
+- Secret qua biến môi trường / `infrastructure/.env` (gitignore): `JWT_SECRET`, `INTERNAL_API_KEY`, `GOOGLE_CLIENT_*`, `ADMIN_EMAIL`/`ADMIN_PASSWORD` (trống → không seed), `RATE_LIMIT`, `AUTH_RATE_LIMIT` (mặc định 20, chạy newman đặt 100), `CORS_ORIGINS`; mặc định giá trị dev
+- Build trên máy 8GB: build lần lượt (`docker compose --profile app build <service>`), cần trống ~20GB đĩa
+- Newman: auth 9/9, order 44/44; product 26/30 (4 request `/internal` gọi thẳng :3002, compose không public → đúng thiết kế)
+- Đang chạy service local thì tắt trước (trùng port 3000)
 
 ---
 
@@ -1002,13 +1073,21 @@ Lưu ý:
 15i. Gateway → Order Service                       ✅
 16a. Realtime Service: Socket.IO + JWT + consume RabbitMQ ✅
 16b. Gateway proxy WebSocket /socket.io             ✅
+17a. Gateway verify JWT + truyền x-user-*           ✅
+17b. Gateway rate limit (Redis)                    ✅
+17c. Gateway log request + x-request-id             ✅
+17d. Gateway CORS                                  ✅
+18a. packages/shared (type + tên event dùng chung)  ✅
+18b. Dockerfile dùng chung cho 5 service            ✅
+18c. docker-compose chạy toàn bộ hệ thống          ✅
+19a. become-seller, ADMIN đổi role, seed ADMIN       ✅
+19b. API tên user public (1.16)                     ✅
 ```
 
 Tiếp theo:
 
 ```text
-17. Gateway: verify JWT, rate limit, logging, CORS
-18. packages/shared, Docker hoá toàn bộ app
+20. CI GitHub Actions (9.1), load test k6 (9.2)
 ```
 
 Còn treo:

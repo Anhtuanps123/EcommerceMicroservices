@@ -1,10 +1,22 @@
 import { NestFactory } from '@nestjs/core';
 import { createProxyMiddleware } from 'http-proxy-middleware';
 import { AppModule, ObserveInstrument } from './app.module.js';
+import { requestLogger } from './logging/request-logger.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
+  });
+
+  app.use(requestLogger);
+
+  // CORS chỉ cho frontend trong CORS_ORIGINS (cách nhau dấu phẩy); preflight OPTIONS trả 204 tại Gateway.
+  // Áp dụng cả /socket.io (Realtime không tự bật CORS)
+  app.enableCors({
+    origin: process.env.CORS_ORIGINS?.split(',').map((origin) => origin.trim()) ?? [],
+    allowedHeaders: ['Authorization', 'Content-Type'],
+    exposedHeaders: ['x-request-id', 'X-RateLimit-Limit', 'X-RateLimit-Remaining', 'Retry-After'],
+    maxAge: 600,
   });
 
   // Socket.IO (polling + WebSocket upgrade) → Realtime Service

@@ -16,24 +16,24 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 |---|---|---|
 | 0 | Hạ tầng Docker (Postgres/Redis/RabbitMQ) | ✅ |
 | 1 | Auth Service | ✅ chức năng chính (còn việc phụ 1.10–1.16, bug 1.14) |
-| 2 | API Gateway | 🔄 (xong 2.1–2.3 + WebSocket: proxy auth, product, order, realtime) |
+| 2 | API Gateway | ✅ |
 | 3 | Product Service | ✅ |
 | 4 | Order Service + RabbitMQ | ✅ |
 | 5 | Realtime Service | ✅ |
-| 6 | packages/shared | ⬜ |
-| 7 | Frontend Next.js | ⬜ |
-| 8 | Docker hoá toàn bộ app | ⬜ |
+| 6 | packages/shared | ✅ |
+| 7 | Frontend Next.js | 🔄 (Figma gần xong, chưa code) |
+| 8 | Docker hoá toàn bộ app | ✅ |
 | 9 | CI, load test, deploy, báo cáo | ⬜ |
 
 **Đang làm:** 7.0a o–u xong, chờ người dùng duyệt màn 8–12; còn v (responsive)
-**Task kế tiếp:** 2.4 Verify JWT tại Gateway, truyền user (id/role) xuống service
+**Task kế tiếp:** 9.1 CI GitHub Actions → 9.2 load test k6
 
 **Hướng đi (người dùng chốt 2026-10-26):** làm xong toàn bộ backend trước (Phase 5, 2.4–2.7, 6, 8); việc phụ / lỗi cần UI (1.10–1.13, OAuth redirect về frontend...) để sau khi có UI mới fix.
 
 Ghi chú chạy test:
 - Bật Docker (`docker compose -f infrastructure/docker-compose.yml up -d`), rồi `cd apps/<service> && pnpm start:dev` (hoặc `pnpm build && node "$PWD/dist/main.js"`).
 - Tắt service: `pkill -f "EcommerceMicroservices/.*@nestjs\+cli"` (`pkill -f "nest start"` KHÔNG khớp); service chạy bằng `node dist/main.js` (đường dẫn tương đối) → tắt theo port: `kill $(lsof -ti tcp:3000 -sTCP:LISTEN)`.
-- User test: `admin@test.com` / `seller@test.com` (pass `123456`, role set bằng SQL trong `auth_db`, register không nhận role).
+- User test: `admin@test.com` / `seller@test.com` (pass `123456`, register luôn BUYER; ADMIN seed từ `ADMIN_EMAIL`/`ADMIN_PASSWORD`, SELLER qua `POST /auth/become-seller`).
 - Postman: `pnpm dlx newman run postman/<file>` (chạy ngoài repo nếu `EBADDEVENGINES`); cả 3 collection chạy qua Gateway :3000.
 
 ---
@@ -45,6 +45,7 @@ Ghi chú chạy test:
 - ✅ 0.2 `postgres-init.sql` tạo `auth_db`, `product_db`, `order_db`
 - ✅ 0.3 pnpm workspace (`apps/*`, `packages/*`)
 - ✅ 0.4 Commit đầu tiên + push lên GitHub (`Anhtuanps123/EcommerceMicroservices`, private)
+- ✅ 0.5 Sửa docs: đồng bộ PROGRESS.md với code (2.4–2.7, 6.1, 8.1 đã có trong commit `1eb0f46`)
 
 ### Phase 1 – Auth Service (:3001, auth_db) 🔄
 - ✅ 1.1 Setup Prisma 7 + adapter-pg
@@ -70,17 +71,17 @@ Ghi chú chạy test:
 - ⬜ 1.12 Đổi `JWT_SECRET` thật
 - ⬜ 1.13 Xử lý `ObserveModule` placeholder `YOUR_APP_KEY` (auth + gateway)
 - ⬜ 1.14 🐞 Google callback trả JSON `{ accessToken }` tại Gateway → trình duyệt kẹt ở trang JSON, frontend không lấy được token; sửa: redirect về `FRONTEND_URL/auth/callback#token=...` (phát hiện khi rà UI 2026-10-28)
-- ⬜ 1.15 Cách trở thành SELLER: register luôn BUYER, role chỉ set tay trong DB → API đăng ký bán hàng / ADMIN đổi role + seed ADMIN (UI Kênh người bán cần)
-- ⬜ 1.16 API public thông tin user (`fullName`) theo id → UI hiện tên shop / tên người mua thay cho `#<6 ký tự id>`
+- ✅ 1.15 Cách trở thành SELLER: register luôn BUYER, role chỉ set tay trong DB → API đăng ký bán hàng / ADMIN đổi role + seed ADMIN (UI Kênh người bán cần)
+- ✅ 1.16 API public thông tin user (`fullName`) theo id → UI hiện tên shop / tên người mua thay cho `#<6 ký tự id>`
 
-### Phase 2 – API Gateway (:3000) 🔄
+### Phase 2 – API Gateway (:3000) ✅
 - ✅ 2.1 Proxy `/auth/*` → Auth Service, upstream chết → 503
 - ✅ 2.2 Proxy `/products/*`, `/categories/*` → Product Service
 - ✅ 2.3 Proxy `/cart/*`, `/orders/*` → Order Service
-- ⬜ 2.4 Verify JWT tại Gateway, truyền user (id/role) xuống service
-- ⬜ 2.5 Rate limit
-- ⬜ 2.6 Logging request
-- ⬜ 2.7 CORS cho frontend
+- ✅ 2.4 Verify JWT tại Gateway, truyền `x-user-id/email/role` xuống service (token sai → 401)
+- ✅ 2.5 Rate limit (Redis, fixed window 60s theo IP, auth riêng, vượt → 429)
+- ✅ 2.6 Logging request + `x-request-id`
+- ✅ 2.7 CORS cho frontend (`CORS_ORIGINS`)
 
 ### Phase 3 – Product Service (:3002, product_db) ✅
 - ✅ 3.1 Scaffold NestJS + Prisma (copy khung auth-service, port 3002, `product_db`, `JWT_SECRET` trùng auth để verify token)
@@ -114,10 +115,10 @@ Ghi chú chạy test:
 - ✅ 5.5 Gateway proxy WebSocket `/socket.io` → Realtime (proxy hiện tại dùng fetch, không hỗ trợ upgrade)
 - ✅ 5.6 Test end-to-end: tạo/đổi trạng thái đơn → buyer/seller nhận event qua socket
 
-### Phase 6 – packages/shared ⬜
-- ⬜ 6.1 Type chung: JWT payload, Role, tên event RabbitMQ
+### Phase 6 – packages/shared ✅
+- ✅ 6.1 Type chung: JWT payload, Role, tên event RabbitMQ
 
-### Phase 7 – Frontend Next.js ⬜
+### Phase 7 – Frontend Next.js 🔄
 - ✅ 7.0 Tạo `docs/FIGMA_UI.md` (khung trống thiết kế UI Figma) + hướng dẫn kết nối Figma MCP
 - 🔄 7.0a Thiết kế UI trên Figma theo workflow trong `docs/FIGMA_UI.md` (mục 7), từng giai đoạn chờ duyệt
   - ✅ a. Lưu workflow + ràng buộc backend vào `docs/FIGMA_UI.md`, design system + Homepage desktop (người dùng duyệt 2026-10-28)
@@ -151,9 +152,9 @@ Ghi chú chạy test:
 - ⬜ 7.5 Trang seller: quản lý sản phẩm, đơn hàng
 - ⬜ 7.6 Thông báo realtime
 
-### Phase 8 – Docker hoá ⬜
-- ⬜ 8.1 Dockerfile cho từng service
-- ⬜ 8.2 docker-compose chạy toàn bộ hệ thống
+### Phase 8 – Docker hoá ✅
+- ✅ 8.1 Dockerfile dùng chung cho 5 service (`--build-arg APP`, stage `migrate`)
+- ✅ 8.2 docker-compose chạy toàn bộ hệ thống (`--profile app`, job migrate, chỉ Gateway public :3000)
 
 ### Phase 9 – CI / Hiệu năng / Deploy ⬜
 - ⬜ 9.1 GitHub Actions: build + test
@@ -172,8 +173,10 @@ Ghi chú chạy test:
 - `JWT_SECRET` còn giá trị mẫu
 - `ObserveModule` còn placeholder `YOUR_APP_KEY` (auth-service, api-gateway, product-service)
 - Google OAuth: callback đang trả JSON; khi có frontend cần redirect về frontend kèm token (task 1.14)
-- Chưa có cách tạo ADMIN/SELLER qua API (register luôn BUYER) → đang set tay trong DB; cần seed admin hoặc API đổi role (task 1.15)
-- `INTERNAL_API_KEY` đang là giá trị mẫu → đổi trước khi deploy; Docker hoá thì không public port 3002 ra ngoài
+- Đổi role: token cũ vẫn mang role cũ tới khi hết hạn (1d), chưa có refresh/revoke (1.11)
+- `INTERNAL_API_KEY` đang là giá trị mẫu → đổi trước khi deploy (compose đã không public 3002)
+- Postman product: 4 request `/internal` gọi thẳng :3002 → fail khi chạy bằng compose (đúng thiết kế, order collection đã cover reserve/release)
+- Image migrate ~2.1GB (chứa full deps của stage build); máy 8GB build song song dễ đầy đĩa → build lần lượt
 - Cache: Redis chết lúc ghi → không tăng được version → sau khi Redis sống lại có thể trả dữ liệu cũ tối đa 60s (TTL)
 - Search sản phẩm dùng ILIKE `%...%`, index `name` (btree) không có tác dụng → cân nhắc pg_trgm khi load test (9.2)
 - Google OAuth: state chưa gắn cookie trình duyệt (chống login-CSRF chưa đầy đủ)
@@ -181,6 +184,15 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-11-02
+- ✅ 1.16 `GET /auth/users/:id` + `GET /auth/users?ids=a,b` (public, tối đa 100, trả `{ id, fullName, role }`, không email). Test 8 case PASS trực tiếp :3001 và qua Gateway (Docker), newman auth 9/9
+
+### 2026-11-01
+- ✅ 1.15 `POST /auth/become-seller` (BUYER → SELLER, trả token mới), `PATCH /auth/users/:id/role` (ADMIN, không tự đổi mình), seed ADMIN từ `ADMIN_EMAIL`/`ADMIN_PASSWORD` khi khởi động (thêm vào `.env` + compose); copy `roles.guard.ts` sang auth-service. Test 12 case PASS trực tiếp :3001 và qua Gateway (Docker), seller mới tạo/xoá sản phẩm PASS, newman auth 9/9
+- ✅ 8.2 `infrastructure/docker-compose.yml`: profile `app` thêm 3 job migrate (target `migrate`, Postgres healthcheck) + 5 service, chỉ Gateway public :3000, service gọi nhau bằng tên container, secret qua biến môi trường (mặc định dev); Dockerfile cài `openssl` cho Prisma. Build 8 image lần lượt PASS, migrate PASS, newman qua Gateway: auth 9/9, order 44/44, product 26/30 (4 request internal :3002 không public, đúng thiết kế)
+- ⚠️ Sự cố: build song song 5 image làm đầy ổ đĩa → Docker Desktop hỏng (VM I/O error); người dùng dọn đĩa, khởi động lại Docker, `docker builder prune` + `image prune`, build lần lượt
+- ✅ 0.5 Đồng bộ PROGRESS.md với code: đánh dấu xong 2.4–2.7, 6.1, 8.1 (code có từ commit `1eb0f46` ngày 2026-10-27 nhưng chưa ghi), task kế tiếp → 8.2
 
 ### 2026-10-28
 - ⬜ 7.0b Lên kế hoạch phân tích luồng Shopee bằng REA (`docs/SHOPEE_FLOW_ANALYSIS.md`), làm tiếp sau
