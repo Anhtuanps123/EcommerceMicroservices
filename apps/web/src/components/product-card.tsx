@@ -1,0 +1,41 @@
+import Link from 'next/link';
+import { Image as ImageIcon } from 'lucide-react';
+import { formatPrice } from '@/lib/format';
+import type { Product } from '@/lib/types';
+import { cx } from './ui';
+
+// Ảnh 1:1, chưa có imageUrl → icon placeholder
+export function ProductImage({ product, className, iconClassName }: { product: Product; className?: string; iconClassName?: string }) {
+  return (
+    <div className={cx('flex aspect-square items-center justify-center overflow-hidden bg-page text-fg-muted', className)}>
+      {product.imageUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element -- ảnh do seller nhập URL bất kỳ, không cấu hình được remotePatterns
+        <img src={product.imageUrl} alt={product.name} className="size-full object-cover" />
+      ) : (
+        <ImageIcon className={iconClassName ?? 'size-10'} />
+      )}
+    </div>
+  );
+}
+
+// Figma: Product Card 190×274
+export function ProductCard({ product }: { product: Product }) {
+  return (
+    <Link
+      href={`/products/${product.id}`}
+      className="flex flex-col overflow-hidden rounded-md bg-surface shadow-card transition hover:-translate-y-0.5 hover:shadow-popover"
+    >
+      <ProductImage product={product} />
+      <div className="flex flex-col gap-1 p-2">
+        <p className="truncate" title={product.name}>
+          {product.name}
+        </p>
+        <p className="text-caption text-fg-muted">{product.category?.name ?? 'Chưa phân loại'}</p>
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-price text-brand">{formatPrice(product.price)}</span>
+          <span className="text-caption text-fg-secondary">Kho: {product.stock}</span>
+        </div>
+      </div>
+    </Link>
+  );
+}
