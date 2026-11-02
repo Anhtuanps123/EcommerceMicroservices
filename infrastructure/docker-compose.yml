@@ -1,3 +1,29 @@
+# Dev: docker compose up -d                       → chỉ Postgres / Redis / RabbitMQ
+# Full: docker compose --profile app up -d --build → thêm migrate + 5 service, chỉ Gateway public :3000
+# Secret lấy từ biến môi trường / infrastructure/.env (không commit), mặc định là giá trị dev
+
+x-app: &app
+  profiles: [app]
+  restart: unless-stopped
+  build: &build
+    context: ..
+    target: runtime
+
+x-migrate: &migrate
+  profiles: [app]
+  build: &migrate-build
+    context: ..
+    target: migrate
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+x-env: &env
+  JWT_SECRET: ${JWT_SECRET:-change_this_secret}
+  INTERNAL_API_KEY: ${INTERNAL_API_KEY:-change_this_internal_key}
+  REDIS_URL: redis://redis:6379
+  RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+
 services:
   postgres:
     image: postgres:16
@@ -10,6 +36,10 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./postgres-init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 10
 
   redis:
     image: redis:7
@@ -21,6 +51,95 @@ services:
     ports:
       - "5672:5672"
       - "15672:15672"
+
+  # Migrate (chạy 1 lần rồi thoát)
+  auth-migrate:
+    <<: *migrate
+    build: { <<: *migrate-build, args: { APP: auth-service } }
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/auth_db
+
+  product-migrate:
+    <<: *migrate
+    build: { <<: *migrate-build, args: { APP: product-service } }
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/product_db
+
+  order-migrate:
+    <<: *migrate
+    build: { <<: *migrate-build, args: { APP: order-service } }
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/order_db
+
+  # Services (chỉ mạng nội bộ)
+  auth-service:
+    <<: *app
+    build: { <<: *build, args: { APP: auth-service } }
+    environment:
+      <<: *env
+      PORT: 3001
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/auth_db
+      JWT_EXPIRES_IN: 1d
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_CALLBACK_URL: http://localhost:3000/auth/google/callback
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    depends_on:
+      auth-migrate:
+        condition: service_completed_successfully
+
+  product-service:
+    <<: *app
+    build: { <<: *build, args: { APP: product-service } }
+    environment:
+      <<: *env
+      PORT: 3002
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/product_db
+    depends_on:
+      product-migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+
+  order-service:
+    <<: *app
+    build: { <<: *build, args: { APP: order-service } }
+    environment:
+      <<: *env
+      PORT: 3003
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/order_db
+      PRODUCT_SERVICE_URL: http://product-service:3002
+    depends_on:
+      order-migrate:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_started
+
+  realtime-service:
+    <<: *app
+    build: { <<: *build, args: { APP: realtime-service } }
+    environment:
+      <<: *env
+      PORT: 3004
+    depends_on: [rabbitmq]
+
+  api-gateway:
+    <<: *app
+    build: { <<: *build, args: { APP: api-gateway } }
+    environment:
+      <<: *env
+      PORT: 3000
+      AUTH_SERVICE_URL: http://auth-service:3001
+      PRODUCT_SERVICE_URL: http://product-service:3002
+      ORDER_SERVICE_URL: http://order-service:3003
+      REALTIME_SERVICE_URL: http://realtime-service:3004
+      RATE_LIMIT: ${RATE_LIMIT:-300}
+      AUTH_RATE_LIMIT: ${AUTH_RATE_LIMIT:-20}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3005}
+    ports:
+      - "3000:3000"
+    depends_on: [auth-service, product-service, order-service, realtime-service, redis]
 
 volumes:
   postgres_data:

@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Injectable, Logger, NotFoundException, OnApplicationBootstrap, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import type { JwtPayload, Role } from '@ecommerce/shared';
@@ -10,7 +10,7 @@ import { LoginDto } from './dto/login.dto.js';
 import { RegisterDto } from './dto/register.dto.js';
 
 @Injectable()
-export class AuthService {
+export class AuthService implements OnApplicationBootstrap {
   private readonly logger = new Logger(AuthService.name);
 
   constructor(
@@ -45,6 +45,47 @@ export class AuthService {
     });
     if (!user) throw new UnauthorizedException();
     return user;
+  }
+
+  // Thông tin public (tên shop / người mua), không trả email
+  async findUser(id: string) {
+    const user = await this.prisma.user.findUnique({ where: { id }, select: publicUser });
+    if (!user) throw new NotFoundException('User not found');
+    return user;
+  }
+
+  findUsers(ids: string[]) {
+    return this.prisma.user.findMany({ where: { id: { in: ids } }, select: publicUser });
+  }
+
+  // Role: BUYER tự lên SELLER (trả token mới mang role mới), ADMIN đổi role người khác
+  async becomeSeller(userId: string) {
+    const { count } = await this.prisma.user.updateMany({ where: { id: userId, role: 'BUYER' }, data: { role: 'SELLER' } });
+    if (!count) throw new BadRequestException('Only BUYER can become SELLER');
+    return this.signToken(await this.prisma.user.findUniqueOrThrow({ where: { id: userId } }));
+  }
+
+  async updateRole(userId: string, role: Role, adminId: string) {
+    if (userId === adminId) throw new BadRequestException('Cannot change your own role');
+    return this.prisma.user
+      .update({ where: { id: userId }, data: { role }, omit: { password: true, googleId: true } })
+      .catch((e) => {
+        if (e.code === 'P2025') throw new NotFoundException('User not found');
+        throw e;
+      });
+  }
+
+  // Seed ADMIN từ ADMIN_EMAIL / ADMIN_PASSWORD (user đã có → chỉ nâng role, giữ mật khẩu)
+  async onApplicationBootstrap() {
+    const email = this.config.get<string>('ADMIN_EMAIL');
+    const password = this.config.get<string>('ADMIN_PASSWORD');
+    if (!email || !password) return;
+    await this.prisma.user.upsert({
+      where: { email },
+      update: { role: 'ADMIN' },
+      create: { email, password: await bcrypt.hash(password, 10), fullName: 'Admin', role: 'ADMIN' },
+    });
+    this.logger.log(`Admin seeded: ${email}`);
   }
 
   async forgotPassword(dto: ForgotPasswordDto) {
@@ -125,4 +166,6 @@ export class AuthService {
   }
 }
 
-const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
+const publicUser = { id: true, fullName: true, role: true } as const;
+
+const hashToken =(token: string) => createHash('sha256').update(token).digest('hex');

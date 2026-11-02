@@ -1,10 +1,13 @@
-import { Body, Controller, Get, HttpCode, Post, Query, Redirect, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Query, Redirect, Req, UseGuards, ValidationPipe } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './dto/login.dto.js';
 import { ForgotPasswordDto, ResetPasswordDto } from './dto/password.dto.js';
 import { RegisterDto } from './dto/register.dto.js';
+import { UpdateRoleDto } from './dto/role.dto.js';
+import { UsersQueryDto } from './dto/users.dto.js';
 import type { JwtPayload } from '@ecommerce/shared';
 import { JwtAuthGuard } from './jwt-auth.guard.js';
+import { Roles } from './roles.guard.js';
 
 @Controller('auth')
 export class AuthController {
@@ -25,6 +28,29 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   me(@Req() req: { user: JwtPayload }) {
     return this.authService.me(req.user.sub);
+  }
+
+  @Post('become-seller')
+  @HttpCode(200)
+  @UseGuards(JwtAuthGuard)
+  becomeSeller(@Req() req: { user: JwtPayload }) {
+    return this.authService.becomeSeller(req.user.sub);
+  }
+
+  @Get('users')
+  findUsers(@Query(new ValidationPipe({ transform: true })) query: UsersQueryDto) {
+    return this.authService.findUsers(query.ids);
+  }
+
+  @Get('users/:id')
+  findUser(@Param('id', ParseUUIDPipe) id: string) {
+    return this.authService.findUser(id);
+  }
+
+  @Patch('users/:id/role')
+  @Roles('ADMIN')
+  updateRole(@Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateRoleDto, @Req() req: { user: JwtPayload }) {
+    return this.authService.updateRole(id, dto.role, req.user.sub);
   }
 
   @Post('forgot-password')

@@ -1,5 +1,7 @@
 # Dùng chung cho mọi service: docker build --build-arg APP=order-service -t ecommerce/order-service .
 FROM node:24-slim AS base
+# OpenSSL cho Prisma engine (generate / migrate)
+RUN apt-get update -y && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 RUN npm install -g pnpm@12.10.1
 WORKDIR /repo
 
