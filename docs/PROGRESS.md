@@ -21,17 +21,17 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 4 | Order Service + RabbitMQ | ✅ |
 | 5 | Realtime Service | ✅ |
 | 6 | packages/shared | ✅ |
-| 7 | Frontend Next.js | 🔄 (Figma xong, 7.1–7.5 xong) |
+| 7 | Frontend Next.js | 🔄 (7.1–7.6 xong, còn 7.0a-v responsive) |
 | 8 | Docker hoá toàn bộ app | ✅ |
 | 9 | CI, load test, deploy, báo cáo | ⬜ |
 
-**Đang làm:** Phase 7 frontend (đọc Figma qua figma-ui-mcp); 7.0a còn v (responsive)
-**Task kế tiếp:** 7.6 Thông báo realtime; sau đó 9.1 CI → 9.2 k6
+**Đang làm:** 7.0a-v responsive — Homepage mobile/tablet chờ duyệt
+**Task kế tiếp:** 7.0a-v responsive (Figma) → 9.1 CI → 9.2 k6
 
-### ▶ Phiên sau bắt đầu từ đây (ghi 2026-11-02)
+### ▶ Phiên sau bắt đầu từ đây (ghi 2026-11-04)
 
-**Trạng thái:** 7.1–7.5 FE xong, test PASS. ⚠️ **7.4 + 7.5 CHƯA commit** (`apps/web`, `docs`), không có `.env` trong thay đổi. Người dùng tự commit, lệnh gợi ý:
-`git add apps/web docs && git commit -m "feat(web): cart, checkout, orders (7.4) + seller center (7.5)"`
+**Trạng thái (2026-11-04):** 7.1–7.6 FE xong, test PASS. 7.4 + 7.5 đã commit (`8ceb3ea`); ⚠️ **7.6 + docs responsive CHƯA commit** (`apps/web`, `docs`, `pnpm-lock.yaml`), không có `.env`. Lệnh gợi ý:
+`git add apps/web pnpm-lock.yaml docs && git commit -m "feat(web): realtime notifications (7.6) + responsive homepage spec"`
 
 **Chạy để xem / test FE:**
 1. Docker: `docker compose -f infrastructure/docker-compose.yml up -d`
@@ -39,21 +39,22 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 3. `cd apps/web && pnpm dev` → http://localhost:3005 (VS Code: "Browser: Open Integrated Browser")
 4. Tài khoản: `seller@test.com` / `admin@test.com` / `*@demo.com` (pass `123456`); BUYER lên SELLER bằng nút "Trở thành người bán" ở `/account`
 
-**Việc tiếp theo — 7.6 Thông báo realtime** (Figma: `docs/FIGMA_UI.md` mục 7g, 8c, dòng "Realtime: Toast góc phải trên"):
-- Cài `socket.io-client` vào `apps/web` (chưa có)
-- Token nằm trong cookie httpOnly → client không đọc được: Server Component lấy `getToken()` rồi truyền xuống provider client (hoặc Server Action trả token) → `io(NEXT_PUBLIC_API_URL, { auth: { token } })`
-- Provider đặt trong layout (Suspense), chỉ kết nối khi đã đăng nhập; logout → disconnect
-- `order.created` → toast "Đơn hàng mới #..." (seller); `order.status_changed` → toast cho buyer/seller
-- Nhận event → `router.refresh()` để badge / Status Step / danh sách đơn cập nhật không reload; reconnect cũng refresh (event lúc offline bị mất)
-- Test: 2 context Chrome (buyer + seller), seller đổi trạng thái → buyer thấy toast + badge đổi
+**Việc tiếp theo — 7.0a-v responsive (Figma, figma-ui-mcp, plugin bridge phải đang mở trong Figma):**
+- ✅ Vẽ xong Homepage — Mobile 375 (`40:2700`, x 0 y 2000) + Tablet 768 (`40:3029`, x 475 y 2000) trên page `01 Buyer`; spec `FIGMA_UI.md` mục 4.11
+- ⏳ **Chờ người dùng duyệt + trả lời 3 câu:**
+  1. < 1024 ẩn "Kho: N" trên Product Card (giá dài dính chữ)? Badge Hết hàng giữ
+  2. Product Card master: `Image` đã đổi STRETCH (desktop không đổi); mobile/tablet ảnh 166/171 × 190 (không vuông, plugin không đổi được height layer con của instance)
+  3. Footer mobile bỏ 3 cột link (chỉ MarketHub + copyright) — giữ hay bỏ?
+- Sau khi duyệt: các màn còn lại theo thứ tự ở mục 2 (7.0a-v.2 → 8), mỗi màn chờ duyệt; cuối cùng code responsive vào `apps/web` (7.0a-v.9)
+- Kinh nghiệm plugin: `modify` không đổi được `layoutWrap` (wrap → tách hàng bằng frame riêng / cắt bằng `clipsContent`), không resize được layer con của instance, `strokes` gắn variable không xoá được (tạo frame mới, viền trên dùng INNER_SHADOW y 3); `figma_read get_design` frame lớn vượt token → dùng `depth` 1–2 + `detail: minimal`
 
-**Sau 7.6:** 7.0a-v responsive (Figma) → 9.1 CI → 9.2 k6.
+**Sau 7.0a-v:** 9.1 CI → 9.2 k6.
 
 **Lưu ý kỹ thuật FE:**
 - Đọc `apps/web/node_modules/next/dist/docs/` trước khi code (Next 16 khác bản cũ); component đọc cookie phải nằm trong `<Suspense>`
 - Không chạy `next build` khi `next dev` đang chạy (dev dùng code cũ → restart `pnpm dev`)
 - Test Playwright: Next giữ trang cũ trong DOM ẩn → dùng `.locator('visible=true')`
-- Script test E2E 7.4/7.5 (`test-7.4.mjs`, `test-7.5.mjs`, playwright-core + Chrome headless) nằm ở scratchpad phiên cũ, có thể đã bị xoá → viết lại theo mẫu nếu cần
+- Script test E2E 7.4/7.5/7.6 (`test-7.6.mjs`: 2 context buyer + seller, tự tạo user qua API) (playwright-core + Chrome headless) nằm ở scratchpad phiên cũ, có thể đã bị xoá → viết lại theo mẫu nếu cần
 
 **Hướng đi (người dùng chốt 2026-10-26):** làm xong toàn bộ backend trước (Phase 5, 2.4–2.7, 6, 8); việc phụ / lỗi cần UI (1.10–1.13, OAuth redirect về frontend...) để sau khi có UI mới fix.
 
@@ -169,7 +170,16 @@ Ghi chú chạy test:
   - ✅ t. Design system: Toast master hug content, Empty State đổi icon
   - ✅ u. Prototype: search, giỏ trống, nối các màn mới
   - ✅ w. Prototype buyer thiếu Quên mật khẩu / Đăng ký (màn auth ở page `02`, không nối xuyên page) → sao chép màn auth sang `01 Buyer` và nối lại
-  - ⬜ v. Responsive tablet / mobile
+  - 🔄 v. Responsive tablet / mobile
+    - 🔄 1. Homepage tablet 768 + mobile 375 (vẽ xong, chờ duyệt + 3 câu hỏi ở "Phiên sau")
+    - ⬜ 2. Search / danh mục
+    - ⬜ 3. Product Detail
+    - ⬜ 4. Cart
+    - ⬜ 5. Checkout + Order Success
+    - ⬜ 6. Order History + Order Detail
+    - ⬜ 7. Auth (Login / Register / Forgot / Reset)
+    - ⬜ 8. Seller (sản phẩm, form, đơn) + Account
+    - ⬜ 9. Code responsive vào `apps/web` theo Figma (sau khi duyệt hết)
   - ✅ j. Checklist task Figma (tick việc đã làm) trong `docs/FIGMA_UI.md`
 - ✅ 7.0b Phân tích luồng web Shopee bằng REA (giỏ nhiều shop → checkout, search, chi tiết, giỏ, trạng thái đơn), kế hoạch + kết quả ở `docs/SHOPEE_FLOW_ANALYSIS.md`
 - ✅ 7.1 Setup Next.js + Tailwind (`apps/web` :3005, design token từ Figma, API client qua Gateway :3000)
@@ -184,7 +194,7 @@ Ghi chú chạy test:
   - ✅ b. Form thêm / sửa sản phẩm + modal xoá
   - ✅ c. Đơn hàng seller (tab, đổi trạng thái theo luồng) + chi tiết đơn
   - ✅ d. Nút "Trở thành người bán" ở `/account` (`POST /auth/become-seller` → thay cookie token)
-- ⬜ 7.6 Thông báo realtime
+- ✅ 7.6 Thông báo realtime (toast góc phải trên + chấm Bell, nhận event → `router.refresh()`)
 
 ### Phase 8 – Docker hoá ✅
 - ✅ 8.1 Dockerfile dùng chung cho 5 service (`--build-arg APP`, stage `migrate`)
@@ -217,6 +227,11 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-11-04
+- 🔄 7.0a-v Figma (figma-ui-mcp) page `01 Buyer` y 2000: Homepage — Mobile 375 (header 2 hàng, hero 1 banner, chip cuộn ngang, lưới 2 cột, footer gọn) + Tablet 768 (header 1 hàng, banner phụ 1 hàng, lưới 4 cột, footer 2×2); Product Card master: `Image` STRETCH theo bề rộng (desktop không đổi), < 1024 ẩn "Kho"; spec `FIGMA_UI.md` 4.11; chờ người dùng duyệt
+- ✅ 7.6 Thông báo realtime: cài `socket.io-client`; `components/realtime.tsx` (client) đặt trong Header `Account` (Suspense), Server Component truyền `getToken()` xuống → `io(API_URL, { auth: { token } })`, `key={token}` (become-seller → kết nối lại), đăng xuất → unmount → disconnect; `order.created` → toast "Đơn hàng mới #..." (chỉ seller), `order.status_changed` → toast cho bên không thực hiện (`changedBy ≠ mình`), link tới chi tiết đơn buyer/seller; chấm số trên Bell (bấm → xoá), toast tự ẩn 6s, tối đa 3; mọi event + reconnect → `router.refresh()`. Build + tsc PASS, test Chrome headless 15/15 PASS (compose `--profile app`)
+- 🐞 Toast "Đơn hàng mới" đếm số dòng thay vì tổng số lượng → sửa cộng `quantity`
 
 ### 2026-11-02
 - ✅ Docs: thêm mục "▶ Phiên sau bắt đầu từ đây" ở đầu file (trạng thái chưa commit, cách chạy, kế hoạch 7.6)

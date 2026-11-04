@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
-import { Bell, ShoppingBag, ShoppingCart } from 'lucide-react';
+import { ShoppingBag, ShoppingCart } from 'lucide-react';
 import { api } from '@/lib/api';
 import { getCurrentUser, getToken } from '@/lib/session';
 import type { Cart } from '@/lib/types';
 import { SearchBox, SearchForm } from './search-box';
 import { UserMenu } from './user-menu';
+import { Realtime } from './realtime';
 
-// Header (Figma: Header State=Guest / Logged in). Thông báo: làm ở 7.6
+// Header (Figma: Header State=Guest / Logged in), Bell = thông báo realtime
 export function Header() {
   return (
     <header className="bg-brand px-6 py-4 text-on-brand">
@@ -36,8 +37,8 @@ export function Header() {
 }
 
 async function Account() {
-  const user = await getCurrentUser();
-  if (!user)
+  const [user, token] = await Promise.all([getCurrentUser(), getToken()]);
+  if (!user || !token)
     return (
       <div className="flex items-center gap-2 font-medium">
         <Link href="/register" className="hover:opacity-80">Đăng ký</Link>
@@ -47,7 +48,8 @@ async function Account() {
     );
   return (
     <div className="flex items-center gap-3">
-      <Bell className="size-6" />
+      {/* Đăng xuất → unmount → disconnect; đổi token (become-seller) → kết nối lại */}
+      <Realtime key={token} token={token} userId={user.id} />
       <UserMenu user={user} />
     </div>
   );
