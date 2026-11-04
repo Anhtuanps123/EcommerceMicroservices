@@ -34,6 +34,10 @@ export interface CartItem {
   product: Product | null;
 }
 
+export interface Cart {
+  items: CartItem[];
+}
+
 export interface OrderItem {
   id: string;
   productId: string;

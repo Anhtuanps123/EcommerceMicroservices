@@ -24,6 +24,13 @@ export const getProduct = (id: string) => api<Product>(`/products/${id}`).catch(
 
 export const getSeller = (id: string) => api<PublicUser>(`/auth/users/${id}`).catch(orNull);
 
+// Tên nhiều user 1 lần (seller của giỏ / danh sách đơn) → Map id → user; lỗi → Map rỗng (UI fallback #id)
+export async function getUsers(ids: string[]) {
+  const unique = [...new Set(ids)];
+  const users = unique.length ? await api<PublicUser[]>(`/auth/users${query({ ids: unique.join(',') })}`).catch(() => []) : [];
+  return new Map(users.map((user) => [user.id, user]));
+}
+
 // ?page=abc / âm → 1
 export const pageParam = (value: string | string[] | undefined) => Math.max(1, Number(value) || 1);
 
