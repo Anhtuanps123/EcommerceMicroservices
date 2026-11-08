@@ -55,6 +55,7 @@
 
 ### E. Hoàn thiện
 - [ ] Responsive tablet / mobile (bắt đầu từ Homepage)
+  - [x] Homepage mobile 375 + tablet 768 — chờ duyệt
 - [x] Prototype luồng buyer: Login → Homepage → Product Detail → Cart → Checkout → Success → History → Order Detail → Delivered (link mục 1)
 - [x] Prototype luồng seller + auth phụ (đăng ký, quên mật khẩu, đặt lại mật khẩu) trên `02 Seller & Auth` (link mục 1)
 - [x] Prototype search (tìm → kết quả → rỗng), giỏ trống (Xoá tất cả → Giỏ trống), menu user, seller chi tiết đơn, admin danh mục
@@ -201,6 +202,14 @@ Page `00 Design System` (variables + text/effect styles local trong file).
 
 ---
 
+### 4.11 Spec — Responsive (đang làm, page `01 Buyer`, y 2000)
+
+Breakpoint: **mobile 375** (< 768), **tablet 768** (768–1023), **desktop 1440** (≥ 1024, Main 1200).
+
+- Homepage — Mobile 375 (x 0): Header mobile 2 hàng (logo + giỏ/Bell/User icon, không tên user; hàng 2 ô tìm kiếm full width); Main padding 16, gap 16; Hero chỉ banner chính (title H1, ẩn 2 banner phụ); Danh mục = 1 hàng chip cuộn ngang; lưới sp 2 cột (card 166, gap 11/12), 8 sp; "Xem thêm" full width; Footer chỉ MarketHub + copyright
+- Homepage — Tablet 768 (x 475): Header 1 hàng (logo, search grow, giỏ/Bell/User icon); Main padding 24; Hero banner chính 200 + 2 banner phụ thành 1 hàng; chip danh mục wrap; lưới 4 cột (card 171), 12 sp; Footer 2 × 2 cột
+- Product Card < 1024: ẩn "Kho: N" (giá dài dính chữ), badge Hết hàng giữ nguyên; component `Image` đổi sang STRETCH theo bề rộng card (cao 190)
+
 ## 4. Danh sách màn hình
 
 | # | Màn hình | Role | Link frame Figma | API dùng | Trạng thái |
@@ -233,7 +242,7 @@ Page `00 Design System` (variables + text/effect styles local trong file).
 - Giá: backend trả string `"999.99"`, UI format VND `1.290.000 ₫` (chưa chốt đơn vị tiền)
 - Ảnh sản phẩm: dùng placeholder icon; khi có `imageUrl` thì hiển thị ảnh tỉ lệ 1:1
 - Cần backend nếu muốn: rating, đã bán, giảm giá, tên shop (Seller storefront cần API public lấy tên seller)
-- Chưa làm: responsive tablet/mobile cho Homepage
+- Responsive: Homepage mobile/tablet đã vẽ (chờ duyệt), các màn khác chưa (mục 4.11)
 - Giỏ hàng: item `product = null` vẫn nằm trong giỏ → `POST /orders` trả 404 → hiện banner cảnh báo "xoá trước khi đặt"; tổng tiền không tính item này
 - Chi tiết đơn: Order có `updatedAt` nhưng không có lịch sử thời gian từng bước → Status Step chỉ hiện tên bước, không hiện giờ
 - Toast realtime nằm trong frame Order Detail (frame gốc bỏ auto-layout để đặt toast tuyệt đối góc phải trên)
