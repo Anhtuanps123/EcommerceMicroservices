@@ -10,6 +10,7 @@ import type { Order, OrderStatus, Paged } from '@/lib/types';
 import { OrderButtons } from '@/components/order-buttons';
 import { OrderCard } from '@/components/order';
 import { Pagination } from '@/components/pagination';
+import { ScrollTabs } from '@/components/scroll-tabs';
 import { EmptyState, buttonClass, cx } from '@/components/ui';
 
 export const metadata: Metadata = { title: 'Đơn hàng của tôi — MarketHub' };
@@ -40,17 +41,19 @@ async function OrderList({ searchParams }: Pick<PageProps<'/orders'>, 'searchPar
 
   return (
     <>
-      <nav className="flex rounded-md bg-surface">
+      {/* < md: 1 hàng cuộn ngang, tab hug */}
+      <ScrollTabs className="rounded-md bg-surface">
         {[['', 'Tất cả'] as const, ...Object.entries(ORDER_STATUS).map(([key, { label }]) => [key, label] as const)].map(([key, label]) => (
           <Link
             key={key}
             href={href({ status: key, page: undefined })}
-            className={cx('flex-1 border-b-2 py-3 text-center', key === status ? 'border-brand font-medium text-brand' : 'border-transparent hover:text-brand')}
+            aria-current={key === status ? 'page' : undefined}
+            className={cx('shrink-0 border-b-2 px-4 py-3 text-center whitespace-nowrap md:flex-1 md:px-0', key === status ? 'border-brand font-medium text-brand' : 'border-transparent hover:text-brand')}
           >
             {label}
           </Link>
         ))}
-      </nav>
+      </ScrollTabs>
 
       {!orders.length ? (
         <div className="rounded-md bg-surface">
@@ -76,7 +79,7 @@ async function OrderList({ searchParams }: Pick<PageProps<'/orders'>, 'searchPar
               }
               actions={
                 <>
-                  <Link href={`/orders/${order.id}`} className={buttonClass('ghost', 'ml-3 h-10 w-30 border border-border')}>
+                  <Link href={`/orders/${order.id}`} className={buttonClass('ghost', 'h-10 flex-1 border border-border md:w-30 md:flex-none')}>
                     Xem chi tiết
                   </Link>
                   <OrderButtons orderId={order.id} status={order.status} />

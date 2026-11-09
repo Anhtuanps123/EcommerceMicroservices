@@ -30,6 +30,7 @@ async function ProductDetail({ params }: Pick<PageProps<'/products/[id]'>, 'para
   return (
     <div className="flex flex-col gap-4">
       <Breadcrumb
+        hideLastOnMobile
         items={[
           { label: 'Trang chủ', href: '/' },
           ...(product.category ? [{ label: product.category.name, href: `/search?categoryId=${product.category.id}` }] : []),
@@ -37,9 +38,9 @@ async function ProductDetail({ params }: Pick<PageProps<'/products/[id]'>, 'para
         ]}
       />
 
-      <section className="flex gap-8 rounded-md bg-surface p-6">
-        <ProductImage product={product} className="w-112.5 shrink-0 rounded-sm" iconClassName="size-18" />
-        <div className="flex min-w-0 flex-1 flex-col gap-5">
+      <section className="flex flex-col gap-5 rounded-md bg-surface p-4 md:flex-row md:gap-6 md:p-6 lg:gap-8">
+        <ProductImage product={product} className="w-full shrink-0 rounded-sm md:w-75 lg:w-112.5" iconClassName="size-18" />
+        <div className="flex min-w-0 flex-1 flex-col gap-4 lg:gap-5">
           <h1 className="text-h1">{product.name}</h1>
           <p className="flex gap-4 text-fg-secondary">
             Danh mục:
@@ -63,7 +64,7 @@ async function ProductDetail({ params }: Pick<PageProps<'/products/[id]'>, 'para
         </div>
       </section>
 
-      <section className="flex flex-col gap-4 rounded-md bg-surface p-6">
+      <section className="flex flex-col gap-4 rounded-md bg-surface p-4 md:p-6">
         <h2 className="text-h3 text-fg-secondary">MÔ TẢ SẢN PHẨM</h2>
         <p className="whitespace-pre-line">{product.description || 'Người bán chưa thêm mô tả.'}</p>
       </section>
@@ -97,7 +98,8 @@ async function Related({ product }: { product: Product }) {
   return (
     <section className="flex flex-col gap-3">
       <h2 className="text-h3 text-fg-secondary">SẢN PHẨM CÙNG DANH MỤC</h2>
-      <div className="grid grid-cols-6 gap-3">
+      {/* < lg: 4 sp (2 / 4 cột) */}
+      <div className="grid grid-cols-2 gap-3 max-lg:[&>:nth-child(n+5)]:hidden md:grid-cols-4 lg:grid-cols-6">
         {related.map((item) => (
           <ProductCard key={item.id} product={item} />
         ))}

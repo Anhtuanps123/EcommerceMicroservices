@@ -53,20 +53,21 @@ async function OrderDetail({ params }: Pick<PageProps<'/orders/[id]'>, 'params'>
       />
       <OrderItems order={order} totalLabel="Tổng tiền" />
 
-      <div className="flex items-center justify-end gap-3">
-        {/* OrderButtons luôn render: huỷ lỗi (seller vừa xác nhận) → refresh đổi status vẫn giữ câu báo lỗi */}
-        {order.status !== 'PENDING' && (
-          <>
-            <span className="text-caption text-fg-muted">Chỉ huỷ được khi đơn đang Chờ xác nhận</span>
-            <Button variant="ghost" className="h-10 w-30 border border-border" disabled>
+      {/* < md: note trên, nút chia đều */}
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-end">
+        {order.status !== 'PENDING' && <span className="text-center text-caption text-fg-muted">Chỉ huỷ được khi đơn đang Chờ xác nhận</span>}
+        <div className="flex flex-wrap items-center gap-3">
+          {/* OrderButtons luôn render: huỷ lỗi (seller vừa xác nhận) → refresh đổi status vẫn giữ câu báo lỗi */}
+          {order.status !== 'PENDING' && (
+            <Button variant="ghost" className="h-10 flex-1 border border-border md:w-30 md:flex-none" disabled>
               Huỷ đơn
             </Button>
-          </>
-        )}
-        <OrderButtons orderId={order.id} status={order.status} />
-        <Link href="/orders" className={buttonClass('ghost', 'h-10 border border-border bg-surface')}>
-          Quay lại danh sách
-        </Link>
+          )}
+          <OrderButtons orderId={order.id} status={order.status} />
+          <Link href="/orders" className={buttonClass('ghost', 'h-10 flex-1 border border-border bg-surface px-2 whitespace-nowrap md:flex-none md:px-4')}>
+            Quay lại danh sách
+          </Link>
+        </div>
       </div>
     </div>
   );

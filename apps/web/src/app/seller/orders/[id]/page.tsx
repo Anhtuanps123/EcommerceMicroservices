@@ -44,9 +44,9 @@ async function OrderDetail({ params }: Pick<PageProps<'/seller/orders/[id]'>, 'p
         ]}
       />
       <OrderItems order={order} totalLabel="Doanh thu đơn" />
-      <div className="flex items-center justify-end gap-3">
+      <div className="flex flex-wrap items-center gap-3 md:justify-end">
         <OrderButtons orderId={order.id} status={order.status} seller />
-        <Link href="/seller/orders" className={buttonClass('ghost', 'h-10 border border-border bg-surface')}>
+        <Link href="/seller/orders" className={buttonClass('ghost', 'h-10 flex-1 border border-border bg-surface px-2 whitespace-nowrap md:flex-none md:px-4')}>
           Quay lại danh sách
         </Link>
       </div>

@@ -29,9 +29,14 @@ export function UserMenu({ user }: { user: User }) {
 
   return (
     <div ref={ref} className="relative">
-      <button onClick={() => setOpen(!open)} className="flex items-center gap-2 font-medium hover:opacity-80" aria-expanded={open}>
+      <button
+        onClick={() => setOpen(!open)}
+        className="flex items-center gap-2 font-medium hover:opacity-80"
+        aria-expanded={open}
+        aria-label="Tài khoản"
+      >
         <UserIcon className="size-6" />
-        {user.fullName ?? user.email}
+        <span className="hidden lg:inline">{user.fullName ?? user.email}</span>
       </button>
       {open && (
         <div className="absolute top-full right-0 z-20 mt-3 flex w-65 flex-col rounded-md border border-border bg-surface py-2 text-fg shadow-popover">

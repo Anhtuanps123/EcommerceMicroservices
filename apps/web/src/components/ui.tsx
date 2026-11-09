@@ -80,7 +80,7 @@ export function Badge({ tone = 'neutral', children }: { tone?: keyof typeof badg
 // Category Chip (thường dùng cho <Link> lọc danh mục)
 export const chipClass = (active?: boolean) =>
   cx(
-    'rounded-full border px-4 py-2 text-body font-medium transition-colors',
+    'shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-body font-medium transition-colors',
     active ? 'border-brand bg-brand-subtle text-brand' : 'border-border bg-surface text-fg hover:border-brand hover:text-brand',
   );
 
@@ -108,21 +108,25 @@ export function EmptyState({
 }
 
 // Trang chủ › ... › trang hiện tại (item cuối không có href)
-export function Breadcrumb({ items }: { items: { label: string; href?: string }[] }) {
+// hideLastOnMobile: mobile rút gọn, bỏ mục cuối (vd tên sản phẩm)
+export function Breadcrumb({ items, hideLastOnMobile }: { items: { label: string; href?: string }[]; hideLastOnMobile?: boolean }) {
   return (
-    <nav className="flex items-center gap-2 text-fg-secondary">
-      {items.map(({ label, href }, index) => (
-        <Fragment key={index}>
-          {index > 0 && <span className="text-fg-muted">›</span>}
-          {href ? (
-            <Link href={href} className="hover:text-brand">
-              {label}
-            </Link>
-          ) : (
-            <span className="truncate text-fg">{label}</span>
-          )}
-        </Fragment>
-      ))}
+    <nav className="flex min-w-0 items-center gap-2 text-fg-secondary">
+      {items.map(({ label, href }, index) => {
+        const hidden = hideLastOnMobile && index > 0 && index === items.length - 1 && 'hidden md:inline';
+        return (
+          <Fragment key={index}>
+            {index > 0 && <span className={cx('text-fg-muted', hidden)}>›</span>}
+            {href ? (
+              <Link href={href} className="shrink-0 hover:text-brand">
+                {label}
+              </Link>
+            ) : (
+              <span className={cx('truncate text-fg', hidden)}>{label}</span>
+            )}
+          </Fragment>
+        );
+      })}
     </nav>
   );
 }

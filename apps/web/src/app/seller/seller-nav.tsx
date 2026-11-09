@@ -10,16 +10,20 @@ const ITEMS = [
   { href: '/seller/orders', label: 'Đơn hàng', icon: ShoppingBag },
 ];
 
+// < lg: Seller Nav 2 tab ngang; lg: sidebar
 export function SellerNav() {
   const pathname = usePathname();
   return (
-    <aside className="flex w-55 shrink-0 flex-col gap-1 rounded-md bg-surface p-3">
-      <p className="px-3 py-2 text-caption font-semibold text-fg-muted uppercase">Kênh người bán</p>
+    <aside className="flex shrink-0 rounded-md bg-surface lg:w-55 lg:flex-col lg:gap-1 lg:p-3">
+      <p className="hidden px-3 py-2 text-caption font-semibold text-fg-muted uppercase lg:block">Kênh người bán</p>
       {ITEMS.map(({ href, label, icon: Icon }) => (
         <Link
           key={href}
           href={href}
-          className={cx('flex h-10 items-center gap-3 rounded-sm px-3', pathname.startsWith(href) ? 'bg-brand-subtle font-medium text-brand' : 'hover:bg-muted')}
+          className={cx(
+            'flex h-12 flex-1 items-center justify-center gap-2 border-b-2 px-3 lg:h-10 lg:flex-none lg:justify-start lg:gap-3 lg:rounded-sm lg:border-b-0',
+            pathname.startsWith(href) ? 'border-brand font-medium text-brand lg:bg-brand-subtle' : 'border-transparent hover:text-brand lg:hover:bg-muted lg:hover:text-fg',
+          )}
         >
           <Icon className="size-5" />
           {label}

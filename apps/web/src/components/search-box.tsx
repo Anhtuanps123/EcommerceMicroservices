@@ -12,12 +12,12 @@ export function SearchBox() {
 
 export function SearchForm({ keyword = '' }: { keyword?: string }) {
   return (
-    <form action="/search" className="flex h-11 flex-1 items-center gap-2 rounded-sm bg-surface py-1 pr-1 pl-4">
+    <form action="/search" className="flex h-10 items-center gap-2 rounded-sm bg-surface py-1 pr-1 pl-4 md:h-11">
       <input
         name="search"
         defaultValue={keyword}
-        placeholder="Tìm sản phẩm theo tên..."
-        className="flex-1 text-body text-fg outline-none placeholder:text-fg-muted"
+        placeholder="Tìm sản phẩm..."
+        className="min-w-0 flex-1 text-body text-fg outline-none placeholder:text-fg-muted"
       />
       <button className="flex h-9 items-center rounded-sm bg-brand px-5 text-on-brand hover:bg-brand-hover" aria-label="Tìm kiếm">
         <Search className="size-5" />

@@ -23,14 +23,14 @@ export function DeleteProductButton({ id, name }: { id: string; name: string }) 
         Xoá
       </button>
       {open && (
-        <div role="dialog" aria-modal className="fixed inset-0 z-30 flex items-center justify-center bg-black/40" onClick={() => !pending && setOpen(false)}>
-          <div className="flex w-110 flex-col gap-4 rounded-md bg-surface p-6 shadow-popover" onClick={(event) => event.stopPropagation()}>
+        <div role="dialog" aria-modal className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4" onClick={() => !pending && setOpen(false)}>
+          <div className="flex w-full max-w-110 flex-col gap-4 rounded-md bg-surface p-6 shadow-popover" onClick={(event) => event.stopPropagation()}>
             <h2 className="text-h3">Xoá sản phẩm?</h2>
             <p className="text-fg-secondary">
               <span className="font-medium text-fg">{name}</span> sẽ bị gỡ khỏi gian hàng. Các đơn đã đặt vẫn giữ thông tin sản phẩm.
             </p>
             {error && <Banner tone="error">{error}</Banner>}
-            <div className="flex justify-end gap-3">
+            <div className="flex justify-end gap-3 *:flex-1 md:*:flex-none">
               <Button variant="ghost" className="h-10 border border-border" disabled={pending} onClick={() => setOpen(false)}>
                 Huỷ
               </Button>

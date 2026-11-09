@@ -6,6 +6,7 @@ import { clearCart } from '@/lib/cart-actions';
 import { CART_GRID, getCart, splitCart } from '@/lib/cart';
 import { getUsers } from '@/lib/catalog';
 import { formatPrice, shopName } from '@/lib/format';
+import { StickyBar } from '@/components/sticky-bar';
 import { EmptyState, buttonClass, cx } from '@/components/ui';
 import { CartRow } from './cart-row';
 
@@ -23,7 +24,27 @@ async function CartView() {
   const { items } = await getCart('/cart');
   const { groups, unavailable, total } = splitCart(items);
   const sellers = await getUsers(groups.map((group) => group.sellerId));
-  const title = <h1 className="text-h1">Giỏ hàng ({items.length} sản phẩm)</h1>;
+  const title = (
+    <h1 className="text-h1">
+      Giỏ hàng ({items.length}
+      <span className="hidden md:inline"> sản phẩm</span>)
+    </h1>
+  );
+  const clearButton = (className: string) => (
+    <form action={clearCart} className={className}>
+      <button className="text-fg-secondary hover:text-brand">Xoá tất cả</button>
+    </form>
+  );
+  const orderButton = (className: string) =>
+    unavailable.length ? (
+      <span className={buttonClass('primary', cx('pointer-events-none opacity-50', className))}>Đặt hàng</span>
+    ) : (
+      <Link href="/checkout" className={buttonClass('primary', className)}>
+        Đặt hàng
+      </Link>
+    );
+  const count = items.length - unavailable.length;
+  const note = <p className="text-caption text-fg-muted">Sẽ tạo {groups.length} đơn hàng — mỗi người bán 1 đơn</p>;
 
   if (!items.length)
     return (
@@ -41,9 +62,13 @@ async function CartView() {
 
   return (
     <div className="flex flex-col gap-4">
-      {title}
-      <div className={cx(CART_GRID, 'rounded-md bg-surface py-4 text-center text-fg-secondary')}>
-        <span className="text-left">Sản phẩm</span>
+      {/* < lg: "Xoá tất cả" lên hàng tiêu đề */}
+      <div className="flex items-center justify-between gap-4">
+        {title}
+        {clearButton('lg:hidden')}
+      </div>
+      <div className={cx(CART_GRID, 'hidden rounded-md bg-surface px-6 py-4 text-center text-fg-secondary')}>
+        <span className="col-span-2 text-left">Sản phẩm</span>
         <span>Đơn giá</span>
         <span>Số lượng</span>
         <span>Thành tiền</span>
@@ -52,7 +77,7 @@ async function CartView() {
 
       {groups.map((group) => (
         <section key={group.sellerId} className="rounded-md bg-surface">
-          <div className="flex items-center gap-2 px-6 py-4 font-medium">
+          <div className="flex items-center gap-2 px-4 py-4 font-medium md:px-6">
             <Store className="size-5" />
             {shopName(sellers.get(group.sellerId), group.sellerId)}
             <Link href={`/shop/${group.sellerId}`} className="ml-2 text-brand hover:underline">
@@ -68,34 +93,37 @@ async function CartView() {
       {unavailable.length > 0 && (
         <>
           <section className="rounded-md bg-surface">
-            <p className="px-6 py-4 font-medium text-fg-muted">Sản phẩm không còn bán</p>
+            <p className="px-4 py-4 font-medium text-fg-muted md:px-6">Sản phẩm không còn bán</p>
             {unavailable.map((item) => (
               <CartRow key={item.productId} item={item} grid={CART_GRID} />
             ))}
           </section>
-          <p className="rounded-md bg-warning-subtle px-6 py-3 text-warning">Giỏ có sản phẩm không còn bán — hãy xoá trước khi đặt hàng.</p>
+          <p className="rounded-md bg-warning-subtle px-4 py-3 text-warning md:px-6">Giỏ có sản phẩm không còn bán — hãy xoá trước khi đặt hàng.</p>
         </>
       )}
 
-      <section className="flex items-center gap-6 rounded-md bg-surface px-6 py-5">
-        <form action={clearCart} className="flex-1">
-          <button className="text-fg-secondary hover:text-brand">Xoá tất cả</button>
-        </form>
+      {/* Checkout Bar: tablet/desktop card, mobile dính đáy */}
+      <section className="hidden items-center justify-end gap-6 rounded-md bg-surface px-6 py-5 md:flex">
+        {clearButton('hidden flex-1 lg:block')}
         <div className="flex flex-col items-end gap-1">
           <p className="flex items-center gap-3">
-            Tổng thanh toán ({items.length - unavailable.length} sản phẩm):
+            Tổng thanh toán ({count} sản phẩm):
             <span className="text-price-lg text-brand">{formatPrice(total)}</span>
           </p>
-          <p className="text-caption text-fg-muted">Sẽ tạo {groups.length} đơn hàng — mỗi người bán 1 đơn</p>
+          {note}
         </div>
-        {unavailable.length ? (
-          <span className={buttonClass('primary', 'pointer-events-none h-12 w-50 opacity-50')}>Đặt hàng</span>
-        ) : (
-          <Link href="/checkout" className={buttonClass('primary', 'h-12 w-50')}>
-            Đặt hàng
-          </Link>
-        )}
+        {orderButton('h-12 w-50')}
       </section>
+      <StickyBar spacer="h-25">
+        <div className="flex items-center gap-3">
+          <div className="flex-1">
+            <p className="text-caption text-fg-secondary">Tổng thanh toán ({count} sản phẩm)</p>
+            <p className="text-price-lg text-brand">{formatPrice(total)}</p>
+          </div>
+          {orderButton('h-12 w-35')}
+        </div>
+        {note}
+      </StickyBar>
     </div>
   );
 }

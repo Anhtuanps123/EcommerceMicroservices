@@ -78,7 +78,7 @@ export function Realtime({ token, userId }: { token: string; userId: string }) {
           </span>
         )}
       </button>
-      <div className="fixed top-20 right-6 z-50 flex w-80 flex-col gap-3" aria-live="polite">
+      <div className="fixed top-4 right-4 left-4 z-50 flex flex-col gap-3 md:top-20 md:right-6 md:left-auto md:w-80" aria-live="polite">
         {toasts.map((toast) => (
           <div key={toast.id} role="status" className="flex items-start gap-3 rounded-md border border-border bg-surface p-3 text-fg shadow-popover">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand-subtle text-brand">
