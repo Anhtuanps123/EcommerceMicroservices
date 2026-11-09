@@ -6,18 +6,21 @@ const TTL = 60;
 const VERSION_KEY = 'products:version';
 
 // Cache product: key gắn version, tăng version = xoá toàn bộ cache cũ (hết hạn theo TTL)
-// Redis lỗi → bỏ qua cache, đọc thẳng DB
+// Redis lỗi hoặc CACHE_ENABLED=false (so sánh load test) → bỏ qua cache, đọc thẳng DB
 @Injectable()
 export class CacheService implements OnModuleDestroy {
   private readonly logger = new Logger(CacheService.name);
   private readonly redis: Redis;
+  private readonly enabled: boolean;
 
   constructor(config: ConfigService) {
     this.redis = new Redis(config.getOrThrow<string>('REDIS_URL'), { enableOfflineQueue: false, maxRetriesPerRequest: 1 });
     this.redis.on('error', (e) => this.logger.warn(`Redis error: ${e.message}`));
+    this.enabled = config.get('CACHE_ENABLED') !== 'false';
   }
 
   async wrap<T>(key: string, load: () => Promise<T>): Promise<T> {
+    if (!this.enabled) return load();
     const fullKey = await this.redis
       .get(VERSION_KEY)
       .then((version) => `products:v${version ?? 0}:${key}`)

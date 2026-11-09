@@ -228,12 +228,12 @@ apps/realtime-service :3004 → Socket.IO + JWT, consume order.* → push buyer/
 apps/auth-service  :3001  → register / login / JWT / me / forgot+reset password / Google OAuth ✅
 infrastructure     → Postgres(5433) + Redis + RabbitMQ (Docker)  ✅
 postman            → auth 9/9, product 30/30, order 44/44 PASS (newman, qua Gateway) ✅
-apps/web           :3005  → Next.js 16 + Tailwind 4, design token Figma, Header/Footer, API client (7.1), Auth + Tài khoản (7.2), sản phẩm (7.3), giỏ + đặt hàng + đơn của tôi (7.4), kênh người bán (7.5), thông báo realtime (7.6) ✅
+apps/web           :3005  → Next.js 16 + Tailwind 4, design token Figma, Header/Footer, API client (7.1), Auth + Tài khoản (7.2), sản phẩm (7.3), giỏ + đặt hàng + đơn của tôi (7.4), kênh người bán (7.5), thông báo realtime (7.6), responsive, Admin danh mục (7.7) ✅
 ```
 
-Chưa có: CI, load test, deploy.
+CI: `.github/workflows/ci.yml` (push main / PR → install, prisma generate, `pnpm build`, `pnpm -r test`). Load test: `loadtest/` (k6, mục LOAD TEST). Chưa có: deploy.
 
-**Current target: 7.0a-v responsive (Figma)**, sau đó Phase 9 (CI, load test k6). Phase 0–6, 8 xong.
+**Current target: Phase 9.3 deploy / 9.4 báo cáo.** Phase 0–8 xong.
 
 ### API Gateway (đã làm)
 
@@ -891,8 +891,30 @@ Next.js 16.4 (App Router, Turbopack, `cacheComponents: true`) + Tailwind 4 + `lu
 - Giỏ + đơn (7.4): `lib/session.ts` `authed(next, token => ...)` (chưa đăng nhập / API 401 → `/login?next=`); `lib/cart.ts` `getCart`, `splitCart` (nhóm theo seller, tách item `product = null`); Server Action `lib/cart-actions.ts` (add/update/remove/clear), `lib/order-actions.ts` (`placeOrder` → `/checkout/success?ids=`, `cancelOrder`) gọi `refresh()` để cập nhật trang + số giỏ Header; trang `/cart`, `/checkout`, `/checkout/success`, `/orders?status&page` (10/trang), `/orders/[id]`; `components/order.tsx` (OrderCard, StatusBadge, StatusSteps, ItemThumb, OrderStatusCard, OrderInfo, OrderItems) + `order-buttons.tsx` (nút đổi trạng thái theo luồng, `seller` prop) → `order-actions.changeOrderStatus`; `catalog.ts` `getUsers(ids)`; `format.ts` `orderCode`, `formatDateTime`, `ORDER_STATUS` (nhãn + tone Badge)
 - Kênh người bán (7.5): `app/seller/` layout + sidebar, `session.requireSeller(next)` (chưa đăng nhập → login, BUYER → `/account`); `/seller/products?search&categoryId&page` (10/trang, `sellerId` = mình), `/seller/products/new`, `/seller/products/[id]/edit` (`product-form.tsx` + `lib/product-actions.ts` `saveProduct`/`deleteProduct`, sp người khác → 404), `/seller/orders?status&page` (`GET /orders/seller`), `/seller/orders/[id]`; `/account` có nút Trở thành người bán (`auth-actions.becomeSeller` → thay cookie token mới)
 - Realtime (7.6): `components/realtime.tsx` (client, `socket.io-client`) trong Header `Account`, token từ Server Component (`getToken()`) → `io(API_URL, { auth: { token } })`, `key={token}`; `order.created` → toast seller, `order.status_changed` → toast bên không thực hiện (`changedBy`); chấm số trên Bell; event / reconnect → `router.refresh()`
+- Responsive (7.0a-v.9, spec `docs/FIGMA_UI.md` 4.11): mobile-first, `md:` ≥768 (tablet), `lg:` ≥1024 (desktop); Header mobile 2 hàng / md 1 hàng / tên user ≥ lg; Footer (client, `usePathname`) mobile gọn, ẩn mobile ở /cart, /checkout, /checkout/success; `components/sticky-bar.tsx` `StickyBar({ spacer })` = thanh dính đáy < md (Product Detail, Cart, Checkout); bảng giỏ/checkout chỉ ≥ lg, < lg card (`lg:contents`); bảng item chi tiết đơn ≥ md; `components/scroll-tabs.tsx` hàng tab cuộn ngang mobile (Status Tabs đơn hàng); `/seller` < lg Seller Nav ngang (lg sidebar)
+- Admin (7.7): `app/admin/` layout + sidebar (≥ lg), `session.requireAdmin(next)` (chưa đăng nhập → login, không phải ADMIN → `/`); `/admin` → `/admin/categories` (bảng + modal thêm/sửa/xoá, `category-dialogs.tsx`), Server Action `lib/category-actions.ts` (`saveCategory`, `deleteCategory`, 409 → "Tên danh mục đã tồn tại."); user-menu ADMIN có link
 - Tên shop = `fullName` của seller (`format.ts` `shopName`), null → `Người bán #<6 ký tự id>`; người mua `format.ts` `buyerName` → `Người mua #...`
 - Cần `pnpm build:shared` trước khi build/dev lần đầu; không chạy `next build` song song `next dev` (dev server có thể hỏng worker → restart)
+
+# LOAD TEST (k6, `loadtest/`)
+
+```bash
+docker exec -i infrastructure-postgres-1 psql -U postgres -d product_db < loadtest/seed.sql     # 10.000 sp "[k6] ..."
+RATE_LIMIT=10000000 CACHE_ENABLED=true|false docker compose -f infrastructure/docker-compose.yml --profile app up -d --no-deps product-service api-gateway
+docker run --rm -i -e BASE_URL=http://host.docker.internal:3000 grafana/k6:1.4.2 run - < loadtest/products.js
+docker exec -i infrastructure-postgres-1 psql -U postgres -d product_db < loadtest/cleanup.sql  # + up lại không biến env
+```
+
+- `products.js`: 50 VU, 30s, qua Gateway; 50% list (page 1–5), 30% detail (100 id), 20% search; threshold lỗi < 1%, p95 < 500ms
+- product-service `CACHE_ENABLED=false` → `CacheService.wrap` bỏ qua Redis (mặc định bật)
+- Kết quả 2026-11-09 (compose trên MacBook M1 8GB, Docker 8 CPU / 4GB, k6 cùng máy, 10k sp):
+
+| | req/s | avg | p95 | p99 | lỗi |
+|---|---|---|---|---|---|
+| Có Redis cache | ~1.500–1.600 | 31–33ms | 51–63ms | 77–125ms | 0% |
+| Không cache | ~770 | 65ms | 105ms | 139ms | 0% |
+
+→ cache tăng throughput ~2x, giảm p95 ~40–50%; detail/search hưởng lợi nhiều nhất (p95 119 → 54ms, 109 → 50ms)
 
 # CODING RULES
 
@@ -1107,7 +1129,7 @@ Lưu ý:
 Tiếp theo:
 
 ```text
-20. CI GitHub Actions (9.1), load test k6 (9.2)
+20. CI GitHub Actions (9.1) ✅, load test k6 (9.2) ✅, deploy (9.3), báo cáo (9.4)
 ```
 
 Còn treo:
