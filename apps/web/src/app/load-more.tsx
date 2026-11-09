@@ -29,7 +29,7 @@ export function LoadMore({ initial, total, limit }: { initial: Product[]; total:
 
   return (
     <>
-      <div className="grid grid-cols-6 gap-3 py-6">
+      <div className="grid grid-cols-2 gap-3 py-4 md:grid-cols-4 md:py-6 lg:grid-cols-6">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
@@ -37,7 +37,7 @@ export function LoadMore({ initial, total, limit }: { initial: Product[]; total:
       {page * limit < total && (
         <div className="flex flex-col items-center gap-2">
           {error && <p className="text-error">Không tải được sản phẩm, thử lại.</p>}
-          <Button variant="ghost" className="h-10 w-80 border border-border bg-surface" disabled={loading} onClick={loadMore}>
+          <Button variant="ghost" className="h-10 w-full border md:w-80 border-border bg-surface" disabled={loading} onClick={loadMore}>
             {loading ? 'Đang tải...' : 'Xem thêm sản phẩm'}
           </Button>
         </div>

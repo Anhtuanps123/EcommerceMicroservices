@@ -37,3 +37,11 @@ export async function requireSeller(next: string) {
   if (user.role === 'BUYER') redirect('/account');
   return user;
 }
+
+// Trang quản trị: chỉ ADMIN, role khác → trang chủ
+export async function requireAdmin(next: string) {
+  const user = await getCurrentUser();
+  if (!user) redirect(`/login?next=${encodeURIComponent(next)}`);
+  if (user.role !== 'ADMIN') redirect('/');
+  return user;
+}

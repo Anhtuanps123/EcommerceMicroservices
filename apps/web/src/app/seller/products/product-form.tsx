@@ -25,31 +25,33 @@ export function ProductForm({ product, categories }: { product?: Product; catego
 
   return (
     // key: điền lại giá trị sau mỗi lần submit lỗi (form React 19 tự reset)
-    <form key={JSON.stringify(state)} action={action} className="flex flex-col gap-4 rounded-md bg-surface p-6">
+    <form key={JSON.stringify(state)} action={action} className="flex flex-col gap-4 rounded-md bg-surface p-4 md:p-6">
       {state.error && <Banner tone="error">{state.error}</Banner>}
       <Field label="Tên sản phẩm *" name="name" required maxLength={200} defaultValue={values.name} error={errors.name} />
       <label className="flex flex-col gap-1.5">
         <span className="font-medium">Mô tả</span>
         <textarea name="description" rows={5} defaultValue={values.description} className={cx(box, 'border-border py-2')} />
       </label>
-      <div className="grid grid-cols-2 gap-4">
+      {/* < md dọc, md: Giá / Tồn kho / Danh mục 1 hàng, lg: Danh mục xuống dòng */}
+      <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-2">
         <Field label="Giá (₫) *" name="price" inputMode="decimal" required defaultValue={values.price} error={errors.price} />
         <Field label="Tồn kho" name="stock" inputMode="numeric" defaultValue={values.stock} error={errors.stock} />
+        <label className="flex flex-col gap-1.5 lg:col-span-2">
+          <span className="font-medium">Danh mục</span>
+          <select name="categoryId" defaultValue={values.categoryId} className={cx(box, 'h-10', errors.categoryId ? 'border-error' : 'border-border')}>
+            <option value="">Chưa phân loại</option>
+            {categories.map((category) => (
+              <option key={category.id} value={category.id}>
+                {category.name}
+              </option>
+            ))}
+          </select>
+          {errors.categoryId && <span className="text-caption text-error">{errors.categoryId}</span>}
+        </label>
       </div>
-      <label className="flex flex-col gap-1.5">
-        <span className="font-medium">Danh mục</span>
-        <select name="categoryId" defaultValue={values.categoryId} className={cx(box, 'h-10', errors.categoryId ? 'border-error' : 'border-border')}>
-          <option value="">Chưa phân loại</option>
-          {categories.map((category) => (
-            <option key={category.id} value={category.id}>
-              {category.name}
-            </option>
-          ))}
-        </select>
-        {errors.categoryId && <span className="text-caption text-error">{errors.categoryId}</span>}
-      </label>
-      <div className="flex items-end gap-4">
-        <div className="flex-1">
+      {/* < md: ảnh xem trước trên ô link */}
+      <div className="flex flex-col-reverse gap-4 md:flex-row md:items-end">
+        <div className="md:flex-1">
           <Field
             label="Link ảnh"
             name="imageUrl"
@@ -65,10 +67,10 @@ export function ProductForm({ product, categories }: { product?: Product; catego
         </div>
       </div>
       <div className="flex justify-end gap-3 pt-2">
-        <Link href="/seller/products" className={buttonClass('ghost', 'h-10 border border-border')}>
+        <Link href="/seller/products" className={buttonClass('ghost', 'h-10 flex-1 border border-border md:flex-none')}>
           Huỷ
         </Link>
-        <Button className="h-10 w-40" disabled={pending}>
+        <Button className="h-10 flex-1 md:w-40 md:flex-none" disabled={pending}>
           {pending ? 'Đang lưu...' : 'Lưu sản phẩm'}
         </Button>
       </div>

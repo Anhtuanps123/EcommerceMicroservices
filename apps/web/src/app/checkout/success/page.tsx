@@ -34,7 +34,7 @@ async function Success({ searchParams }: Pick<PageProps<'/checkout/success'>, 's
   const sellers = await getUsers(orders.map((order) => order.sellerId));
 
   return (
-    <section className="mx-auto flex w-180 flex-col items-center gap-4 rounded-md bg-surface p-8">
+    <section className="mx-auto flex w-full max-w-180 flex-col items-center gap-4 rounded-md bg-surface p-5 text-center md:p-8">
       <div className="flex size-18 items-center justify-center rounded-full bg-success-subtle text-success">
         <Check className="size-10" />
       </div>
@@ -42,19 +42,26 @@ async function Success({ searchParams }: Pick<PageProps<'/checkout/success'>, 's
       <p className="text-fg-secondary">Đã tạo {orders.length} đơn hàng. Người bán sẽ xác nhận đơn của bạn.</p>
       <div className="w-full rounded-md border border-border">
         {orders.map((order) => (
-          <Link key={order.id} href={`/orders/${order.id}`} className="flex items-center gap-4 border-border px-4 py-3 not-first:border-t hover:bg-muted">
-            <span className="w-28 font-medium">Đơn {orderCode(order.id)}</span>
-            <span className="flex-1 text-fg-secondary">{shopName(sellers.get(order.sellerId), order.sellerId)}</span>
-            <span className="text-price text-brand">{formatPrice(order.total)}</span>
-            <StatusBadge status={order.status} />
+          <Link
+            key={order.id}
+            href={`/orders/${order.id}`}
+            className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 border-border px-4 py-3 text-left not-first:border-t hover:bg-muted md:flex"
+          >
+            {/* Mobile 2 dòng: "Đơn · Badge" / "Người bán · tổng" */}
+            <span className="font-medium md:w-28">Đơn {orderCode(order.id)}</span>
+            <span className="order-2 truncate text-fg-secondary md:order-none md:flex-1">{shopName(sellers.get(order.sellerId), order.sellerId)}</span>
+            <span className="order-2 text-price text-brand md:order-none">{formatPrice(order.total)}</span>
+            <span className="order-1 justify-self-end md:order-none">
+              <StatusBadge status={order.status} />
+            </span>
           </Link>
         ))}
       </div>
-      <div className="flex gap-3 pt-2">
-        <Link href="/" className={buttonClass('ghost', 'h-11 w-45 border border-border')}>
+      <div className="flex w-full flex-col-reverse gap-3 pt-2 md:w-auto md:flex-row">
+        <Link href="/" className={buttonClass('ghost', 'h-11 border border-border md:w-45')}>
           Tiếp tục mua sắm
         </Link>
-        <Link href="/orders" className={buttonClass('primary', 'h-11 w-45')}>
+        <Link href="/orders" className={buttonClass('primary', 'h-11 md:w-45')}>
           Xem đơn hàng
         </Link>
       </div>

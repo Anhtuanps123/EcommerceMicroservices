@@ -21,17 +21,16 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 4 | Order Service + RabbitMQ | ✅ |
 | 5 | Realtime Service | ✅ |
 | 6 | packages/shared | ✅ |
-| 7 | Frontend Next.js | 🔄 (7.1–7.6 xong, còn 7.0a-v responsive) |
+| 7 | Frontend Next.js | ✅ |
 | 8 | Docker hoá toàn bộ app | ✅ |
-| 9 | CI, load test, deploy, báo cáo | ⬜ |
+| 9 | CI, load test, deploy, báo cáo | 🔄 (9.1, 9.2 xong) |
 
-**Đang làm:** 7.0a-v responsive — Homepage mobile/tablet chờ duyệt
-**Task kế tiếp:** 7.0a-v responsive (Figma) → 9.1 CI → 9.2 k6
+**Đang làm:** —
+**Task kế tiếp:** 9.3 Deploy Cloud / VPS → 9.4 Báo cáo hiệu năng
 
 ### ▶ Phiên sau bắt đầu từ đây (ghi 2026-11-04)
 
-**Trạng thái (2026-11-04):** 7.1–7.6 FE xong, test PASS. 7.4 + 7.5 đã commit (`8ceb3ea`); ⚠️ **7.6 + docs responsive CHƯA commit** (`apps/web`, `docs`, `pnpm-lock.yaml`), không có `.env`. Lệnh gợi ý:
-`git add apps/web pnpm-lock.yaml docs && git commit -m "feat(web): realtime notifications (7.6) + responsive homepage spec"`
+**Trạng thái (2026-11-08):** 7.1–7.6 FE xong + đã commit (`e84e943`). 7.0a-v.1 Homepage responsive đã duyệt.
 
 **Chạy để xem / test FE:**
 1. Docker: `docker compose -f infrastructure/docker-compose.yml up -d`
@@ -41,12 +40,9 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 
 **Việc tiếp theo — 7.0a-v responsive (Figma, figma-ui-mcp, plugin bridge phải đang mở trong Figma):**
 - ✅ Vẽ xong Homepage — Mobile 375 (`40:2700`, x 0 y 2000) + Tablet 768 (`40:3029`, x 475 y 2000) trên page `01 Buyer`; spec `FIGMA_UI.md` mục 4.11
-- ⏳ **Chờ người dùng duyệt + trả lời 3 câu:**
-  1. < 1024 ẩn "Kho: N" trên Product Card (giá dài dính chữ)? Badge Hết hàng giữ
-  2. Product Card master: `Image` đã đổi STRETCH (desktop không đổi); mobile/tablet ảnh 166/171 × 190 (không vuông, plugin không đổi được height layer con của instance)
-  3. Footer mobile bỏ 3 cột link (chỉ MarketHub + copyright) — giữ hay bỏ?
-- Sau khi duyệt: các màn còn lại theo thứ tự ở mục 2 (7.0a-v.2 → 8), mỗi màn chờ duyệt; cuối cùng code responsive vào `apps/web` (7.0a-v.9)
-- Kinh nghiệm plugin: `modify` không đổi được `layoutWrap` (wrap → tách hàng bằng frame riêng / cắt bằng `clipsContent`), không resize được layer con của instance, `strokes` gắn variable không xoá được (tạo frame mới, viền trên dùng INNER_SHADOW y 3); `figma_read get_design` frame lớn vượt token → dùng `depth` 1–2 + `detail: minimal`
+- ✅ Người dùng duyệt (2026-11-08): giữ "Kho" (Product Card variant `Compact`, Kho xuống dòng), chấp nhận ảnh 166/171 × 190, footer mobile bỏ 3 cột link
+- Tiếp: các màn còn lại theo thứ tự ở mục 2 (7.0a-v.2 → 8), mỗi màn chờ duyệt; cuối cùng code responsive vào `apps/web` (7.0a-v.9)
+- Kinh nghiệm plugin: `modify` không đổi được `layoutWrap` (wrap → tách hàng bằng frame riêng / cắt bằng `clipsContent`), không resize được layer con của instance, không đổi layout/font/textAutoResize trên instance (cần đổi → tạo variant + `instantiate` mới, `swapComponent` + `modify content` làm hỏng sizing text), không bind được component property cho variant mới, `modify fontSize` lỗi font "Semi Bold", `strokes` gắn variable không xoá được (tạo frame mới, viền trên dùng INNER_SHADOW y 3); `figma_read get_design` frame lớn vượt token → dùng `depth` 1–2 + `detail: minimal`
 
 **Sau 7.0a-v:** 9.1 CI → 9.2 k6.
 
@@ -146,9 +142,9 @@ Ghi chú chạy test:
 ### Phase 6 – packages/shared ✅
 - ✅ 6.1 Type chung: JWT payload, Role, tên event RabbitMQ
 
-### Phase 7 – Frontend Next.js 🔄
+### Phase 7 – Frontend Next.js ✅
 - ✅ 7.0 Tạo `docs/FIGMA_UI.md` (khung trống thiết kế UI Figma) + hướng dẫn kết nối Figma MCP
-- 🔄 7.0a Thiết kế UI trên Figma theo workflow trong `docs/FIGMA_UI.md` (mục 7), từng giai đoạn chờ duyệt
+- ✅ 7.0a Thiết kế UI trên Figma theo workflow trong `docs/FIGMA_UI.md` (mục 7), từng giai đoạn chờ duyệt
   - ✅ a. Lưu workflow + ràng buộc backend vào `docs/FIGMA_UI.md`, design system + Homepage desktop (người dùng duyệt 2026-10-28)
   - ✅ b. Search / category listing + empty (duyệt 2026-10-28)
   - ✅ c. Product detail (duyệt 2026-10-28)
@@ -170,16 +166,25 @@ Ghi chú chạy test:
   - ✅ t. Design system: Toast master hug content, Empty State đổi icon
   - ✅ u. Prototype: search, giỏ trống, nối các màn mới
   - ✅ w. Prototype buyer thiếu Quên mật khẩu / Đăng ký (màn auth ở page `02`, không nối xuyên page) → sao chép màn auth sang `01 Buyer` và nối lại
-  - 🔄 v. Responsive tablet / mobile
-    - 🔄 1. Homepage tablet 768 + mobile 375 (vẽ xong, chờ duyệt + 3 câu hỏi ở "Phiên sau")
-    - ⬜ 2. Search / danh mục
-    - ⬜ 3. Product Detail
-    - ⬜ 4. Cart
-    - ⬜ 5. Checkout + Order Success
-    - ⬜ 6. Order History + Order Detail
-    - ⬜ 7. Auth (Login / Register / Forgot / Reset)
-    - ⬜ 8. Seller (sản phẩm, form, đơn) + Account
-    - ⬜ 9. Code responsive vào `apps/web` theo Figma (sau khi duyệt hết)
+  - ✅ v. Responsive tablet / mobile
+    - ✅ 1. Homepage tablet 768 + mobile 375 (duyệt; Product Card variant `Compact` giữ "Kho")
+    - ✅ 2. Search / danh mục (Mobile + Tablet + Empty, duyệt)
+    - ✅ 3. Product Detail (Mobile + Tablet, sticky bar mobile, duyệt)
+    - ✅ 4. Cart (Mobile + Tablet + Empty + Viewport sticky, duyệt)
+    - ✅ 5. Checkout + Order Success (Mobile + Tablet + Error + Viewport, duyệt)
+    - ✅ 6. Order History + Order Detail (Mobile + Tablet + Empty + Cancelled, duyệt)
+    - ✅ 7. Auth (Login / Register / Forgot / Reset) (Mobile + Tablet + trạng thái phụ, duyệt)
+    - ✅ 8. Seller (sản phẩm, form, đơn) + Account (duyệt)
+    - ✅ 8a. Account: thêm nút "Trở thành người bán" / "Kênh người bán" (desktop + mobile + tablet, theo code `/account`) — duyệt
+    - ✅ 8b. Admin Categories responsive (Mobile + Tablet + Form/Delete Modal mobile; mobile ẩn cột Ngày tạo) — duyệt
+    - ✅ 9. Code responsive vào `apps/web` theo Figma (spec `FIGMA_UI.md` 4.11; mobile-first, `md:` ≥768, `lg:` ≥1024; test 375 / 768 / 1440)
+      - ✅ 9.1 Khung chung: Header (mobile 2 hàng / tablet 1 hàng), Footer (mobile gọn, ẩn ở Cart/Checkout/Success), Main padding, Product Card Compact, component Sticky Bar
+      - ✅ 9.2 Homepage + Search + Shop
+      - ✅ 9.3 Product Detail (+ sticky bar)
+      - ✅ 9.4 Cart + Checkout + Order Success (+ sticky bar)
+      - ✅ 9.5 Orders + Order Detail
+      - ✅ 9.6 Auth + Account
+      - ✅ 9.7 Seller (Nav ngang, sản phẩm, form, đơn, chi tiết) + modal xoá — Admin chưa có code → tách task 7.7
   - ✅ j. Checklist task Figma (tick việc đã làm) trong `docs/FIGMA_UI.md`
 - ✅ 7.0b Phân tích luồng web Shopee bằng REA (giỏ nhiều shop → checkout, search, chi tiết, giỏ, trạng thái đơn), kế hoạch + kết quả ở `docs/SHOPEE_FLOW_ANALYSIS.md`
 - ✅ 7.1 Setup Next.js + Tailwind (`apps/web` :3005, design token từ Figma, API client qua Gateway :3000)
@@ -195,20 +200,24 @@ Ghi chú chạy test:
   - ✅ c. Đơn hàng seller (tab, đổi trạng thái theo luồng) + chi tiết đơn
   - ✅ d. Nút "Trở thành người bán" ở `/account` (`POST /auth/become-seller` → thay cookie token)
 - ✅ 7.6 Thông báo realtime (toast góc phải trên + chấm Bell, nhận event → `router.refresh()`)
+- ✅ 7.7 Trang Admin quản lý danh mục `/admin/categories` (bảng Tên · Ngày tạo · Sửa/Xoá, modal thêm/sửa (409), modal xoá; responsive theo Figma 8b) — phát sinh 2026-11-08: Figma đã vẽ nhưng FE chưa code
+- ✅ 9.1 CI GitHub Actions `.github/workflows/ci.yml` (push main / PR): pnpm (theo `packageManager`) + Node 24 + cache → `install --frozen-lockfile` → `prisma generate` (auth/product/order, `DATABASE_URL` giả) → `pnpm build` (shared → 5 service + web) → `pnpm -r test`. Verify local: generate, build 6 package, test 5/5 PASS; `next build` (bản sao, API không truy cập được) PASS. Chưa chạy lint (oxlint đang lỗi realtime)
 
 ### Phase 8 – Docker hoá ✅
 - ✅ 8.1 Dockerfile dùng chung cho 5 service (`--build-arg APP`, stage `migrate`)
 - ✅ 8.2 docker-compose chạy toàn bộ hệ thống (`--profile app`, job migrate, chỉ Gateway public :3000)
 
-### Phase 9 – CI / Hiệu năng / Deploy ⬜
-- ⬜ 9.1 GitHub Actions: build + test
-- ⬜ 9.2 Load test k6 (có/không Redis cache)
+### Phase 9 – CI / Hiệu năng / Deploy 🔄
+- ✅ 9.1 GitHub Actions: build + test (`.github/workflows/ci.yml`)
+- ✅ 9.2 Load test k6 (có/không Redis cache) — `loadtest/`, kết quả ở AGENT_CONTEXT mục LOAD TEST
 - ⬜ 9.3 Deploy Cloud / VPS
 - ⬜ 9.4 Báo cáo đánh giá hiệu năng & khả năng mở rộng
 
 ---
 
 ## 3. Vấn đề còn treo
+- CI (9.1) mới verify local, chưa chạy trên GitHub (chờ push)
+- `pnpm lint` (oxlint) lỗi `no-floating-promises` ở `realtime-service/src/realtime/realtime.gateway.ts:30` → CI chưa chạy lint
 - Figma: gói Starter tối đa 3 page; vẽ bằng figma-ui-mcp (plugin bridge 2.5.30, không tính lượt MCP chính thức; Figma MCP chính thức gói Starter đã hết lượt)
 - Realtime: event phát lúc client mất kết nối / realtime-service tắt thì mất (queue exclusive) → frontend reconnect nên gọi lại API lấy đơn; chạy nhiều instance realtime vẫn đúng (mỗi instance nhận đủ event)
 - Event RabbitMQ: khi RabbitMQ chết, message chờ trong RAM của order-service → order-service restart lúc đó thì mất event (cân nhắc outbox pattern nếu cần)
@@ -227,6 +236,31 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-11-09
+- ✅ 9.2 Load test k6: `loadtest/products.js` (50 VU 30s qua Gateway, list/detail/search 50/30/20), `seed.sql` 10.000 sp `[k6]` + `cleanup.sql`; product-service thêm `CACHE_ENABLED` (compose `${CACHE_ENABLED:-true}`), chạy k6 bằng Docker `grafana/k6:1.4.2`, Gateway tạm `RATE_LIMIT=10000000`. Kết quả: có cache ~1.550 req/s, p95 51–63ms; không cache ~770 req/s, p95 105ms; 0% lỗi → cache ~2x throughput. Đã khôi phục env + xoá dữ liệu seed
+
+### 2026-11-08
+- ✅ 7.0a-v.9.3 Code responsive Product Detail: Overview mobile dọc (ảnh full width) / md ngang (ảnh 300) / lg ảnh 450; nút mobile chuyển vào `StickyBar` (Thêm vào giỏ | Mua ngay chia đôi, hết hàng không có bar), tablet dọc full width; Breadcrumb thêm `hideLastOnMobile` (mobile bỏ tên sp); cùng danh mục < lg 4 sp (2 / 4 cột). 🐞 Footer (`usePathname`, 9.1) ngoài `<Suspense>` → Next báo blocking-prerender ở route động → bọc `<Suspense>` trong layout. tsc PASS, Chrome 375/768/1440 không tràn ngang, console sạch
+- ✅ 7.0a-v.9.4 Code responsive Cart + Checkout + Order Success: Cart Item / Checkout Item < lg dạng card (thumb + body), ≥ lg bảng (body `lg:contents` thành ô grid, `CART_GRID` thêm cột thumb, chỉ ở lg); Cart mobile "Giỏ hàng (N)", "Xoá tất cả" lên hàng tiêu đề < lg; Checkout Bar / Summary Bar: mobile `StickyBar` (Cart: tổng + "Đặt hàng"; Checkout: tổng, note, 2 nút chia đôi), tablet card (Checkout dọc, nút căn phải); banner lỗi mobile dọc; Success card full width (max 720), đơn 2 dòng mobile, nút dọc ("Xem đơn hàng" trên). tsc PASS, Chrome 375/768/1440 (giỏ 2 seller, checkout, success, giỏ trống) không tràn ngang
+- ✅ 7.0a-v.9.5 Code responsive Order History + Order Detail: Status Tabs mobile cuộn ngang (`components/scroll-tabs.tsx` tự cuộn tab đang chọn vào giữa), md chia đều; Order Card mobile header 2 dòng, footer dọc (tổng trên, nút chia đều); Order Detail: Status Steps co giãn, nhãn Thông tin đơn 88px (mã đơn wrap), bảng sp → dòng < md (`md:contents`), actions mobile dọc (note trên, 2 nút chia đều); component dùng chung seller (seller tinh chỉnh ở 9.7). tsc PASS, Chrome 375/768/1440 (list, rỗng, PENDING, CANCELLED) không tràn ngang
+- ✅ 7.0a-v.9.6 Code responsive Auth + Account: Auth layout mobile card full width (padding 20/24), tablet card 420 padding trên/dưới 48, desktop giữ nguyên (áp cả Forgot/Reset/states); Account mobile Profile Card dọc (avatar 72, nhãn 110, Primary full width + hàng 2 nút), tablet ngang như desktop. tsc PASS, Chrome 375/768/1440 (login, register, forgot, reset, account BUYER + SELLER) không tràn ngang
+- ✅ 7.0a-v.9.7 Code responsive Seller: Seller Nav < lg 2 tab ngang trên Content (lg sidebar); Sản phẩm: nút mobile "+ Thêm", ô tìm full width, bảng ≥ md (thêm cột thumb), < md dòng (tên + danh mục · "giá · Kho: N" · "Badge … Sửa Xoá", `md:contents`); Form: mobile dọc, ảnh xem trước trên ô link, 2 nút chia đôi, md Giá/Tồn kho/Danh mục 1 hàng; Delete Modal full width tối đa 440 + nút chia đôi mobile; Đơn: Status Tabs `ScrollTabs`, footer mobile nút chính full width lên đầu + hàng nút phụ (`OrderButtons`), chi tiết đơn nút chia đều. Phát hiện chưa có trang Admin → thêm 7.7. tsc PASS, Chrome 375/768/1440 (sản phẩm, form, đơn, chi tiết, modal) không tràn ngang → 7.0a-v.9 xong
+- ✅ 7.7 Trang Admin `/admin/categories`: `session.requireAdmin` (chưa đăng nhập → login, không phải ADMIN → `/`), `/admin` → `/admin/categories`, sidebar Quản trị (≥ lg), bảng Tên · Ngày tạo (≥ md) · Sửa/Xoá, modal thêm/sửa (state, giữ tên khi lỗi 409), modal xoá (sp → Chưa phân loại); `lib/category-actions.ts` (`saveCategory`, `deleteCategory`). tsc PASS, E2E Chrome PASS (redirect buyer, thêm, 409, sửa, xoá, 375/768/1440 không tràn). Lưu ý: tên danh mục unique phân biệt hoa/thường → Phase 7 xong
+- ✅ 7.0a-v.9.2 Code responsive Homepage / Search / Shop: hero mobile chỉ banner chính (H1), tablet 2 banner phụ 1 hàng; chip danh mục mobile cuộn ngang (`chipClass` thêm `shrink-0 whitespace-nowrap`), md wrap; lưới 2 / 4 / 6 cột (Search 2 / 4 / 5); "Xem thêm" full width mobile; Search < lg sidebar → card chip, Result Bar mobile 2 dòng, Empty gợi ý 3 (mobile) / 4 danh mục; Shop header wrap, ô tìm full width mobile. tsc PASS, Chrome headless 375/768/1440 không tràn ngang (home, search, search rỗng, shop). 🐞 Dev server :3005 kẹt HMR server-side: Search/Shop vẫn render `product-card` bản cũ ("Kho" cùng hàng giá) dù source đã đổi → cần restart `next dev`
+- ✅ 7.0a-v.9.1 Code khung responsive: `layout.tsx` main padding (px-4 / md:px-6 / xl:px-0); Header mobile 2 hàng (ô tìm `order-last w-full`), md 1 hàng, tên user + "Đăng ký | Đăng nhập" chỉ ≥ lg (dưới lg: icon user → /login); Footer client (`usePathname`): mobile chỉ MarketHub + copyright, md 2×2, lg 4 cột, ẩn mobile ở /cart, /checkout, /checkout/success; Product Card < lg "Kho" xuống dòng; `components/sticky-bar.tsx` (fixed bottom < md + spacer); toast realtime full width mobile. tsc PASS, Chrome headless 375/768/1440 không tràn ngang (home, cart). Web chưa cấu hình ESLint
+- 🐞 Docker Postgres/Redis/RabbitMQ đã dừng (5 ngày) → service lỗi 500 / auth restart loop → `docker compose up -d postgres redis rabbitmq`
+- ✅ 7.0a-v.8 + 8a + 8b duyệt hết (Admin mobile ẩn cột Ngày tạo) → responsive Figma xong. Chia 7.0a-v.9 thành 9.1–9.7. Trước đó: duyệt Seller (Seller Nav ngang). Phát sinh 8a: Account thêm nút Primary "Trở thành người bán" (desktop `23:3394` + mobile/tablet); 8b: Admin Categories Mobile / Tablet (page `02`, y 9000) + Form / Delete Modal mobile. 🐞 Script tìm "Actions" đầu tiên trúng Actions của Header → sửa lại header mobile/tablet Account
+- 🔄 7.0a-v.8 Figma: Seller (page `02`, y 7000) Products / Form / Orders / Order Detail / Empty ×2 Mobile + Tablet, Delete Modal mobile; Account Mobile / Tablet (page `01`, x 19240 / 19715); Seller Nav ngang thay sidebar; spec `FIGMA_UI.md` 4.11; chờ duyệt. Plugin: `clone` sang page khác bằng `parentId` = page id được
+- ✅ 7.0a-v.7 (duyệt: giữ card trắng full width trên mobile) Figma: Login / Register / Forgot / Reset — Mobile + Tablet (y 2000), Forgot Sent / Reset States / Google Redirect mobile (y 3100); spec `FIGMA_UI.md` 4.11
+- ✅ 7.0a-v.6 (duyệt: giữ "Xem shop ›" → badge xuống dòng mã đơn; giữ footer) Figma: Order History Mobile (x 14440) / Tablet (x 14915) + Empty; Order Detail Mobile (x 16040) / Tablet (x 16515) + Status Cancelled mobile; spec `FIGMA_UI.md` 4.11. Plugin: frame FIXED + layoutGrow clone sang auto-layout mới → co 1px (chữ thành chấm) → set `layoutSizingHorizontal/Vertical: "HUG"` sau `layoutGrow: 0`
+- ✅ 7.0a-v.5 (duyệt: giữ "Quay lại giỏ hàng" trong sticky bar mobile, Success mobile bỏ footer) Figma: Checkout Mobile (x 11240) / Tablet (x 11715) + Error Banners + Viewport sticky; Order Success Mobile (x 12840) / Tablet (x 13315); spec `FIGMA_UI.md` 4.11
+- ✅ 7.0a-v.4 (duyệt: mobile bỏ footer, tiêu đề rút gọn, tablet giữ card) Figma: Cart — Mobile 375 (x 8040) + Tablet 768 (x 8515) + Empty Mobile (x 9640) / Tablet (x 10115), y 2000; Viewport sticky checkout bar (x 8040 y 3400); bảng → card dòng; spec `FIGMA_UI.md` 4.11
+- ✅ 7.0a-v.3 Figma: Product Detail — Mobile 375 (x 4840) + Tablet 768 (x 5315), y 2000; duyệt bỏ nhãn Số lượng / Người bán; thêm Sticky Action Bar mobile + frame Viewport 375×812 (x 6183); spec `FIGMA_UI.md` 4.11. Plugin không hỗ trợ `layoutPositioning: ABSOLUTE` → minh hoạ sticky bằng frame thường bọc trang; nút chia đều dùng `layoutSizingHorizontal: "FILL"`. Plugin: frame đổi HORIZONTAL → VERTICAL phải `layoutSizingVertical: "HUG"` (`primaryAxisSizingMode` không ăn), bỏ `layoutGrow` con
+- ✅ 7.0a-v.2 (duyệt: giữ tên danh mục ở Result Bar mobile → tách hàng "N sản phẩm / Sắp xếp"; Empty mobile 3 gợi ý) Figma page `01 Buyer` y 2000: Search — Mobile 375 (x 1640) + Tablet 768 (x 2115) + Empty Mobile (x 3200) / Tablet (x 3675); clone khung Homepage, chip danh mục thay sidebar, Result Bar mobile 2 dòng, card Compact, Pagination; spec `FIGMA_UI.md` 4.11
+- Plugin: `clone` bỏ qua `insertIndex` → đổi thứ tự bằng clone phần sau xuống cuối rồi xoá bản gốc; `setComponentProperties` lỗi với instance variant → dùng `swapComponent`
+- ✅ 7.0a-v.1 Homepage responsive duyệt: không ẩn "Kho" → thêm variant Product Card `State=Compact` + `Compact Out of stock` (Bottom dọc: giá trên, Kho dưới, cao 290), thay 20 card mobile/tablet bằng instance mới (giữ dữ liệu); ảnh 166/171 × 190 chấp nhận; footer mobile bỏ 3 cột link; cập nhật `FIGMA_UI.md` 4.11
+- ✅ Docs: sửa ghi chú "7.6 chưa commit" (đã commit `e84e943`)
 
 ### 2026-11-04
 - 🔄 7.0a-v Figma (figma-ui-mcp) page `01 Buyer` y 2000: Homepage — Mobile 375 (header 2 hàng, hero 1 banner, chip cuộn ngang, lưới 2 cột, footer gọn) + Tablet 768 (header 1 hàng, banner phụ 1 hàng, lưới 4 cột, footer 2×2); Product Card master: `Image` STRETCH theo bề rộng (desktop không đổi), < 1024 ẩn "Kho"; spec `FIGMA_UI.md` 4.11; chờ người dùng duyệt

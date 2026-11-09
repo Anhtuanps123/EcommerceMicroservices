@@ -13,6 +13,7 @@ export interface Paged<T> {
 export interface Category {
   id: string;
   name: string;
+  createdAt?: string; // chỉ có ở GET /categories
 }
 
 export interface Product {

@@ -27,6 +27,7 @@ async function Results({ searchParams }: Pick<PageProps<'/search'>, 'searchParam
   const page = pageParam(params.page);
   const [categories, { items, total }] = await Promise.all([getCategories(), getProducts({ search, categoryId, page, limit: LIMIT })]);
   const category = categories.find((item) => item.id === categoryId);
+  const categoryItems = [{ id: '', name: 'Tất cả' }, ...categories];
   // Giữ từ khoá khi đổi danh mục / trang
   const href = (next: { categoryId?: string; page?: number }) => `/search${query({ search, categoryId, ...next })}`;
 
@@ -46,9 +47,9 @@ async function Results({ searchParams }: Pick<PageProps<'/search'>, 'searchParam
         {breadcrumb}
         <div className="flex flex-col items-center gap-6 rounded-md bg-surface pb-12">
           <EmptyState icon={Search} title="Không tìm thấy sản phẩm" description="Thử từ khoá khác hoặc chọn danh mục khác." />
-          <div className="-mt-6 flex flex-wrap justify-center gap-3">
-            {categories.slice(0, 4).map((item) => (
-              <Link key={item.id} href={`/search?categoryId=${item.id}`} className={chipClass()}>
+          <div className="-mt-6 flex flex-wrap justify-center gap-3 px-4">
+            {categories.slice(0, 4).map((item, index) => (
+              <Link key={item.id} href={`/search?categoryId=${item.id}`} className={cx(chipClass(), index === 3 && 'hidden md:block')}>
                 {item.name}
               </Link>
             ))}
@@ -60,10 +61,18 @@ async function Results({ searchParams }: Pick<PageProps<'/search'>, 'searchParam
   return (
     <div className="flex flex-col gap-4">
       {breadcrumb}
-      <div className="flex items-start gap-5">
-        <aside className="flex w-45 shrink-0 flex-col gap-1 rounded-md bg-surface py-4">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-5">
+        {/* < lg: sidebar → card chip (mobile cuộn ngang, tablet wrap) */}
+        <div className="flex gap-3 overflow-x-auto rounded-md bg-surface p-4 md:flex-wrap lg:hidden">
+          {categoryItems.map((item) => (
+            <Link key={item.id} href={href({ categoryId: item.id, page: undefined })} className={chipClass(item.id === categoryId)}>
+              {item.name}
+            </Link>
+          ))}
+        </div>
+        <aside className="hidden w-45 shrink-0 flex-col gap-1 rounded-md bg-surface py-4 lg:flex">
           <h2 className="px-4 pb-2 text-h3">Danh mục</h2>
-          {[{ id: '', name: 'Tất cả' }, ...categories].map((item) => (
+          {categoryItems.map((item) => (
             <Link
               key={item.id}
               href={href({ categoryId: item.id, page: undefined })}
@@ -77,9 +86,10 @@ async function Results({ searchParams }: Pick<PageProps<'/search'>, 'searchParam
           ))}
         </aside>
 
-        <div className="flex flex-1 flex-col gap-4">
-          <div className="flex items-center justify-between rounded-md bg-surface px-4 py-3">
-            <p className="text-fg-secondary">
+        <div className="flex min-w-0 flex-1 flex-col gap-4">
+          {/* Mobile 2 dòng: kết quả / "N sản phẩm … Sắp xếp" */}
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-md bg-surface px-4 py-3">
+            <p className="w-full text-fg-secondary md:w-auto">
               {search ? (
                 <>
                   Kết quả cho <span className="font-medium text-brand">“{search}”</span>
@@ -87,13 +97,15 @@ async function Results({ searchParams }: Pick<PageProps<'/search'>, 'searchParam
               ) : (
                 'Tất cả sản phẩm'
               )}
-              {category && ` · ${category.name}`} · {total} sản phẩm
+              {category && ` · ${category.name}`}
+              <span className="hidden md:inline"> · {total} sản phẩm</span>
             </p>
+            <p className="text-fg-secondary md:hidden">{total} sản phẩm</p>
             <p className="text-fg-secondary">
               Sắp xếp: <span className="font-medium text-fg">Mới nhất</span>
             </p>
           </div>
-          <div className="grid grid-cols-5 gap-3">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
             {items.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

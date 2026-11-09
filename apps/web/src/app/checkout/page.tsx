@@ -37,7 +37,7 @@ async function Summary() {
     >
       {groups.map((group, index) => (
         <section key={group.sellerId} className="rounded-md bg-surface">
-          <div className="flex items-center gap-2 px-6 py-4 font-medium">
+          <div className="flex items-center gap-2 px-4 py-4 font-medium md:px-6">
             <Store className="size-5" />
             <span className="flex-1">{shopName(sellers.get(group.sellerId), group.sellerId)}</span>
             <span className="text-caption font-normal text-fg-muted">
@@ -45,17 +45,23 @@ async function Summary() {
             </span>
           </div>
           {group.items.map(({ product, quantity }) => (
-            <div key={product.id} className="grid grid-cols-[1fr_140px_100px_140px] items-center gap-4 border-t border-border px-6 py-3">
-              <div className="flex items-center gap-4">
-                <ProductImage product={product} className="size-14 shrink-0" iconClassName="size-6" />
+            // < lg: thumb + (tên / hàng "đơn giá ×SL … thành tiền"); ≥ lg: `lg:contents` → 5 cột
+            <div
+              key={product.id}
+              className="flex gap-3 border-t border-border px-4 py-3 md:px-6 lg:grid lg:grid-cols-[56px_1fr_140px_100px_140px] lg:items-center lg:gap-4"
+            >
+              <ProductImage product={product} className="size-14 shrink-0" iconClassName="size-6" />
+              <div className="flex min-w-0 flex-1 flex-col gap-1 lg:contents">
                 <span className="line-clamp-2">{product.name}</span>
+                <div className="flex items-center gap-2 lg:contents">
+                  <span className="text-fg-secondary lg:text-right">{formatPrice(product.price)}</span>
+                  <span className="text-fg-secondary lg:text-center">x{quantity}</span>
+                  <span className="ml-auto font-semibold lg:ml-0 lg:text-right">{formatPrice(Number(product.price) * quantity)}</span>
+                </div>
               </div>
-              <span className="text-right text-fg-secondary">{formatPrice(product.price)}</span>
-              <span className="text-center text-fg-secondary">x{quantity}</span>
-              <span className="text-right font-semibold">{formatPrice(Number(product.price) * quantity)}</span>
             </div>
           ))}
-          <p className="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
+          <p className="flex items-center justify-end gap-3 border-t border-border px-4 py-4 md:px-6">
             Tổng đơn: <span className="text-price text-brand">{formatPrice(group.total)}</span>
           </p>
         </section>

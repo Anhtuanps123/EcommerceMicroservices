@@ -41,22 +41,22 @@ async function Shop({ params, searchParams }: PageProps<'/shop/[sellerId]'>) {
     <div className="flex flex-col gap-4">
       <Breadcrumb items={[{ label: 'Trang chủ', href: '/' }, { label: name }]} />
 
-      <section className="flex items-center gap-6 rounded-md bg-surface p-6">
-        <div className="flex size-18 items-center justify-center rounded-full bg-brand-subtle text-brand">
-          <Store className="size-9" />
+      <section className="flex flex-wrap items-center gap-4 rounded-md bg-surface p-4 md:gap-6 md:p-6">
+        <div className="flex size-14 shrink-0 items-center md:size-18 justify-center rounded-full bg-brand-subtle text-brand">
+          <Store className="size-7 md:size-9" />
         </div>
-        <div className="flex flex-1 flex-col gap-1">
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
           <h1 className="text-h2">{name}</h1>
           <p className="text-fg-secondary">{total} sản phẩm</p>
         </div>
         {/* GET form: tìm trong shop, giữ danh mục đang chọn */}
-        <form className="w-90">
+        <form className="w-full md:w-90">
           {categoryId && <input type="hidden" name="categoryId" value={categoryId} />}
           <Input name="search" defaultValue={search} placeholder="Tìm trong shop..." />
         </form>
       </section>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex gap-2 overflow-x-auto md:flex-wrap">
         {[{ id: '', name: 'Tất cả' }, ...categories].map((item) => (
           <Link key={item.id} href={href({ categoryId: item.id, page: undefined })} className={chipClass(item.id === categoryId)}>
             {item.name}
@@ -66,7 +66,7 @@ async function Shop({ params, searchParams }: PageProps<'/shop/[sellerId]'>) {
 
       {items.length ? (
         <>
-          <div className="grid grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6">
             {items.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

@@ -18,7 +18,7 @@ export function ProductImage({ product, className, iconClassName }: { product: P
   );
 }
 
-// Figma: Product Card 190×274
+// Figma: Product Card 190×274; < lg = variant Compact: "Kho" xuống dòng dưới giá
 export function ProductCard({ product }: { product: Product }) {
   return (
     <Link
@@ -31,7 +31,7 @@ export function ProductCard({ product }: { product: Product }) {
           {product.name}
         </p>
         <p className="text-caption text-fg-muted">{product.category?.name ?? 'Chưa phân loại'}</p>
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-2">
           <span className="text-price text-brand">{formatPrice(product.price)}</span>
           <span className="text-caption text-fg-secondary">Kho: {product.stock}</span>
         </div>

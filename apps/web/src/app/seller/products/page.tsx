@@ -14,10 +14,14 @@ import { DeleteProductButton } from './delete-product-button';
 export const metadata: Metadata = { title: 'Sản phẩm của tôi — MarketHub' };
 
 const LIMIT = 10;
-const GRID = 'grid grid-cols-[1fr_130px_80px_110px_110px] items-center gap-4 px-6';
+// ≥ md bảng; < md dòng (body md:contents thành ô grid)
+const GRID = 'md:grid md:grid-cols-[56px_1fr_130px_80px_110px_110px] md:items-center md:gap-4';
 const addButton = (
-  <Link href="/seller/products/new" className={buttonClass('primary', 'h-10')}>
-    <Plus className="size-5" /> Thêm sản phẩm
+  <Link href="/seller/products/new" className={buttonClass('primary', 'h-10 shrink-0')}>
+    <Plus className="size-5" />
+    <span>
+      Thêm<span className="hidden md:inline"> sản phẩm</span>
+    </span>
   </Link>
 );
 
@@ -44,7 +48,7 @@ async function ProductList({ searchParams }: Pick<PageProps<'/seller/products'>,
 
   return (
     <>
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-3">
         <div>
           <h1 className="text-h1">Sản phẩm của tôi</h1>
           <p className="text-fg-secondary">{total} sản phẩm</p>
@@ -62,7 +66,7 @@ async function ProductList({ searchParams }: Pick<PageProps<'/seller/products'>,
         <>
           {/* GET form: tìm theo tên, giữ danh mục đang chọn */}
           <div className="flex flex-col gap-3 rounded-md bg-surface p-4">
-            <form className="w-90">
+            <form className="w-full md:w-90">
               {categoryId && <input type="hidden" name="categoryId" value={categoryId} />}
               <Input name="search" defaultValue={search} placeholder="Tìm theo tên sản phẩm..." />
             </form>
@@ -79,8 +83,8 @@ async function ProductList({ searchParams }: Pick<PageProps<'/seller/products'>,
           </div>
 
           <section className="rounded-md bg-surface">
-            <div className={cx(GRID, 'py-4 text-fg-secondary')}>
-              <span>Sản phẩm</span>
+            <div className={cx(GRID, 'hidden px-6 py-4 text-fg-secondary')}>
+              <span className="col-span-2">Sản phẩm</span>
               <span className="text-right">Giá</span>
               <span className="text-center">Kho</span>
               <span>Trạng thái</span>
@@ -88,23 +92,33 @@ async function ProductList({ searchParams }: Pick<PageProps<'/seller/products'>,
             </div>
             {!products.length && <p className="border-t border-border py-12 text-center text-fg-muted">Không tìm thấy sản phẩm phù hợp.</p>}
             {products.map((product) => (
-              <div key={product.id} className={cx(GRID, 'border-t border-border py-3')}>
-                <Link href={`/products/${product.id}`} className="flex items-center gap-4 hover:text-brand">
-                  <ProductImage product={product} className="size-14 shrink-0" iconClassName="size-6" />
-                  <div className="min-w-0">
+              <div key={product.id} className={cx(GRID, 'flex gap-3 border-t border-border px-4 py-3 max-md:nth-2:border-t-0 md:px-6')}>
+                <Link href={`/products/${product.id}`} className="shrink-0">
+                  <ProductImage product={product} className="size-14" iconClassName="size-6" />
+                </Link>
+                <div className="flex min-w-0 flex-1 flex-col gap-1 md:contents">
+                  <Link href={`/products/${product.id}`} className="min-w-0 hover:text-brand">
                     <p className="line-clamp-2">{product.name}</p>
                     <p className="text-caption text-fg-muted">{product.category?.name ?? 'Chưa phân loại'}</p>
-                  </div>
-                </Link>
-                <span className="text-right">{formatPrice(product.price)}</span>
-                <span className="text-center">{product.stock}</span>
-                <span>{product.stock > 0 ? <Badge tone="success">Đang bán</Badge> : <Badge tone="error">Hết hàng</Badge>}</span>
-                <span className="flex justify-end gap-3">
-                  <Link href={`/seller/products/${product.id}/edit`} className="text-brand hover:underline">
-                    Sửa
                   </Link>
-                  <DeleteProductButton id={product.id} name={product.name} />
-                </span>
+                  <p className="flex gap-2 md:contents">
+                    <span className="font-medium md:text-right md:font-normal">{formatPrice(product.price)}</span>
+                    <span className="text-fg-muted md:hidden">·</span>
+                    <span className="text-fg-secondary md:text-center md:text-fg">
+                      <span className="md:hidden">Kho: </span>
+                      {product.stock}
+                    </span>
+                  </p>
+                  <div className="flex items-center justify-between md:contents">
+                    <span>{product.stock > 0 ? <Badge tone="success">Đang bán</Badge> : <Badge tone="error">Hết hàng</Badge>}</span>
+                    <span className="flex justify-end gap-3">
+                      <Link href={`/seller/products/${product.id}/edit`} className="text-brand hover:underline">
+                        Sửa
+                      </Link>
+                      <DeleteProductButton id={product.id} name={product.name} />
+                    </span>
+                  </div>
+                </div>
               </div>
             ))}
           </section>

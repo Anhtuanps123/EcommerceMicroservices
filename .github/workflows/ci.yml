@@ -1,0 +1,28 @@
+# CI: cài deps → generate Prisma → build toàn bộ (shared trước) → unit test
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4 # version lấy từ packageManager
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # Prisma client nằm trong src/generated (gitignore), generate không cần DB thật
+      - name: Prisma generate
+        run: pnpm --filter auth-service --filter product-service --filter order-service exec prisma generate
+        env:
+          DATABASE_URL: postgresql://build
+
+      - run: pnpm build
+      - run: pnpm -r test # web chưa có test
