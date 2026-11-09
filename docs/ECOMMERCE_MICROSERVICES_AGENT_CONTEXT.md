@@ -177,6 +177,8 @@ Docker:
 ```
 
 Không cần chạy toàn bộ app bằng Docker khi code thường ngày.
+
+Observability (tuỳ chọn, cả 5 service): `ObserveModule` (`@nestjs/observe`, observe.nestjs.com) chỉ bật khi có env `OBSERVE_APP_KEY` + `OBSERVE_APP_SECRET`, không có thì bỏ qua.
 Integration test chạy toàn bộ bằng Docker (mục DOCKER):
 
 ```bash
@@ -231,7 +233,7 @@ postman            → auth 9/9, product 30/30, order 44/44 PASS (newman, qua Ga
 apps/web           :3005  → Next.js 16 + Tailwind 4, design token Figma, Header/Footer, API client (7.1), Auth + Tài khoản (7.2), sản phẩm (7.3), giỏ + đặt hàng + đơn của tôi (7.4), kênh người bán (7.5), thông báo realtime (7.6), responsive, Admin danh mục (7.7) ✅
 ```
 
-CI: `.github/workflows/ci.yml` (push main / PR → install, prisma generate, `pnpm build`, `pnpm -r test`). Load test: `loadtest/` (k6, mục LOAD TEST). Chưa có: deploy.
+CI: `.github/workflows/ci.yml` (push main / PR → install, prisma generate, `pnpm build`, `pnpm lint` (oxlint 5 service), `pnpm -r test`). Load test: `loadtest/` (k6, mục LOAD TEST). Chưa có: deploy.
 
 **Current target: Phase 9.3 deploy / 9.4 báo cáo.** Phase 0–8 xong.
 
@@ -870,7 +872,7 @@ docker compose --profile app up -d --build        # + migrate + 5 service
 
 - Profile `app`: `auth|product|order-migrate` (target `migrate`, chạy xong thoát) → service tương ứng (`depends_on: service_completed_successfully`), Postgres có healthcheck
 - Chỉ Gateway public `:3000`; service gọi nhau bằng tên (`http://product-service:3002`, `redis`, `rabbitmq`, `postgres:5432`)
-- Secret qua biến môi trường / `infrastructure/.env` (gitignore): `JWT_SECRET`, `INTERNAL_API_KEY`, `GOOGLE_CLIENT_*`, `ADMIN_EMAIL`/`ADMIN_PASSWORD` (trống → không seed), `RATE_LIMIT`, `AUTH_RATE_LIMIT` (mặc định 20, chạy newman đặt 100), `CORS_ORIGINS`; mặc định giá trị dev
+- Secret qua biến môi trường / `infrastructure/.env` (gitignore): `JWT_SECRET`, `INTERNAL_API_KEY`, `GOOGLE_CLIENT_*`, `ADMIN_EMAIL`/`ADMIN_PASSWORD` (trống → không seed), `OBSERVE_APP_KEY`/`OBSERVE_APP_SECRET` (trống → tắt), `RATE_LIMIT`, `AUTH_RATE_LIMIT` (mặc định 20, chạy newman đặt 100), `CORS_ORIGINS`; mặc định giá trị dev
 - Build trên máy 8GB: build lần lượt (`docker compose --profile app build <service>`), cần trống ~20GB đĩa
 - Newman: auth 9/9, order 44/44; product 26/30 (4 request `/internal` gọi thẳng :3002, compose không public → đúng thiết kế)
 - Đang chạy service local thì tắt trước (trùng port 3000)
@@ -1134,7 +1136,6 @@ Tiếp theo:
 
 Còn treo:
 - Forgot password: chưa gửi email thật (đang log token)
-- `ObserveModule` còn placeholder `YOUR_APP_KEY` (cả 2 app)
 - Đổi `JWT_SECRET`, `INTERNAL_API_KEY` thật
 
 Repo: https://github.com/Anhtuanps123/EcommerceMicroservices (branch `main`)

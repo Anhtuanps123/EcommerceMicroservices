@@ -27,7 +27,7 @@ export class RealtimeGateway implements OnGatewayInit, OnGatewayConnection {
 
   handleConnection(socket: Socket) {
     const user: JwtPayload = socket.data.user;
-    socket.join(`user:${user.sub}`);
+    void socket.join(`user:${user.sub}`);
     this.logger.log(`${user.email} connected`);
   }
 
