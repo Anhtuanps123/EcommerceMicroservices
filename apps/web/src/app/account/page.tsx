@@ -18,10 +18,6 @@ export default function AccountPage() {
       <Suspense fallback={<div className="h-60 rounded-md bg-surface shadow-card" />}>
         <Profile />
       </Suspense>
-      <p className="text-caption text-fg-muted">
-        Đổi mật khẩu dùng luồng Quên mật khẩu (gửi link đặt lại). Tài khoản chỉ đăng nhập Google chưa có mật khẩu: đặt
-        mật khẩu qua cùng luồng.
-      </p>
     </div>
   );
 }
@@ -62,8 +58,8 @@ async function Profile() {
             Kênh người bán
           </Link>
         )}
-        <Link href="/forgot-password" className={buttonClass('secondary', 'h-10')}>
-          Đổi mật khẩu
+        <Link href="/account/password" className={buttonClass('secondary', 'h-10')}>
+          {user.hasPassword ? 'Đổi mật khẩu' : 'Đặt mật khẩu'}
         </Link>
         <form action={logout}>
           <button className={buttonClass('ghost', 'h-10 w-full border border-border')}>Đăng xuất</button>

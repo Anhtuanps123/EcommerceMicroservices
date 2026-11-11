@@ -253,7 +253,7 @@ Client → Gateway :3000 /socket.io (polling + WebSocket) → REALTIME_SERVICE_U
 - `main.ts`: `http-proxy-middleware` `pathFilter: '/socket.io'` + `server.on('upgrade', ...)` (proxy fetch không hỗ trợ WebSocket), Realtime tắt → 504
 - Upstream chết → `503 Service unavailable`
 - Verify JWT (`ProxyService.verify`, `JWT_SECRET` trùng auth): không token → cho qua; token sai/hết hạn → 401 tại Gateway; hợp lệ → forward `Authorization` + `x-user-id`, `x-user-email`, `x-user-role` (header client tự gửi không được forward). Service vẫn tự verify JWT
-- Rate limit (`src/rate-limit/rate-limit.middleware.ts`, áp mọi route trừ `/socket.io`): fixed window 60s theo IP, đếm trong Redis `ratelimit:{all|auth}:{ip}:{window}`; `RATE_LIMIT` (300) chung, `AUTH_RATE_LIMIT` (20) cho login/register/forgot/reset; vượt → 429 + `Retry-After`; Redis lỗi → cho qua
+- Rate limit (`src/rate-limit/rate-limit.middleware.ts`, áp mọi route trừ `/socket.io`): fixed window 60s theo IP, đếm trong Redis `ratelimit:{all|auth}:{ip}:{window}`; `RATE_LIMIT` (300) chung, `AUTH_RATE_LIMIT` (20) cho login/register/forgot/reset/password; vượt → 429 + `Retry-After`; Redis lỗi → cho qua
 - CORS (`main.ts` `enableCors`): chỉ origin trong `CORS_ORIGINS` (phẩy ngăn cách), allow `Authorization, Content-Type`, expose `x-request-id, X-RateLimit-*, Retry-After`, preflight 204 tại Gateway; áp cả `/socket.io`
 - Log (`src/logging/request-logger.ts`, `app.use` đầu tiên trong `main.ts`): 1 dòng/request `GET /products 200 12ms ip=... user=<id|-> rid=<uuid>`, ≥400 warn, ≥500 error, không log query; `x-request-id` tạo mới mỗi request → header response + forward xuống service
 - `.env`:
@@ -562,7 +562,7 @@ POST /auth/forgot-password   { "email": "..." }
 
 ```text
 find user → xoá token cũ → tạo token random → lưu sha256(token), hết hạn 15 phút
-→ (dev) log link FRONTEND_URL/reset-password?token=... ra console, sau này gửi email
+→ có SMTP_HOST: gửi email (nodemailer, không await) / không có: log link FRONTEND_URL/reset-password?token=... ra console
 ```
 
 Luôn trả `200` dù email có tồn tại hay không (chống dò email).
@@ -578,6 +578,16 @@ tìm token theo hash → hết hạn/không có: 400
 → transaction: update password + xoá toàn bộ token của user
 ```
 
+### Đổi / đặt mật khẩu (đã đăng nhập)
+
+```http
+PATCH /auth/password   JWT  { "currentPassword"?: "...", "newPassword": "..." (>= 6) } → { message }
+```
+
+- User có mật khẩu: `currentPassword` sai / thiếu → 400; user chỉ có Google (`password` null): không cần `currentPassword` → đặt mật khẩu lần đầu
+- `GET /auth/me` trả thêm `hasPassword` (boolean); web `/account/password` (nút "Đổi mật khẩu" / "Đặt mật khẩu")
+- Gateway: `/auth/password` thuộc nhóm `AUTH_RATE_LIMIT`
+
 ### Login with Google (OAuth 2.0, tự viết bằng fetch, không dùng passport)
 
 ```http
@@ -590,7 +600,7 @@ verify state → đổi code lấy access_token → userinfo (email_verified)
 → upsert user theo email (link googleId) → JWT như login thường
 ```
 
-User chỉ có Google (password null) login thường → 401. Gateway proxy dùng `redirect: 'manual'` để trả 302.
+User chỉ có Google (password null) login thường → 401. Chưa cấu hình `GOOGLE_CLIENT_ID`/`SECRET` → `/auth/google` 302 `FRONTEND_URL/login?error=google`. Gateway proxy dùng `redirect: 'manual'` để trả 302.
 
 ### Thông tin user public (tên shop / người mua)
 
@@ -655,6 +665,11 @@ GOOGLE_CALLBACK_URL="http://localhost:3000/auth/google/callback"
 FRONTEND_URL="http://localhost:3005"   # tuỳ chọn (mặc định này): redirect Google callback, link reset password
 ADMIN_EMAIL="admin@test.com"   # tuỳ chọn: seed ADMIN khi khởi động
 ADMIN_PASSWORD="123456"
+SMTP_HOST="smtp.gmail.com"   # tuỳ chọn: trống → không gửi mail, log link reset
+SMTP_PORT=465                # 465 → secure
+SMTP_USER="...@gmail.com"
+SMTP_PASS="..."              # Gmail App Password
+MAIL_FROM="MarketHub <...@gmail.com>"   # mặc định SMTP_USER
 ```
 
 Không hard-code secret. `JWT_SECRET` hiện vẫn là giá trị mẫu → đổi trước khi deploy.
@@ -665,7 +680,7 @@ Không hard-code secret. `JWT_SECRET` hiện vẫn là giá trị mẫu → đ�
 
 ```text
 auth-service: @nestjs/config @nestjs/jwt @prisma/client @prisma/adapter-pg
-              bcrypt class-validator class-transformer dotenv
+              bcrypt class-validator class-transformer dotenv nodemailer
               dev: prisma @types/bcrypt
 product-service: như auth-service (trừ bcrypt) + @nestjs/mapped-types ioredis
 order-service: như product-service (trừ ioredis, mapped-types) + amqplib amqp-connection-manager
@@ -872,7 +887,7 @@ docker compose --profile app up -d --build        # + migrate + 5 service
 
 - Profile `app`: `auth|product|order-migrate` (target `migrate`, chạy xong thoát) → service tương ứng (`depends_on: service_completed_successfully`), Postgres có healthcheck
 - Chỉ Gateway public `:3000`; service gọi nhau bằng tên (`http://product-service:3002`, `redis`, `rabbitmq`, `postgres:5432`)
-- Secret qua biến môi trường / `infrastructure/.env` (gitignore): `JWT_SECRET`, `INTERNAL_API_KEY`, `GOOGLE_CLIENT_*`, `ADMIN_EMAIL`/`ADMIN_PASSWORD` (trống → không seed), `OBSERVE_APP_KEY`/`OBSERVE_APP_SECRET` (trống → tắt), `RATE_LIMIT`, `AUTH_RATE_LIMIT` (mặc định 20, chạy newman đặt 100), `CORS_ORIGINS`; mặc định giá trị dev
+- Secret qua biến môi trường / `infrastructure/.env` (gitignore): `JWT_SECRET`, `INTERNAL_API_KEY`, `GOOGLE_CLIENT_*`, `SMTP_*`/`MAIL_FROM` (trống → log link reset), `ADMIN_EMAIL`/`ADMIN_PASSWORD` (trống → không seed), `OBSERVE_APP_KEY`/`OBSERVE_APP_SECRET` (trống → tắt), `RATE_LIMIT`, `AUTH_RATE_LIMIT` (mặc định 20, chạy newman đặt 100), `CORS_ORIGINS`; mặc định giá trị dev
 - Build trên máy 8GB: build lần lượt (`docker compose --profile app build <service>`), cần trống ~20GB đĩa
 - Newman: auth 9/9, order 44/44; product 26/30 (4 request `/internal` gọi thẳng :3002, compose không public → đúng thiết kế)
 - Đang chạy service local thì tắt trước (trùng port 3000)
@@ -888,7 +903,7 @@ Next.js 16.4 (App Router, Turbopack, `cacheComponents: true`) + Tailwind 4 + `lu
 - `src/lib/api.ts`: `api<T>(path, { method, body, token })` → JSON, lỗi → `ApiError(status, message)`; `src/lib/types.ts` kiểu response (Role, OrderStatus từ `@ecommerce/shared`); `src/lib/format.ts` `formatPrice` (VND `1.290.000 ₫`), `displayName`
 - `src/components/ui.tsx`: Button + `buttonClass()` (dùng cho Link dạng nút), Input, Field (label + hint/error), Banner, Badge (tone), Chip; `header.tsx` (Guest / Logged in), `user-menu.tsx`, `footer.tsx`
 - Auth: JWT lưu cookie httpOnly `token` (1 ngày), đặt/xoá trong Server Action `src/lib/auth-actions.ts` (login, register → tự login, forgotPassword, resetPassword, googleSession, logout); `src/lib/session.ts` `getToken()`, `getCurrentUser()` (`/auth/me`, React `cache`) → đọc cookie nên component phải nằm trong `<Suspense>`
-- Trang: `(auth)/login` (`?next=` chỉ path nội bộ, `?error=google`), `register`, `forgot-password`, `reset-password?token=`; `auth/callback` (đọc `#token` → `googleSession`); `account` (chưa đăng nhập → `/login?next=/account`)
+- Trang: `(auth)/login` (`?next=` chỉ path nội bộ, `?error=google`), `register`, `forgot-password`, `reset-password?token=`; `auth/callback` (đọc `#token` → `googleSession`); `account` (chưa đăng nhập → `/login?next=/account`), `account/password` (đổi mật khẩu / đặt mật khẩu nếu `hasPassword` false, Server Action `changePassword`)
 - Sản phẩm (7.3): `src/lib/catalog.ts` (`getProducts/getProduct/getCategories/getSeller`, `pageParam/textParam/idParam` — categoryId không phải UUID bị bỏ qua), `api.ts` thêm `query()` + `errorMessage()`; trang `/` (LoadMore client), `/search?search&categoryId&page` (20/trang), `/products/[id]`, `/shop/[sellerId]` (12/trang); `components/product-card.tsx`, `pagination.tsx`, `search-box.tsx`; ui thêm `chipClass`, EmptyState, Breadcrumb, QuantityStepper; `lib/cart-actions.ts` `addToCart` (Server Action, chưa đăng nhập → login `?next`)
 - Giỏ + đơn (7.4): `lib/session.ts` `authed(next, token => ...)` (chưa đăng nhập / API 401 → `/login?next=`); `lib/cart.ts` `getCart`, `splitCart` (nhóm theo seller, tách item `product = null`); Server Action `lib/cart-actions.ts` (add/update/remove/clear), `lib/order-actions.ts` (`placeOrder` → `/checkout/success?ids=`, `cancelOrder`) gọi `refresh()` để cập nhật trang + số giỏ Header; trang `/cart`, `/checkout`, `/checkout/success`, `/orders?status&page` (10/trang), `/orders/[id]`; `components/order.tsx` (OrderCard, StatusBadge, StatusSteps, ItemThumb, OrderStatusCard, OrderInfo, OrderItems) + `order-buttons.tsx` (nút đổi trạng thái theo luồng, `seller` prop) → `order-actions.changeOrderStatus`; `catalog.ts` `getUsers(ids)`; `format.ts` `orderCode`, `formatDateTime`, `ORDER_STATUS` (nhãn + tone Badge)
 - Kênh người bán (7.5): `app/seller/` layout + sidebar, `session.requireSeller(next)` (chưa đăng nhập → login, BUYER → `/account`); `/seller/products?search&categoryId&page` (10/trang, `sellerId` = mình), `/seller/products/new`, `/seller/products/[id]/edit` (`product-form.tsx` + `lib/product-actions.ts` `saveProduct`/`deleteProduct`, sp người khác → 404), `/seller/orders?status&page` (`GET /orders/seller`), `/seller/orders/[id]`; `/account` có nút Trở thành người bán (`auth-actions.becomeSeller` → thay cookie token mới)
@@ -1135,7 +1150,7 @@ Tiếp theo:
 ```
 
 Còn treo:
-- Forgot password: chưa gửi email thật (đang log token)
+- Forgot password: code gửi email xong, chưa test SMTP thật (1.10)
 - Đổi `JWT_SECRET`, `INTERNAL_API_KEY` thật
 
 Repo: https://github.com/Anhtuanps123/EcommerceMicroservices (branch `main`)

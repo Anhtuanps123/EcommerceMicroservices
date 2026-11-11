@@ -1,7 +1,7 @@
 'use server';
 
 import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
+import { redirect, unstable_rethrow } from 'next/navigation';
 import { api, ApiError, errorMessage } from './api';
 import { authed, TOKEN_COOKIE } from './session';
 import type { User } from './types';
@@ -80,6 +80,27 @@ export async function resetPassword(_: FormState, formData: FormData): Promise<F
     return { done: true };
   } catch (error) {
     if (error instanceof ApiError && error.status === 400) return { expired: true };
+    return { error: errorMessage(error) };
+  }
+}
+
+// Đổi mật khẩu khi đã đăng nhập (tài khoản chỉ có Google: không có ô mật khẩu hiện tại → đặt mới)
+export async function changePassword(_: FormState, formData: FormData): Promise<FormState> {
+  const newPassword = field(formData, 'password');
+  if (newPassword.length < 6) return { fieldErrors: { password: 'Tối thiểu 6 ký tự.' } };
+  if (newPassword !== field(formData, 'confirm')) return { fieldErrors: { confirm: 'Mật khẩu nhập lại không khớp.' } };
+  try {
+    await authed('/account/password', (token) =>
+      api('/auth/password', {
+        method: 'PATCH',
+        token,
+        body: JSON.stringify({ currentPassword: formData.get('currentPassword') ?? undefined, newPassword }),
+      }),
+    );
+    return { done: true };
+  } catch (error) {
+    unstable_rethrow(error);
+    if (error instanceof ApiError && error.status === 400) return { fieldErrors: { currentPassword: 'Mật khẩu hiện tại không đúng.' } };
     return { error: errorMessage(error) };
   }
 }
