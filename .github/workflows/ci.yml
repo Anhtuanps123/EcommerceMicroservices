@@ -1,4 +1,4 @@
-# CI: cài deps → generate Prisma → build toàn bộ (shared trước) → unit test
+# CI: cài deps → generate Prisma → build toàn bộ (shared trước) → lint → unit test
 name: CI
 
 on:
@@ -25,4 +25,5 @@ jobs:
           DATABASE_URL: postgresql://build
 
       - run: pnpm build
+      - run: pnpm lint # oxlint 5 service, web chưa cấu hình lint
       - run: pnpm -r test # web chưa có test

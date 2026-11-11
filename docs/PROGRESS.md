@@ -15,7 +15,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | Phase | Nội dung | Trạng thái |
 |---|---|---|
 | 0 | Hạ tầng Docker (Postgres/Redis/RabbitMQ) | ✅ |
-| 1 | Auth Service | ✅ chức năng chính (còn việc phụ 1.10–1.13, 1.15) |
+| 1 | Auth Service | ✅ chức năng chính (còn 1.10, 1.18, 1.19; 1.12 khi deploy; tuỳ chọn 1.11, 1.17) |
 | 2 | API Gateway | ✅ |
 | 3 | Product Service | ✅ |
 | 4 | Order Service + RabbitMQ | ✅ |
@@ -23,10 +23,10 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 6 | packages/shared | ✅ |
 | 7 | Frontend Next.js | ✅ |
 | 8 | Docker hoá toàn bộ app | ✅ |
-| 9 | CI, load test, deploy, báo cáo | 🔄 (9.1, 9.2 xong) |
+| 9 | CI, load test, deploy, báo cáo | 🔄 (9.1, 9.2 xong; 9.5 còn đổi secret khi deploy) |
 
 **Đang làm:** —
-**Task kế tiếp:** 9.3 Deploy Cloud / VPS → 9.4 Báo cáo hiệu năng
+**Task kế tiếp:** 1.18 Google login (compose) → 1.19 fix redirect khi thiếu Google key → 1.10 gửi email thật → 9.3 Deploy Cloud / VPS (kèm 9.5c đổi secret thật) → 9.4 Báo cáo hiệu năng
 
 ### ▶ Phiên sau bắt đầu từ đây (ghi 2026-11-04)
 
@@ -90,13 +90,16 @@ Ghi chú chạy test:
   - ✅ g. Gateway: `redirect: 'manual'`, forward header `Location` + content-type
   - ✅ h. Test (redirect, state sai, thiếu code, code giả, regression newman 9/9) + cập nhật docs
   - ✅ i. Test đăng nhập Google thật trên trình duyệt PASS (user tạo mới, role BUYER, không password)
-- ⬜ 1.10 Gửi email thật cho forgot password (thay log)
-- ⬜ 1.11 Refresh token (tuỳ chọn)
-- ⬜ 1.12 Đổi `JWT_SECRET` thật
-- ⬜ 1.13 Xử lý `ObserveModule` placeholder `YOUR_APP_KEY` (auth + gateway)
+- ⬜ 1.10 Gửi email thật cho forgot password: `nodemailer` SMTP qua env `SMTP_HOST/PORT/USER/PASS`, `MAIL_FROM` (Gmail: App Password, `smtp.gmail.com:465`); thiếu SMTP → vẫn log link như cũ; compose truyền biến SMTP
+- ⬜ 1.11 Refresh token / thu hồi token cũ khi đổi role (tuỳ chọn)
+- ⬜ 1.12 Đổi `JWT_SECRET`, `INTERNAL_API_KEY` thật (làm khi deploy 9.3, đặt trong `.env` server)
+- ✅ 1.13 Xử lý `ObserveModule` placeholder `YOUR_APP_KEY` (cả 5 service) → đọc `OBSERVE_APP_KEY`/`OBSERVE_APP_SECRET` từ env, không có thì không bật
 - ✅ 1.14 🐞 Google callback trả JSON `{ accessToken }` tại Gateway → trình duyệt kẹt ở trang JSON, frontend không lấy được token; sửa: redirect về `FRONTEND_URL/auth/callback#token=...` (phát hiện khi rà UI 2026-10-28)
 - ✅ 1.15 Cách trở thành SELLER: register luôn BUYER, role chỉ set tay trong DB → API đăng ký bán hàng / ADMIN đổi role + seed ADMIN (UI Kênh người bán cần)
 - ✅ 1.16 API public thông tin user (`fullName`) theo id → UI hiện tên shop / tên người mua thay cho `#<6 ký tự id>`
+- ⬜ 1.17 Google OAuth: gắn state vào cookie trình duyệt (chống login-CSRF) (tuỳ chọn)
+- ⬜ 1.18 Google login trên máy Windows / compose: tạo `infrastructure/.env` (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_EMAIL`/`ADMIN_PASSWORD`, `AUTH_RATE_LIMIT=100`) → restart auth-service, test đăng nhập Google (người dùng điền key)
+- ⬜ 1.19 🐞 Thiếu `GOOGLE_CLIENT_ID` → `GET /auth/google` vẫn 302 sang Google → trang lỗi Google "Missing required parameter: client_id"; sửa: chưa cấu hình → redirect `FRONTEND_URL/login?error=google`
 
 ### Phase 2 – API Gateway (:3000) ✅
 - ✅ 2.1 Proxy `/auth/*` → Auth Service, upstream chết → 503
@@ -119,6 +122,7 @@ Ghi chú chạy test:
 - ✅ 3.8 API nội bộ kiểm tra/trừ stock (cho Order Service)
 - ✅ 3.9 Postman collection
 - ⬜ 3.10 Upload ảnh sản phẩm (tuỳ chọn; hiện form seller chỉ nhập link `imageUrl`)
+- ⬜ 3.11 Search dùng `pg_trgm` (GIN index) thay ILIKE quét toàn bảng (tuỳ chọn)
 
 ### Phase 4 – Order Service (:3003, order_db) ✅
 - ✅ 4.1 Scaffold NestJS + Prisma (copy khung product-service, port 3003, `order_db`)
@@ -130,6 +134,7 @@ Ghi chú chạy test:
 - ✅ 4.7 Publish `OrderCreated`, `OrderStatusChanged` lên RabbitMQ
 - ✅ 4.8 Postman collection
 - ⬜ 4.9 "Mua ngay": `POST /orders` luôn đặt cả giỏ → thêm đặt theo danh sách item / 1 sản phẩm (tuỳ chọn; nếu không làm thì UI đổi nút, xem `FIGMA_UI.md`)
+- ⬜ 4.10 Outbox pattern cho event RabbitMQ (không mất event khi RabbitMQ chết + order-service restart) (tuỳ chọn)
 
 ### Phase 5 – Realtime Service (:3004) ✅
 - ✅ 5.1 Scaffold NestJS + Socket.IO
@@ -201,6 +206,7 @@ Ghi chú chạy test:
   - ✅ d. Nút "Trở thành người bán" ở `/account` (`POST /auth/become-seller` → thay cookie token)
 - ✅ 7.6 Thông báo realtime (toast góc phải trên + chấm Bell, nhận event → `router.refresh()`)
 - ✅ 7.7 Trang Admin quản lý danh mục `/admin/categories` (bảng Tên · Ngày tạo · Sửa/Xoá, modal thêm/sửa (409), modal xoá; responsive theo Figma 8b) — phát sinh 2026-11-08: Figma đã vẽ nhưng FE chưa code
+- ⬜ 7.8 Cấu hình lint cho `apps/web` (tuỳ chọn)
 - ✅ 9.1 CI GitHub Actions `.github/workflows/ci.yml` (push main / PR): pnpm (theo `packageManager`) + Node 24 + cache → `install --frozen-lockfile` → `prisma generate` (auth/product/order, `DATABASE_URL` giả) → `pnpm build` (shared → 5 service + web) → `pnpm -r test`. Verify local: generate, build 6 package, test 5/5 PASS; `next build` (bản sao, API không truy cập được) PASS. Chưa chạy lint (oxlint đang lỗi realtime)
 
 ### Phase 8 – Docker hoá ✅
@@ -210,21 +216,24 @@ Ghi chú chạy test:
 ### Phase 9 – CI / Hiệu năng / Deploy 🔄
 - ✅ 9.1 GitHub Actions: build + test (`.github/workflows/ci.yml`)
 - ✅ 9.2 Load test k6 (có/không Redis cache) — `loadtest/`, kết quả ở AGENT_CONTEXT mục LOAD TEST
+- 🔄 9.5 🐞 Sửa lỗi trước deploy (phát sinh 2026-11-09)
+  - ✅ a. Lint realtime `no-floating-promises` (`realtime.gateway.ts:30`) + script `lint` ở root + bước lint trong CI
+  - ✅ b. 1.13 ObserveModule placeholder
+  - ⬜ c. 1.12 secret thật (khi deploy)
 - ⬜ 9.3 Deploy Cloud / VPS
 - ⬜ 9.4 Báo cáo đánh giá hiệu năng & khả năng mở rộng
 
 ---
 
 ## 3. Vấn đề còn treo
-- CI (9.1) mới verify local, chưa chạy trên GitHub (chờ push)
-- `pnpm lint` (oxlint) lỗi `no-floating-promises` ở `realtime-service/src/realtime/realtime.gateway.ts:30` → CI chưa chạy lint
+- Lint còn 3 warning (không chặn CI): `no-misused-spread` ở `auth.service.ts:27`, `product.service.ts:50` (spread DTO class, dữ liệu vẫn đúng); `realtime-flow.mjs:15` gửi `body` với GET (body undefined)
+- `apps/web` chưa có lint (7.8)
 - Figma: gói Starter tối đa 3 page; vẽ bằng figma-ui-mcp (plugin bridge 2.5.30, không tính lượt MCP chính thức; Figma MCP chính thức gói Starter đã hết lượt)
 - Realtime: event phát lúc client mất kết nối / realtime-service tắt thì mất (queue exclusive) → frontend reconnect nên gọi lại API lấy đơn; chạy nhiều instance realtime vẫn đúng (mỗi instance nhận đủ event)
 - Event RabbitMQ: khi RabbitMQ chết, message chờ trong RAM của order-service → order-service restart lúc đó thì mất event (cân nhắc outbox pattern nếu cần)
 
 - Forgot password chưa gửi email thật (đang log link `FRONTEND_URL/reset-password?token=...` ra console)
 - `JWT_SECRET` còn giá trị mẫu
-- `ObserveModule` còn placeholder `YOUR_APP_KEY` (auth-service, api-gateway, product-service)
 - Đổi role: token cũ vẫn mang role cũ tới khi hết hạn (1d), chưa có refresh/revoke (1.11)
 - `INTERNAL_API_KEY` đang là giá trị mẫu → đổi trước khi deploy (compose đã không public 3002)
 - Postman product: 4 request `/internal` gọi thẳng :3002 → fail khi chạy bằng compose (đúng thiết kế, order collection đã cover reserve/release)
@@ -238,6 +247,11 @@ Ghi chú chạy test:
 ## 4. Nhật ký (mới nhất ở trên)
 
 ### 2026-11-09
+- Thêm task 1.18, 1.19 (Google login trên máy Windows báo `client_id` thiếu do chưa có `infrastructure/.env`), 1.10 bỏ tuỳ chọn + ghi cách làm SMTP; người dùng làm sau
+- ✅ Test local sau 9.5 (compose `--profile app` build lại, máy Windows 12 CPU / 16GB): newman auth 9/9, order 44/44, product 26/30 (4 `/internal`, đúng thiết kế); realtime `test:flow` 11/11 (WebSocket + polling). DB máy Windows thiếu `admin@test.com` / `seller@test.com` → seed ADMIN bằng `ADMIN_EMAIL`/`ADMIN_PASSWORD`, seller tạo qua register + become-seller
+- ✅ 9.5a Lint: `realtime.gateway.ts` `void socket.join(...)` (hết lỗi `no-floating-promises`); root thêm `pnpm lint` (= `pnpm -r lint`, web chưa có script nên bỏ qua); CI thêm bước `pnpm lint` sau build. `pnpm lint` PASS (3 warning), build 7 package PASS, test 5/5 PASS
+- ✅ 9.5b / 1.13 ObserveModule: 5 service bỏ `YOUR_APP_KEY`, chỉ import `ObserveModule.forRoot` khi có `OBSERVE_APP_KEY` + `OBSERVE_APP_SECRET` (`.env` nạp đồng bộ trong `ConfigModule.forRoot` nên đọc được); compose `x-env` thêm 2 biến (mặc định trống). Chạy thử realtime: không key → start OK, có key → `ObserveModule` + agent worker khởi tạo, start OK
+- Ghi task tuỳ chọn: 1.10, 1.11, 1.17 (OAuth state cookie), 3.10, 3.11 (pg_trgm), 4.9, 4.10 (outbox), 7.8 (lint web); thêm 9.5 sửa lỗi trước deploy
 - ✅ 9.2 Load test k6: `loadtest/products.js` (50 VU 30s qua Gateway, list/detail/search 50/30/20), `seed.sql` 10.000 sp `[k6]` + `cleanup.sql`; product-service thêm `CACHE_ENABLED` (compose `${CACHE_ENABLED:-true}`), chạy k6 bằng Docker `grafana/k6:1.4.2`, Gateway tạm `RATE_LIMIT=10000000`. Kết quả: có cache ~1.550 req/s, p95 51–63ms; không cache ~770 req/s, p95 105ms; 0% lỗi → cache ~2x throughput. Đã khôi phục env + xoá dữ liệu seed
 
 ### 2026-11-08
