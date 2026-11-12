@@ -101,6 +101,7 @@ Ghi chú chạy test:
 - ⬜ 1.18 Google login trên máy Windows / compose: tạo `infrastructure/.env` (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_EMAIL`/`ADMIN_PASSWORD`, `AUTH_RATE_LIMIT=100`) → restart auth-service, test đăng nhập Google (người dùng điền key)
 - ✅ 1.19 🐞 Thiếu `GOOGLE_CLIENT_ID` → `GET /auth/google` vẫn 302 sang Google → trang lỗi Google "Missing required parameter: client_id"; sửa: chưa cấu hình → redirect `FRONTEND_URL/login?error=google`
 - ✅ 1.20 🐞 UI: tài khoản chỉ đăng nhập Google (`password = null`) không có mục mật khẩu phù hợp → `/auth/me` trả thêm `hasPassword`, trang Tài khoản hiện "Đặt mật khẩu" (qua email) thay cho "Đổi mật khẩu"
+- Ghi việc cần làm khi deploy vào 9.3a–c (SMTP / dịch vụ gửi mail, domain thật cho `FRONTEND_URL` / Google callback / CORS, secret chỉ ở `.env` server)
 - ✅ 1.21 Đổi mật khẩu khi đã đăng nhập: `PATCH /auth/password` (JWT) `{ currentPassword, newPassword }`, sai mật khẩu cũ → 400/401; trang Tài khoản form mật khẩu cũ → mới (không gửi email; email chỉ dùng cho Quên mật khẩu 1.10)
 
 ### Phase 2 – API Gateway (:3000) ✅
@@ -223,6 +224,9 @@ Ghi chú chạy test:
   - ✅ b. 1.13 ObserveModule placeholder
   - ⬜ c. 1.12 secret thật (khi deploy)
 - ⬜ 9.3 Deploy Cloud / VPS
+  - ⬜ a. Email quên mật khẩu (1.10): đặt `SMTP_*`, `MAIL_FROM` trong `.env` server (cấu hình 1 lần, người dùng không cần làm gì); Gmail chỉ cho demo (~500 mail/ngày, dễ vào Spam) → production dùng Brevo / Resend / SendGrid, gửi từ `no-reply@<domain>` (chỉ đổi env, không sửa code)
+  - ⬜ b. `FRONTEND_URL` = domain thật (link reset mật khẩu + redirect Google), `GOOGLE_CALLBACK_URL` = domain Gateway thật (thêm vào Authorized redirect URIs trên Google Console), `CORS_ORIGINS` = domain web
+  - ⬜ c. Secret (`SMTP_PASS`, `GOOGLE_CLIENT_SECRET`, `JWT_SECRET`, `INTERNAL_API_KEY`) chỉ để trong `.env` server, không commit
 - ⬜ 9.4 Báo cáo đánh giá hiệu năng & khả năng mở rộng
 
 ---
