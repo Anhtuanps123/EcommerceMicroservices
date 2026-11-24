@@ -1,0 +1,1 @@
+ALTER TABLE "Order" ADD COLUMN "stockReleasePending" BOOLEAN NOT NULL DEFAULT false;

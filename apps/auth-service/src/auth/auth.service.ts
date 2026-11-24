@@ -6,6 +6,7 @@ import * as bcrypt from 'bcrypt';
 import { createHash, randomBytes } from 'node:crypto';
 import { createTransport } from 'nodemailer';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { Prisma } from '../generated/prisma/client.js';
 import { ChangePasswordDto, ForgotPasswordDto, ResetPasswordDto } from './dto/password.dto.js';
 import { LoginDto } from './dto/login.dto.js';
 import { RegisterDto } from './dto/register.dto.js';
@@ -35,10 +36,15 @@ export class AuthService implements OnApplicationBootstrap {
     const exists = await this.prisma.user.findUnique({ where: { email: dto.email } });
     if (exists) throw new ConflictException('Email already exists');
 
-    const user = await this.prisma.user.create({
-      data: { ...dto, password: await bcrypt.hash(dto.password, 10) },
-    });
-    const { password: _, ...result } = user;
+    const user = await this.prisma.user
+      .create({ data: { email: dto.email, fullName: dto.fullName, password: await bcrypt.hash(dto.password, 10) } })
+      .catch((error) => {
+        if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+          throw new ConflictException('Email already exists');
+        }
+        throw error;
+      });
+    const { password: _, sessionVersion: _sessionVersion, ...result } = user;
     return result;
   }
 
@@ -53,7 +59,7 @@ export class AuthService implements OnApplicationBootstrap {
   async me(userId: string) {
     const user = await this.prisma.user.findUnique({ where: { id: userId }, omit: { googleId: true } });
     if (!user) throw new UnauthorizedException();
-    const { password, ...result } = user;
+    const { password, sessionVersion: _sessionVersion, ...result } = user;
     return { ...result, hasPassword: !!password };
   }
 
@@ -70,7 +76,10 @@ export class AuthService implements OnApplicationBootstrap {
 
   // Role: BUYER tự lên SELLER (trả token mới mang role mới), ADMIN đổi role người khác
   async becomeSeller(userId: string) {
-    const { count } = await this.prisma.user.updateMany({ where: { id: userId, role: 'BUYER' }, data: { role: 'SELLER' } });
+    const { count } = await this.prisma.user.updateMany({
+      where: { id: userId, role: 'BUYER' },
+      data: { role: 'SELLER', sessionVersion: { increment: 1 } },
+    });
     if (!count) throw new BadRequestException('Only BUYER can become SELLER');
     return this.signToken(await this.prisma.user.findUniqueOrThrow({ where: { id: userId } }));
   }
@@ -78,7 +87,11 @@ export class AuthService implements OnApplicationBootstrap {
   async updateRole(userId: string, role: Role, adminId: string) {
     if (userId === adminId) throw new BadRequestException('Cannot change your own role');
     return this.prisma.user
-      .update({ where: { id: userId }, data: { role }, omit: { password: true, googleId: true } })
+      .update({
+        where: { id: userId },
+        data: { role, sessionVersion: { increment: 1 } },
+        omit: { password: true, googleId: true, sessionVersion: true },
+      })
       .catch((e) => {
         if (e.code === 'P2025') throw new NotFoundException('User not found');
         throw e;
@@ -128,16 +141,18 @@ export class AuthService implements OnApplicationBootstrap {
   }
 
   async resetPassword(dto: ResetPasswordDto) {
-    const resetToken = await this.prisma.passwordResetToken.findUnique({ where: { tokenHash: hashToken(dto.token) } });
-    if (!resetToken || resetToken.expiresAt < new Date()) throw new BadRequestException('Invalid or expired token');
-
-    await this.prisma.$transaction([
-      this.prisma.user.update({
-        where: { id: resetToken.userId },
-        data: { password: await bcrypt.hash(dto.newPassword, 10) },
-      }),
-      this.prisma.passwordResetToken.deleteMany({ where: { userId: resetToken.userId } }),
-    ]);
+    const tokenHash = hashToken(dto.token);
+    const password = await bcrypt.hash(dto.newPassword, 10);
+    await this.prisma.$transaction(async (tx) => {
+      const resetToken = await tx.passwordResetToken.findUnique({ where: { tokenHash } });
+      if (!resetToken) throw new BadRequestException('Invalid or expired token');
+      const { count } = await tx.passwordResetToken.deleteMany({
+        where: { id: resetToken.id, expiresAt: { gt: new Date() } },
+      });
+      if (!count) throw new BadRequestException('Invalid or expired token');
+      await tx.user.update({ where: { id: resetToken.userId }, data: { password, sessionVersion: { increment: 1 } } });
+      await tx.passwordResetToken.deleteMany({ where: { userId: resetToken.userId } });
+    });
     return { message: 'Password has been reset' };
   }
 
@@ -148,7 +163,10 @@ export class AuthService implements OnApplicationBootstrap {
     if (user.password && !(dto.currentPassword && (await bcrypt.compare(dto.currentPassword, user.password)))) {
       throw new BadRequestException('Current password is incorrect');
     }
-    await this.prisma.user.update({ where: { id: userId }, data: { password: await bcrypt.hash(dto.newPassword, 10) } });
+    await this.prisma.user.update({
+      where: { id: userId },
+      data: { password: await bcrypt.hash(dto.newPassword, 10), sessionVersion: { increment: 1 } },
+    });
     return { message: 'Password has been changed' };
   }
 
@@ -158,21 +176,22 @@ export class AuthService implements OnApplicationBootstrap {
     const clientSecret = this.config.get<string>('GOOGLE_CLIENT_SECRET');
     if (!clientId || !clientSecret) {
       this.logger.warn('Google OAuth chưa cấu hình (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET)');
-      return `${this.frontendUrl}/login?error=google`;
+      return { url: `${this.frontendUrl}/login?error=google`, nonce: null };
     }
-    const state = await this.jwt.signAsync({}, { secret: clientSecret, expiresIn: '10m' });
-    return `https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({
+    const nonce = randomBytes(32).toString('base64url');
+    const state = await this.jwt.signAsync({ nonce }, { secret: clientSecret, expiresIn: '10m' });
+    return { url: `https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({
       client_id: clientId,
       redirect_uri: this.config.getOrThrow('GOOGLE_CALLBACK_URL'),
       response_type: 'code',
       scope: 'openid email profile',
       state,
-    })}`;
+    })}`, nonce };
   }
 
   // Callback → về frontend, token để sau # (không gửi lên server, không lọt log); lỗi / huỷ → login?error=google
-  async googleRedirectUrl(code?: string, state?: string) {
-    const result = await this.googleLogin(code, state).catch(() => null);
+  async googleRedirectUrl(code?: string, state?: string, nonce?: string) {
+    const result = await this.googleLogin(code, state, nonce).catch(() => null);
     return result ? `${this.frontendUrl}/auth/callback#token=${result.accessToken}` : `${this.frontendUrl}/login?error=google`;
   }
 
@@ -180,10 +199,10 @@ export class AuthService implements OnApplicationBootstrap {
     return this.config.get('FRONTEND_URL', 'http://localhost:3005');
   }
 
-  async googleLogin(code?: string, state?: string) {
+  async googleLogin(code?: string, state?: string, nonce?: string) {
     const clientSecret = this.config.getOrThrow<string>('GOOGLE_CLIENT_SECRET');
-    const validState = state && (await this.jwt.verifyAsync(state, { secret: clientSecret }).catch(() => null));
-    if (!code || !validState) throw new UnauthorizedException('Invalid Google callback');
+    const validState = state && (await this.jwt.verifyAsync<{ nonce: string }>(state, { secret: clientSecret }).catch(() => null));
+    if (!code || !nonce || !validState || validState.nonce !== nonce) throw new UnauthorizedException('Invalid Google callback');
 
     // Exchange code → Google profile
     const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
@@ -212,8 +231,12 @@ export class AuthService implements OnApplicationBootstrap {
     return this.signToken(user);
   }
 
-  private async signToken(user: { id: string; email: string; role: Role }) {
-    const payload: JwtPayload = { sub: user.id, email: user.email, role: user.role };
+  async session(userId: string) {
+    return this.prisma.user.findUnique({ where: { id: userId }, select: { sessionVersion: true, role: true } });
+  }
+
+  private async signToken(user: { id: string; email: string; role: Role; sessionVersion: number }) {
+    const payload: JwtPayload = { sub: user.id, email: user.email, role: user.role, sessionVersion: user.sessionVersion };
     return { accessToken: await this.jwt.signAsync(payload) };
   }
 }

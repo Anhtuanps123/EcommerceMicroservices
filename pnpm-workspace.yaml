@@ -1,6 +1,10 @@
 packages:
   - "apps/*"
   - "packages/*"
+overrides:
+  body-parser: 2.4.0
+  multer: 2.5.0
+  qs: 6.17.1
 allowBuilds:
   '@prisma/engines': true
   bcrypt: true

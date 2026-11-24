@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer';
-import { ArrayMaxSize, ArrayNotEmpty, IsArray, IsInt, IsUUID, Min, ValidateNested } from 'class-validator';
+import { ArrayMaxSize, ArrayNotEmpty, IsArray, IsInt, IsString, IsUUID, MaxLength, Min, ValidateNested } from 'class-validator';
 
 class StockItemDto {
   @IsUUID()
@@ -17,4 +17,10 @@ export class StockDto {
   @ValidateNested({ each: true })
   @Type(() => StockItemDto)
   items!: StockItemDto[];
+}
+
+export class ReleaseStockDto extends StockDto {
+  @IsString()
+  @MaxLength(100)
+  operationId!: string;
 }

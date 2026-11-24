@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { Fragment, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
+import { PasswordInput } from './password-input';
 
 export const cx = (...classes: (string | false | null | undefined)[]) => classes.filter(Boolean).join(' ');
 
@@ -28,16 +29,12 @@ export function Button({
 }
 
 export function Input({ error, className, ...props }: InputHTMLAttributes<HTMLInputElement> & { error?: boolean }) {
-  return (
-    <input
-      className={cx(
-        'h-10 w-full rounded-sm border bg-surface px-3 text-body outline-none placeholder:text-fg-muted focus:border-brand disabled:bg-muted disabled:text-fg-muted',
-        error ? 'border-error' : 'border-border',
-        className,
-      )}
-      {...props}
-    />
+  const classes = cx(
+    'h-10 w-full rounded-sm border bg-surface px-3 text-body outline-none placeholder:text-fg-muted focus:border-brand disabled:bg-muted disabled:text-fg-muted',
+    error ? 'border-error' : 'border-border',
+    className,
   );
+  return props.type === 'password' ? <PasswordInput className={classes} {...props} /> : <input className={classes} {...props} />;
 }
 
 // Label + Input + gợi ý / lỗi (Figma: Field)
@@ -53,6 +50,20 @@ export function Field({
       <Input error={!!error} {...props} />
       {(error || hint) && <span className={cx('text-caption', error ? 'text-error' : 'text-fg-muted')}>{error ?? hint}</span>}
     </label>
+  );
+}
+
+// Overlay 40% + modal giữa màn (mobile full width - 16px mỗi bên), chỉ dùng trong client component; className thay kích thước/padding mặc định
+export function Modal({ onClose, className, children }: { onClose: () => void; className?: string; children: ReactNode }) {
+  return (
+    <div role="dialog" aria-modal className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
+      <div
+        className={cx('flex max-h-full w-full flex-col gap-4 overflow-y-auto rounded-md bg-surface shadow-popover', className ?? 'max-w-110 p-6')}
+        onClick={(event) => event.stopPropagation()}
+      >
+        {children}
+      </div>
+    </div>
   );
 }
 

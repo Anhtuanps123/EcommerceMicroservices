@@ -3,18 +3,7 @@
 import { useState, useTransition, type FormEvent, type ReactNode } from 'react';
 import { deleteCategory, saveCategory } from '@/lib/category-actions';
 import type { Category } from '@/lib/types';
-import { Banner, Button, Field } from '@/components/ui';
-
-// Overlay 40% + modal giữa màn (mobile full width - 16px mỗi bên)
-function Modal({ onClose, children }: { onClose: () => void; children: ReactNode }) {
-  return (
-    <div role="dialog" aria-modal className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
-      <div className="flex w-full max-w-110 flex-col gap-4 rounded-md bg-surface p-6 shadow-popover" onClick={(event) => event.stopPropagation()}>
-        {children}
-      </div>
-    </div>
-  );
-}
+import { Banner, Button, Field, Modal } from '@/components/ui';
 
 const actions = 'flex justify-end gap-3 *:h-10 *:flex-1 md:*:flex-none';
 

@@ -4,7 +4,7 @@ import { CacheService } from '../cache/cache.service.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateProductDto, ListProductsQuery, UpdateProductDto } from './dto/product.dto.js';
-import { StockDto } from './dto/stock.dto.js';
+import { ReleaseStockDto, StockDto } from './dto/stock.dto.js';
 
 @Injectable()
 export class ProductService {
@@ -47,7 +47,19 @@ export class ProductService {
   }
 
   async create(dto: CreateProductDto, user: JwtPayload) {
-    const product = await this.prisma.product.create({ data: { ...dto, sellerId: user.sub } }).catch(handleError);
+    const product = await this.prisma.product
+      .create({
+        data: {
+          name: dto.name,
+          description: dto.description,
+          price: dto.price,
+          stock: dto.stock,
+          imageUrl: dto.imageUrl,
+          categoryId: dto.categoryId,
+          sellerId: user.sub,
+        },
+      })
+      .catch(handleError);
     await this.cache.invalidate();
     return product;
   }
@@ -89,12 +101,14 @@ export class ProductService {
   }
 
   // Hoàn stock (huỷ đơn / tạo đơn lỗi), product đã bị xoá thì bỏ qua
-  async release({ items }: StockDto) {
-    await this.prisma.$transaction(
-      items.map(({ productId, quantity }) =>
-        this.prisma.product.updateMany({ where: { id: productId }, data: { stock: { increment: quantity } } }),
-      ),
-    );
+  async release({ items, operationId }: ReleaseStockDto) {
+    await this.prisma.$transaction(async (tx) => {
+      const { count } = await tx.stockRelease.createMany({ data: { operationId }, skipDuplicates: true });
+      if (!count) return;
+      for (const { productId, quantity } of items) {
+        await tx.product.updateMany({ where: { id: productId }, data: { stock: { increment: quantity } } });
+      }
+    });
     await this.cache.invalidate();
   }
 

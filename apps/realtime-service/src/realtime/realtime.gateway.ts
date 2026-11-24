@@ -1,5 +1,6 @@
 import { Logger } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import { ConfigService } from '@nestjs/config';
 import { type OnGatewayConnection, type OnGatewayInit, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
 import type { Server, Socket } from 'socket.io';
 import type { JwtPayload } from '@ecommerce/shared';
@@ -10,14 +11,20 @@ export class RealtimeGateway implements OnGatewayInit, OnGatewayConnection {
   private readonly logger = new Logger(RealtimeGateway.name);
   @WebSocketServer() private readonly server: Server;
 
-  constructor(private readonly jwt: JwtService) {}
+  constructor(private readonly jwt: JwtService, private readonly config: ConfigService) {}
 
   // Verify JWT trước khi connect, sai → client nhận connect_error "Unauthorized"
   afterInit(server: Server) {
     server.use(async (socket, next) => {
       const token = socket.handshake.auth?.token ?? socket.handshake.headers.authorization?.replace(/^Bearer /, '');
       try {
-        socket.data.user = await this.jwt.verifyAsync<JwtPayload>(token);
+        const payload = await this.jwt.verifyAsync<JwtPayload>(token);
+        const response = await fetch(`${this.config.getOrThrow('AUTH_SERVICE_URL')}/auth/internal/session/${payload.sub}`, {
+          headers: { 'x-internal-key': this.config.getOrThrow('INTERNAL_API_KEY') },
+        });
+        const session = response.ok ? ((await response.json()) as { sessionVersion: number; role: string } | null) : null;
+        if (!session || session.sessionVersion !== payload.sessionVersion || session.role !== payload.role) throw new Error('Revoked token');
+        socket.data.user = payload;
         next();
       } catch {
         next(new Error('Unauthorized'));

@@ -52,7 +52,8 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Category: 'Category',
-  Product: 'Product'
+  Product: 'Product',
+  StockRelease: 'StockRelease'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -95,6 +96,14 @@ export const ProductScalarFieldEnum = {
 } as const
 
 export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
+
+
+export const StockReleaseScalarFieldEnum = {
+  operationId: 'operationId',
+  createdAt: 'createdAt'
+} as const
+
+export type StockReleaseScalarFieldEnum = (typeof StockReleaseScalarFieldEnum)[keyof typeof StockReleaseScalarFieldEnum]
 
 
 export const SortOrder = {

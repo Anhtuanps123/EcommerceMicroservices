@@ -8,7 +8,7 @@ import { io } from 'socket.io-client';
 import { Bell, X } from 'lucide-react';
 import { ORDER_CREATED, ORDER_STATUS_CHANGED, type OrderStatusChangedEvent } from '@ecommerce/shared';
 import { API_URL } from '@/lib/api';
-import { formatPrice, ORDER_STATUS, orderCode } from '@/lib/format';
+import { CARRIERS, formatPrice, ORDER_STATUS, orderCode } from '@/lib/format';
 import type { Order } from '@/lib/types';
 
 interface Toast {
@@ -55,7 +55,9 @@ export function Realtime({ token, userId }: { token: string; userId: string }) {
       if (event.changedBy !== userId)
         push({
           title: `Đơn ${orderCode(event.orderId)}: ${ORDER_STATUS[event.to].label}`,
-          body: `${ORDER_STATUS[event.from].label} → ${ORDER_STATUS[event.to].label}`,
+          body: event.shipping
+            ? `${CARRIERS[event.shipping.carrier]} · Mã vận đơn ${event.shipping.trackingCode}`
+            : `${ORDER_STATUS[event.from].label} → ${ORDER_STATUS[event.to].label}`,
           href: event.sellerId === userId ? `/seller/orders/${event.orderId}` : `/orders/${event.orderId}`,
         });
       router.refresh();

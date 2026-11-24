@@ -51,3 +51,8 @@ export type User = Prisma.UserModel
  * 
  */
 export type PasswordResetToken = Prisma.PasswordResetTokenModel
+/**
+ * Model Address
+ * 
+ */
+export type Address = Prisma.AddressModel

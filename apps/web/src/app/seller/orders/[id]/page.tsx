@@ -8,7 +8,7 @@ import { buyerName, formatDateTime, orderCode } from '@/lib/format';
 import { authed, requireSeller } from '@/lib/session';
 import type { Order } from '@/lib/types';
 import { OrderButtons } from '@/components/order-buttons';
-import { OrderInfo, OrderItems, OrderStatusCard } from '@/components/order';
+import { OrderInfo, OrderItems, OrderShipping, OrderStatusCard, paymentRow } from '@/components/order';
 import { Breadcrumb, buttonClass } from '@/components/ui';
 
 export const metadata: Metadata = { title: 'Chi tiết đơn — Kênh người bán' };
@@ -41,9 +41,29 @@ async function OrderDetail({ params }: Pick<PageProps<'/seller/orders/[id]'>, 'p
           ['Mã đơn', order.id.toUpperCase()],
           ['Người mua', buyerName(buyer, order.buyerId)],
           ['Ngày đặt', formatDateTime(order.createdAt)],
+          paymentRow(order),
+          ...(order.shippingName
+            ? ([
+                ['Người nhận', `${order.shippingName} · ${order.shippingPhone}`],
+                ['Địa chỉ', order.shippingAddress],
+              ] as [string, string][])
+            : []),
         ]}
       />
-      <OrderItems order={order} totalLabel="Doanh thu đơn" />
+      <OrderShipping
+        order={order}
+        empty={
+          order.status === 'CANCELLED' ? (
+            'Đơn đã huỷ, không có vận chuyển.'
+          ) : (
+            <>
+              <p className="font-medium text-fg">Chưa có thông tin vận chuyển</p>
+              <p className="text-caption">Xác nhận đơn rồi bấm &quot;Bắt đầu giao&quot; để nhập đơn vị vận chuyển và mã vận đơn.</p>
+            </>
+          )
+        }
+      />
+      <OrderItems order={order} totalLabel={order.paymentMethod === 'COD' ? 'Thu hộ COD' : 'Tổng thanh toán'} />
       <div className="flex flex-wrap items-center gap-3 md:justify-end">
         <OrderButtons orderId={order.id} status={order.status} seller />
         <Link href="/seller/orders" className={buttonClass('ghost', 'h-10 flex-1 border border-border bg-surface px-2 whitespace-nowrap md:flex-none md:px-4')}>

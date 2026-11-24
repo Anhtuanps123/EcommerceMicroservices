@@ -1,5 +1,8 @@
-// Gọi backend qua API Gateway
+// URL public được nhúng vào link/socket chạy trong browser.
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000';
+
+// Khi fetch chạy trong Server Component của container, gọi Gateway qua mạng Compose.
+const requestApiUrl = () => (typeof window === 'undefined' ? (process.env.API_INTERNAL_URL ?? API_URL) : API_URL);
 
 export class ApiError extends Error {
   constructor(
@@ -12,7 +15,7 @@ export class ApiError extends Error {
 
 export async function api<T>(path: string, init: RequestInit & { token?: string | null } = {}): Promise<T> {
   const { token, headers, ...rest } = init;
-  const res = await fetch(`${API_URL}${path}`, {
+  const res = await fetch(`${requestApiUrl()}${path}`, {
     ...rest,
     headers: {
       ...(rest.body ? { 'Content-Type': 'application/json' } : {}),

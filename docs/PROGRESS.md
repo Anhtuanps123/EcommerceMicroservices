@@ -15,7 +15,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | Phase | Nội dung | Trạng thái |
 |---|---|---|
 | 0 | Hạ tầng Docker (Postgres/Redis/RabbitMQ) | ✅ |
-| 1 | Auth Service | ✅ chức năng chính (còn 1.10, 1.18; 1.12 khi deploy; tuỳ chọn 1.11, 1.17) |
+| 1 | Auth Service | ✅ chức năng chính (còn 1.10, 1.22; 1.12 khi deploy; tuỳ chọn 1.11, 1.17) |
 | 2 | API Gateway | ✅ |
 | 3 | Product Service | ✅ |
 | 4 | Order Service + RabbitMQ | ✅ |
@@ -25,8 +25,10 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 8 | Docker hoá toàn bộ app | ✅ |
 | 9 | CI, load test, deploy, báo cáo | 🔄 (9.1, 9.2 xong; 9.5 còn đổi secret khi deploy) |
 
-**Đang làm:** —
-**Task kế tiếp:** 1.18 Google login (compose) → 1.10 gửi email thật (chờ Gmail App Password) → 9.3 Deploy Cloud / VPS (kèm 9.5c đổi secret thật) → 9.4 Báo cáo hiệu năng
+**Đang làm:** ✅ 7.11-P P.1 xong (`docs/API_CONTRACT.md`) (D1–D5 theo đề xuất); 🔄 P.2 Wave 1 (7.11b/c/d) → … → P.6 → P.H Homepage mới (7.11p)
+**Task kế tiếp đề xuất:** 4.10/5.7 độ tin cậy RabbitMQ → 9.5k test nghiệp vụ → 3.11 pg_trgm. Khi deploy vẫn phải đặt URL production, SMTP và secret server riêng.
+
+**Docker rollout hiện tại (2026-11-21):** ✅ build đủ 5 image, migration 3 DB up-to-date, recreate đồng bộ app container; 8 container Up. Regression qua `:3000`: Auth 9/9, Product 30/30, Order 44/44, realtime WebSocket 11/11 + polling 11/11; JWT/OAuth và UI seller PASS.
 
 ### ▶ Phiên sau bắt đầu từ đây (ghi 2026-11-04)
 
@@ -91,18 +93,18 @@ Ghi chú chạy test:
   - ✅ h. Test (redirect, state sai, thiếu code, code giả, regression newman 9/9) + cập nhật docs
   - ✅ i. Test đăng nhập Google thật trên trình duyệt PASS (user tạo mới, role BUYER, không password)
 - 🔄 1.10 Gửi email thật cho forgot password: `nodemailer` SMTP qua env `SMTP_HOST/PORT/USER/PASS`, `MAIL_FROM` (Gmail: App Password, `smtp.gmail.com:465`); thiếu SMTP → vẫn log link như cũ; compose truyền biến SMTP
-- ⬜ 1.11 Refresh token / thu hồi token cũ khi đổi role (tuỳ chọn)
+- ✅ 1.11 Thu hồi token cũ khi đổi/reset mật khẩu hoặc đổi role bằng `sessionVersion` (không triển khai refresh token; access token mới được cấp khi login/đổi role)
 - ⬜ 1.12 Đổi `JWT_SECRET`, `INTERNAL_API_KEY` thật (làm khi deploy 9.3, đặt trong `.env` server)
 - ✅ 1.13 Xử lý `ObserveModule` placeholder `YOUR_APP_KEY` (cả 5 service) → đọc `OBSERVE_APP_KEY`/`OBSERVE_APP_SECRET` từ env, không có thì không bật
 - ✅ 1.14 🐞 Google callback trả JSON `{ accessToken }` tại Gateway → trình duyệt kẹt ở trang JSON, frontend không lấy được token; sửa: redirect về `FRONTEND_URL/auth/callback#token=...` (phát hiện khi rà UI 2026-10-28)
 - ✅ 1.15 Cách trở thành SELLER: register luôn BUYER, role chỉ set tay trong DB → API đăng ký bán hàng / ADMIN đổi role + seed ADMIN (UI Kênh người bán cần)
 - ✅ 1.16 API public thông tin user (`fullName`) theo id → UI hiện tên shop / tên người mua thay cho `#<6 ký tự id>`
-- ⬜ 1.17 Google OAuth: gắn state vào cookie trình duyệt (chống login-CSRF) (tuỳ chọn)
-- ⬜ 1.18 Google login trên máy Windows / compose: tạo `infrastructure/.env` (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_EMAIL`/`ADMIN_PASSWORD`, `AUTH_RATE_LIMIT=100`) → restart auth-service, test đăng nhập Google (người dùng điền key)
+- ✅ 1.17 Google OAuth: state JWT chứa nonce 256-bit gắn cookie HttpOnly/SameSite=Lax/path callback/Secure trên HTTPS; Gateway forward Cookie/Set-Cookie, callback consume cookie để chặn replay/login-CSRF. Test response Gateway PASS.
+- ✅ 1.18 Google login trên máy Windows / compose: tạo `infrastructure/.env` (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_EMAIL`/`ADMIN_PASSWORD`, `AUTH_RATE_LIMIT=100`) → restart auth-service, test đăng nhập Google (người dùng điền key) → PASS 2026-11-17 (3 tài khoản Google đăng nhập được)
 - ✅ 1.19 🐞 Thiếu `GOOGLE_CLIENT_ID` → `GET /auth/google` vẫn 302 sang Google → trang lỗi Google "Missing required parameter: client_id"; sửa: chưa cấu hình → redirect `FRONTEND_URL/login?error=google`
 - ✅ 1.20 🐞 UI: tài khoản chỉ đăng nhập Google (`password = null`) không có mục mật khẩu phù hợp → `/auth/me` trả thêm `hasPassword`, trang Tài khoản hiện "Đặt mật khẩu" (qua email) thay cho "Đổi mật khẩu"
-- Ghi việc cần làm khi deploy vào 9.3a–c (SMTP / dịch vụ gửi mail, domain thật cho `FRONTEND_URL` / Google callback / CORS, secret chỉ ở `.env` server)
 - ✅ 1.21 Đổi mật khẩu khi đã đăng nhập: `PATCH /auth/password` (JWT) `{ currentPassword, newPassword }`, sai mật khẩu cũ → 400/401; trang Tài khoản form mật khẩu cũ → mới (không gửi email; email chỉ dùng cho Quên mật khẩu 1.10)
+- ⬜ 1.22 Tạo email riêng cho MarketHub (vd Gmail `markethub...@gmail.com`, sau có domain → `no-reply@<domain>`) làm hộp thư gửi: bật 2-Step Verification → tạo App Password → thay `SMTP_USER`/`SMTP_PASS`, đặt `MAIL_FROM="MarketHub <...>"` trong `infrastructure/.env` (hiện đang gửi bằng Gmail cá nhân); chỉ đổi env, không sửa code
 
 ### Phase 2 – API Gateway (:3000) ✅
 - ✅ 2.1 Proxy `/auth/*` → Auth Service, upstream chết → 503
@@ -210,29 +212,156 @@ Ghi chú chạy test:
 - ✅ 7.6 Thông báo realtime (toast góc phải trên + chấm Bell, nhận event → `router.refresh()`)
 - ✅ 7.7 Trang Admin quản lý danh mục `/admin/categories` (bảng Tên · Ngày tạo · Sửa/Xoá, modal thêm/sửa (409), modal xoá; responsive theo Figma 8b) — phát sinh 2026-11-08: Figma đã vẽ nhưng FE chưa code
 - ⬜ 7.8 Cấu hình lint cho `apps/web` (tuỳ chọn)
+- ✅ 7.9 Nút ẩn/hiện mật khẩu (icon mắt) trong mọi ô mật khẩu: Figma Input + code `PasswordInput` (phát sinh 2026-11-23)
+- ✅ 7.10 Địa chỉ giao hàng khi đặt hàng (phát sinh 2026-11-23, spec Figma `FIGMA_UI.md` 4.12)
+  - ✅ 7.10a Figma desktop: Address Card Checkout, No Address, modal Picker / Thêm / Sửa (prototype), Sổ địa chỉ, dòng địa chỉ ở chi tiết đơn — người dùng duyệt 2026-11-23
+  - ✅ 7.10b Auth: model `Address` (userId FK cascade, fullName, phone, province, district, ward, street, isDefault) + migration; API JWT `GET/POST /auth/addresses`, `PATCH/DELETE /auth/addresses/:id`, `PATCH /auth/addresses/:id/default`; địa chỉ đầu tiên tự mặc định, chỉ 1 mặc định (transaction), không xoá được địa chỉ mặc định (400), tối đa 10, SĐT VN, sai chủ → 404
+  - ✅ 7.10c Order: `POST /orders` body `{ shippingAddress: { fullName, phone, province, district, ward, street } }` bắt buộc (thiếu → 400); Order thêm cột snapshot `shippingName`, `shippingPhone`, `shippingAddress` + migration; event `order.created` mang theo; cập nhật type shared/web
+  - ✅ 7.10d Web: `lib/addresses.ts` + Server Action `address-actions.ts`; Checkout `Address Card` + modal chọn / thêm / sửa, chưa có địa chỉ → khoá nút đặt hàng; `placeOrder` gửi địa chỉ đã chọn; nút "Dùng vị trí hiện tại" (`navigator.geolocation` + reverse geocode Nominatim, lỗi → báo nhập tay); trang `/account/addresses` + nút ở `/account`; dòng Người nhận / Địa chỉ ở `/orders/[id]`, `/seller/orders/[id]`; responsive mobile/tablet theo pattern sẵn có
+  - ✅ 7.10e Postman auth (addresses) + order (body địa chỉ), chạy newman; cập nhật `ECOMMERCE_MICROSERVICES_AGENT_CONTEXT.md`
+  - ⬜ 7.10f (tuỳ chọn) Figma Checkout mobile/tablet
+- 🔄 7.11 Backlog hoàn thiện luồng mua hàng (phân tích code thực tế 2026-11-23)
+  - **P0 — cần trước khi bán thật**
+    - ✅ 7.11a Địa chỉ nhận hàng: xong tại 7.10
+    - ✅ 7.11-F Figma desktop P0 (duyệt 2026-11-24) (7.11b/c/d), spec `FIGMA_UI.md` 4.13: F1 Checkout thanh toán (COD, VNPay "Sắp có") · F2 Checkout phí ship (30.000₫/đơn, miễn phí từ 500.000₫) + tạm tính/phí/tổng · F3 Chi tiết đơn buyer: thanh toán, thông tin vận chuyển, timeline · F4 Chi tiết đơn seller + modal Giao hàng (đơn vị, mã vận đơn, ngày dự kiến) · F5 Order Card · F6 prototype + spec
+    - ⬜ 7.11-Fm (tuỳ chọn) Figma P0/P1/P2 mobile/tablet
+    - ✅ 7.11-G Figma desktop P1 + P2 (duyệt 2026-11-24, spec `FIGMA_UI.md` 4.14 / 4.15; vẽ trước, code sau): G-e chọn sp đặt / Mua ngay · G-f biến thể · G-g gallery ảnh · G-h đánh giá · G-i voucher · G-j đổi trả · G-k wishlist/đã xem/theo dõi shop · G-l chat · G-m gợi ý · G-n search nâng cao · G-o hoá đơn/mua lại/giỏ khách · G-z prototype + spec 4.14/4.15
+    - ✅ 7.11-Gr (duyệt 2026-11-24, spec `FIGMA_UI.md` 4.16) Review Figma P1/P2 bằng figma-ui-mcp ngày 2026-11-24: UI desktop và phép tính mẫu Checkout/Invoice đạt; còn các task sau trước khi chốt thiết kế:
+      - **P0 — sửa luồng prototype:** nối interaction cho chọn biến thể/gallery, checkbox + số lượng giỏ, filter/sort, gửi chat, tải PDF/in hoá đơn; thay đích `Return Request → Return Status Card 228×512` bằng Order Detail hoàn chỉnh; tách trạng thái đóng/gửi Review và áp dụng/bỏ Voucher; cập nhật các link P1/P2 đang trỏ về Cart/Checkout/Order cũ sang frame mới.
+      - **P1 — responsive và trạng thái:** bổ sung Mobile 375 + Tablet 768 cho P1/P2; thêm Wishlist/Followed Shops rỗng, Chat rỗng/mất kết nối/gửi lỗi, Voucher hết hạn/không đủ điều kiện, Review đã gửi, Return gửi thành công/bị từ chối/hoàn tiền, Search không có kết quả sau lọc, Guest cart gộp giỏ bị xung đột số lượng.
+      - **P2 — hoàn thiện UI/UX:** tăng khả năng đọc ở các màn dài; tránh Chat widget che review; nới layout thông tin ngân hàng và hiển thị đầy đủ tên chủ tài khoản; bổ sung validation form hoàn tiền; kiểm tra lại card bằng ảnh thật; đổi nhãn `Đã thích (1,2k)` thành trạng thái + số lượt thích rõ nghĩa.
+      - Kế hoạch (duyệt 2026-11-24): ✅ Gr-a prototype · ✅ Gr-b trạng thái (desktop) · ✅ Gr-c UI/UX · ✅ Gr-e nối Home mới · Gr-d mobile/tablet → gộp 7.11-Fm (làm sau khi duyệt desktop)
+      - ✅ **Gr-e — nối Home page mới vào prototype:** đổi đích nút Đăng nhập từ Home cũ `8:31` sang `Homepage — Recently viewed · For you` `71:10330`; đặt frame mới làm Flow starting point; rà và chuyển các interaction trong Header, Product Card và CTA đang trỏ tới frame Cart/Search/Product/Account cũ sang frame P1/P2 tương ứng; chạy lại toàn bộ luồng từ Login.
+    - ⬜ 7.11b Phương thức thanh toán: trước mắt COD; Order lưu `paymentMethod`, `paymentStatus`; thanh toán online VNPay theo task 9.6
+    - ⬜ 7.11c Phí vận chuyển: tính/lưu `shippingFee`, hỗ trợ miễn phí vận chuyển và hiển thị tạm tính · phí ship · tổng thanh toán ở Checkout/Order
+    - ⬜ 7.11d Thông tin vận chuyển: đơn vị vận chuyển, mã vận đơn, ngày giao dự kiến và lịch sử trạng thái đơn
+  - **P1 — hoàn thiện MVP thương mại điện tử**
+    - ⬜ 7.11e Checkout sản phẩm được chọn: tick item/shop trong giỏ; `POST /orders` nhận danh sách item; "Mua ngay" chỉ đặt sản phẩm hiện tại thay vì toàn bộ giỏ (thay task 4.9)
+    - ⬜ 7.11f Biến thể sản phẩm: SKU, màu, kích thước, giá và tồn kho theo biến thể
+    - ⬜ 7.11g Ảnh sản phẩm: upload/gallery nhiều ảnh; OrderItem lưu snapshot ảnh để lịch sử đơn không dùng placeholder
+    - ⬜ 7.11h Đánh giá sản phẩm: số sao, nhận xét/ảnh; chỉ buyer có đơn DELIVERED mới được đánh giá
+    - ⬜ 7.11i Voucher/khuyến mãi: mã giảm giá theo shop/toàn sàn, điều kiện áp dụng, giá gốc/giá giảm và snapshot giảm giá trên đơn
+    - ⬜ 7.11j Đổi trả/hoàn tiền: yêu cầu sau giao hàng, lý do/bằng chứng, trạng thái xử lý và refund
+  - **P2 — nâng cấp sau MVP**
+    - ⬜ 7.11k Wishlist, sản phẩm đã xem, theo dõi shop
+    - ⬜ 7.11l Chat buyer–seller
+    - ⬜ 7.11m Gợi ý sản phẩm cá nhân hoá
+    - ⬜ 7.11n Search/sắp xếp nâng cao: giá, bán chạy, đánh giá
+    - ⬜ 7.11o Xuất hoá đơn, mua lại đơn cũ, giỏ hàng cho khách chưa đăng nhập
+    - ⬜ 7.11p Homepage mới (Figma `71:10330`, spec `FIGMA_UI.md` 4.15): không chỉ đổi giao diện — Đã xem gần đây, Gợi ý 3 tab, Product Card có giá sale / sao / đã bán / ♥; code theo P.H
+  - **7.11-P — kế hoạch code theo prototype desktop đã chốt (lập 2026-11-24)**
+    - ✅ **P.0 Chốt prototype làm baseline:** regression bằng figma-ui-mcp xác nhận `Login → Home mới`; Home mới nối Search nâng cao, Cart P1 và Product Detail P1/P2; luồng biến thể/gallery → thêm giỏ/mua ngay → voucher/checkout → thành công; có frame trạng thái review, đổi trả, chat và PDF/in. Các danh sách chỉ cần một card đại diện có interaction; khi code mọi card dùng component/link động. Mobile/tablet tiếp tục theo 7.11-Fm, không chặn code desktop responsive theo pattern hiện có.
+    - ✅ **P.1 Hợp đồng dữ liệu và API trước khi code UI** (Postman thêm theo từng API khi code wave, không làm ở P.1):
+      - ✅ **P.1a** `docs/API_CONTRACT.md`: endpoint, request/response, service sở hữu, quyền, event cho mọi tính năng Wave 1 → P.H (Product/Variant/Image, Cart selection, Order pricing/payment/shipping, Review, Voucher, Return, Wishlist/Follow/Recent, Chat, Invoice, `originalPrice`/`soldCount`)
+      - ✅ **P.1b** Quy ước chung trong cùng file: pagination `{ items, total, page, limit }`, bảng mã lỗi 400/401/403/404/409/422/503, quy tắc snapshot và idempotency
+      - ✅ **P.1c** `packages/shared`: chỉ thêm type Wave 1 dùng ngay (`PaymentMethod`, `PaymentStatus`, pricing, shipping, payload event `order.*`); type wave sau thêm khi bắt đầu wave; build shared + service import
+    - 🔄 **P.2 Wave 1 — nền đơn hàng P0 (7.11b/c/d)** (hợp đồng `API_CONTRACT.md` mục 2; Playwright để task riêng):
+      - ✅ **P.2a** Migration Order (`20261124120000_payment_shipping`, chưa apply — Docker lỗi): enum PaymentMethod/PaymentStatus/Carrier, field thanh toán · phí · vận chuyển, `checkoutId`, bảng `OrderStatusHistory`, backfill đơn cũ
+      - ✅ **P.2b** Tính phí ship/tổng theo seller (30.000₫, miễn phí ≥ 500.000₫), `POST /orders/preview`, `POST /orders` + `checkoutId` idempotent + `paymentMethod` COD
+      - ✅ **P.2c** Đổi trạng thái: SHIPPING bắt buộc carrier + mã vận đơn, DELIVERED → `deliveredAt` + COD PAID, ghi history, event kèm `shipping`, detail trả history
+      - 🔄 **P.2d** Unit test tính tiền (5/5 PASS) + Postman order (50 request, thêm preview / retry checkoutId / VNPAY 400 / SHIPPING thiếu mã 400 / COD PAID + history) — chưa chạy Newman
+      - ✅ **P.2e** Web Checkout (phí ship từng shop, Payment Card, tổng từ preview, `checkoutId`) + Order Success
+      - ✅ **P.2f** Web buyer Order Card + Order Detail (vận chuyển, timeline, thanh toán, tổng)
+      - ✅ **P.2g** Web seller Order Detail + modal Bắt đầu giao + toast kèm mã vận đơn
+      - 🔄 **P.2h** Build/lint (PASS), chạy app thật 375/768/1440, cập nhật docs
+      - ⏭️ **Làm tiếp (bắt đầu phiên sau)** — `docker compose --profile app up -d --build` OOM (máy 8GB build song song) → chạy local:
+        1. `docker compose -f infrastructure/docker-compose.yml up -d` (chỉ Postgres/Redis/RabbitMQ, không `--profile app`)
+        2. `cd apps/order-service && pnpm prisma migrate deploy` (apply `20261124120000_payment_shipping`)
+        3. Chạy local auth, product, order, realtime, api-gateway + web `:3005`
+        4. Newman `postman/order-service.postman_collection.json` (50 request) → xong P.2d
+        5. Test app 375/768/1440: checkout giỏ 2 seller (phí ship, miễn phí ≥ 500k), seller modal Bắt đầu giao, timeline, toast mã vận đơn → xong P.2h
+        6. Tắt service (pattern `@nestjs/cli`), đánh dấu P.2 ✅ ở PROGRESS + `API_CONTRACT.md` mục 2, cập nhật context phần web
+        7. Gợi ý lệnh commit (chưa commit gì) → tiếp P.3 Wave 2
+    - ⬜ **P.3 Wave 2 — sản phẩm và checkout P1 (7.11e/f/g):**
+      - ⬜ **DB Product:** `ProductVariant`/SKU với thuộc tính màu-kích thước, giá, tồn kho; `ProductImage` có thứ tự/ảnh chính. Order/Cart lưu `variantId`; OrderItem snapshot tên biến thể và ảnh.
+      - ⬜ **Product API:** CRUD variant/gallery cho seller; reserve/release tồn kho theo variant và idempotency; upload ảnh dùng giới hạn MIME/kích thước/số lượng, không nhận URL tùy ý làm nguồn chính.
+      - ⬜ **Order API:** Cart hỗ trợ chọn item/shop; create order nhận danh sách cart item được chọn hoặc payload Buy now; transaction chỉ xoá item đã đặt và phát hiện giỏ/tồn kho thay đổi bằng 409.
+      - ⬜ **Web:** variant/gallery, quantity, selected cart, Buy now, ảnh thật trên card/order; đồng bộ URL/state và đầy đủ trạng thái hết hàng/ảnh lỗi.
+      - ⬜ **Test:** tổ hợp variant, oversell đồng thời, checkout một phần, Buy now không làm mất giỏ, snapshot ảnh/giá và Playwright hai luồng đặt hàng.
+    - ⬜ **P.4 Wave 3 — hậu mãi và khuyến mãi P1 (7.11h/i/j):**
+      - ⬜ **Review:** DB + API tạo một lần theo `orderItemId`, chỉ đơn DELIVERED của buyer; rating/comment/images, aggregate sao ở Product; UI modal, trạng thái đã gửi và danh sách đánh giá.
+      - ⬜ **Voucher:** DB + API voucher shop/toàn sàn, thời gian, quota, min spend, mức giảm/cap; server validate và reserve/consume an toàn; Order snapshot mã và số tiền giảm; UI chọn/áp/bỏ/hết hạn/không đủ điều kiện.
+      - ⬜ **Return/refund:** DB request + item + evidence + status history; cửa sổ gửi yêu cầu, quyền buyer/seller/admin, trạng thái chờ/chấp nhận/từ chối/đã hoàn tiền; UI form validation và Order Detail timeline. Chưa tích hợp cổng tiền thì refund chỉ là trạng thái nghiệp vụ có audit.
+      - ⬜ **Test:** chống review trùng/sai chủ, voucher concurrent quota và tính tiền, return quá hạn/sai trạng thái; API + Playwright theo các frame Gr-b/Gr-c.
+    - ⬜ **P.5 Wave 4 — tương tác người dùng P2 (7.11k/l):**
+      - ⬜ **Wishlist/Recent/Follow:** schema và API idempotent; recent có giới hạn và thời gian; trang rỗng/danh sách, nút thích/theo dõi cập nhật lạc quan nhưng rollback khi lỗi.
+      - ⬜ **Chat:** lưu conversation/message, phân quyền buyer-seller theo sản phẩm/đơn; WebSocket gửi/nhận, ack/idempotency, unread và reconnect; REST history pagination; UI danh sách/rỗng/đang gửi/gửi lỗi/mất kết nối. Không đưa nội dung chat vào RabbitMQ event nghiệp vụ đơn hàng.
+      - ⬜ **Test:** cô lập hội thoại giữa user, retry không nhân đôi message, reconnect/unread và Playwright hai phiên đăng nhập.
+    - ⬜ **P.6 Wave 5 — khám phá và tiện ích P2 (7.11m/n/o):**
+      - ⬜ **Search:** Product API thêm sort, khoảng giá, rating và chỉ mục phù hợp; `EXPLAIN ANALYZE` với dữ liệu mẫu trước/sau; URL query giữ filter khi phân trang và trạng thái không kết quả.
+      - ⬜ **Recommendation:** bắt đầu bằng rule-based từ category/recent/bestseller, có fallback cho user mới; tách interface để thay thuật toán sau, không thêm microservice ở bản đầu.
+      - ⬜ **Invoice/Buy again:** trang in server-rendered từ snapshot Order, tải PDF có kiểm soát quyền; Buy again kiểm tra sản phẩm/variant/tồn kho hiện tại và báo item bị bỏ qua.
+      - ⬜ **Guest cart:** local storage có version; merge sau đăng nhập bằng API idempotent, giới hạn theo tồn kho và trả danh sách conflict; UI toast theo Figma.
+      - ⬜ **Test:** filter/sort/pagination, quyền xem invoice, mua lại sản phẩm ngừng bán, merge giỏ lặp lại và regression Playwright.
+    - ⬜ **P.H Homepage mới (7.11p) — phụ thuộc 7.11g/h/k/m, ráp sau Wave 5:**
+      - ⬜ **Product data cho card:** Product thêm `originalPrice?` (giá gốc, % giảm = 1 − price/originalPrice; khác voucher 7.11i) và `soldCount` (Product consume `order.status_changed` → DELIVERED cộng số lượng, idempotent theo orderId; huỷ/trả hàng không trừ ngược ở bản đầu); list/detail trả thêm `ratingAvg`, `ratingCount` (7.11h), ảnh chính (7.11g); invalidate cache Redis khi đổi.
+      - ⬜ **Đã xem gần đây:** khách lưu localStorage (20 id mới nhất, có version); đăng nhập lưu server (7.11k) và gộp lịch sử khách lúc login (idempotent, giữ 20 mới nhất); Xoá lịch sử; trang "Xem tất cả" (= tab Đã xem ở `/wishlist`); ẩn khối khi rỗng; sản phẩm đã xoá bị bỏ qua.
+      - ⬜ **Gợi ý cho bạn:** 3 tab — Dành cho bạn (rule-based 7.11m: category từ đã xem/đã mua, loại sp đã mua; user mới/khách → Bán chạy), Bán chạy (`sort=sold`), Giảm giá (`originalPrice > price`, sort % giảm); tab giữ trên URL/state, đổi tab không reload trang.
+      - ⬜ **Product Card dùng chung:** badge -x%, giá gốc gạch, ★ + "Đã bán 1,2k" (format k), nút ♥ toggle wishlist (khách → login `?next`), badge Hết hàng; dùng lại ở Search, Shop, PD, Wishlist.
+      - ⬜ **Web Home:** Hero/banner/danh mục/Sản phẩm mới giữ như cũ; mỗi khối Suspense + skeleton riêng, lỗi 1 khối không làm hỏng trang; responsive theo 7.11-Fm.
+      - ⬜ **Test:** soldCount không cộng trùng khi event lặp, merge recent khi login, tab gợi ý fallback user mới, Playwright Home khách / đã đăng nhập.
+    - ⬜ **P.7 Quality gate cho từng wave:** Prisma migration + generate, build/lint/unit; Postman/Newman service và Gateway; Playwright desktop/mobile cho chức năng đã code; axe không có lỗi A/AA mới; kiểm tra quyền sở hữu, input/file limits, race/idempotency; cập nhật `PROGRESS.md`, `FIGMA_UI.md` và agent context ngay khi hoàn tất từng task.
 - ✅ 9.1 CI GitHub Actions `.github/workflows/ci.yml` (push main / PR): pnpm (theo `packageManager`) + Node 24 + cache → `install --frozen-lockfile` → `prisma generate` (auth/product/order, `DATABASE_URL` giả) → `pnpm build` (shared → 5 service + web) → `pnpm -r test`. Verify local: generate, build 6 package, test 5/5 PASS; `next build` (bản sao, API không truy cập được) PASS. Chưa chạy lint (oxlint đang lỗi realtime)
 
 ### Phase 8 – Docker hoá ✅
 - ✅ 8.1 Dockerfile dùng chung cho 5 service (`--build-arg APP`, stage `migrate`)
 - ✅ 8.2 docker-compose chạy toàn bộ hệ thống (`--profile app`, job migrate, chỉ Gateway public :3000)
+- ✅ 8.3 Docker hóa frontend Next.js: production multi-stage standalone image, service `web` :3005, URL nội bộ/public tách riêng, Gateway + web healthcheck và dependency readiness; vẫn giữ `pnpm dev` cho phát triển. Một lệnh Compose chạy toàn bộ, web/API/realtime/UI regression PASS (2026-11-23).
 
 ### Phase 9 – CI / Hiệu năng / Deploy 🔄
+- ✅ 9.8 Audit hệ thống theo `CODEX_SYSTEM_UPGRADE.md` (2026-11-21): cài 20 project Skills + Playwright MCP; chạy build/lint/unit, 83 Newman request, realtime 2 transport, Playwright functional + axe, dependency audit, DB EXPLAIN và performance baseline. Báo cáo tại `docs/audit/`; không sửa nghiệp vụ/source/schema trong task audit.
+  - ✅ a. **[P1] Vá dependency DoS:** khóa `body-parser 2.4.0`, `multer 2.5.0`, `qs 6.17.1` bằng pnpm workspace overrides. `pnpm audit --prod` = 0 vulnerability; frozen install, backend build, unit 5/5, lint PASS (3 warning cũ), web webpack build PASS 27 route. Turbopack vẫn lỗi bind port của môi trường local đã ghi ở AUD-011.
+  - ✅ b. **[P1] Sửa accessibility:** brand `#c2410c`, hover `#9a3412`, muted `#737373`; footer không nhảy heading, `/search` có `h1`. Axe-core chạy lại `/`, `/login`, `/register`, `/forgot-password`, `/search`: 0 violation WCAG 2 A/AA.
+  - ✅ c. **[P2] Thêm security headers:** Next tắt `X-Powered-By`, thêm CSP/nosniff/frame/referrer/permissions policy; Gateway dùng Helmet. Web webpack + Gateway build PASS; `curl -I` response production local xác nhận header có hiệu lực, không còn fingerprint framework.
+  - ✅ d. **[P0] Chặn secret mẫu khi chạy production:** shared preflight chạy trước Nest ở cả 5 service, production từ chối secret thiếu/ngắn/mẫu; 4 test nhánh + test Gateway process PASS, 5 backend build PASS. Tạo secret local ngẫu nhiên 64 ký tự trong `infrastructure/.env` đã Git-ignore để lần restart Docker sau không bị chặn.
+- ✅ 9.7 Kiểm thử trước deploy (2026-11-21): Auth 9/9, Product 30/30, Order 44/44, Realtime WebSocket 11/11 + polling 11/11; lint và 5 unit test PASS; kiểm tra UI đăng nhập + tạo sản phẩm PASS. Sau khi sửa 9.5d–i đã chạy lại toàn bộ cùng kết quả; web Next 16.4.5 build production bằng webpack PASS (27 route).
 - ✅ 9.1 GitHub Actions: build + test (`.github/workflows/ci.yml`)
 - ✅ 9.2 Load test k6 (có/không Redis cache) — `loadtest/`, kết quả ở AGENT_CONTEXT mục LOAD TEST
 - 🔄 9.5 🐞 Sửa lỗi trước deploy (phát sinh 2026-11-09)
   - ✅ a. Lint realtime `no-floating-promises` (`realtime.gateway.ts:30`) + script `lint` ở root + bước lint trong CI
   - ✅ b. 1.13 ObserveModule placeholder
   - ⬜ c. 1.12 secret thật (khi deploy)
+  - ✅ d. **[P0] Huỷ đơn an toàn khi Product Service lỗi:** Order giữ `stockReleasePending`, chỉ chuyển `CANCELLED` sau khi hoàn kho thành công; Product ghi `StockRelease.operationId` để retry idempotent. Test outage: lần đầu 503, stock giữ 3; bật lại Product Service và retry → 200/CANCELLED, stock về 5; retry không hoàn kho lần hai.
+  - ✅ e. **[P0] Nâng Next.js `16.4.3` → `16.4.5`:** hết advisory chặn build; production build webpack PASS, TypeScript PASS, sinh đủ 27 route. Turbopack trong môi trường Codex panic do không được bind cổng nội bộ, không phải lỗi source.
+  - ✅ f. **[P0] Validation Product:** giới hạn `price` theo `Decimal(12,2)`, `stock` theo PostgreSQL `Int`; chặn `null` cho field bắt buộc ở create/update. Test giá tràn, stock tràn/null, patch `name: null` đều trả 400.
+  - ✅ g. **[P0] Reset token dùng đúng một lần:** consume bằng `deleteMany` có điều kiện trong transaction trước khi update password; hai request đồng thời cho kết quả một 200 + một 400, dùng lại tiếp tục 400.
+  - ✅ h. **[P1] Register race:** map Prisma `P2002` thành 409; 3 request đồng thời cho `[201, 409, 409]`.
+  - ✅ i. **[P1] Google callback cấu hình qua compose:** `GOOGLE_CALLBACK_URL=${GOOGLE_CALLBACK_URL:-http://localhost:3000/auth/google/callback}`; production còn phải điền URL HTTPS trong `.env` server.
+  - ✅ j. **[P1] Thu hồi JWT cũ sau đổi/reset mật khẩu và đổi role:** thêm `User.sessionVersion` + migration; JWT chứa version, đổi/reset mật khẩu và role tăng version; Auth guard, Gateway và Realtime kiểm tra version/role hiện tại qua internal endpoint có key. Test thật qua Gateway: token cũ 401 sau cả 3 luồng, token mới 200; migration local đã apply, build/unit/lint PASS.
+  - 🔄 k. **[P2] Dọn test và cảnh báo:** ✅ đã sửa đủ 3 lint warning, `pnpm lint` sạch; còn thêm unit/integration test nghiệp vụ cho 9.5d–j và cấu hình lint web (7.8).
 - ⬜ 9.3 Deploy Cloud / VPS
   - ⬜ a. Email quên mật khẩu (1.10): đặt `SMTP_*`, `MAIL_FROM` trong `.env` server (cấu hình 1 lần, người dùng không cần làm gì); Gmail chỉ cho demo (~500 mail/ngày, dễ vào Spam) → production dùng Brevo / Resend / SendGrid, gửi từ `no-reply@<domain>` (chỉ đổi env, không sửa code)
   - ⬜ b. `FRONTEND_URL` = domain thật (link reset mật khẩu + redirect Google), `GOOGLE_CALLBACK_URL` = domain Gateway thật (thêm vào Authorized redirect URIs trên Google Console), `CORS_ORIGINS` = domain web
   - ⬜ c. Secret (`SMTP_PASS`, `GOOGLE_CLIENT_SECRET`, `JWT_SECRET`, `INTERNAL_API_KEY`) chỉ để trong `.env` server, không commit
+  - ⬜ d. Google login cho người dùng thật: cần domain + HTTPS (Google không nhận callback IP trần, trừ localhost) → Google Console: Credentials thêm Authorized redirect URI `https://api.<domain>/auth/google/callback` (giữ localhost để dev); Google Auth Platform → **Branding** điền đủ (tên app, email hỗ trợ, domain, link Privacy policy / Terms) thì nút **Publish app** ở **Audience** mới bấm được (Testing chỉ đảm bảo cho tối đa 100 test user; thực tế 2026-11-17 tài khoản ngoài danh sách vẫn vào được vì chỉ xin scope cơ bản, nhưng Google không cam kết), scope `openid email profile` cơ bản nên thường không cần duyệt (thêm logo/tên → có thể phải xác minh vài ngày)
+  - 🔄 e. Hạ tầng: **Azure for Students** (đã kích hoạt 2026-11-24, $100 credit, hết hạn 24/11/2027; DigitalOcean không còn trong GitHub Student Pack). Web Next.js lên Vercel (free) hoặc chung VPS (`Dockerfile.web`) — chờ chọn
+    - ⬜ Tạo VM (Virtual machines → Create): Subscription Azure for Students · Resource group `markethub-rg` · Region Southeast Asia (lỗi → East Asia / Japan East) · Image **Ubuntu Server 24.04 LTS** · Size **B2s** (2 vCPU, 4GB; không có → B2as_v2 / B2ls_v2) · Auth **SSH public key**, user `azureuser` · Inbound 22, 80, 443 · OS disk Standard SSD **64GB**
+    - ⬜ Lưu file `.pem` (mất là không SSH được); đặt DNS name `*.cloudapp.azure.com` (miễn phí) hoặc IP Static để IP không đổi sau Stop/Start
+    - ⬜ Ghi lại IP public → làm tiếp: cài Docker, f–j
+    - Chi phí: tính theo giờ chạy, B2s ~30–40 USD/tháng nếu 24/7. Không dùng → **Stop trên Portal** (Stopped (deallocated), chỉ còn phí disk ~5 USD/tháng); `shutdown` trong Ubuntu vẫn tính tiền
+  - ⬜ f. Domain: `api.<domain>` → VPS, `<domain>` → web
+  - ⬜ g. HTTPS: Caddy reverse proxy trước Gateway :3000 (tự cấp cert)
+  - ⬜ h. Image: build ở máy / GitHub Actions → push GHCR → VPS `pull` (VPS nhỏ build Prisma image quá nặng)
+  - ⬜ i. Lên server: `.env` production (a–c, 1.12), migrate, seed ADMIN + sản phẩm mẫu
+  - ⬜ j. Test end-to-end trên domain thật: đăng ký, Google login, quên mật khẩu, mua hàng, realtime
 - ⬜ 9.4 Báo cáo đánh giá hiệu năng & khả năng mở rộng
+  - ✅ a. Báo cáo tổng (Google Doc, Times New Roman): tính năng, kiến trúc, Figma (link + hình có tên), kiểm thử, phụ lục (phát sinh 2026-11-18) — [doc](https://docs.google.com/document/d/18EAFRJT5A8EBBlbMWuSTi5iOE5sMA9eJ4RzqmUdvnmU/edit); còn chèn tay Hình 5 (Checkout), Hình 7 (Login)
+  - ✅ b. Sửa font Times New Roman (bị mất khi đặt namedStyleType) + mục lục có link tới heading, danh mục hình link Figma
+  - ⬜ c. Hoàn thiện doc (làm tiếp 2026-11-19, phần làm tay trên Google Docs):
+    - Chèn Hình 5 (Checkout, node 14-1475) + Hình 7 (Login, node 15-2100) vào ô `[CHÈN HÌNH X TẠI ĐÂY …]` (Figma Starter hết lượt MCP)
+    - Điền Khoa + GVHD ở trang bìa
+    - Đánh số trang: Insert → Page numbers → chân trang, More options → "Different first page" (bỏ số trang bìa), font số trang TNR
+    - (Tuỳ chọn) Mục lục có số trang: xoá mục lục viết tay → Insert → Table of contents (kiểu có số) → ⟳ cập nhật
+    - Rà lại nội dung, bổ sung kết quả deploy (9.3) / VNPay (9.6) khi làm xong
+- ⬜ 9.6 Thanh toán thẻ qua **VNPay sandbox** (demo, không trừ tiền thật; làm sau 9.3 vì IPN cần URL public): đăng ký merchant test → env `VNPAY_TMN_CODE/HASH_SECRET`; Order thêm trạng thái thanh toán (chờ / đã thanh toán); API tạo link thanh toán + IPN (verify chữ ký) + trang kết quả web; thanh toán xong → event realtime
 
 ---
 
 ## 3. Vấn đề còn treo
-- Lint còn 3 warning (không chặn CI): `no-misused-spread` ở `auth.service.ts:27`, `product.service.ts:50` (spread DTO class, dữ liệu vẫn đúng); `realtime-flow.mjs:15` gửi `body` với GET (body undefined)
+- **P0 đã xử lý:** 9.5d–g đã sửa và regression PASS ngày 2026-11-21.
+- **Đã sửa trước deploy:** 9.5j thu hồi JWT cũ sau đổi/reset mật khẩu và đổi role.
+- **Cấu hình bắt buộc khi deploy:** đặt `GOOGLE_CALLBACK_URL` HTTPS, `FRONTEND_URL`, CORS, SMTP và secret thật trong `.env` server.
+- Lint 5 backend service hiện sạch; web vẫn chưa có cấu hình lint riêng (7.8).
 - `apps/web` chưa có lint (7.8)
 - Figma: gói Starter tối đa 3 page; vẽ bằng figma-ui-mcp (plugin bridge 2.5.30, không tính lượt MCP chính thức; Figma MCP chính thức gói Starter đã hết lượt)
 - Realtime: event phát lúc client mất kết nối / realtime-service tắt thì mất (queue exclusive) → frontend reconnect nên gọi lại API lấy đơn; chạy nhiều instance realtime vẫn đúng (mỗi instance nhận đủ event)
@@ -252,7 +381,59 @@ Ghi chú chạy test:
 
 ## 4. Nhật ký (mới nhất ở trên)
 
+### 2026-11-24
+- 🔄 9.3e Đăng ký GitHub Student Pack + **Azure for Students** ($100, không cần thẻ) thành công; ghi cấu hình VM cần tạo vào 9.3e, phiên sau tạo VM
+- 🔄 7.11-P P.2 Wave 1 code xong, chưa test với DB (Docker Desktop daemon trả 500): Order Service migration thanh toán/phí ship/vận chuyển + `OrderStatusHistory`; `pricing.ts` (30.000₫/đơn, miễn phí ≥ 500.000₫) + unit test; `POST /orders/preview`; `POST /orders` cần `checkoutId` (idempotent) + `paymentMethod` COD; SHIPPING bắt buộc carrier + mã vận đơn, DELIVERED → COD PAID; detail kèm history; event kèm `shipping`. Web: Checkout (phí ship từng shop, Payment Card, tổng từ preview, checkoutId), Order Card/Detail (vận chuyển, sao chép mã, timeline, Thanh toán, Tạm tính/Phí/Tổng), seller modal Bắt đầu giao, toast mã vận đơn. Postman order cập nhật. Build/lint/test order + tsc web PASS
+- ✅ 7.11-P P.1: `docs/API_CONTRACT.md` (quy ước chung: định dạng, phân trang, mã lỗi, quyền, snapshot, idempotency; hợp đồng Wave 1 → P.H; 5 quyết định D1–D5 cần chốt: lưu ảnh, DB chat, PDF, voucher toàn sàn, gợi ý). `packages/shared` thêm `PaymentMethod`, `PaymentStatus`, `Carrier`, `SHIPPING_FEE`, `FREE_SHIPPING_MIN`, `ShippingInfo`, `OrderPricing`; `OrderStatusChangedEvent` thêm `items` (bắt buộc, Order Service đã gửi) + `shipping?`. Build shared/order/realtime, tsc web, lint + test order PASS
+- ✅ Người dùng duyệt Figma desktop 7.11-F/G/Gr; bắt đầu code từ 7.11-P P.1 (tách P.1a hợp đồng API · P.1b quy ước · P.1c shared types Wave 1)
+- 📝 Thêm task 7.11p Homepage mới + roadmap P.H: Home mới có thêm tính năng (Đã xem gần đây, Gợi ý 3 tab, Product Card giá sale / sao / đã bán / ♥), không chỉ đổi giao diện; phát hiện 2 dữ liệu chưa có task: `originalPrice` (giá sale sản phẩm, khác voucher) và `soldCount`. Spec Home viết lại ở `FIGMA_UI.md` 4.15; sửa "Đang làm" trỏ roadmap 7.11-P
+- ⏸️ Dừng P.2: `docker compose --profile app up --build` lỗi OOM (cannot allocate memory) → phiên sau chạy service local, apply migration, Newman + test app (các bước ở P.2 "Làm tiếp")
+- ✅ Regression prototype desktop P0/P1/P2 bằng figma-ui-mcp: Login vào Home mới `71:10330`; Home nối Search/Cart/Product mới; biến thể, gallery, checkout, voucher, review, return, chat và invoice có frame trạng thái/đích đại diện. Lập roadmap code 7.11-P theo 6 wave phụ thuộc + quality gate, giữ ranh giới service hiện tại và dùng snapshot cho dữ liệu đơn.
+- ✅ 7.11-Gr-e nối Home mới vào prototype (spec `FIGMA_UI.md` 4.16): Login / Google OAuth / Logo / trạng thái rỗng → `Homepage — Recently viewed · For you` `71:10330`; icon Giỏ, "Thêm vào giỏ" → Cart G-e `71:7030`; Home search → Search P2, card → PD P2; Order History → Order Detail P0, Review nền → Order Detail P2; Cart khách "Đăng nhập để đặt hàng" → Login; tổng ~90 link, quét lại 0 link frame mới → frame cũ (page 02 sạch). Gắn "1,2k lượt thích" vào PD (bị lạc ở gốc page), xoá icon lạc ở page 02. Flow starting point phải đặt tay (plugin không có API). Plugin: quét reaction BFS song song (`getChildren` + `getReactions` theo tầng) ~2s/frame thay vì 36s tuần tự
+- ✅ 7.11-Gr sửa Figma sau review (chờ duyệt, spec `FIGMA_UI.md` 4.16), page `01`: Gr-a (y 11920) frame trạng thái + link cho chọn biến thể/gallery, tick giỏ + số lượng, lọc/sắp xếp Search, gửi chat, tải PDF / hộp thoại in, 4 Order Detail có trạng thái trả hàng (thay card 228×512), Review đã gửi, bỏ/áp voucher; đổi link cũ sang frame mới (kể cả nền Voucher Picker `71:8081` → Cart `71:7030`). Gr-b (y 15000) Wishlist / Shop theo dõi / Chat trống, Search không kết quả sau lọc, voucher hết hạn, gộp giỏ khách vượt tồn kho. Gr-c (y 16600) chat widget dạng viewport không che đánh giá, nút "Đã thích" + số lượt thích, khối hoàn tiền ngân hàng + frame lỗi validation, ảnh thật cho Product Card (`Photo Slot` + component `Photo/*`), Homepage P2 gọn hơn, sửa tim/icon voucher/avatar seller. Plugin: `swapComponent` được trên instance lồng (`I<card>;<id>`); xoá component bị chặn (`contains-components`) → ẩn; root auto-layout cao cố định → `layoutSizingVertical: HUG`
+
+### 2026-11-23
+- ✅ 7.11-G Figma desktop P1 + P2 (chờ duyệt, spec `FIGMA_UI.md` 4.14/4.15): Design System thêm Checkbox, Rating, 18 icon, Product Card `State=Sale`; page `01` P1 y 5000 (Cart chọn sản phẩm, Product Detail biến thể + gallery + đánh giá, Checkout Mua ngay + voucher, Voucher Picker, Order Card đánh giá/trả hàng, Write Review, Return Request, 4 trạng thái trả hàng), P2 y 8400 (Homepage đã xem + gợi ý, PD ♥/theo dõi/chat widget, Wishlist, Storefront theo dõi + sắp xếp, Followed Shops, Chat, Cart khách + mua kèm + toast gộp giỏ, Search lọc giá/sao, Invoice A4, Order Detail Mua lại/Xuất hoá đơn); page `02` y 11200 (Product Form biến thể + nhiều ảnh, Vouchers + form, Returns + detail, Chat Inbox); prototype 26 link. Sửa font: text tạo bằng plugin bị Inter → quét `applyTextStyle` cả P0 + P1 + P2 sang Be Vietnam Pro
+- ✅ 7.11-F Figma P0 desktop (chờ duyệt, spec `FIGMA_UI.md` 4.13): icon `Truck/Wallet/Copy/Banknote/ChevronDown`; `Checkout — Payment & Shipping` (phí ship từng đơn 30.000₫, miễn phí ≥ 500.000₫, Payment Card COD / VNPay Sắp có, tổng gồm phí ship); `Order Detail — Payment & Shipping` buyer (card Thông tin vận chuyển + Lịch sử đơn hàng timeline, dòng Thanh toán, Tạm tính/Phí/Tổng); seller detail CONFIRMED (card vận chuyển rỗng, Thu hộ COD) + modal `Start Shipping` (đơn vị, mã vận đơn, ngày dự kiến); Order Card có Badge COD + phí ship + mã vận đơn; prototype 5 link. Plugin: không thêm node vào trong instance (Input) → dùng frame Select tự dựng; `rotation` instance không ăn → tạo icon ChevronDown
+- ✅ 7.10b–e Địa chỉ giao hàng (code): Auth model `Address` + migration `20261123100000_address`, API `/auth/addresses` (GET/POST, PUT/DELETE `:id`, PATCH `:id/default`; tự mặc định địa chỉ đầu, chỉ 1 mặc định, không xoá mặc định, tối đa 10, SĐT VN, không phải chủ → 404); Order cột `shippingName/Phone/Address` + migration `20261123100000_shipping_address`, `POST /orders` bắt buộc `shippingAddress`; Web: `components/address-form.tsx` (form + GPS Nominatim), `checkout/address-section.tsx` (card + modal chọn/thêm/sửa, khoá nút khi chưa có địa chỉ), `placeOrder(addressId)`, `/account/addresses`, nút Sổ địa chỉ, chi tiết đơn buyer/seller có Người nhận + Địa chỉ, `Modal` chuyển vào `ui.tsx`, `Permissions-Policy geolocation=(self)`. Test: build auth/order PASS, tsc web PASS, newman auth 18/18 + order 46/46 PASS (Docker rebuild auth/order/web), Chrome E2E 9 bước PASS, mobile 375 OK. Chưa test nút GPS trên trình duyệt thật
+- 📝 Thêm backlog 7.11 hoàn thiện luồng mua hàng theo P0/P1/P2; đánh dấu 7.10 địa chỉ giao hàng đang do agent khác thực hiện để tránh làm trùng.
+- ✅ 7.10a Figma địa chỉ giao hàng (desktop, đã duyệt; thêm modal Sửa địa chỉ + prototype): icon `MapPin/Plus/Locate`; Checkout có `Address Card` + frame `Checkout — No Address`; modal `Address Picker`, `Address Form` (có nút Dùng vị trí hiện tại), trang `Address Book`; Account thêm nút Sổ địa chỉ; chi tiết đơn buyer/seller (3 breakpoint) thêm Người nhận + Địa chỉ. Plugin: text trong instance Input sau khi đổi nội dung bị căn giữa → đặt `layoutGrow: 0`
+- ✅ 7.9 Nút ẩn/hiện mật khẩu: Figma thêm component `Icon/Eye`, `Icon/EyeOff` (Icons), 4 variant Input có lớp `Eye Toggle` (20px, ẩn mặc định), bật ở 21 ô mật khẩu (Login, Register, Reset, Đổi/Đặt mật khẩu, desktop/mobile/tablet). Plugin không bind được BOOLEAN property cho con của variant → dùng override visible. Code: `components/password-input.tsx` (client, Eye/EyeOff, `aria-label`, `type="button"`), `ui.tsx` `Input` có `type="password"` tự dùng `PasswordInput` → mọi form không phải sửa. tsc PASS, Chrome (dev :3006) login: password → text → password PASS, register có nút
+- ✅ Sửa lỗi web Docker mất toàn bộ CSS: image từng ép `next build --webpack` trong khi Tailwind 4 của web dùng loader `@tailwindcss/turbopack`, làm `@layer utilities` rỗng dù file CSS trả 200. Chuyển Docker build sang `pnpm --filter web build` (Turbopack); browser xác nhận font Be Vietnam Pro, nền `#f5f5f5`, header brand và toàn bộ layout áp dụng đúng. Đồng thời chỉ bật CSP `upgrade-insecure-requests` khi public API dùng HTTPS để local HTTP không bị nâng cấp sai.
+- ✅ Hoàn tất 8.3: thêm `Dockerfile.web` multi-stage/standalone, service `web` vào Compose, `.dockerignore` cho `.next`, healthcheck Gateway/web và chờ Gateway healthy; một lệnh `docker compose -f infrastructure/docker-compose.yml --profile app up -d --build` chạy toàn bộ hệ thống.
+- ✅ Tách `NEXT_PUBLIC_API_URL` cho browser và `API_INTERNAL_URL` cho Server Component. Browser test phát hiện link Google từng bị SSR thành `api-gateway:3000`; đã sửa để link/socket luôn dùng URL public, fetch server dùng mạng Compose, rebuild và xác minh lại.
+- ✅ Docker regression: 9 container Up, Gateway/web healthy, migration 3 DB thành công; web/API HTTP 200. Auth 9/9 (12 assertion), Product 30/30 (38; chạy trong mạng Docker để test cả internal API không expose), Order 44/44 (60), realtime WebSocket 11/11 + polling 11/11.
+- ✅ UI thực tế trên web container: Google OAuth link đúng `localhost:3000`, seller login PASS, homepage tải sản phẩm và `/seller/products` hiện đúng 2 sản phẩm. Web production build PASS 27 route; lint sạch, unit 5/5, `pnpm audit --prod` 0 vulnerability; security headers có hiệu lực.
+
+### 2026-11-21
+- ✅ Rollout Docker hoàn tất: build đủ 5 app image, migration Auth/Product/Order up-to-date, recreate đồng bộ 5 app container (không đụng volume); 8 container Up. Helmet/OAuth cookie xác nhận trên response thật.
+- ✅ Regression container mới qua Gateway: Auth 9/9 (12 assertion), Product 30/30 (38), Order 44/44 (60), realtime WebSocket 11/11 + polling 11/11. JWT cũ 401 sau đổi mật khẩu, token mới 200; OAuth nonce khớp cookie. UI login seller → homepage → `/seller/products` tải đúng 2 sản phẩm.
+- ✅ Phát hiện và dừng process Product Service cũ còn expose host `:3002`; xác nhận cổng đã đóng. Test internal reserve/release lại từ trong container với internal key thật: 200/204, cleanup PASS.
+- ✅ Rollout Docker bản sửa audit: dọn build cache để tránh đầy ổ; build tuần tự đủ Auth/Product/Order/Realtime/Gateway và recreate đồng bộ thành công.
+- ✅ Regression tổng sau nhóm sửa audit: shared + 5 backend build PASS; web webpack build PASS 27 route; unit 5/5; lint sạch; `pnpm audit --prod` 0 vulnerability. JWT change/reset/role và OAuth state cookie đã test qua Gateway tạm trên DB local.
+- ✅ 1.17 OAuth state binding: nonce 256-bit trong state khớp cookie HttpOnly/SameSite=Lax, callback consume cookie; Gateway forward Cookie/Set-Cookie. Test response thực tế + build/lint Auth/Gateway PASS.
+- ✅ 9.5k dọn sạch 3 lint warning (DTO class spread x2, GET body undefined); `pnpm lint` hiện PASS không warning.
+- ✅ 9.5j JWT revocation: `sessionVersion` thu hồi ngay token cũ sau change/reset password và đổi role; kiểm tra tập trung tại Auth/Gateway/Realtime, 3 regression thực tế PASS. Migration `session_version` đã apply local.
+- ✅ 9.8a–d: vá dependency DoS, accessibility, security headers và production secret gate; các build/test tương ứng PASS. Tiếp tục 9.5j thu hồi JWT cũ.
+- ✅ 9.8 Audit độc lập trước deploy: tạo 6 file báo cáo trong `docs/audit`, ảnh Playwright, phân loại 12 finding P0–P3. Functional/API/realtime PASS; axe FAIL contrast/heading; `pnpm audit` FAIL 2 high + 1 moderate; build webpack PASS, Turbopack local FAIL do bind port.
+- ✅ Sửa 9.5d–i: hoàn kho khi huỷ có trạng thái chờ + operation id idempotent; Product validation trả 400; reset token consume nguyên tử; register race trả 409; callback Google cấu hình qua env; Next nâng 16.4.5. Hai migration mới `stock_release_pending` và `stock_release_idempotency` đã apply trên compose.
+- ✅ Regression sau sửa: auth 9/9 (12 assertion), product 30/30 (38), order 44/44 (60), realtime WebSocket 11/11 + polling 11/11; unit 5/5, lint PASS (3 warning cũ), web production build webpack PASS 27 route. Edge test concurrency/outage của 9.5d/f/g/h đều PASS.
+- ✅ 9.7 Regression trước deploy: Auth 9/9 (12 assertion), Product 30/30 (38), Order 44/44 (60), realtime WebSocket 11/11 + polling 11/11; lint PASS (3 warning), unit test 5/5 PASS; UI đăng nhập seller/buyer và tạo sản phẩm PASS.
+- 🐞 Phát hiện và tái hiện 9.5d–j: mất hoàn kho khi huỷ lúc Product Service lỗi; Next.js bị chặn build bởi advisory; Product input tràn/null trả 500; reset token dùng đồng thời 2 lần; register race trả 500; Google callback compose còn localhost; JWT cũ còn dùng được sau đổi mật khẩu. Thêm task theo mức P0/P1/P2, chưa sửa source.
+
+### 2026-11-18
+- ✅ 9.4b Báo cáo: sửa font (đặt `namedStyleType` qua API xoá text style → set lại TNR/cỡ chữ sau, heading 16/14 đậm), mục lục 33 dòng (chương + mục con + phụ lục) link tới heading, danh mục hình link Figma. Kiểm tra lại: toàn bộ text TNR (trừ 6 dòng lệnh Courier New)
+- ✅ 9.4a Báo cáo tổng viết vào Google Doc qua connector: bìa, mục lục, danh mục hình, 6 chương, phụ lục A–D (API, RabbitMQ, cách chạy, màn Figma), 6 bảng, 9 hình Figma (ảnh qua `get_screenshot`, có tên + kích thước + link); khổ A4, lề 3/2/2/2 cm. Figma Starter hết lượt MCP → Hình 5, 7 để ô chèn tay. Mục lục viết tay (Google Docs API không chèn được mục lục tự động)
+- Lên kế hoạch deploy để demo: thêm 9.3e–j (VPS, domain, HTTPS Caddy, image GHCR, `.env` server, test E2E); thêm 9.6 thanh toán VNPay sandbox (làm sau deploy)
+
+### 2026-11-17
+
+- ✅ 1.18 Google login trên compose PASS (key đã có trong `infrastructure/.env`); lỗi lúc 16:10 do Postgres/Redis/RabbitMQ tắt, bật lại thì OK
+- Bổ sung 9.3d: phải điền Branding mới Publish được; app hiện Testing, User type External
+- Thêm task 1.22: tạo email riêng cho MarketHub làm hộp thư gửi (thay Gmail cá nhân trong `SMTP_USER`)
+
 ### 2026-11-11
+- Ghi việc cần làm khi deploy vào 9.3a–d (SMTP / dịch vụ gửi mail, domain thật cho `FRONTEND_URL` / Google callback / CORS, secret chỉ ở `.env` server, Google Console: redirect URI + Publish app)
 - ✅ 1.21 (+ Figma Change Password 60:3347, Set Password 60:3444, Account bỏ ghi chú) `PATCH /auth/password` (JWT) `{ currentPassword?, newPassword }`: có mật khẩu → sai/thiếu mật khẩu cũ 400; Gateway thêm vào nhóm `AUTH_RATE_LIMIT`; web trang `/account/password` (mật khẩu hiện tại / mới / nhập lại), nút Tài khoản trỏ sang đây thay vì `/forgot-password`
 - ✅ 1.20 `/auth/me` trả `hasPassword`; tài khoản chỉ có Google → nút "Đặt mật khẩu", form không có ô mật khẩu hiện tại; bỏ ghi chú "đổi mật khẩu dùng luồng quên mật khẩu"
 - 🔄 1.10 Code xong: `nodemailer`, env `SMTP_HOST/PORT/USER/PASS`, `MAIL_FROM` (compose đã truyền), gửi không await (không lộ email tồn tại qua thời gian phản hồi), chưa cấu hình → log link như cũ; chờ người dùng điền Gmail App Password để test gửi thật

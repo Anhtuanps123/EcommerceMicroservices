@@ -829,7 +829,7 @@
         "url": "{{productUrl}}/internal/products/release",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"items\": [\n    {\n      \"productId\": \"{{productId}}\",\n      \"quantity\": 2\n    }\n  ]\n}"
+          "raw": "{\n  \"operationId\": \"postman-release-{{$guid}}\",\n  \"items\": [\n    {\n      \"productId\": \"{{productId}}\",\n      \"quantity\": 2\n    }\n  ]\n}"
         }
       }
     },

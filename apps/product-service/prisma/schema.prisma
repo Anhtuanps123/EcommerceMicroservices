@@ -36,3 +36,9 @@ model Product {
   @@index([categoryId])
   @@index([name])
 }
+
+// Khóa idempotency cho thao tác hoàn kho từ Order Service
+model StockRelease {
+  operationId String   @id
+  createdAt   DateTime @default(now())
+}

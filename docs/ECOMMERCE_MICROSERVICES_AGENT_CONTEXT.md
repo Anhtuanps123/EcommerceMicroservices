@@ -229,7 +229,7 @@ apps/order-service :3003  → model Cart/Order, Cart API, Create order, đổi t
 apps/realtime-service :3004 → Socket.IO + JWT, consume order.* → push buyer/seller ✅
 apps/auth-service  :3001  → register / login / JWT / me / forgot+reset password / Google OAuth ✅
 infrastructure     → Postgres(5433) + Redis + RabbitMQ (Docker)  ✅
-postman            → auth 9/9, product 30/30, order 44/44 PASS (newman, qua Gateway) ✅
+postman            → auth 18/18, product 30/30, order 46/46 PASS (newman, qua Gateway) ✅
 apps/web           :3005  → Next.js 16 + Tailwind 4, design token Figma, Header/Footer, API client (7.1), Auth + Tài khoản (7.2), sản phẩm (7.3), giỏ + đặt hàng + đơn của tôi (7.4), kênh người bán (7.5), thông báo realtime (7.6), responsive, Admin danh mục (7.7) ✅
 ```
 
@@ -313,7 +313,8 @@ Stack thực tế: pnpm 12, NestJS 12 (Express 5), TypeScript 6, ESM (import có
 
 ### packages/shared (`@ecommerce/shared`)
 
-- Chỉ type + hằng số, không logic: `Role`, `JwtPayload`, `ORDER_EXCHANGE`, `ORDER_CREATED`, `ORDER_STATUS_CHANGED`, `OrderStatus`, `OrderEvent`, `OrderStatusChangedEvent`
+- Type + hằng số (+ `assertProductionSecrets`): `Role`, `JwtPayload`, `ORDER_EXCHANGE`, `ORDER_CREATED`, `ORDER_STATUS_CHANGED`, `OrderStatus`, `OrderEvent`, `OrderStatusChangedEvent` (có `items`, `shipping?`), `PaymentMethod`, `PaymentStatus`, `Carrier`, `SHIPPING_FEE`, `FREE_SHIPPING_MIN`, `ShippingInfo`, `OrderPricing`
+- Hợp đồng API cho 7.11 (Wave 1 → P.H, chưa code): `docs/API_CONTRACT.md`
 - Service khai báo `"@ecommerce/shared": "workspace:*"`, import `from '@ecommerce/shared'`
 - Build tsc → `dist/` (gitignore): clone mới hoặc sửa shared → `pnpm build:shared`; `pnpm build` ở root = `pnpm -r build` (shared build trước)
 
@@ -470,6 +471,12 @@ model User {
   updatedAt DateTime @updatedAt
 
   resetTokens PasswordResetToken[]
+  addresses   Address[]
+}
+
+model Address {            // sổ địa chỉ giao hàng
+  id, userId (FK cascade), fullName, phone, province, district, ward, street
+  isDefault Boolean @default(false), createdAt, updatedAt   @@index([userId])
 }
 
 model PasswordResetToken {
@@ -611,6 +618,19 @@ GET /auth/users?ids=a,b,c    public → [{ id, fullName, role }] (tối đa 100 
 
 Không trả email. `fullName` có thể null → UI fallback `#<6 ký tự id>`. Query dùng `ValidationPipe({ transform: true })` riêng (global không bật transform).
 
+### Sổ địa chỉ (JWT, `src/auth/address.*`)
+
+```http
+GET    /auth/addresses              → [Address] (mặc định trước, mới nhất trước, không trả userId)
+POST   /auth/addresses              { fullName, phone, province, district, ward, street, isDefault? } → 201
+PUT    /auth/addresses/:id          body như POST (gửi đủ field)
+PATCH  /auth/addresses/:id/default  → địa chỉ (bỏ mặc định các địa chỉ khác)
+DELETE /auth/addresses/:id          → 204
+```
+
+- Địa chỉ đầu tiên tự mặc định, luôn ≤ 1 mặc định (transaction); sửa không bỏ được cờ mặc định
+- Xoá địa chỉ mặc định → 400, tối đa 10 → 400, SĐT `^(0|\+84)\d{9}$`, địa chỉ người khác / không có → 404
+
 ### Role
 
 ```http
@@ -749,10 +769,11 @@ DELETE /products/:id    SELLER (chủ sp) / ADMIN → 204
 ```http
 POST /internal/products/reserve   header x-internal-key   { "items": [{ "productId", "quantity" }] }
      → 200 [{ id, name, price, sellerId, stock }]   (giá để Order lưu snapshot)
-POST /internal/products/release   cùng body → 204 (hoàn stock khi huỷ đơn / tạo đơn lỗi)
+POST /internal/products/release   { "operationId": "...", "items": [...] } → 204 (hoàn stock idempotent khi huỷ đơn / tạo đơn lỗi)
 ```
 
 - Reserve: 1 transaction, mỗi item `updateMany where stock >= qty → decrement` (atomic, không oversell), thiếu → 409 rollback toàn bộ, không có → 404
+- Release: transaction tạo `StockRelease(operationId unique)` rồi increment stock; operation đã tồn tại thì bỏ qua, nên retry không cộng stock hai lần.
 - Release: product đã xoá thì bỏ qua
 - Sai/thiếu key → 401 (`src/auth/internal.guard.ts`); cả 2 đều `cache.invalidate()`
 
@@ -781,15 +802,22 @@ enum OrderStatus { PENDING CONFIRMED SHIPPING DELIVERED CANCELLED }
 
 model Cart      { id, userId @unique, items CartItem[] }
 model CartItem  { id, cartId, productId, quantity   @@unique([cartId, productId]) }
-model Order     { id, buyerId, sellerId, status @default(PENDING), total Decimal(12,2), items OrderItem[]
+model Order     { id, buyerId, sellerId, status @default(PENDING), stockReleasePending Boolean @default(false),
+                  checkoutId (@@unique [checkoutId, sellerId]), paymentMethod COD|VNPAY, paymentStatus UNPAID|PAID|REFUNDED,
+                  subtotal, shippingFee, discountTotal, total Decimal(12,2)   // total = tổng thanh toán (gồm phí ship)
+                  shippingName?, shippingPhone?, shippingAddress?   // snapshot địa chỉ giao, null = đơn cũ
+                  carrier? (GHN|GHTK|VIETTEL_POST|JT|OTHER), trackingCode?, estimatedDelivery?, shippedAt?, deliveredAt?
+                  history OrderStatusHistory[]
+                  items OrderItem[]
                   @@index([buyerId, createdAt]) @@index([sellerId, createdAt]) }
 model OrderItem { id, orderId, productId, name, price Decimal(12,2), quantity }   // snapshot lúc đặt
+model OrderStatusHistory { id, orderId, status, note?, changedBy, createdAt }   // 1 dòng / lần đổi trạng thái
 ```
 
 - userId/buyerId/sellerId/productId: id bên service khác, không FK chéo DB
 - Mỗi Order thuộc **1 seller**: checkout giỏ nhiều seller → tách nhiều Order (seller chỉ thấy/cập nhật đơn của mình)
 
-`src/product/product.client.ts` (global `ProductClient`): `findOne(id)` → `GET PRODUCT_SERVICE_URL/products/:id`, 404 → null; `reserve/release(items)` → `/internal/products/*` + `x-internal-key` (404/409 trả nguyên lỗi, release lỗi chỉ log); không kết nối được → 503.
+`src/product/product.client.ts` (global `ProductClient`): `findOne(id)` → `GET PRODUCT_SERVICE_URL/products/:id`, 404 → null; `reserve(items)` / `release(items, operationId)` → `/internal/products/*` + `x-internal-key`; lỗi upstream trả 503 thay vì nuốt lỗi.
 
 ## Cart APIs (JWT, mọi role)
 
@@ -808,15 +836,17 @@ DELETE /cart                       → 204
 ## Order APIs (JWT)
 
 ```http
-POST  /orders              → 201 [Order kèm items]   (1 Order / seller)
-PATCH /orders/:id/status   { status } → Order kèm items
+POST  /orders/preview      → { groups: [{ sellerId, items, subtotal, shippingFee, freeShippingRemaining, discountTotal, total }], subtotal, shippingFee, discountTotal, total, unavailable }  (giỏ hiện tại, không ghi DB)
+POST  /orders              { checkoutId (uuid), paymentMethod: 'COD', shippingAddress: { fullName, phone, province, district, ward, street } } → 201 [Order kèm items]   (1 Order / seller)
+PATCH /orders/:id/status   { status, shipping?: { carrier, trackingCode, estimatedDelivery? } } → Order kèm items + history
 GET   /orders              ?page&limit(max 100)&status → đơn của buyer { items, total, page, limit }
 GET   /orders/seller       SELLER/ADMIN, cùng query → đơn có sellerId = mình
 GET   /orders/:id          buyer / seller của đơn / ADMIN, khác → 403
 ```
 
 ```text
-cartItems (rỗng → 400)
+validate shippingAddress (thiếu / sai → 400; web lấy từ sổ địa chỉ Auth theo addressId)
+→ cartItems (rỗng → 400)
 → ProductClient.reserve (thiếu stock 409 / sp không có 404, Product tự rollback)
 → group theo sellerId
 → transaction: deleteMany cartItems (count ≠ số item → 409 checkout trùng) + create Order (PENDING, total) + OrderItem (snapshot)
@@ -829,16 +859,19 @@ cartItems (rỗng → 400)
 PENDING → CONFIRMED | CANCELLED,  CONFIRMED → SHIPPING | CANCELLED,  SHIPPING → DELIVERED
 ```
 
+- Phí ship (`src/order/pricing.ts`): 30.000₫ / đơn (1 seller), miễn phí khi tạm tính ≥ 500.000₫; `SHIPPING_FEE`, `FREE_SHIPPING_MIN` ở shared; client không gửi tiền
+- `checkoutId`: gửi lại → trả đơn đã tạo (không đặt trùng); VNPAY → 400 (task 9.6)
+- SHIPPING bắt buộc `shipping` (estimatedDelivery trống → ngày đặt + 5), ghi `shippedAt`; DELIVERED → `deliveredAt`, COD → `PAID`; mỗi lần đổi ghi `OrderStatusHistory` cùng transaction; `GET /orders/:id` kèm `history` (mới nhất trước)
 - ADMIN / seller chủ đơn: mọi bước hợp lệ; buyer chủ đơn: chỉ huỷ khi PENDING; còn lại 403
 - Bước không hợp lệ → 400; updateMany `where status = cũ` → đổi đồng thời 409
-- CANCELLED → `ProductClient.release` hoàn stock
+- CANCELLED → atomically đánh dấu `stockReleasePending`, gọi `ProductClient.release(..., "cancel:<orderId>")`; chỉ ghi `CANCELLED` sau khi hoàn kho thành công. Nếu Product Service lỗi, API trả 503 và lần gọi sau retry an toàn; operation id ngăn hoàn kho hai lần.
 
 ## RabbitMQ events (`src/events/`, global `EventsService`)
 
 ```text
 exchange: orders (topic, durable), message JSON persistent
 order.created          payload = Order kèm items (1 event / đơn), sau transaction tạo đơn
-order.status_changed   { orderId, buyerId, sellerId, from, to, changedBy }, sau đổi trạng thái
+order.status_changed   { orderId, buyerId, sellerId, from, to, changedBy, items: [{ productId, quantity }], shipping? (khi SHIPPING) }, sau đổi trạng thái
 ```
 
 - `amqp-connection-manager`: tự reconnect, RabbitMQ chết → message chờ trong RAM, gửi bù khi kết nối lại
@@ -901,7 +934,7 @@ Next.js 16.4 (App Router, Turbopack, `cacheComponents: true`) + Tailwind 4 + `lu
 - Next 16 khác bản cũ: đọc `apps/web/node_modules/next/dist/docs/` trước khi code (xem `apps/web/AGENTS.md`). Server Component đọc dữ liệu động phải nằm trong `<Suspense>`.
 - `src/app/globals.css`: `@theme` = token Figma → class `bg-brand`, `text-fg-secondary`, `border-border`, `rounded-sm|md|lg`, `shadow-card|popover`, `text-display|h1|h2|h3|body|caption|price|price-lg|button`, `max-w-page` (1200)
 - `src/lib/api.ts`: `api<T>(path, { method, body, token })` → JSON, lỗi → `ApiError(status, message)`; `src/lib/types.ts` kiểu response (Role, OrderStatus từ `@ecommerce/shared`); `src/lib/format.ts` `formatPrice` (VND `1.290.000 ₫`), `displayName`
-- `src/components/ui.tsx`: Button + `buttonClass()` (dùng cho Link dạng nút), Input, Field (label + hint/error), Banner, Badge (tone), Chip; `header.tsx` (Guest / Logged in), `user-menu.tsx`, `footer.tsx`
+- `src/components/ui.tsx`: Button + `buttonClass()` (dùng cho Link dạng nút), Input (`type="password"` → `password-input.tsx` có nút ẩn/hiện), Field (label + hint/error), Banner, Badge (tone), Chip; `header.tsx` (Guest / Logged in), `user-menu.tsx`, `footer.tsx`
 - Auth: JWT lưu cookie httpOnly `token` (1 ngày), đặt/xoá trong Server Action `src/lib/auth-actions.ts` (login, register → tự login, forgotPassword, resetPassword, googleSession, logout); `src/lib/session.ts` `getToken()`, `getCurrentUser()` (`/auth/me`, React `cache`) → đọc cookie nên component phải nằm trong `<Suspense>`
 - Trang: `(auth)/login` (`?next=` chỉ path nội bộ, `?error=google`), `register`, `forgot-password`, `reset-password?token=`; `auth/callback` (đọc `#token` → `googleSession`); `account` (chưa đăng nhập → `/login?next=/account`), `account/password` (đổi mật khẩu / đặt mật khẩu nếu `hasPassword` false, Server Action `changePassword`)
 - Sản phẩm (7.3): `src/lib/catalog.ts` (`getProducts/getProduct/getCategories/getSeller`, `pageParam/textParam/idParam` — categoryId không phải UUID bị bỏ qua), `api.ts` thêm `query()` + `errorMessage()`; trang `/` (LoadMore client), `/search?search&categoryId&page` (20/trang), `/products/[id]`, `/shop/[sellerId]` (12/trang); `components/product-card.tsx`, `pagination.tsx`, `search-box.tsx`; ui thêm `chipClass`, EmptyState, Breadcrumb, QuantityStepper; `lib/cart-actions.ts` `addToCart` (Server Action, chưa đăng nhập → login `?next`)
@@ -910,6 +943,7 @@ Next.js 16.4 (App Router, Turbopack, `cacheComponents: true`) + Tailwind 4 + `lu
 - Realtime (7.6): `components/realtime.tsx` (client, `socket.io-client`) trong Header `Account`, token từ Server Component (`getToken()`) → `io(API_URL, { auth: { token } })`, `key={token}`; `order.created` → toast seller, `order.status_changed` → toast bên không thực hiện (`changedBy`); chấm số trên Bell; event / reconnect → `router.refresh()`
 - Responsive (7.0a-v.9, spec `docs/FIGMA_UI.md` 4.11): mobile-first, `md:` ≥768 (tablet), `lg:` ≥1024 (desktop); Header mobile 2 hàng / md 1 hàng / tên user ≥ lg; Footer (client, `usePathname`) mobile gọn, ẩn mobile ở /cart, /checkout, /checkout/success; `components/sticky-bar.tsx` `StickyBar({ spacer })` = thanh dính đáy < md (Product Detail, Cart, Checkout); bảng giỏ/checkout chỉ ≥ lg, < lg card (`lg:contents`); bảng item chi tiết đơn ≥ md; `components/scroll-tabs.tsx` hàng tab cuộn ngang mobile (Status Tabs đơn hàng); `/seller` < lg Seller Nav ngang (lg sidebar)
 - Admin (7.7): `app/admin/` layout + sidebar (≥ lg), `session.requireAdmin(next)` (chưa đăng nhập → login, không phải ADMIN → `/`); `/admin` → `/admin/categories` (bảng + modal thêm/sửa/xoá, `category-dialogs.tsx`), Server Action `lib/category-actions.ts` (`saveCategory`, `deleteCategory`, 409 → "Tên danh mục đã tồn tại."); user-menu ADMIN có link
+- Địa chỉ giao (7.10): `components/address-form.tsx` (`AddressText`, `AddressForm` + nút "Dùng vị trí hiện tại" = `navigator.geolocation` → Nominatim reverse, `Permissions-Policy geolocation=(self)`), `lib/addresses.ts` `getAddresses`, Server Action `lib/address-actions.ts` (`saveAddress` chỉ gửi field Auth nhận, `setDefaultAddress`, `deleteAddress`); `/checkout` `address-section.tsx` (Address Card + modal chọn / thêm / sửa, chưa có địa chỉ → khoá nút), `placeOrder(addressId)` lấy lại địa chỉ từ Auth rồi gửi snapshot; `/account/addresses` (Sổ địa chỉ); `ui.tsx` `Modal` dùng chung; chi tiết đơn buyer/seller hiện Người nhận + Địa chỉ
 - Tên shop = `fullName` của seller (`format.ts` `shopName`), null → `Người bán #<6 ký tự id>`; người mua `format.ts` `buyerName` → `Người mua #...`
 - Cần `pnpm build:shared` trước khi build/dev lần đầu; không chạy `next build` song song `next dev` (dev server có thể hỏng worker → restart)
 

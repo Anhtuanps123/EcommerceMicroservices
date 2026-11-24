@@ -45,17 +45,20 @@ export class ProductClient {
     return res.json() as Promise<Pick<Product, 'id' | 'name' | 'price' | 'sellerId'>[]>;
   }
 
-  // Hoàn stock; lỗi chỉ log để không che lỗi gốc
-  async release(items: StockItem[]) {
-    const res = await this.stock('release', items).catch(() => null);
-    if (!res?.ok) this.logger.error(`Release stock failed: ${JSON.stringify(items)}`);
+  // Hoàn stock idempotent: cùng operationId chỉ tăng stock một lần
+  async release(items: StockItem[], operationId: string) {
+    const res = await this.stock('release', items, operationId);
+    if (!res.ok) {
+      this.logger.error(`Release stock failed: ${operationId}`);
+      throw new ServiceUnavailableException('Could not release stock');
+    }
   }
 
-  private stock(action: 'reserve' | 'release', items: StockItem[]) {
+  private stock(action: 'reserve' | 'release', items: StockItem[], operationId?: string) {
     return this.request(`/internal/products/${action}`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-internal-key': this.internalKey },
-      body: JSON.stringify({ items }),
+      body: JSON.stringify({ items, ...(operationId && { operationId }) }),
     });
   }
 

@@ -1,13 +1,17 @@
 import { NestFactory } from '@nestjs/core';
+import { assertProductionSecrets } from '@ecommerce/shared';
+import helmet from 'helmet';
 import { createProxyMiddleware } from 'http-proxy-middleware';
 import { AppModule, ObserveInstrument } from './app.module.js';
 import { requestLogger } from './logging/request-logger.js';
 
 async function bootstrap() {
+  assertProductionSecrets(process.env);
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
 
+  app.use(helmet());
   app.use(requestLogger);
 
   // CORS chỉ cho frontend trong CORS_ORIGINS (cách nhau dấu phẩy); preflight OPTIONS trả 204 tại Gateway.

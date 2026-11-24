@@ -89,7 +89,7 @@ Chỉ vẽ field backend trả về. Field chưa có → không vẽ, ghi vào m
 | User | JWT: `sub, email, role (BUYER/SELLER/ADMIN)`; `/auth/me` | Login email/password, Google, quên mật khẩu |
 | Realtime | `order.created`, `order.status_changed` | Toast / chấm thông báo |
 
-**Chưa có trong backend (không vẽ dữ liệu giả):** rating, số lượng đã bán, giá gốc/giảm giá, voucher, phí ship, địa chỉ giao hàng, thanh toán, tên/avatar shop, sort theo giá, lọc theo khoảng giá.
+**Chưa có trong backend (không vẽ dữ liệu giả):** rating, số lượng đã bán, giá gốc/giảm giá, voucher, phí ship, thanh toán, tên/avatar shop, sort theo giá, lọc theo khoảng giá.
 
 ---
 
@@ -132,7 +132,7 @@ Page `00 Design System` (variables + text/effect styles local trong file).
 | Icon/* | Search, Cart, User, Bell, Image, Bag, ChevronRight, Store | — |
 | Button | Variant=Primary/Secondary/Ghost × State=Default/Disabled, prop `Label` | — |
 | Badge | Tone=Brand/Success/Warning/Error/Info/Neutral | Order status: PENDING=Warning, CONFIRMED=Info, SHIPPING=Brand, DELIVERED=Success, CANCELLED=Neutral |
-| Input | State=Default/Focus/Error/Disabled | Form auth, checkout |
+| Input | State=Default/Focus/Error/Disabled; lớp `Eye Toggle` (Icon/Eye 20px, ẩn mặc định, bật override ở ô mật khẩu) | Form auth, checkout; ô mật khẩu có nút ẩn/hiện |
 | Category Chip | State=Default/Active | `GET /categories` (name) |
 | Product Card | State=Default/Out of stock/Loading, props Name/Category/Price/Stock | `GET /products` item; `stock=0` → Out of stock |
 | Header | State=Guest/Logged in | search → `?search`, cart count `GET /cart`, user `GET /auth/me`, Bell = realtime |
@@ -163,7 +163,7 @@ Page `00 Design System` (variables + text/effect styles local trong file).
 
 ### 4.6 Spec — Checkout + xác nhận đơn (đã vẽ)
 
-- Backend **không có** địa chỉ, phí ship, thanh toán, voucher → không vẽ các khối này
+- Voucher chưa có; địa chỉ giao hàng: xem 4.12; thanh toán + phí ship + vận chuyển: xem 4.13 (task 7.11)
 - Checkout = modal/trang xác nhận từ giỏ: danh sách nhóm theo seller (tên sp, SL, thành tiền) + tổng + Button "Xác nhận đặt hàng" → `POST /orders`
 - Lỗi: 409 thiếu stock / checkout trùng → banner đỏ + quay lại giỏ; 404 sp không còn → banner; 400 giỏ rỗng → Empty State
 - Xác nhận thành công: icon check xanh, "Đặt hàng thành công", danh sách đơn vừa tạo (mỗi đơn: `#<6 ký tự id>` · Người bán · tổng · Badge Warning "Chờ xác nhận"), Button "Xem đơn hàng" (Primary) + "Tiếp tục mua sắm" (Ghost)
@@ -230,6 +230,106 @@ Breakpoint: **mobile 375** (< 768), **tablet 768** (768–1023), **desktop 1440*
 - Account — Mobile 375 (x 19240) / Tablet 768 (x 19715), page `01`: mobile Profile Card dọc (avatar 72, nhãn 110, 2 nút chia đôi), tablet ngang như desktop (Info fill); cột nút = Primary "Trở thành người bán" (BUYER; SELLER/ADMIN → "Kênh người bán") · "Đổi mật khẩu" · "Đăng xuất" — đã thêm cả desktop `23:3394`; mobile: Primary full width + hàng 2 nút — ✅ duyệt
 - Admin Categories (page `02`, y 9000): Mobile (x 0) bỏ sidebar, ẩn cột Ngày tạo, nút "+ Thêm"; Tablet (x 475) đủ 3 cột, bỏ sidebar; Form Modal / Delete Modal mobile (x 1640 / 2115): overlay + modal 343 giữa màn, nút chia đôi — ✅ duyệt
 
+### 4.12 Spec — Địa chỉ giao hàng (task 7.10a, desktop, chờ duyệt 2026-11-23)
+
+- Icon mới (`Icons`): `Icon/MapPin`, `Icon/Plus`, `Icon/Locate`
+- Checkout Desktop: `Address Card` trên danh sách đơn (MapPin + "Địa chỉ nhận hàng" brand; tên · SĐT, địa chỉ, Badge "Mặc định", link "Thay đổi")
+- `Checkout — No Address`: chưa có địa chỉ → text + nút "+ Thêm địa chỉ mới", nút Xác nhận đặt hàng Disabled + ghi chú
+- `Address Picker (modal)` (x 22520): radio danh sách địa chỉ (chọn = viền brand + nền brand-subtle), "Sửa" từng dòng, nút viền "+ Thêm địa chỉ mới", Huỷ / Giao đến địa chỉ này
+- `Address Form (modal)` (x 24160): nút "Dùng vị trí hiện tại" (GPS, tự điền), Họ tên + SĐT, Tỉnh / Quận / Phường (nhập tay), Địa chỉ cụ thể, checkbox mặc định, Trở lại / Lưu địa chỉ
+- `Address Form — Edit (modal)` (x 24160, y 1100): "Sửa địa chỉ", form điền sẵn dữ liệu
+- Prototype: Checkout "Thay đổi" → Picker; Picker "Sửa" → Edit, "+ Thêm" → Form; No Address "+ Thêm" → Form; Huỷ/Lưu quay lại
+- `Address Book — Desktop 1440` (x 25800, `/account/addresses`): danh sách, Sửa / Xoá (địa chỉ mặc định không xoá), "Thiết lập mặc định"; Account thêm nút "Sổ địa chỉ"
+- Chi tiết đơn buyer + seller (desktop/tablet/mobile): thêm dòng "Người nhận", "Địa chỉ" trong Thông tin đơn hàng
+- Chưa vẽ: Checkout mobile/tablet (sau khi duyệt desktop)
+
+### 4.13 Spec — Thanh toán, phí vận chuyển, thông tin vận chuyển (task 7.11-F, desktop, chờ duyệt 2026-11-23)
+
+Quy tắc nghiệp vụ dùng trong thiết kế: phí ship tính **theo từng đơn (1 seller)** = 30.000₫, **miễn phí khi tạm tính ≥ 500.000₫**; thanh toán chỉ **COD** (VNPay "Sắp có", task 9.6); COD `Chưa thanh toán` → tự `Đã thanh toán` khi DELIVERED; đơn vị vận chuyển cố định GHN · GHTK · Viettel Post · J&T Express · Khác.
+
+- Icon mới (`Icons`): `Icon/Truck`, `Icon/Wallet`, `Icon/Copy`, `Icon/Banknote`, `Icon/ChevronDown`
+- `Checkout — Payment & Shipping — Desktop 1440` (page `01`, x 27440): Group Footer mỗi đơn = Tạm tính · Phí vận chuyển (đủ điều kiện: Badge Success "Miễn phí vận chuyển" + 30.000₫ gạch ngang; chưa đủ: 30.000₫ + caption "Mua thêm N ₫ để được miễn phí vận chuyển") · Tổng đơn; `Payment Card` (Icon/Wallet + "Phương thức thanh toán"): 2 option ngang — COD chọn sẵn (viền brand 2px, nền brand-subtle, radio chấm), VNPay disabled (nền muted, chữ muted, Badge Neutral "Sắp có"); Summary Bar: dòng "Tạm tính … · Phí vận chuyển …", "Tổng thanh toán" = tổng + phí ship, note ghi COD
+- `Order Detail — Payment & Shipping — Desktop 1440` (buyer, x 29080, mẫu DELIVERED): `Shipping Row` 2 card ngang cao bằng nhau — **Thông tin vận chuyển** (Icon/Truck; Đơn vị vận chuyển, Mã vận đơn + nút "Sao chép", Giao dự kiến, Đã giao lúc) và **Lịch sử đơn hàng** (timeline mới nhất trên cùng: chấm success cho mốc hiện tại, chấm border cho mốc cũ, nối bằng line; mỗi mốc: tên · thời gian · ghi chú như mã vận đơn / tiền COD đã thu); Thông tin đơn thêm dòng "Thanh toán" = "Thanh toán khi nhận hàng (COD)" + Badge Success "Đã thanh toán" (Warning "Chưa thanh toán" trước khi giao); Total Row = Tạm tính · Phí vận chuyển · **Tổng thanh toán**
+- `Seller Order Detail — Payment & Shipping — Desktop 1440` (page `02`, x 11000 y 4000, mẫu CONFIRMED): như buyer; card vận chuyển chưa có dữ liệu → hộp muted "Chưa có thông tin vận chuyển" + hướng dẫn bấm "Bắt đầu giao"; timeline mốc hiện tại màu brand; Total Row cuối = "Thu hộ COD"; buyer xem đơn CONFIRMED cũng dùng hộp rỗng này (text: "Người bán đang chuẩn bị hàng")
+- `Seller — Start Shipping (modal) — Desktop 1440` (page `02`, x 12640 y 4000): mở khi bấm "Bắt đầu giao" (CONFIRMED → SHIPPING); modal 520: tiêu đề "Bắt đầu giao đơn #…", Đơn vị vận chuyển* (select), Mã vận đơn* (input), Ngày giao dự kiến (tuỳ chọn, trống → 3–5 ngày từ ngày đặt), note Info "người mua nhận thông báo kèm mã vận đơn", Huỷ / "Xác nhận giao hàng"
+- `Order Card — Payment & Shipping (Order History)` (page `01`, x 30720): footer card thêm Badge Neutral "COD" + "Miễn phí vận chuyển" (success) hoặc "Phí vận chuyển 30.000 ₫"; đơn đang giao thêm "<đơn vị> · <mã vận đơn>"; nhãn "Tổng thanh toán" (đã gồm phí ship)
+- Prototype: Checkout "Xác nhận đặt hàng" → Order Success; Order Card "Xem chi tiết" → Order Detail mới; Seller "Bắt đầu giao" → modal, Huỷ / Xác nhận → quay lại
+- Chưa vẽ: mobile/tablet (sau khi duyệt desktop)
+
+### 4.14 Spec — P1: chọn sản phẩm đặt, biến thể, ảnh, đánh giá, voucher, đổi trả (task 7.11-G, desktop, chờ duyệt 2026-11-23)
+
+Giả định nghiệp vụ: mỗi sản phẩm trong đơn đã giao được đánh giá 1 lần; đổi trả trong 7 ngày kể từ khi giao, người bán phản hồi trong 48 giờ (quá hạn tự chấp nhận), phí ship không hoàn, đơn COD hoàn qua chuyển khoản; mỗi đơn tối đa 1 voucher MarketHub + 1 voucher shop; biến thể tối đa 2 nhóm phân loại × 10 lựa chọn, kho = 0 → phân loại hết hàng.
+
+- Design System (page `00`, y 2440): `Checkbox/Checked|Unchecked|Indeterminate` (18px), `Rating/5|4|3|0` (sao 14px), icon mới `Heart, Star, MessageCircle, Send, Upload, Ticket, Undo, Printer, Check, Trash, X, Camera, FileText, RotateCcw, ArrowUpDown, Clock, Minus, Sparkles`; `Product Card` thêm variant **State=Sale** (tag -%, giá gốc gạch, ★ + "Đã bán", nút ♥ góc ảnh)
+- Page `01` hàng P1 (y 5000):
+  - `Cart — Select Items (G-e)` (x 0): checkbox từng sản phẩm / từng shop / "Chọn tất cả (N)" (indeterminate khi chọn một phần, sản phẩm không còn bán bị khoá), tổng + nút "Đặt hàng (N)" chỉ tính mục đã chọn, "Sẽ tạo N đơn hàng"; mỗi dòng "Phân loại: … ▾" (đổi phân loại)
+  - `Product Detail — Variants · Gallery · Reviews` (x 1640): Gallery ảnh lớn + 5 thumb (thumb đang xem viền brand, ô "+N"); dòng ★ 4,8 · số đánh giá · Đã bán; Price Box giá theo phân loại + giá gốc gạch + tag -%; chip `Màu sắc` / `Phiên bản` (chọn: viền + nền brand-subtle; hết hàng: muted + gạch); tồn kho theo phân loại; "Mua ngay" → Checkout chỉ sản phẩm đang chọn; khối **Đánh giá sản phẩm**: điểm TB, phân bố 5→1 sao, lọc (Tất cả / N sao / Có hình ảnh / Có bình luận), danh sách (tên ẩn N***, sao, ngày · phân loại, nội dung, ảnh, phản hồi người bán), "Xem thêm đánh giá"
+  - `Checkout — Buy Now · Voucher` (x 3280): 1 sản phẩm + phân loại, hàng "Voucher của shop" (tag "Giảm 20.000 ₫", "Đổi voucher ›"), Group Footer thêm dòng Voucher của shop; card `MarketHub Voucher` (mã đã áp + "Chọn voucher khác ›"); tổng = tạm tính + ship − voucher
+  - `Voucher Picker (modal)` (x 4920): nhập mã + Áp dụng; "Có thể dùng" (ticket: stub màu MarketHub/FREESHIP, mức giảm, điều kiện · mã, HSD / sắp hết hạn đỏ, radio) / "Chưa đủ điều kiện" (mờ + lý do: mua thêm N ₫, không áp dụng danh mục); footer tóm tắt + Huỷ / Đồng ý
+  - `Order Card — Review · Return` (x 6560): đơn đã giao có "Đánh giá" (primary) + "Yêu cầu trả hàng"; đơn đã đánh giá + đang trả hàng: Badge Info "Trả hàng: chờ người bán xử lý", nút "Xem đánh giá"
+  - `Write Review (modal)` (x 8200): sản phẩm + phân loại, 5 sao lớn + nhãn (Tệ … Tuyệt vời), nhận xét (đếm ký tự 500), ảnh tối đa 5 (xoá từng ảnh, ô thêm), "Ẩn tên", Huỷ / Gửi đánh giá
+  - `Return Request` (x 9840): 1. chọn sản phẩm + số lượng trả, 2. lý do (radio), 3. mô tả + ảnh/video bằng chứng (bắt buộc ≥ 1 ảnh), 4. hoàn tiền (tiền hàng, phí ship không hoàn, số tiền dự kiến; tài khoản ngân hàng cho đơn COD); thanh hành động mô tả luồng xử lý
+  - `Order Detail — Return Status Card` (x 9840 y 6740): 4 trạng thái Chờ người bán xử lý (Huỷ yêu cầu) · Đã chấp nhận — gửi hàng về (địa chỉ, nhập mã vận đơn trả) · Đã hoàn tiền · Bị từ chối (lý do, Liên hệ người bán)
+- Page `02` hàng P1 (y 11200), sidebar seller thêm **Voucher**, **Trả hàng** (badge số chờ xử lý), **Chat**:
+  - `Seller Product Form — Variants · Images` (x 0): Giá/Tồn kho chung bị mờ khi có biến thể; **Hình ảnh (n/9)**: ô ảnh có "Ảnh bìa"/"Đặt làm bìa", nút xoá, ô kéo thả; **Biến thể**: nhóm (tên + lựa chọn dạng tag có ×, "+ Thêm", xoá nhóm), "Áp dụng cho tất cả" giá/kho, bảng SKU (Màu · Phiên bản · Giá · Kho · SKU; kho 0 viền đỏ)
+  - `Seller Vouchers` (x 1640): tab Tất cả / Đang diễn ra / Sắp diễn ra / Đã kết thúc; bảng mã/tên · mức giảm · đơn tối thiểu · đã dùng (thanh tiến độ) · thời gian · trạng thái · Sửa/Xem; "+ Tạo voucher"
+  - `Seller Voucher Form (modal)` (x 3280): tên chương trình, mã, tổng lượt, loại giảm (số tiền / %), mức giảm, giảm tối đa, đơn tối thiểu, áp dụng cho, bắt đầu/kết thúc (mẫu lỗi kết thúc trước bắt đầu); preview ticket người mua thấy
+  - `Seller Returns` (x 4920): tab Chờ xử lý / Đã chấp nhận / Đã hoàn tiền / Đã từ chối / Tất cả; dòng yêu cầu: mã, đơn, khách, sản phẩm + phân loại, lý do, số tiền hoàn, Badge, hạn phản hồi, "Xử lý"
+  - `Seller Return Detail` (x 6560): banner hạn phản hồi; sản phẩm trả, lý do + bằng chứng; **Phản hồi**: Chấp nhận (địa chỉ nhận hàng trả) / Từ chối (bắt buộc lý do); cột phải: hoàn tiền, đơn hàng, tiến trình 4 bước
+- Prototype P1 (17 link): Product Detail "Mua ngay" → Checkout Buy Now; Cart "Đặt hàng (2)" → Checkout P0; "Chọn voucher khác" → Voucher Picker (Huỷ / Đồng ý → về); Order Card "Đánh giá" → Write Review (→ Order Card); "Yêu cầu trả hàng" → Return Request (Huỷ → Order Card, Gửi → Return Status); seller "+ Tạo voucher" → form (→ danh sách), "Xử lý" → Return Detail (→ danh sách)
+
+### 4.15 Spec — P2: yêu thích / đã xem / theo dõi shop, chat, gợi ý, tìm kiếm nâng cao, hoá đơn / mua lại / giỏ khách (task 7.11-G, desktop, chờ duyệt 2026-11-23)
+
+- Page `01` hàng P2 (y 8400):
+  - `Homepage — Recently viewed · For you` (x 0, `71:10330`, task code 7.11p / P.H) — Home chính thức thay `8:31`, có thêm tính năng chứ không chỉ đổi hình:
+    - Header, Hero + 2 banner tĩnh, chip Danh mục, "Sản phẩm mới" (lưới 6 cột, "Xem tất cả", "Xem thêm sản phẩm"): giữ như Home cũ — `GET /categories`, `GET /products?page&limit=18`
+    - **Đã xem gần đây** (1 hàng × 6): 20 sản phẩm gần nhất; khách lưu trình duyệt, đã đăng nhập lưu server và gộp lịch sử khách khi login; "Xoá lịch sử" (xoá hết), "Xem tất cả" → tab Đã xem ở Wishlist; rỗng → ẩn khối; sp đã xoá → bỏ qua — API recent (7.11k) + `GET /products?ids=`
+    - **Gợi ý cho bạn** (1 hàng × 6, chip tab): Dành cho bạn (theo danh mục đã xem/đã mua; khách/user mới → fallback Bán chạy), Bán chạy (`sort=sold`), Giảm giá (sp có `originalPrice`, sort % giảm); đổi tab chỉ tải lại khối — API gợi ý (7.11m) + `GET /products?sort`
+    - **Product Card mới** (dùng chung Search/Shop/PD/Wishlist): badge `-x%` + giá gốc gạch (`originalPrice`, khác voucher), ★ trung bình + "Đã bán 1,2k" (`ratingAvg` 7.11h, `soldCount` cộng khi đơn DELIVERED), nút ♥ (wishlist 7.11k; khách → Login), badge Hết hàng (stock 0, chữ mờ), ảnh thật (7.11g)
+    - Mỗi khối tải riêng (skeleton), lỗi một khối không làm hỏng trang
+  - `Product Detail — Wishlist · Chat · Follow · Similar` (x 1640): Seller Row thêm "+ Theo dõi" + "Chat với shop"; nút "♥ Đã thích (1,2k)" cạnh Mua ngay; "Có thể bạn cũng thích"; **Chat Widget** mở (header shop + trạng thái, thẻ sản phẩm đang hỏi, bong bóng, "Đã xem", ô nhập + gửi ảnh) và nút nổi "Chat (2)" khi thu gọn
+  - `Wishlist` (x 3280): tab Sản phẩm yêu thích / Shop đang theo dõi / Đã xem gần đây, lọc Tất cả / Đang giảm giá / Còn hàng, lưới thẻ (hết hàng vẫn giữ)
+  - `Seller Storefront — Follow · Chat · Sort` (x 4920): header shop thêm ★, số người theo dõi, phản hồi chat; nút "✓ Đang theo dõi" + "Chat"; thanh sắp xếp Phổ biến / Mới nhất / Bán chạy / Giá ▾
+  - `Followed Shops` (x 6560): thẻ shop (avatar, chỉ số, Badge tin mới/voucher, 4 ảnh sản phẩm, Xem shop / Bỏ theo dõi)
+  - `Chat` (x 8200): 2 cột — danh sách hội thoại (tìm theo tên shop, tin cuối, giờ, badge chưa đọc, hội thoại đang mở nền brand-subtle) + khung chat (header shop · trạng thái · Xem shop, thẻ sản phẩm ngữ cảnh, bong bóng mình bên phải brand / shop bên trái trắng, tin ảnh, "Đã xem", ô nhập + gửi ảnh / sản phẩm / đơn hàng)
+  - `Cart — Guest · Bought together` (x 9840): Header Guest, banner "Bạn chưa đăng nhập — giỏ lưu trên trình duyệt…" + Đăng nhập, nút "Đăng nhập để đặt hàng"; "Thường được mua kèm"; `Cart Merge after Login — Toast` (x 9840 y 10140) báo gộp giỏ (cộng số lượng, cắt theo tồn kho)
+  - `Search — Sort · Price/Rating Filter` (x 11480): sắp xếp Liên quan / Mới nhất / Bán chạy / Giá ↑ / Giá ↓ / Đánh giá; sidebar thêm Khoảng giá (từ–đến + Áp dụng + mức nhanh), Đánh giá (5★, 4★ trở lên, 3★ trở lên), Xoá tất cả bộ lọc; thẻ State=Sale hiện ★ + đã bán
+  - `Invoice — Print/PDF` (x 13120): toolbar (ẩn khi in) Quay lại / Tải PDF / In hoá đơn; tờ A4 794×1123: logo, số HĐ + ngày, người bán / người mua, bảng sản phẩm (phân loại), tạm tính · ship · voucher · tổng, thanh toán, ghi chú "không thay thế hoá đơn GTGT"
+  - `Order Detail — Buy again · Invoice` (x 14760): hàng nút Quay lại danh sách · Xuất hoá đơn · Yêu cầu trả hàng · Đánh giá · **Mua lại** (thêm lại các sản phẩm còn bán vào giỏ, mở Giỏ hàng đã tick sẵn)
+- Page `02`: `Seller Chat Inbox` (x 8200 y 11200): sidebar Chat, hộp thư 2 cột như buyer (tên khách N***, "đã mua N đơn", Xem đơn của khách)
+- Prototype P2 (9 link): PD Chat / nút nổi → Chat; Theo dõi → Storefront; ♥ → Wishlist; Order Detail Mua lại → Cart (G-e), Xuất hoá đơn → Invoice, Yêu cầu trả hàng → Return Request, Đánh giá → Write Review; giỏ khách Đăng nhập → Login
+- Chưa vẽ: mobile/tablet P1/P2; ảnh thật (placeholder icon thay `images[]`)
+
+### 4.16 Spec — Sửa sau review P1/P2 (task 7.11-Gr, desktop, chờ duyệt 2026-11-24)
+
+- **Gr-a — luồng prototype** (page `01`, hàng y 11920):
+  - `Cart — Đã tick shop + tăng SL` (x 0): tick shop 2 / tick item / "Chọn tất cả" / nút + → frame này (tổng 2.307.000 ₫, 3 sản phẩm, 2 đơn); bỏ tick / nút − → quay lại; Đặt hàng → Checkout P0
+  - `Product Detail — Đã chọn Trắng · Pro · ảnh 2` (x 1640): chip Trắng / Pro / thumb 2 → frame này (giá 1.190.000 ₫, -14%, kho 15); chip Đen / Tiêu chuẩn / thumb 1 → quay lại. Gallery dùng ảnh thật
+  - `Search — Đã lọc: 500k–2tr · 4★ · Giá ↑` (x 3280): Giá ↑ / Áp dụng / mức giá nhanh → frame này (12 sản phẩm tăng dần); Liên quan / Xoá bộ lọc → quay lại; thẻ → Product Detail
+  - `Chat — Đang nhập` (x 4920) → Gửi → `Chat — Đã gửi` (x 6560) → Gửi tiếp → `Chat — Gửi lỗi · Mất kết nối` (x 8200, Gr-b); "Thử lại" → Đã gửi
+  - `Invoice — Đã tải PDF` (x 11480, toast tên file) · `Invoice — Hộp thoại in` (x 13120, xem trước bản in, toolbar ẩn); Huỷ / In → hoá đơn
+  - `Order Detail — Trả hàng: …` 4 frame (x 14760 / 16400 / 18040 / 19680): Order Detail đầy đủ + card trả hàng (Chờ người bán xử lý kèm toast "Đã gửi" · Đã chấp nhận · Đã hoàn tiền · Bị từ chối); bỏ nút "Yêu cầu trả hàng" khi đã có yêu cầu. Return Request "Gửi yêu cầu" → frame Chờ xử lý (thay card 228×512 cũ); Nhập mã vận đơn → Đã hoàn tiền; Liên hệ người bán → Chat; Huỷ yêu cầu → Order Detail
+  - `Order Card — Đã gửi đánh giá` (x 6560 y 13700): Write Review "Gửi đánh giá" → frame này (nút Xem đánh giá, badge "Đã đánh giá 5★", toast cảm ơn); "Huỷ" → Order Card cũ
+  - `Checkout — Đã bỏ voucher MarketHub` (x 24600): "Bỏ chọn" ở voucher đã áp → frame này (tổng 870.000 ₫); "Chọn hoặc nhập mã" → Voucher Picker; Đồng ý / Huỷ → Checkout
+  - Link cũ đổi đích: Address Picker → Checkout P0 (`71:6071`); Checkout P0 "Quay lại giỏ" → Cart G-e; "Quay lại danh sách" (Order Detail P2 + 4 frame trả hàng) → Order Card P1; Order Detail P0 → Order Card P0; Voucher Picker nền (`71:8081`) → Cart G-e (`71:7030`)
+- **Gr-b — trạng thái rỗng / lỗi** (page `01`, hàng y 15000): Wishlist trống (x 0) · Shop theo dõi trống (x 1640) · Chat trống (x 3280) · Search không có kết quả sau lọc (x 4920, Xoá tất cả bộ lọc) · Voucher Picker mã hết hạn (x 6560, viền đỏ + lỗi dưới ô mã, nhóm "Chưa đủ điều kiện" giữ nguyên) · Cart gộp giỏ khách vượt tồn kho (x 8200, banner giải thích số lượng bị giảm). Review đã gửi, Return thành công / bị từ chối / hoàn tiền, Chat mất kết nối nằm trong Gr-a
+- **Gr-c — UI/UX** (page `01`, hàng y 16600):
+  - `Product Detail — Chat widget mở · Viewport` (x 0): widget mở ở góc phải viewport, không che nội dung đánh giá; trang PD dài chỉ còn nút nổi "Chat (2)"; nút "Chat với shop" / nút nổi → viewport này, ✕ → PD
+  - Nút yêu thích: "♥ Đã thích" (tim tô đỏ) + chữ riêng "1,2k lượt thích"
+  - Return Request: khối Hoàn tiền xếp dọc, 3 ô Ngân hàng / Số tài khoản / Chủ tài khoản (không dấu) có nhãn, hiện đủ tên; thanh hành động không còn bị cắt chữ. `Return Request — Lỗi nhập liệu` (x 1640): banner lỗi tổng, mô tả < 20 ký tự, chưa chọn ngân hàng, số tài khoản 6–19 chữ số, tên chủ tài khoản IN HOA không dấu
+  - Ảnh thật: component `Photo/Headphone 1–8`, `Photo/Phone 1–2` (page `00`, x -1800); Product Card Default + Sale có lớp `Photo Slot` (mặc định `Photo/None` trong suốt) → đổi ảnh bằng swap instance. Đã gắn cho Search, Homepage (đã xem / gợi ý), thẻ liên quan ở PD; tên sản phẩm căn trái
+  - Homepage P2: "Gợi ý cho bạn" còn 1 hàng (trang ngắn hơn ~310px); ẩn Footer component bị nhân đôi
+  - Sửa lặt vặt: tim Wishlist tô đặc, icon trong cuống voucher màu trắng, avatar khách ở hộp thư seller dùng icon người, ô giá ở sidebar Search xếp dọc, dòng "Thanh toán" hoá đơn không dính chữ
+- **Gr-e — nối Home mới vào prototype** (page `01`): luồng chính Login → `Homepage — Recently viewed · For you` (`71:10330`) → P1/P2 → P0 checkout; frame cũ P0 (`8:31`, `11:279`, `11:628`, `12:618`, `14:1228`, `14:1475`, `14:1924`, `15:2173`) giữ làm bản tham chiếu, không còn link nào từ frame mới trỏ về
+  - Login "Đăng nhập" + Google OAuth (tự chuyển 1,5s) → `71:10330`; Logo mọi frame mới / dùng chung (Order Success, Order History, Account, Đổi/Đặt mật khẩu, Sổ địa chỉ, Address Picker/Form, Cart trống) → `71:10330`; icon Giỏ → Cart G-e `71:7030`
+  - Home mới: ô tìm kiếm → Search `71:13208`, Product Card → PD P2 `71:11020`; nút "Khám phá/Tiếp tục mua sắm" ở trạng thái rỗng → `71:10330`
+  - PD P2 + viewport chat "Thêm vào giỏ" → `71:7030`; Checkout "Quay lại sản phẩm" (voucher hết hạn) → PD `71:7254`; Checkout không địa chỉ "Quay lại giỏ" → `71:7030`
+  - Order History "Xem chi tiết" → Order Detail P0 `71:6270`; Write Review nền "Xem chi tiết" → Order Detail P2 `71:13938`; Cart khách "Đăng nhập để đặt hàng" → Login (thay Checkout cũ)
+  - Nút tìm kiếm ở Search đã lọc / không kết quả → `71:13208` (bỏ link về Search Empty cũ)
+  - "1,2k lượt thích" gắn vào hàng nút PD P2 (trước đó nằm lạc ở gốc page)
+  - Flow starting point: plugin không hỗ trợ → đặt tay trong Figma (chọn `Login — Desktop 1440` → Prototype → Flow starting point)
+- Mobile/tablet: gộp vào 7.11-Fm, làm sau khi duyệt desktop
+
 ## 4. Danh sách màn hình
 
 | # | Màn hình | Role | Link frame Figma | API dùng | Trạng thái |
@@ -276,6 +376,7 @@ Breakpoint: **mobile 375** (< 768), **tablet 768** (768–1023), **desktop 1440*
 - Prototype bổ sung (2026-10-28): page `01` 14 link (search → kết quả → rỗng, Xoá tất cả → giỏ trống, menu user, Tài khoản); page `02` 47 link/overlay (Xem chi tiết đơn ×6, seller rỗng, admin Sửa/Xoá/Thêm = overlay + 4 đóng, menu user từ 7 Header) + flow "Admin: Quản lý danh mục"
 - figma-ui-mcp: plugin trong Figma phải import lại từ gói 2.5.30 (cài npm chỉ cập nhật server); v2.5.30 có `setReactions`, `swapComponent`, `setPage({ flowStartingPoints })`; `modify` không hỗ trợ `layoutPositioning`
 - figma-ui-mcp v2.1 không có `swapComponent` → Empty State giỏ hàng ẩn icon Search, đặt Icon/Cart lên trên (wrapper frame); component Toast master cao 26px (lỗi), instance đang resize tay 64px
+- figma-ui-mcp 2.5.30: TEXT tạo mới mặc định font Inter (tham số `fontFamily` bị bỏ qua, `Be Vietnam Pro SemiBold` không load trực tiếp) → sau khi vẽ dùng `search_nodes({ fontFamily: "Inter" })` + `applyTextStyle` theo cỡ/độ đậm rồi gán lại `textDecoration` (style xoá gạch ngang); `instantiate` bỏ qua `insertIndex` → tạo frame bọc bằng `create({ insertIndex })` rồi instantiate vào; frame dọc tạo bằng `width` + `counterAxisSizingMode: FIXED` vẫn co lại → `modify` lại width sau khi tạo; `layoutWrap` không có tác dụng; `clone` xuyên page được
 - Khi tạo TEXT bằng figma-ui-mcp phải truyền `textAutoResize: "WIDTH_AND_HEIGHT"`, nếu không chữ bị xuống dòng sau khi áp text style
 
 ---

@@ -44,6 +44,7 @@ async function Results({ searchParams }: Pick<PageProps<'/search'>, 'searchParam
   if (!items.length)
     return (
       <div className="flex flex-col gap-4">
+        <h1 className="sr-only">Kết quả tìm kiếm</h1>
         {breadcrumb}
         <div className="flex flex-col items-center gap-6 rounded-md bg-surface pb-12">
           <EmptyState icon={Search} title="Không tìm thấy sản phẩm" description="Thử từ khoá khác hoặc chọn danh mục khác." />
@@ -60,6 +61,7 @@ async function Results({ searchParams }: Pick<PageProps<'/search'>, 'searchParam
 
   return (
     <div className="flex flex-col gap-4">
+      <h1 className="sr-only">Kết quả tìm kiếm</h1>
       {breadcrumb}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-5">
         {/* < lg: sidebar → card chip (mobile cuộn ngang, tablet wrap) */}

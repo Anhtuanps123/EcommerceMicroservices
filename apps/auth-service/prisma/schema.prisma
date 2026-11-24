@@ -22,10 +22,12 @@ model User {
   googleId  String?  @unique
   fullName  String?
   role      Role     @default(BUYER)
+  sessionVersion Int @default(0)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   resetTokens PasswordResetToken[]
+  addresses   Address[]
 }
 
 model PasswordResetToken {
@@ -35,4 +37,22 @@ model PasswordResetToken {
   createdAt DateTime @default(now())
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Sổ địa chỉ giao hàng (tối đa 10, đúng 1 mặc định nếu có)
+model Address {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName  String
+  phone     String
+  province  String
+  district  String
+  ward      String
+  street    String
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
 }

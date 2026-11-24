@@ -18,3 +18,31 @@ export const OrderStatus = {
 } as const
 
 export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
+
+
+export const PaymentMethod = {
+  COD: 'COD',
+  VNPAY: 'VNPAY'
+} as const
+
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
+
+
+export const PaymentStatus = {
+  UNPAID: 'UNPAID',
+  PAID: 'PAID',
+  REFUNDED: 'REFUNDED'
+} as const
+
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
+
+
+export const Carrier = {
+  GHN: 'GHN',
+  GHTK: 'GHTK',
+  VIETTEL_POST: 'VIETTEL_POST',
+  JT: 'JT',
+  OTHER: 'OTHER'
+} as const
+
+export type Carrier = (typeof Carrier)[keyof typeof Carrier]

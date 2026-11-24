@@ -8,7 +8,7 @@ import { formatDateTime, orderCode, shopName } from '@/lib/format';
 import { authed } from '@/lib/session';
 import type { Order } from '@/lib/types';
 import { OrderButtons } from '@/components/order-buttons';
-import { OrderInfo, OrderItems, OrderStatusCard } from '@/components/order';
+import { OrderInfo, OrderItems, OrderShipping, OrderStatusCard, paymentRow } from '@/components/order';
 import { Breadcrumb, Button, buttonClass } from '@/components/ui';
 
 export const metadata: Metadata = { title: 'Chi tiết đơn hàng — MarketHub' };
@@ -49,9 +49,20 @@ async function OrderDetail({ params }: Pick<PageProps<'/orders/[id]'>, 'params'>
             </>,
           ],
           ['Ngày đặt', formatDateTime(order.createdAt)],
+          paymentRow(order),
+          ...(order.shippingName
+            ? ([
+                ['Người nhận', `${order.shippingName} · ${order.shippingPhone}`],
+                ['Địa chỉ', order.shippingAddress],
+              ] as [string, string][])
+            : []),
         ]}
       />
-      <OrderItems order={order} totalLabel="Tổng tiền" />
+      <OrderShipping
+        order={order}
+        empty={order.status === 'CANCELLED' ? 'Đơn đã huỷ, không có vận chuyển.' : 'Người bán đang chuẩn bị hàng. Mã vận đơn sẽ hiện khi đơn được giao cho đơn vị vận chuyển.'}
+      />
+      <OrderItems order={order} totalLabel="Tổng thanh toán" />
 
       {/* < md: note trên, nút chia đều */}
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-end">

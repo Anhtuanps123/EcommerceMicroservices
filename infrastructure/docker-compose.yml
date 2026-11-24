@@ -1,5 +1,5 @@
 # Dev: docker compose up -d                       → chỉ Postgres / Redis / RabbitMQ
-# Full: docker compose --profile app up -d --build → thêm migrate + 5 service, chỉ Gateway public :3000
+# Full: docker compose --profile app up -d --build → migrate + 5 backend service + web
 # Secret lấy từ biến môi trường / infrastructure/.env (không commit), mặc định là giá trị dev
 
 x-app: &app
@@ -84,7 +84,7 @@ services:
       JWT_EXPIRES_IN: 1d
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
-      GOOGLE_CALLBACK_URL: http://localhost:3000/auth/google/callback
+      GOOGLE_CALLBACK_URL: ${GOOGLE_CALLBACK_URL:-http://localhost:3000/auth/google/callback}
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3005}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
@@ -131,7 +131,8 @@ services:
     environment:
       <<: *env
       PORT: 3004
-    depends_on: [rabbitmq]
+      AUTH_SERVICE_URL: http://auth-service:3001
+    depends_on: [auth-service, rabbitmq]
 
   api-gateway:
     <<: *app
@@ -149,6 +150,35 @@ services:
     ports:
       - "3000:3000"
     depends_on: [auth-service, product-service, order-service, realtime-service, redis]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  web:
+    profiles: [app]
+    restart: unless-stopped
+    build:
+      context: ..
+      dockerfile: Dockerfile.web
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3000}
+    environment:
+      API_INTERNAL_URL: http://api-gateway:3000
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3000}
+    ports:
+      - "3005:3005"
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3005').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
 
 volumes:
   postgres_data:

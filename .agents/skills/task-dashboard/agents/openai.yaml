@@ -1,0 +1,4 @@
+interface:
+  display_name: "Task Dashboard"
+  short_description: "Hiển thị task trong PROGRESS.md thành dashboard dễ theo dõi"
+  default_prompt: "Đọc docs/PROGRESS.md và hiển thị dashboard task hiện tại cho tôi."

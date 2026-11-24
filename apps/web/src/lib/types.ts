@@ -1,7 +1,7 @@
 // Kiểu dữ liệu trả về từ backend (xem docs/ECOMMERCE_MICROSERVICES_AGENT_CONTEXT.md)
-import type { OrderStatus, Role } from '@ecommerce/shared';
+import type { Carrier, OrderStatus, PaymentMethod, PaymentStatus, Role } from '@ecommerce/shared';
 
-export type { OrderStatus, Role };
+export type { Carrier, OrderStatus, PaymentMethod, PaymentStatus, Role };
 
 export interface Paged<T> {
   items: T[];
@@ -52,10 +52,42 @@ export interface Order {
   buyerId: string;
   sellerId: string;
   status: OrderStatus;
-  total: string;
+  paymentMethod: PaymentMethod;
+  paymentStatus: PaymentStatus;
+  subtotal: string;
+  shippingFee: string;
+  discountTotal: string;
+  total: string; // tổng thanh toán (đã gồm phí ship)
+  // Snapshot địa chỉ giao (null: đơn cũ)
+  shippingName: string | null;
+  shippingPhone: string | null;
+  shippingAddress: string | null;
+  carrier: Carrier | null;
+  trackingCode: string | null;
+  estimatedDelivery: string | null;
+  shippedAt: string | null;
+  deliveredAt: string | null;
   items: OrderItem[];
+  history?: OrderHistory[]; // chỉ GET /orders/:id, mới nhất trước
   createdAt: string;
   updatedAt: string;
+}
+
+export interface OrderHistory {
+  id: string;
+  status: OrderStatus;
+  note: string | null;
+  createdAt: string;
+}
+
+// POST /orders/preview: tiền do server tính theo giỏ hiện tại
+export interface CheckoutPreview {
+  groups: { sellerId: string; subtotal: string; shippingFee: string; freeShippingRemaining: string; discountTotal: string; total: string }[];
+  subtotal: string;
+  shippingFee: string;
+  discountTotal: string;
+  total: string;
+  unavailable: { productId: string; reason: 'NOT_FOUND' | 'OUT_OF_STOCK' | 'NOT_ENOUGH' }[];
 }
 
 export interface User {
@@ -71,4 +103,20 @@ export interface PublicUser {
   id: string;
   fullName: string | null;
   role: Role;
+}
+
+// Sổ địa chỉ (GET /auth/addresses)
+export interface AddressInput {
+  fullName: string;
+  phone: string;
+  province: string;
+  district: string;
+  ward: string;
+  street: string;
+  isDefault?: boolean;
+}
+
+export interface Address extends AddressInput {
+  id: string;
+  isDefault: boolean;
 }

@@ -1,11 +1,12 @@
 import { Injectable, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import type { JwtPayload } from '@ecommerce/shared';
 import type { Request, Response } from 'express';
 
 @Injectable()
 export class ProxyService {
-  constructor(private readonly jwt: JwtService) {}
+  constructor(private readonly jwt: JwtService, private readonly config: ConfigService) {}
 
   async forward(baseUrl: string, req: Request, res: Response) {
     const user = await this.verify(req.headers.authorization);
@@ -21,6 +22,7 @@ export class ProxyService {
           'x-user-email': user.email,
           'x-user-role': user.role,
         }),
+        ...(req.headers.cookie && { cookie: req.headers.cookie }),
       },
       body: ['GET', 'HEAD'].includes(req.method) ? undefined : JSON.stringify(req.body),
       redirect: 'manual',
@@ -30,6 +32,8 @@ export class ProxyService {
 
     const location = upstream.headers.get('location');
     if (location) res.location(location);
+    const setCookies = upstream.headers.getSetCookie();
+    if (setCookies.length) res.setHeader('set-cookie', setCookies);
     res.status(upstream.status).type(upstream.headers.get('content-type') ?? 'json').send(await upstream.text());
   }
 
@@ -39,7 +43,18 @@ export class ProxyService {
     const [type, token] = authorization.split(' ');
     if (type !== 'Bearer' || !token) throw new UnauthorizedException();
     try {
-      return await this.jwt.verifyAsync<JwtPayload>(token);
+      const payload = await this.jwt.verifyAsync<JwtPayload>(token);
+      const response = await fetch(`${this.config.getOrThrow('AUTH_SERVICE_URL')}/auth/internal/session/${payload.sub}`, {
+        headers: { 'x-internal-key': this.config.getOrThrow('INTERNAL_API_KEY') },
+      }).catch(() => {
+        throw new ServiceUnavailableException('Auth service unavailable');
+      });
+      if (!response.ok) throw new UnauthorizedException('Invalid token');
+      const session = (await response.json()) as { sessionVersion: number; role: string } | null;
+      if (!session || session.sessionVersion !== payload.sessionVersion || session.role !== payload.role) {
+        throw new UnauthorizedException('Invalid token');
+      }
+      return payload;
     } catch {
       throw new UnauthorizedException('Invalid token');
     }

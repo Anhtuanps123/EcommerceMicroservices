@@ -19,6 +19,14 @@
     {
       "key": "accessToken",
       "value": ""
+    },
+    {
+      "key": "addressA",
+      "value": ""
+    },
+    {
+      "key": "addressB",
+      "value": ""
     }
   ],
   "event": [
@@ -205,7 +213,267 @@
       }
     },
     {
-      "name": "7. Forgot password",
+      "name": "7. Address - Create first (auto default)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "const a = pm.response.json();",
+              "pm.test('isDefault true', () => pm.expect(a.isDefault).to.eql(true));",
+              "pm.test('No userId', () => pm.expect(a).to.not.have.property('userId'));",
+              "pm.collectionVariables.set('addressA', a.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/addresses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Nguyễn Văn An\",\n  \"phone\": \"0901234567\",\n  \"province\": \"TP. Hồ Chí Minh\",\n  \"district\": \"Quận 1\",\n  \"ward\": \"Phường Bến Nghé\",\n  \"street\": \"12 Nguyễn Huệ\"\n}"
+        }
+      }
+    },
+    {
+      "name": "8. Address - Create second as default",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "const a = pm.response.json();",
+              "pm.test('isDefault true', () => pm.expect(a.isDefault).to.eql(true));",
+              "pm.collectionVariables.set('addressB', a.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/addresses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Nguyễn Văn An\",\n  \"phone\": \"0901234567\",\n  \"province\": \"TP. Hồ Chí Minh\",\n  \"district\": \"Quận 1\",\n  \"ward\": \"Phường Bến Nghé\",\n  \"street\": \"81 Cách Mạng Tháng 8\",\n  \"isDefault\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "9. Address - List (default first)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const list = pm.response.json();",
+              "pm.test('2 addresses, 1 default first', () => { pm.expect(list).to.have.length(2); pm.expect(list[0].id).to.eql(pm.collectionVariables.get('addressB')); pm.expect(list.filter(a => a.isDefault)).to.have.length(1); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/addresses"
+      }
+    },
+    {
+      "name": "10. Address - Invalid phone (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400 Bad Request', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/addresses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Nguyễn Văn An\",\n  \"phone\": \"123\",\n  \"province\": \"TP. Hồ Chí Minh\",\n  \"district\": \"Quận 1\",\n  \"ward\": \"Phường Bến Nghé\",\n  \"street\": \"12 Nguyễn Huệ\"\n}"
+        }
+      }
+    },
+    {
+      "name": "11. Address - Delete default (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400 Bad Request', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/addresses/{{addressB}}"
+      }
+    },
+    {
+      "name": "12. Address - Set A default",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('isDefault true', () => pm.expect(pm.response.json().isDefault).to.eql(true));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/addresses/{{addressA}}/default"
+      }
+    },
+    {
+      "name": "13. Address - Update A",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const a = pm.response.json();",
+              "pm.test('Updated, still default', () => { pm.expect(a.street).to.eql('99 Lê Lợi'); pm.expect(a.isDefault).to.eql(true); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/addresses/{{addressA}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Nguyễn Văn An\",\n  \"phone\": \"0901234567\",\n  \"province\": \"TP. Hồ Chí Minh\",\n  \"district\": \"Quận 1\",\n  \"ward\": \"Phường Bến Nghé\",\n  \"street\": \"99 Lê Lợi\"\n}"
+        }
+      }
+    },
+    {
+      "name": "14. Address - Delete B",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('204 No Content', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/addresses/{{addressB}}"
+      }
+    },
+    {
+      "name": "15. Address - Not found (404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('404 Not Found', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/addresses/00000000-0000-4000-8000-000000000000"
+      }
+    },
+    {
+      "name": "16. Forgot password",
       "event": [
         {
           "listen": "test",
@@ -233,7 +501,7 @@
       }
     },
     {
-      "name": "8. Reset password - Invalid token (400)",
+      "name": "17. Reset password - Invalid token (400)",
       "event": [
         {
           "listen": "test",
@@ -261,7 +529,7 @@
       }
     },
     {
-      "name": "9. Me - No token (401)",
+      "name": "18. Me - No token (401)",
       "event": [
         {
           "listen": "test",

@@ -61,6 +61,9 @@ async function Profile() {
         <Link href="/account/password" className={buttonClass('secondary', 'h-10')}>
           {user.hasPassword ? 'Đổi mật khẩu' : 'Đặt mật khẩu'}
         </Link>
+        <Link href="/account/addresses" className={buttonClass('secondary', 'h-10')}>
+          Sổ địa chỉ
+        </Link>
         <form action={logout}>
           <button className={buttonClass('ghost', 'h-10 w-full border border-border')}>Đăng xuất</button>
         </form>

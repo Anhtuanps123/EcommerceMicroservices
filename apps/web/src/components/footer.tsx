@@ -46,13 +46,13 @@ export function Footer() {
     >
       <div className="grid w-full max-w-page gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-12">
         <div className="flex flex-col gap-2">
-          <h3 className="text-h3">MarketHub</h3>
+          <h2 className="text-h3">MarketHub</h2>
           <p className="text-fg-secondary">Nền tảng thương mại điện tử đa người bán.</p>
           <p className="text-fg-secondary">Đồ án kiến trúc Microservices.</p>
         </div>
         {columns.map((column) => (
           <div key={column.title} className="hidden flex-col gap-2 md:flex">
-            <h3 className="text-h3">{column.title}</h3>
+            <h2 className="text-h3">{column.title}</h2>
             {column.links.map(([label, href]) => (
               <Link key={label} href={href} className="text-fg-secondary hover:text-brand">
                 {label}

@@ -39,7 +39,11 @@ async function Success({ searchParams }: Pick<PageProps<'/checkout/success'>, 's
         <Check className="size-10" />
       </div>
       <h1 className="text-h1">Đặt hàng thành công</h1>
-      <p className="text-fg-secondary">Đã tạo {orders.length} đơn hàng. Người bán sẽ xác nhận đơn của bạn.</p>
+      <p className="text-fg-secondary">
+        Đã tạo {orders.length} đơn hàng. Người bán sẽ xác nhận đơn của bạn.
+        <br />
+        Thanh toán khi nhận hàng (COD) — tổng đã gồm phí vận chuyển.
+      </p>
       <div className="w-full rounded-md border border-border">
         {orders.map((order) => (
           <Link
