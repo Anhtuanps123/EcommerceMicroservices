@@ -4,20 +4,32 @@ import { JwtService } from '@nestjs/jwt';
 import type { JwtPayload, Role } from '@ecommerce/shared';
 import * as bcrypt from 'bcrypt';
 import { createHash, randomBytes } from 'node:crypto';
+import { createTransport } from 'nodemailer';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { ForgotPasswordDto, ResetPasswordDto } from './dto/password.dto.js';
+import { ChangePasswordDto, ForgotPasswordDto, ResetPasswordDto } from './dto/password.dto.js';
 import { LoginDto } from './dto/login.dto.js';
 import { RegisterDto } from './dto/register.dto.js';
 
 @Injectable()
 export class AuthService implements OnApplicationBootstrap {
   private readonly logger = new Logger(AuthService.name);
+  private readonly mailer;
 
   constructor(
     private readonly prisma: PrismaService,
     private readonly jwt: JwtService,
     private readonly config: ConfigService,
-  ) {}
+  ) {
+    const port = Number(config.get('SMTP_PORT') ?? 465);
+    this.mailer = config.get('SMTP_HOST')
+      ? createTransport({
+          host: config.get('SMTP_HOST'),
+          port,
+          secure: port === 465,
+          auth: { user: config.get('SMTP_USER'), pass: config.get('SMTP_PASS') },
+        })
+      : null;
+  }
 
   async register(dto: RegisterDto) {
     const exists = await this.prisma.user.findUnique({ where: { email: dto.email } });
@@ -39,12 +51,10 @@ export class AuthService implements OnApplicationBootstrap {
   }
 
   async me(userId: string) {
-    const user = await this.prisma.user.findUnique({
-      where: { id: userId },
-      omit: { password: true, googleId: true },
-    });
+    const user = await this.prisma.user.findUnique({ where: { id: userId }, omit: { googleId: true } });
     if (!user) throw new UnauthorizedException();
-    return user;
+    const { password, ...result } = user;
+    return { ...result, hasPassword: !!password };
   }
 
   // Thông tin public (tên shop / người mua), không trả email
@@ -96,10 +106,25 @@ export class AuthService implements OnApplicationBootstrap {
       await this.prisma.passwordResetToken.create({
         data: { userId: user.id, tokenHash: hashToken(token), expiresAt: new Date(Date.now() + 15 * 60_000) },
       });
-      // TODO: gửi email thay vì log
-      this.logger.log(`Reset link for ${user.email}: ${this.frontendUrl}/reset-password?token=${token}`);
+      // Không await: thời gian phản hồi như nhau dù email có tồn tại hay không
+      void this.sendResetMail(user.email, `${this.frontendUrl}/reset-password?token=${token}`);
     }
     return { message: 'If the email exists, a reset link has been sent' };
+  }
+
+  // Có SMTP_HOST → gửi email, chưa cấu hình (dev) → log link ra console
+  private async sendResetMail(email: string, link: string) {
+    if (!this.mailer) return this.logger.log(`Reset link for ${email}: ${link}`);
+    await this.mailer
+      .sendMail({
+        from: this.config.get('MAIL_FROM') ?? this.config.get('SMTP_USER'),
+        to: email,
+        subject: 'Đặt lại mật khẩu MarketHub',
+        text: `Bấm vào link sau để đặt lại mật khẩu (hết hạn sau 15 phút):\n${link}\n\nNếu bạn không yêu cầu, hãy bỏ qua email này.`,
+        html: `<p>Bấm vào link sau để đặt lại mật khẩu (hết hạn sau 15 phút):</p><p><a href="${link}">Đặt lại mật khẩu</a></p><p>Nếu bạn không yêu cầu, hãy bỏ qua email này.</p>`,
+      })
+      .then(() => this.logger.log(`Reset mail sent to ${email}`))
+      .catch((e) => this.logger.error(`Send reset mail failed: ${e.message}`));
   }
 
   async resetPassword(dto: ResetPasswordDto) {
@@ -116,11 +141,28 @@ export class AuthService implements OnApplicationBootstrap {
     return { message: 'Password has been reset' };
   }
 
+  // Đổi mật khẩu khi đã đăng nhập: có mật khẩu → phải đúng mật khẩu cũ; chỉ có Google → đặt mới
+  async changePassword(userId: string, dto: ChangePasswordDto) {
+    const user = await this.prisma.user.findUnique({ where: { id: userId } });
+    if (!user) throw new UnauthorizedException();
+    if (user.password && !(dto.currentPassword && (await bcrypt.compare(dto.currentPassword, user.password)))) {
+      throw new BadRequestException('Current password is incorrect');
+    }
+    await this.prisma.user.update({ where: { id: userId }, data: { password: await bcrypt.hash(dto.newPassword, 10) } });
+    return { message: 'Password has been changed' };
+  }
+
   // Google OAuth 2.0
   async googleAuthUrl() {
-    const state = await this.jwt.signAsync({}, { secret: this.config.getOrThrow('GOOGLE_CLIENT_SECRET'), expiresIn: '10m' });
+    const clientId = this.config.get<string>('GOOGLE_CLIENT_ID');
+    const clientSecret = this.config.get<string>('GOOGLE_CLIENT_SECRET');
+    if (!clientId || !clientSecret) {
+      this.logger.warn('Google OAuth chưa cấu hình (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET)');
+      return `${this.frontendUrl}/login?error=google`;
+    }
+    const state = await this.jwt.signAsync({}, { secret: clientSecret, expiresIn: '10m' });
     return `https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({
-      client_id: this.config.getOrThrow('GOOGLE_CLIENT_ID'),
+      client_id: clientId,
       redirect_uri: this.config.getOrThrow('GOOGLE_CALLBACK_URL'),
       response_type: 'code',
       scope: 'openid email profile',

@@ -4,7 +4,7 @@ import type { NextFunction, Request, Response } from 'express';
 import { Redis } from 'ioredis';
 
 const WINDOW = 60;
-const STRICT_PATHS = ['/auth/login', '/auth/register', '/auth/forgot-password', '/auth/reset-password'];
+const STRICT_PATHS = ['/auth/login', '/auth/register', '/auth/forgot-password', '/auth/reset-password', '/auth/password'];
 
 // Fixed window theo IP, đếm trong Redis (nhiều instance Gateway dùng chung bộ đếm)
 // Route auth nhạy cảm (chống brute force) dùng limit riêng; Redis lỗi → không chặn

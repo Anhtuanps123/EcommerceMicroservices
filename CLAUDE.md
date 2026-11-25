@@ -4,6 +4,10 @@
 - Khi được hỏi, trả lời ngắn gọn, đi thẳng vào vấn đề.
 - Khi viết code, giữ code ngắn gọn, tối giản, không giải thích dài dòng.
 
+# Trước khi làm
+
+- Trước khi làm bất cứ việc gì (code, sửa file, chạy lệnh thay đổi hệ thống): liệt kê các task sẽ làm + mục đích từng task, chờ người dùng đồng ý rồi mới làm.
+
 # Ngữ cảnh project
 
 - Đọc @docs/ECOMMERCE_MICROSERVICES_AGENT_CONTEXT.md trước khi làm việc; cập nhật file này khi kiến trúc/API/port/DB thay đổi.

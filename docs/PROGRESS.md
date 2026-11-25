@@ -15,7 +15,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | Phase | Nội dung | Trạng thái |
 |---|---|---|
 | 0 | Hạ tầng Docker (Postgres/Redis/RabbitMQ) | ✅ |
-| 1 | Auth Service | ✅ chức năng chính (còn 1.10, 1.18, 1.19; 1.12 khi deploy; tuỳ chọn 1.11, 1.17) |
+| 1 | Auth Service | ✅ chức năng chính (còn 1.10, 1.18; 1.12 khi deploy; tuỳ chọn 1.11, 1.17) |
 | 2 | API Gateway | ✅ |
 | 3 | Product Service | ✅ |
 | 4 | Order Service + RabbitMQ | ✅ |
@@ -26,7 +26,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 9 | CI, load test, deploy, báo cáo | 🔄 (9.1, 9.2 xong; 9.5 còn đổi secret khi deploy) |
 
 **Đang làm:** —
-**Task kế tiếp:** 1.18 Google login (compose) → 1.19 fix redirect khi thiếu Google key → 1.10 gửi email thật → 9.3 Deploy Cloud / VPS (kèm 9.5c đổi secret thật) → 9.4 Báo cáo hiệu năng
+**Task kế tiếp:** 1.18 Google login (compose) → 1.10 gửi email thật (chờ Gmail App Password) → 9.3 Deploy Cloud / VPS (kèm 9.5c đổi secret thật) → 9.4 Báo cáo hiệu năng
 
 ### ▶ Phiên sau bắt đầu từ đây (ghi 2026-11-04)
 
@@ -90,7 +90,7 @@ Ghi chú chạy test:
   - ✅ g. Gateway: `redirect: 'manual'`, forward header `Location` + content-type
   - ✅ h. Test (redirect, state sai, thiếu code, code giả, regression newman 9/9) + cập nhật docs
   - ✅ i. Test đăng nhập Google thật trên trình duyệt PASS (user tạo mới, role BUYER, không password)
-- ⬜ 1.10 Gửi email thật cho forgot password: `nodemailer` SMTP qua env `SMTP_HOST/PORT/USER/PASS`, `MAIL_FROM` (Gmail: App Password, `smtp.gmail.com:465`); thiếu SMTP → vẫn log link như cũ; compose truyền biến SMTP
+- 🔄 1.10 Gửi email thật cho forgot password: `nodemailer` SMTP qua env `SMTP_HOST/PORT/USER/PASS`, `MAIL_FROM` (Gmail: App Password, `smtp.gmail.com:465`); thiếu SMTP → vẫn log link như cũ; compose truyền biến SMTP
 - ⬜ 1.11 Refresh token / thu hồi token cũ khi đổi role (tuỳ chọn)
 - ⬜ 1.12 Đổi `JWT_SECRET`, `INTERNAL_API_KEY` thật (làm khi deploy 9.3, đặt trong `.env` server)
 - ✅ 1.13 Xử lý `ObserveModule` placeholder `YOUR_APP_KEY` (cả 5 service) → đọc `OBSERVE_APP_KEY`/`OBSERVE_APP_SECRET` từ env, không có thì không bật
@@ -99,7 +99,10 @@ Ghi chú chạy test:
 - ✅ 1.16 API public thông tin user (`fullName`) theo id → UI hiện tên shop / tên người mua thay cho `#<6 ký tự id>`
 - ⬜ 1.17 Google OAuth: gắn state vào cookie trình duyệt (chống login-CSRF) (tuỳ chọn)
 - ⬜ 1.18 Google login trên máy Windows / compose: tạo `infrastructure/.env` (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_EMAIL`/`ADMIN_PASSWORD`, `AUTH_RATE_LIMIT=100`) → restart auth-service, test đăng nhập Google (người dùng điền key)
-- ⬜ 1.19 🐞 Thiếu `GOOGLE_CLIENT_ID` → `GET /auth/google` vẫn 302 sang Google → trang lỗi Google "Missing required parameter: client_id"; sửa: chưa cấu hình → redirect `FRONTEND_URL/login?error=google`
+- ✅ 1.19 🐞 Thiếu `GOOGLE_CLIENT_ID` → `GET /auth/google` vẫn 302 sang Google → trang lỗi Google "Missing required parameter: client_id"; sửa: chưa cấu hình → redirect `FRONTEND_URL/login?error=google`
+- ✅ 1.20 🐞 UI: tài khoản chỉ đăng nhập Google (`password = null`) không có mục mật khẩu phù hợp → `/auth/me` trả thêm `hasPassword`, trang Tài khoản hiện "Đặt mật khẩu" (qua email) thay cho "Đổi mật khẩu"
+- Ghi việc cần làm khi deploy vào 9.3a–c (SMTP / dịch vụ gửi mail, domain thật cho `FRONTEND_URL` / Google callback / CORS, secret chỉ ở `.env` server)
+- ✅ 1.21 Đổi mật khẩu khi đã đăng nhập: `PATCH /auth/password` (JWT) `{ currentPassword, newPassword }`, sai mật khẩu cũ → 400/401; trang Tài khoản form mật khẩu cũ → mới (không gửi email; email chỉ dùng cho Quên mật khẩu 1.10)
 
 ### Phase 2 – API Gateway (:3000) ✅
 - ✅ 2.1 Proxy `/auth/*` → Auth Service, upstream chết → 503
@@ -221,6 +224,9 @@ Ghi chú chạy test:
   - ✅ b. 1.13 ObserveModule placeholder
   - ⬜ c. 1.12 secret thật (khi deploy)
 - ⬜ 9.3 Deploy Cloud / VPS
+  - ⬜ a. Email quên mật khẩu (1.10): đặt `SMTP_*`, `MAIL_FROM` trong `.env` server (cấu hình 1 lần, người dùng không cần làm gì); Gmail chỉ cho demo (~500 mail/ngày, dễ vào Spam) → production dùng Brevo / Resend / SendGrid, gửi từ `no-reply@<domain>` (chỉ đổi env, không sửa code)
+  - ⬜ b. `FRONTEND_URL` = domain thật (link reset mật khẩu + redirect Google), `GOOGLE_CALLBACK_URL` = domain Gateway thật (thêm vào Authorized redirect URIs trên Google Console), `CORS_ORIGINS` = domain web
+  - ⬜ c. Secret (`SMTP_PASS`, `GOOGLE_CLIENT_SECRET`, `JWT_SECRET`, `INTERNAL_API_KEY`) chỉ để trong `.env` server, không commit
 - ⬜ 9.4 Báo cáo đánh giá hiệu năng & khả năng mở rộng
 
 ---
@@ -245,6 +251,14 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-11-11
+- ✅ 1.21 (+ Figma Change Password 60:3347, Set Password 60:3444, Account bỏ ghi chú) `PATCH /auth/password` (JWT) `{ currentPassword?, newPassword }`: có mật khẩu → sai/thiếu mật khẩu cũ 400; Gateway thêm vào nhóm `AUTH_RATE_LIMIT`; web trang `/account/password` (mật khẩu hiện tại / mới / nhập lại), nút Tài khoản trỏ sang đây thay vì `/forgot-password`
+- ✅ 1.20 `/auth/me` trả `hasPassword`; tài khoản chỉ có Google → nút "Đặt mật khẩu", form không có ô mật khẩu hiện tại; bỏ ghi chú "đổi mật khẩu dùng luồng quên mật khẩu"
+- 🔄 1.10 Code xong: `nodemailer`, env `SMTP_HOST/PORT/USER/PASS`, `MAIL_FROM` (compose đã truyền), gửi không await (không lộ email tồn tại qua thời gian phản hồi), chưa cấu hình → log link như cũ; chờ người dùng điền Gmail App Password để test gửi thật
+- Test qua Gateway (Docker): register → `hasPassword` true, không token 401, sai/thiếu mật khẩu cũ 400, mật khẩu mới < 6 → 400, đổi đúng 200 → login mật khẩu cũ 401 / mới 200; user `password = NULL` → `hasPassword` false, đặt mật khẩu không cần mật khẩu cũ 200 → login 200; forgot không SMTP → log link. Build, test, lint auth PASS, web tsc PASS. Rebuild toàn bộ image (cache Docker mất do đầy đĩa Mac)
+- Thêm task 1.20 (tài khoản Google không có mục mật khẩu), 1.21 (đổi mật khẩu bằng mật khẩu cũ, email chỉ cho Quên mật khẩu); 1.10 (gửi email thật) đã có
+- ✅ 1.19 `googleAuthUrl`: thiếu `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` (kể cả chuỗi rỗng từ compose) → warn log + 302 `FRONTEND_URL/login?error=google` thay vì sang Google. Test: không key → 302 `/login?error=google`, có key → 302 Google; build, test, lint PASS
 
 ### 2026-11-09
 - Thêm task 1.18, 1.19 (Google login trên máy Windows báo `client_id` thiếu do chưa có `infrastructure/.env`), 1.10 bỏ tuỳ chọn + ghi cách làm SMTP; người dùng làm sau

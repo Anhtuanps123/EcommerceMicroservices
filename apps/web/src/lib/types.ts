@@ -64,6 +64,7 @@ export interface User {
   fullName: string | null;
   role: Role;
   createdAt: string;
+  hasPassword: boolean; // false = tài khoản chỉ đăng nhập Google
 }
 
 export interface PublicUser {
