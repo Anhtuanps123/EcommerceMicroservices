@@ -1,4 +1,6 @@
-import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Query, Redirect, Req, UseGuards, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Put, Query, Redirect, Req, UseGuards, ValidationPipe } from '@nestjs/common';
+import { AddressService } from './address.service.js';
+import { AddressDto } from './dto/address.dto.js';
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './dto/login.dto.js';
 import { ChangePasswordDto, ForgotPasswordDto, ResetPasswordDto } from './dto/password.dto.js';
@@ -11,7 +13,31 @@ import { Roles } from './roles.guard.js';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
+  constructor(private readonly authService: AuthService, private readonly addresses: AddressService) {}
+
+  @Get('addresses')
+  @UseGuards(JwtAuthGuard)
+  listAddresses(@Req() req: { user: JwtPayload }) { return this.addresses.list(req.user.sub); }
+
+  @Post('addresses')
+  @UseGuards(JwtAuthGuard)
+  createAddress(@Req() req: { user: JwtPayload }, @Body() dto: AddressDto) { return this.addresses.create(req.user.sub, dto); }
+
+  @Get('addresses/:id')
+  @UseGuards(JwtAuthGuard)
+  getAddress(@Req() req: { user: JwtPayload }, @Param('id', ParseUUIDPipe) id: string) { return this.addresses.findOne(req.user.sub, id); }
+
+  @Put('addresses/:id')
+  @UseGuards(JwtAuthGuard)
+  updateAddress(@Req() req: { user: JwtPayload }, @Param('id', ParseUUIDPipe) id: string, @Body() dto: AddressDto) { return this.addresses.update(req.user.sub, id, dto); }
+
+  @Patch('addresses/:id/default')
+  @UseGuards(JwtAuthGuard)
+  defaultAddress(@Req() req: { user: JwtPayload }, @Param('id', ParseUUIDPipe) id: string) { return this.addresses.setDefault(req.user.sub, id); }
+
+  @Delete('addresses/:id')
+  @UseGuards(JwtAuthGuard)
+  deleteAddress(@Req() req: { user: JwtPayload }, @Param('id', ParseUUIDPipe) id: string) { return this.addresses.remove(req.user.sub, id); }
 
   @Post('register')
   register(@Body() dto: RegisterDto) {

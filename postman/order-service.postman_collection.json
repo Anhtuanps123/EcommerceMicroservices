@@ -56,6 +56,10 @@
     {
       "key": "adminOrderId",
       "value": ""
+    },
+    {
+      "key": "addressId",
+      "value": ""
     }
   ],
   "event": [
@@ -183,6 +187,39 @@
           "mode": "raw",
           "raw": "{\n  \"email\": \"{{buyerEmail}}\",\n  \"password\": \"{{password}}\"\n}"
         }
+      }
+    },
+    {
+      "name": "4a. Create address (BUYER)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('addressId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"recipient\": \"Postman Buyer\",\n  \"phone\": \"0901234567\",\n  \"province\": \"Hồ Chí Minh\",\n  \"district\": \"Quận 1\",\n  \"ward\": \"Bến Nghé\",\n  \"street\": \"1 Lê Lợi\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/addresses"
       }
     },
     {
@@ -692,6 +729,38 @@
       }
     },
     {
+      "name": "21a. Create order - Missing address (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400 Bad Request', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/orders"
+      }
+    },
+    {
       "name": "22. Create order (2 seller → 2 đơn)",
       "event": [
         {
@@ -703,7 +772,7 @@
               "const orders = pm.response.json();",
               "pm.test('2 orders', () => pm.expect(orders).to.have.length(2));",
               "const sellerOrder = orders.find(o => o.items.length === 2), adminOrder = orders.find(o => o.items.length === 1);",
-              "pm.test('totals 34 / 21.75', () => { pm.expect(Number(sellerOrder.total)).to.eql(34); pm.expect(Number(adminOrder.total)).to.eql(21.75); });",
+              "pm.test('totals 34 / 21.75 + ship 30k (dưới ngưỡng miễn phí)', () => { pm.expect(Number(sellerOrder.subtotal)).to.eql(34); pm.expect(Number(sellerOrder.shippingFee)).to.eql(30000); pm.expect(Number(sellerOrder.total)).to.eql(30034); pm.expect(Number(adminOrder.total)).to.eql(30021.75); pm.expect(sellerOrder.paymentStatus).to.eql('UNPAID'); });",
               "pm.test('PENDING', () => orders.forEach(o => pm.expect(o.status).to.eql('PENDING')));",
               "pm.collectionVariables.set('sellerOrderId', sellerOrder.id);",
               "pm.collectionVariables.set('adminOrderId', adminOrder.id);"
@@ -715,11 +784,19 @@
         "method": "POST",
         "header": [
           {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
             "key": "Authorization",
             "value": "Bearer {{buyerToken}}"
           }
         ],
-        "url": "{{baseUrl}}/orders"
+        "url": "{{baseUrl}}/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"addressId\": \"{{addressId}}\"\n}"
+        }
       }
     },
     {
@@ -739,11 +816,19 @@
         "method": "POST",
         "header": [
           {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
             "key": "Authorization",
             "value": "Bearer {{buyerToken}}"
           }
         ],
-        "url": "{{baseUrl}}/orders"
+        "url": "{{baseUrl}}/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"addressId\": \"{{addressId}}\"\n}"
+        }
       }
     },
     {
@@ -1099,6 +1184,38 @@
       }
     },
     {
+      "name": "37a. Status - SHIPPING thiếu mã vận đơn (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400 Bad Request', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/orders/{{sellerOrderId}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"SHIPPING\"\n}"
+        }
+      }
+    },
+    {
       "name": "37. Status - SHIPPING (SELLER)",
       "event": [
         {
@@ -1127,7 +1244,7 @@
         "url": "{{baseUrl}}/orders/{{sellerOrderId}}/status",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"status\": \"SHIPPING\"\n}"
+          "raw": "{\n  \"status\": \"SHIPPING\",\n  \"carrier\": \"GHN\",\n  \"trackingCode\": \"GHN123456\",\n  \"estimatedDelivery\": \"2026-12-01\"\n}"
         }
       }
     },
@@ -1140,7 +1257,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test('200 OK', () => pm.response.to.have.status(200));",
-              "pm.test('DELIVERED', () => pm.expect(pm.response.json().status).to.eql('DELIVERED'));"
+              "pm.test('DELIVERED', () => pm.expect(pm.response.json().status).to.eql('DELIVERED'));",
+              "const item = pm.response.json().items[0]; pm.collectionVariables.set('reviewItemId', item.id); pm.collectionVariables.set('reviewProductId', item.productId);"
             ]
           }
         }
@@ -1162,6 +1280,252 @@
           "mode": "raw",
           "raw": "{\n  \"status\": \"DELIVERED\"\n}"
         }
+      }
+    },
+    {
+      "name": "38a. Review - DELIVERED item (BUYER)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('reviewId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"orderItemId\":\"{{reviewItemId}}\",\"rating\":5,\"content\":\"Hàng tốt\"}"
+        },
+        "url": "{{baseUrl}}/reviews"
+      }
+    },
+    {
+      "name": "38b. Review - Lần 2 (409)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('409 Conflict', () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"orderItemId\":\"{{reviewItemId}}\",\"rating\":4}"
+        },
+        "url": "{{baseUrl}}/reviews"
+      }
+    },
+    {
+      "name": "38c. Reviews - Public list + summary",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('summary 5.0', () => { const { total, summary } = pm.response.json(); pm.expect(total).to.eql(1); pm.expect(summary.average).to.eql(5); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/reviews?productId={{reviewProductId}}"
+      }
+    },
+    {
+      "name": "38d. Review - Seller reply",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "pm.test('reply saved', () => pm.expect(pm.response.json().reply).to.eql('Cảm ơn bạn'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"reply\":\"Cảm ơn bạn\"}"
+        },
+        "url": "{{baseUrl}}/reviews/{{reviewId}}/reply"
+      }
+    },
+    {
+      "name": "38e. Return - Create (BUYER)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "pm.test('REQUESTED', () => pm.expect(pm.response.json().status).to.eql('REQUESTED'));",
+              "pm.collectionVariables.set('returnId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/returns",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"orderId\": \"{{sellerOrderId}}\", \"items\": [{\"orderItemId\": \"{{reviewItemId}}\", \"quantity\": 1}], \"reason\": \"Hàng lỗi / hư hỏng\", \"bankName\": \"VCB\", \"bankAccount\": \"0123456789\", \"accountHolder\": \"POSTMAN\"}"
+        }
+      }
+    },
+    {
+      "name": "38f. Return - Lần 2 (409)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('409 Conflict', () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/returns",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"orderId\": \"{{sellerOrderId}}\", \"items\": [{\"orderItemId\": \"{{reviewItemId}}\", \"quantity\": 1}], \"reason\": \"Hàng lỗi / hư hỏng\", \"bankName\": \"VCB\", \"bankAccount\": \"0123456789\", \"accountHolder\": \"POSTMAN\"}"
+        }
+      }
+    },
+    {
+      "name": "38g. Return - Seller approve",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('APPROVED', () => pm.expect(pm.response.json().status).to.eql('APPROVED'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/returns/{{returnId}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\": \"APPROVED\"}"
+        }
+      }
+    },
+    {
+      "name": "38h. Returns - Buyer list",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('has return', () => pm.expect(pm.response.json().total).to.be.at.least(1));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/returns"
       }
     },
     {

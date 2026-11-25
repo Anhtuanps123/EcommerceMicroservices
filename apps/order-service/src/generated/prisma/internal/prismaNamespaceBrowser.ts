@@ -54,7 +54,14 @@ export const ModelName = {
   Cart: 'Cart',
   CartItem: 'CartItem',
   Order: 'Order',
-  OrderItem: 'OrderItem'
+  OrderStatusHistory: 'OrderStatusHistory',
+  OrderItem: 'OrderItem',
+  Voucher: 'Voucher',
+  VoucherUsage: 'VoucherUsage',
+  Review: 'Review',
+  ReturnRequest: 'ReturnRequest',
+  ReturnItem: 'ReturnItem',
+  ReturnHistory: 'ReturnHistory'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -87,6 +94,8 @@ export const CartItemScalarFieldEnum = {
   id: 'id',
   cartId: 'cartId',
   productId: 'productId',
+  variantId: 'variantId',
+  selected: 'selected',
   quantity: 'quantity',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -100,7 +109,20 @@ export const OrderScalarFieldEnum = {
   buyerId: 'buyerId',
   sellerId: 'sellerId',
   status: 'status',
+  subtotal: 'subtotal',
+  shippingFee: 'shippingFee',
+  discount: 'discount',
+  shippingDiscount: 'shippingDiscount',
+  voucherCode: 'voucherCode',
   total: 'total',
+  paymentMethod: 'paymentMethod',
+  paymentStatus: 'paymentStatus',
+  carrier: 'carrier',
+  trackingCode: 'trackingCode',
+  estimatedDelivery: 'estimatedDelivery',
+  recipient: 'recipient',
+  phone: 'phone',
+  address: 'address',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -108,16 +130,126 @@ export const OrderScalarFieldEnum = {
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
 
 
+export const OrderStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  status: 'status',
+  changedBy: 'changedBy',
+  createdAt: 'createdAt'
+} as const
+
+export type OrderStatusHistoryScalarFieldEnum = (typeof OrderStatusHistoryScalarFieldEnum)[keyof typeof OrderStatusHistoryScalarFieldEnum]
+
+
 export const OrderItemScalarFieldEnum = {
   id: 'id',
   orderId: 'orderId',
   productId: 'productId',
+  variantId: 'variantId',
+  variantLabel: 'variantLabel',
+  sku: 'sku',
   name: 'name',
   price: 'price',
   quantity: 'quantity'
 } as const
 
 export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
+
+
+export const VoucherScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  sellerId: 'sellerId',
+  type: 'type',
+  value: 'value',
+  maxDiscount: 'maxDiscount',
+  minOrder: 'minOrder',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  usageLimit: 'usageLimit',
+  usedCount: 'usedCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VoucherScalarFieldEnum = (typeof VoucherScalarFieldEnum)[keyof typeof VoucherScalarFieldEnum]
+
+
+export const VoucherUsageScalarFieldEnum = {
+  id: 'id',
+  voucherId: 'voucherId',
+  buyerId: 'buyerId',
+  orderId: 'orderId',
+  createdAt: 'createdAt'
+} as const
+
+export type VoucherUsageScalarFieldEnum = (typeof VoucherUsageScalarFieldEnum)[keyof typeof VoucherUsageScalarFieldEnum]
+
+
+export const ReviewScalarFieldEnum = {
+  id: 'id',
+  orderItemId: 'orderItemId',
+  orderId: 'orderId',
+  productId: 'productId',
+  sellerId: 'sellerId',
+  buyerId: 'buyerId',
+  variantLabel: 'variantLabel',
+  rating: 'rating',
+  content: 'content',
+  images: 'images',
+  anonymous: 'anonymous',
+  reply: 'reply',
+  repliedAt: 'repliedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ReviewScalarFieldEnum = (typeof ReviewScalarFieldEnum)[keyof typeof ReviewScalarFieldEnum]
+
+
+export const ReturnRequestScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  buyerId: 'buyerId',
+  sellerId: 'sellerId',
+  status: 'status',
+  reason: 'reason',
+  description: 'description',
+  images: 'images',
+  refundAmount: 'refundAmount',
+  bankName: 'bankName',
+  bankAccount: 'bankAccount',
+  accountHolder: 'accountHolder',
+  rejectReason: 'rejectReason',
+  carrier: 'carrier',
+  trackingCode: 'trackingCode',
+  deadline: 'deadline',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReturnRequestScalarFieldEnum = (typeof ReturnRequestScalarFieldEnum)[keyof typeof ReturnRequestScalarFieldEnum]
+
+
+export const ReturnItemScalarFieldEnum = {
+  id: 'id',
+  returnId: 'returnId',
+  orderItemId: 'orderItemId',
+  quantity: 'quantity'
+} as const
+
+export type ReturnItemScalarFieldEnum = (typeof ReturnItemScalarFieldEnum)[keyof typeof ReturnItemScalarFieldEnum]
+
+
+export const ReturnHistoryScalarFieldEnum = {
+  id: 'id',
+  returnId: 'returnId',
+  status: 'status',
+  changedBy: 'changedBy',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type ReturnHistoryScalarFieldEnum = (typeof ReturnHistoryScalarFieldEnum)[keyof typeof ReturnHistoryScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -134,4 +266,12 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

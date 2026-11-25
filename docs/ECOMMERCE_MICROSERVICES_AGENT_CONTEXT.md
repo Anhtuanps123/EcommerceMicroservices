@@ -242,7 +242,7 @@ CI: `.github/workflows/ci.yml` (push main / PR → install, prisma generate, `pn
 ```text
 Client → Gateway :3000 /auth/* → AUTH_SERVICE_URL (:3001) /auth/*
 Client → Gateway :3000 /products{/*path}, /categories{/*path} → PRODUCT_SERVICE_URL (:3002)
-Client → Gateway :3000 /cart{/*path}, /orders{/*path} → ORDER_SERVICE_URL (:3003)
+Client → Gateway :3000 /cart{/*path}, /orders{/*path}, /vouchers{/*path}, /reviews{/*path}, /returns{/*path} → ORDER_SERVICE_URL (:3003)
 Client → Gateway :3000 /socket.io (polling + WebSocket) → REALTIME_SERVICE_URL (:3004)
 ```
 
@@ -833,6 +833,31 @@ PENDING → CONFIRMED | CANCELLED,  CONFIRMED → SHIPPING | CANCELLED,  SHIPPIN
 - Bước không hợp lệ → 400; updateMany `where status = cũ` → đổi đồng thời 409
 - CANCELLED → `ProductClient.release` hoàn stock
 
+## Phase 10 (2026-11-25)
+
+```http
+PATCH /cart/selection        { selected, items?: [{ productId, variantId? }] }  (trống = cả giỏ)
+POST  /orders                { addressId, buyNow?: { productId, variantId?, quantity }, vouchers?: [{ sellerId, code }] }
+PATCH /orders/:id/status     { status, carrier?, trackingCode?, estimatedDelivery? }  (SHIPPING bắt buộc carrier + trackingCode)
+GET   /vouchers/available    JWT ?sellerId&subtotal&shippingFee → voucher shop + MarketHub đang chạy kèm { error, discount, shippingDiscount }
+POST  /reviews              JWT { orderItemId, rating, content?, images?, anonymous? }
+GET   /reviews              public ?productId(bắt buộc)&rating&page&limit(≤50) → { items, total, page, limit, summary: { average, count, distribution[1..5] } }
+GET   /reviews/seller       SELLER/ADMIN ?replied=true|false&rating&productId&page → items kèm orderItem.name
+POST  /reviews/:id/reply    SELLER chủ shop / ADMIN { reply }
+POST  /returns             JWT { orderId, items: [{ orderItemId, quantity }], reason, description?, images?(≤5), bankName, bankAccount, accountHolder }
+GET   /returns | /returns/seller (SELLER/ADMIN) ?status&page&limit ; GET /returns/:id (buyer / seller / ADMIN)
+PATCH /returns/:id/status   { status, rejectReason?, carrier?, trackingCode? }
+GET   /vouchers/mine | POST /vouchers | PATCH /vouchers/:id (gửi đủ trường) | DELETE /vouchers/:id   SELLER (voucher shop) / ADMIN (MarketHub, sellerId null)
+```
+
+- Biến thể (10.4): `CartItem.variantId` ("" = không biến thể), reserve/release theo `variantId`, `OrderItem` snapshot `variantLabel`, `sku`
+- Giỏ (10.3): `CartItem.selected` (mặc định true); tạo đơn chỉ lấy item đã tick, chỉ xoá item đó; `buyNow` không đụng giỏ
+- Ship (10.2): `@ecommerce/shared` `SHIPPING_FEE` 30.000 / đơn, miễn phí khi tạm tính ≥ `FREE_SHIPPING_MIN` 500.000; Order lưu `subtotal`, `shippingFee`, `discount`, `shippingDiscount`, `total`, `paymentMethod` COD, `paymentStatus` (DELIVERED → PAID, CANCELLED → CANCELLED), `carrier/trackingCode/estimatedDelivery`; `OrderStatusHistory` (GET /orders/:id kèm `history`)
+- Voucher (10.5): `AMOUNT | PERCENT (maxDiscount) | FREESHIP`, `minOrder`, thời gian, `usageLimit`; tối đa 1 voucher / đơn; trong transaction tạo đơn: kiểm điều kiện → `updateMany usedCount < usageLimit` (không vượt lượt khi đồng thời) → `VoucherUsage` unique (voucher, buyer) = mỗi buyer 1 lần; huỷ đơn → xoá usage, hoàn lượt; lỗi trả `"<MÃ>: <lý do tiếng Việt>"`
+- Đánh giá (10.6): `Review` unique `orderItemId` (chỉ đơn DELIVERED của buyer, 1 lần → 409), rating 1–5, `images` ≤ 5 URL, `anonymous` (API public trả `buyerId` null), seller phản hồi 1 lần (`updateMany where reply null` → 409); `GET /orders/:id` items kèm `review`
+- Trả hàng (10.7): `ReturnRequest` (orderId unique = 1 yêu cầu / đơn, `ReturnItem`, `ReturnHistory`), chỉ đơn DELIVERED trong `RETURN_WINDOW_DAYS` 7 ngày (mốc history DELIVERED), số lượng ≤ đã mua, `refundAmount` = Σ giá × SL; luồng `REQUESTED → APPROVED | REJECTED (lý do)`, `APPROVED → SHIPPED_BACK (buyer, carrier + mã) → RECEIVED → REFUNDED` (seller/ADMIN), `REFUNDED` → Order `paymentStatus REFUNDED`; hoàn tiền chỉ ghi nhận (COD, seller tự chuyển khoản), không cộng lại tồn kho; seller quá `RETURN_RESPONSE_HOURS` 48h → tự APPROVED (`changedBy SYSTEM`, chạy khi gọi API /returns, không cron); event `return.created`, `return.status_changed` (realtime bind thêm `return.*`); `GET /orders/:id` kèm `returnRequest { id, status }`; web `/returns`, `/returns/[id]`, `/seller/returns`, nút "Trả hàng / Hoàn tiền" ở chi tiết đơn
+- Địa chỉ (10.1): order gọi `AUTH_SERVICE_URL/auth/addresses/:id` (forward JWT), snapshot `recipient/phone/address`
+
 ## RabbitMQ events (`src/events/`, global `EventsService`)
 
 ```text
@@ -886,7 +911,8 @@ docker compose --profile app up -d --build        # + migrate + 5 service
 ```
 
 - Profile `app`: `auth|product|order-migrate` (target `migrate`, chạy xong thoát) → service tương ứng (`depends_on: service_completed_successfully`), Postgres có healthcheck
-- Chỉ Gateway public `:3000`; service gọi nhau bằng tên (`http://product-service:3002`, `redis`, `rabbitmq`, `postgres:5432`)
+- Chỉ Gateway `:3000` + web `:3005` public; service gọi nhau bằng tên (`http://product-service:3002`, `redis`, `rabbitmq`, `postgres:5432`)
+- Web (`apps/web/Dockerfile`, build context root, `output: standalone`): `NEXT_PUBLIC_API_URL` = build arg `PUBLIC_API_URL` (URL Gateway trình duyệt gọi, mặc định `http://localhost:3000`); server (SSR / Server Action) dùng `API_INTERNAL_URL=http://api-gateway:3000`
 - Secret qua biến môi trường / `infrastructure/.env` (gitignore): `JWT_SECRET`, `INTERNAL_API_KEY`, `GOOGLE_CLIENT_*`, `SMTP_*`/`MAIL_FROM` (trống → log link reset), `ADMIN_EMAIL`/`ADMIN_PASSWORD` (trống → không seed), `OBSERVE_APP_KEY`/`OBSERVE_APP_SECRET` (trống → tắt), `RATE_LIMIT`, `AUTH_RATE_LIMIT` (mặc định 20, chạy newman đặt 100), `CORS_ORIGINS`; mặc định giá trị dev
 - Build trên máy 8GB: build lần lượt (`docker compose --profile app build <service>`), cần trống ~20GB đĩa
 - Newman: auth 9/9, order 44/44; product 26/30 (4 request `/internal` gọi thẳng :3002, compose không public → đúng thiết kế)

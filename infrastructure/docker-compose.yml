@@ -105,6 +105,10 @@ services:
       PORT: 3002
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/product_db
       CACHE_ENABLED: ${CACHE_ENABLED:-true}
+      PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:3000}
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - media_uploads:/app/uploads
     depends_on:
       product-migrate:
         condition: service_completed_successfully
@@ -119,6 +123,7 @@ services:
       PORT: 3003
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/order_db
       PRODUCT_SERVICE_URL: http://product-service:3002
+      AUTH_SERVICE_URL: http://auth-service:3001
     depends_on:
       order-migrate:
         condition: service_completed_successfully
@@ -150,5 +155,21 @@ services:
       - "3000:3000"
     depends_on: [auth-service, product-service, order-service, realtime-service, redis]
 
+  # Web Next.js :3005 — trình duyệt gọi Gateway localhost:3000, server (SSR) gọi qua mạng nội bộ
+  web:
+    profiles: [app]
+    restart: unless-stopped
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:3000}
+    environment:
+      API_INTERNAL_URL: http://api-gateway:3000
+    ports:
+      - "3005:3005"
+    depends_on: [api-gateway]
+
 volumes:
   postgres_data:
+  media_uploads:

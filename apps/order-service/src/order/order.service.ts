@@ -1,7 +1,9 @@
-import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
-import { type JwtPayload, ORDER_CREATED, ORDER_STATUS_CHANGED, type OrderStatusChangedEvent } from '@ecommerce/shared';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { type JwtPayload, shippingFee, ORDER_CREATED, ORDER_STATUS_CHANGED, type OrderStatusChangedEvent } from '@ecommerce/shared';
 import { OrderStatus } from '../generated/prisma/enums.js';
-import { ListOrdersQuery } from './dto/order.dto.js';
+import { CreateOrderDto, ListOrdersQuery, UpdateOrderStatusDto } from './dto/order.dto.js';
+import { VoucherService, voucherDiscount } from '../voucher/voucher.service.js';
 import { EventsService } from '../events/events.service.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -22,41 +24,68 @@ export class OrderService {
     private readonly prisma: PrismaService,
     private readonly products: ProductClient,
     private readonly events: EventsService,
+    private readonly config: ConfigService,
+    private readonly vouchers: VoucherService,
   ) {}
 
-  // Checkout: reserve stock → tách Order theo seller → xoá giỏ; lỗi sau reserve → release
-  async create(buyerId: string) {
-    const cartItems = await this.prisma.cartItem.findMany({
-      where: { cart: { userId: buyerId } },
-      select: { id: true, productId: true, quantity: true },
+  // Checkout: item đã tick trong giỏ (hoặc 1 item Mua ngay) → reserve stock → tách Order theo seller → xoá item đã đặt khỏi giỏ; lỗi sau reserve → release
+  async create(buyerId: string, { addressId, buyNow, vouchers = [] }: CreateOrderDto, authorization?: string) {
+    if (!authorization) throw new BadRequestException('Address is required');
+    const response = await fetch(`${this.config.get<string>('AUTH_SERVICE_URL', 'http://localhost:3001')}/auth/addresses/${addressId}`, {
+      headers: { authorization },
+    }).catch(() => { throw new ServiceUnavailableException('Address service unavailable'); });
+    if (response.status === 404) throw new BadRequestException('Address is unavailable');
+    if (!response.ok) throw new ServiceUnavailableException('Address service error');
+    const address = await response.json() as { recipient: string; phone: string; province: string; district: string; ward: string; street: string };
+    const snapshot = { recipient: address.recipient, phone: address.phone, address: [address.street, address.ward, address.district, address.province].join(', ') };
+    const cartItems = buyNow
+      ? [{ id: '', productId: buyNow.productId, variantId: buyNow.variantId ?? '', quantity: buyNow.quantity }]
+      : await this.prisma.cartItem.findMany({
+          where: { cart: { userId: buyerId }, selected: true },
+          select: { id: true, productId: true, variantId: true, quantity: true },
+        });
+    if (!cartItems.length) throw new BadRequestException('No cart items selected');
+
+    const stockItems = cartItems.map(({ productId, variantId, quantity }) => ({ productId, variantId: variantId || undefined, quantity }));
+    // Reserve trả theo đúng thứ tự items
+    const reserved = await this.products.reserve(stockItems);
+
+    type Item = { productId: string; variantId?: string; variantLabel?: string; sku?: string; name: string; price: string; quantity: number };
+    const bySeller = new Map<string, Item[]>();
+    cartItems.forEach(({ productId, quantity }, i) => {
+      const { sellerId, name, price, variantId, variantLabel, sku } = reserved[i];
+      bySeller.set(sellerId, [...(bySeller.get(sellerId) ?? []), { productId, variantId, variantLabel, sku, name, price, quantity }]);
     });
-    if (!cartItems.length) throw new BadRequestException('Cart is empty');
-
-    const stockItems = cartItems.map(({ productId, quantity }) => ({ productId, quantity }));
-    const products = new Map((await this.products.reserve(stockItems)).map((p) => [p.id, p]));
-
-    const bySeller = new Map<string, { productId: string; name: string; price: string; quantity: number }[]>();
-    for (const { productId, quantity } of cartItems) {
-      const { sellerId, name, price } = products.get(productId)!;
-      bySeller.set(sellerId, [...(bySeller.get(sellerId) ?? []), { productId, name, price, quantity }]);
-    }
 
     let orders;
     try {
       orders = await this.prisma.$transaction(async (tx) => {
-        // Chặn checkout trùng: giỏ đã bị request khác xoá → huỷ
-        const { count } = await tx.cartItem.deleteMany({ where: { id: { in: cartItems.map((i) => i.id) } } });
-        if (count !== cartItems.length) throw new ConflictException('Cart changed, please retry');
+        // Chặn checkout trùng: giỏ đã bị request khác xoá → huỷ (Mua ngay không đụng giỏ)
+        if (!buyNow) {
+          const { count } = await tx.cartItem.deleteMany({ where: { id: { in: cartItems.map((i) => i.id) } } });
+          if (count !== cartItems.length) throw new ConflictException('Cart changed, please retry');
+        }
 
         const created = [];
         for (const [sellerId, items] of bySeller) {
-          const total = items.reduce((sum, i) => sum.add(new Prisma.Decimal(i.price).mul(i.quantity)), new Prisma.Decimal(0));
-          created.push(
-            await tx.order.create({
-              data: { buyerId, sellerId, total, items: { create: items } },
-              include: { items: true },
-            }),
-          );
+          // Lưu phí ship / giảm giá / tổng cuối lúc đặt (không đổi khi quy tắc phí, voucher đổi)
+          const subtotal = items.reduce((sum, i) => sum.add(new Prisma.Decimal(i.price).mul(i.quantity)), new Prisma.Decimal(0));
+          const fee = shippingFee(subtotal.toNumber());
+          // Voucher: kiểm điều kiện + trừ lượt trong cùng transaction → checkout đồng thời không vượt lượt
+          const code = vouchers.find((v) => v.sellerId === sellerId)?.code;
+          const voucher = code ? await this.vouchers.apply(tx, code, buyerId, sellerId, subtotal.toNumber()) : null;
+          const { discount, shippingDiscount } = voucher ? voucherDiscount(voucher, subtotal.toNumber(), fee) : { discount: 0, shippingDiscount: 0 };
+          const order = await tx.order.create({
+            data: {
+              buyerId, sellerId, subtotal, shippingFee: fee, discount, shippingDiscount, voucherCode: voucher?.code,
+              total: subtotal.add(fee).sub(discount).sub(shippingDiscount), ...snapshot,
+              items: { create: items },
+              history: { create: { status: 'PENDING', changedBy: buyerId } },
+            },
+            include: { items: true },
+          });
+          if (voucher) await this.vouchers.recordUsage(tx, voucher.id, buyerId, order.id, voucher.code);
+          created.push(order);
         }
         return created;
       });
@@ -87,14 +116,15 @@ export class OrderService {
 
   // Chỉ buyer / seller của đơn hoặc ADMIN
   async findOne(id: string, user: JwtPayload) {
-    const order = await this.prisma.order.findUnique({ where: { id }, include: { items: true } });
+    const order = await this.prisma.order.findUnique({ where: { id }, include: { items: { include: { review: true } }, history: { orderBy: { createdAt: 'asc' } }, returnRequest: { select: { id: true, status: true } } } });
     if (!order) throw new NotFoundException('Order not found');
     if (user.role !== 'ADMIN' && ![order.buyerId, order.sellerId].includes(user.sub)) throw new ForbiddenException();
     return order;
   }
 
   // ADMIN / seller chủ đơn: đổi theo NEXT_STATUS; buyer chủ đơn: chỉ huỷ khi PENDING
-  async updateStatus(id: string, status: OrderStatus, user: JwtPayload) {
+  // SHIPPING: bắt buộc đơn vị vận chuyển + mã vận đơn; COD: DELIVERED → PAID, CANCELLED → CANCELLED
+  async updateStatus(id: string, { status, carrier, trackingCode, estimatedDelivery }: UpdateOrderStatusDto, user: JwtPayload) {
     const order = await this.prisma.order.findUnique({ where: { id }, include: { items: true } });
     if (!order) throw new NotFoundException('Order not found');
 
@@ -103,11 +133,25 @@ export class OrderService {
     if (!isManager && !isBuyerCancel) throw new ForbiddenException();
     if (!NEXT_STATUS[order.status].includes(status)) throw new BadRequestException(`Cannot change ${order.status} → ${status}`);
 
+    if (status === 'SHIPPING' && (!carrier?.trim() || !trackingCode?.trim()))
+      throw new BadRequestException('Carrier and tracking code are required');
+
+    const data: Prisma.OrderUpdateManyMutationInput = {
+      status,
+      ...(status === 'SHIPPING' && { carrier: carrier!.trim(), trackingCode: trackingCode!.trim(), estimatedDelivery: estimatedDelivery ? new Date(estimatedDelivery) : null }),
+      ...(status === 'DELIVERED' && { paymentStatus: 'PAID' }),
+      ...(status === 'CANCELLED' && { paymentStatus: 'CANCELLED' }),
+    };
     // Chỉ cập nhật nếu status chưa bị request khác đổi
-    const { count } = await this.prisma.order.updateMany({ where: { id, status: order.status }, data: { status } });
+    const count = await this.prisma.$transaction(async (tx) => {
+      const { count } = await tx.order.updateMany({ where: { id, status: order.status }, data });
+      if (count) await tx.orderStatusHistory.create({ data: { orderId: id, status, changedBy: user.sub } });
+      if (count && status === 'CANCELLED') await this.vouchers.releaseForOrder(tx, id);
+      return count;
+    });
     if (!count) throw new ConflictException('Order status changed, please retry');
 
-    if (status === 'CANCELLED') await this.products.release(order.items.map(({ productId, quantity }) => ({ productId, quantity })));
+    if (status === 'CANCELLED') await this.products.release(order.items.map(({ productId, variantId, quantity }) => ({ productId, variantId: variantId ?? undefined, quantity })));
     this.events.publish(ORDER_STATUS_CHANGED, {
       orderId: id,
       buyerId: order.buyerId,
@@ -116,6 +160,6 @@ export class OrderService {
       to: status,
       changedBy: user.sub,
     } satisfies OrderStatusChangedEvent);
-    return { ...order, status };
+    return this.findOne(id, user);
   }
 }

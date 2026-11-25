@@ -1,6 +1,31 @@
 import { PartialType } from '@nestjs/mapped-types';
 import { Type } from 'class-transformer';
-import { IsInt, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, IsUrl, IsUUID, Max, MaxLength, Min } from 'class-validator';
+import { ArrayMaxSize, ArrayMinSize, IsArray, IsInt, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, IsUrl, IsUUID, Max, MaxLength, Min, ValidateNested } from 'class-validator';
+
+export class VariantGroupDto {
+  @IsString() @IsNotEmpty() @MaxLength(50)
+  name!: string;
+
+  @IsArray() @ArrayMinSize(1) @ArrayMaxSize(10) @IsString({ each: true })
+  options!: string[];
+}
+
+export class ProductVariantDto {
+  @IsString() @IsNotEmpty() @MaxLength(50)
+  option1!: string;
+
+  @IsOptional() @IsString() @MaxLength(50)
+  option2?: string;
+
+  @IsString() @IsNotEmpty() @MaxLength(100)
+  sku!: string;
+
+  @IsNumber({ maxDecimalPlaces: 2 }) @IsPositive()
+  price!: number;
+
+  @IsInt() @Min(0)
+  stock!: number;
+}
 
 export class CreateProductDto {
   @IsString()
@@ -22,8 +47,17 @@ export class CreateProductDto {
   stock?: number;
 
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_tld: false })
   imageUrl?: string;
+
+  @IsOptional() @IsArray() @ArrayMaxSize(9) @IsString({ each: true })
+  images?: string[];
+
+  @IsOptional() @IsArray() @ArrayMinSize(1) @ArrayMaxSize(2) @ValidateNested({ each: true }) @Type(() => VariantGroupDto)
+  variantGroups?: VariantGroupDto[];
+
+  @IsOptional() @IsArray() @ArrayMaxSize(100) @ValidateNested({ each: true }) @Type(() => ProductVariantDto)
+  variants?: ProductVariantDto[];
 
   // null → bỏ category
   @IsOptional()

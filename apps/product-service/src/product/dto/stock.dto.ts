@@ -1,9 +1,12 @@
 import { Type } from 'class-transformer';
-import { ArrayMaxSize, ArrayNotEmpty, IsArray, IsInt, IsUUID, Min, ValidateNested } from 'class-validator';
+import { ArrayMaxSize, ArrayNotEmpty, IsArray, IsInt, IsOptional, IsUUID, Min, ValidateNested } from 'class-validator';
 
 class StockItemDto {
   @IsUUID()
   productId!: string;
+
+  @IsOptional() @IsUUID()
+  variantId?: string;
 
   @IsInt()
   @Min(1)

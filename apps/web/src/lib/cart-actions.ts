@@ -20,22 +20,30 @@ async function cartCall(next: string, path: string, init: RequestInit = {}) {
 }
 
 // Thêm vào giỏ (cộng dồn); Mua ngay → mở giỏ
-export async function addToCart(productId: string, quantity: number, buyNow: boolean) {
+export async function addToCart(productId: string, quantity: number, buyNow: boolean, variantId?: string) {
   const result = await cartCall(`/products/${productId}`, '/cart/items', {
     method: 'POST',
-    body: JSON.stringify({ productId, quantity }),
+    body: JSON.stringify({ productId, variantId, quantity }),
   });
   if (result.error) return { error: result.error.startsWith('Chỉ còn') ? `${result.error} (tính cả số đã có trong giỏ).` : result.error };
   if (buyNow) redirect('/cart');
   return result;
 }
 
-export async function updateCartItem(productId: string, quantity: number) {
-  return cartCall('/cart', `/cart/items/${productId}`, { method: 'PATCH', body: JSON.stringify({ quantity }) });
+const itemPath = (productId: string, variantId?: string | null) =>
+  `/cart/items/${productId}${variantId ? `?variantId=${variantId}` : ''}`;
+
+export async function updateCartItem(productId: string, quantity: number, variantId?: string | null) {
+  return cartCall('/cart', itemPath(productId, variantId), { method: 'PATCH', body: JSON.stringify({ quantity }) });
 }
 
-export async function removeCartItem(productId: string) {
-  return cartCall('/cart', `/cart/items/${productId}`, { method: 'DELETE' });
+export async function removeCartItem(productId: string, variantId?: string | null) {
+  return cartCall('/cart', itemPath(productId, variantId), { method: 'DELETE' });
+}
+
+// Tick / bỏ tick (items trống → cả giỏ)
+export async function selectCartItems(selected: boolean, items?: { productId: string; variantId?: string }[]) {
+  return cartCall('/cart', '/cart/selection', { method: 'PATCH', body: JSON.stringify({ selected, items }) });
 }
 
 export async function clearCart() {

@@ -4,11 +4,13 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { Store } from 'lucide-react';
 import { getProduct, getProducts, getSeller } from '@/lib/catalog';
-import { formatPrice, shopName } from '@/lib/format';
+import { shopName } from '@/lib/format';
 import type { Product } from '@/lib/types';
 import { Breadcrumb } from '@/components/ui';
-import { ProductCard, ProductImage } from '@/components/product-card';
+import { ProductCard } from '@/components/product-card';
 import { AddToCart } from './add-to-cart';
+import { Gallery } from './gallery';
+import { ProductReviews } from './reviews';
 
 export async function generateMetadata({ params }: PageProps<'/products/[id]'>): Promise<Metadata> {
   const product = await getProduct((await params).id);
@@ -39,7 +41,7 @@ async function ProductDetail({ params }: Pick<PageProps<'/products/[id]'>, 'para
       />
 
       <section className="flex flex-col gap-5 rounded-md bg-surface p-4 md:flex-row md:gap-6 md:p-6 lg:gap-8">
-        <ProductImage product={product} className="w-full shrink-0 rounded-sm md:w-75 lg:w-112.5" iconClassName="size-18" />
+        <Gallery product={product} />
         <div className="flex min-w-0 flex-1 flex-col gap-4 lg:gap-5">
           <h1 className="text-h1">{product.name}</h1>
           <p className="flex gap-4 text-fg-secondary">
@@ -52,15 +54,11 @@ async function ProductDetail({ params }: Pick<PageProps<'/products/[id]'>, 'para
               <span className="font-medium text-fg">Chưa phân loại</span>
             )}
           </p>
-          <p className="rounded-sm bg-page px-5 py-4 text-price-lg text-brand">{formatPrice(product.price)}</p>
-          <AddToCart productId={product.id} stock={product.stock}>
+          <AddToCart product={product}>
             <Suspense fallback={<div className="h-5" />}>
               <Seller sellerId={product.sellerId} />
             </Suspense>
           </AddToCart>
-          <p className="text-caption text-fg-muted">
-            Mua ngay: thêm sản phẩm vào giỏ và mở Giỏ hàng. Đơn sẽ gồm mọi sản phẩm đang có trong giỏ.
-          </p>
         </div>
       </section>
 
@@ -68,6 +66,8 @@ async function ProductDetail({ params }: Pick<PageProps<'/products/[id]'>, 'para
         <h2 className="text-h3 text-fg-secondary">MÔ TẢ SẢN PHẨM</h2>
         <p className="whitespace-pre-line">{product.description || 'Người bán chưa thêm mô tả.'}</p>
       </section>
+
+      <ProductReviews productId={product.id} />
 
       {product.category && (
         <Suspense>

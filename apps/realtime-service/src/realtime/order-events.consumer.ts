@@ -4,7 +4,7 @@ import { ORDER_EXCHANGE, type OrderEvent } from '@ecommerce/shared';
 import amqp, { type AmqpConnectionManager, type Channel } from 'amqp-connection-manager';
 import { RealtimeGateway } from './realtime.gateway.js';
 
-// Nhận event order.* từ RabbitMQ → push tới buyer + seller của đơn.
+// Nhận event order.* + return.* từ RabbitMQ → push tới buyer + seller của đơn.
 // Queue exclusive riêng từng instance: mỗi instance nhận đủ event để push cho socket của nó.
 @Injectable()
 export class OrderEventsConsumer implements OnModuleDestroy {
@@ -19,6 +19,7 @@ export class OrderEventsConsumer implements OnModuleDestroy {
         await ch.assertExchange(ORDER_EXCHANGE, 'topic', { durable: true });
         const { queue } = await ch.assertQueue('', { exclusive: true });
         await ch.bindQueue(queue, ORDER_EXCHANGE, 'order.*');
+        await ch.bindQueue(queue, ORDER_EXCHANGE, 'return.*');
         await ch.consume(
           queue,
           (msg) => {

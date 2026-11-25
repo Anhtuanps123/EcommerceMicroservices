@@ -2,7 +2,7 @@ import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, Query, Req, U
 import type { JwtPayload } from '@ecommerce/shared';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import { Roles } from '../auth/roles.guard.js';
-import { ListOrdersQuery, UpdateOrderStatusDto } from './dto/order.dto.js';
+import { CreateOrderDto, ListOrdersQuery, UpdateOrderStatusDto } from './dto/order.dto.js';
 import { OrderService } from './order.service.js';
 
 @Controller('orders')
@@ -11,8 +11,8 @@ export class OrderController {
 
   @Post()
   @UseGuards(JwtAuthGuard)
-  create(@Req() req: { user: JwtPayload }) {
-    return this.orderService.create(req.user.sub);
+  create(@Req() req: { user: JwtPayload; headers: { authorization?: string } }, @Body() dto: CreateOrderDto) {
+    return this.orderService.create(req.user.sub, dto, req.headers.authorization);
   }
 
   @Get()
@@ -36,6 +36,6 @@ export class OrderController {
   @Patch(':id/status')
   @UseGuards(JwtAuthGuard)
   updateStatus(@Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateOrderStatusDto, @Req() req: { user: JwtPayload }) {
-    return this.orderService.updateStatus(id, dto.status, req.user);
+    return this.orderService.updateStatus(id, dto, req.user);
   }
 }

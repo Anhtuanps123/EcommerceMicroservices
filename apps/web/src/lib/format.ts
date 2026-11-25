@@ -27,3 +27,24 @@ export const ORDER_STATUS = {
   DELIVERED: { label: 'Đã giao', tone: 'success' },
   CANCELLED: { label: 'Đã huỷ', tone: 'neutral' },
 } as const;
+
+export const RETURN_STATUS = {
+  REQUESTED: { label: 'Chờ người bán xử lý', tone: 'warning' },
+  APPROVED: { label: 'Đã chấp nhận', tone: 'info' },
+  REJECTED: { label: 'Bị từ chối', tone: 'neutral' },
+  SHIPPED_BACK: { label: 'Đang gửi hàng về', tone: 'brand' },
+  RECEIVED: { label: 'Người bán đã nhận hàng', tone: 'info' },
+  REFUNDED: { label: 'Đã hoàn tiền', tone: 'success' },
+} as const;
+
+export const RETURN_REASONS = ['Hàng lỗi / hư hỏng', 'Giao sai sản phẩm / phân loại', 'Thiếu hàng', 'Hàng khác mô tả', 'Không còn nhu cầu'];
+
+// "Đỏ · XL"
+export const variantLabel = (variant: { option1: string; option2: string | null }) => [variant.option1, variant.option2].filter(Boolean).join(' · ');
+
+// "Giảm 50.000 ₫" / "Giảm 10% (tối đa 20.000 ₫)" / "Giảm phí ship 30.000 ₫"
+export function voucherText(voucher: { type: string; value: string | number; maxDiscount: string | number | null }) {
+  if (voucher.type === 'FREESHIP') return `Giảm phí ship ${formatPrice(voucher.value)}`;
+  if (voucher.type === 'PERCENT') return `Giảm ${Number(voucher.value)}%${voucher.maxDiscount ? ` (tối đa ${formatPrice(voucher.maxDiscount)})` : ''}`;
+  return `Giảm ${formatPrice(voucher.value)}`;
+}

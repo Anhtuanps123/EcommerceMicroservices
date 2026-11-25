@@ -26,6 +26,24 @@ model User {
   updatedAt DateTime @updatedAt
 
   resetTokens PasswordResetToken[]
+  addresses   Address[]
+}
+
+model Address {
+  id           String   @id @default(uuid())
+  userId       String
+  recipient    String
+  phone        String
+  province     String
+  district     String
+  ward         String
+  street       String
+  isDefault    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 model PasswordResetToken {

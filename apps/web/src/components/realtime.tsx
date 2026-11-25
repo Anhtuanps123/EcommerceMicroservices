@@ -6,9 +6,9 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
 import { Bell, X } from 'lucide-react';
-import { ORDER_CREATED, ORDER_STATUS_CHANGED, type OrderStatusChangedEvent } from '@ecommerce/shared';
+import { ORDER_CREATED, ORDER_STATUS_CHANGED, RETURN_CREATED, RETURN_STATUS_CHANGED, type OrderStatusChangedEvent, type ReturnStatusChangedEvent } from '@ecommerce/shared';
 import { API_URL } from '@/lib/api';
-import { formatPrice, ORDER_STATUS, orderCode } from '@/lib/format';
+import { formatPrice, ORDER_STATUS, orderCode, RETURN_STATUS } from '@/lib/format';
 import type { Order } from '@/lib/types';
 
 interface Toast {
@@ -60,6 +60,19 @@ export function Realtime({ token, userId }: { token: string; userId: string }) {
         });
       router.refresh();
     });
+
+    // Trả hàng (10.7): báo bên còn lại (SYSTEM tự chấp nhận → báo cả 2)
+    const onReturn = (event: ReturnStatusChangedEvent) => {
+      if (event.changedBy !== userId)
+        push({
+          title: event.from ? `Trả hàng đơn ${orderCode(event.orderId)}: ${RETURN_STATUS[event.to].label}` : `Yêu cầu trả hàng đơn ${orderCode(event.orderId)}`,
+          body: event.from ? `${RETURN_STATUS[event.from].label} → ${RETURN_STATUS[event.to].label}` : 'Người mua vừa gửi yêu cầu trả hàng / hoàn tiền',
+          href: event.sellerId === userId ? `/seller/returns/${event.returnId}` : `/returns/${event.returnId}`,
+        });
+      router.refresh();
+    };
+    socket.on(RETURN_CREATED, onReturn);
+    socket.on(RETURN_STATUS_CHANGED, onReturn);
 
     return () => {
       socket.disconnect();

@@ -10,8 +10,17 @@ export class ProductController {
     private readonly config: ConfigService,
   ) {}
 
-  @All(['products{/*path}', 'categories{/*path}'])
+  @All([
+    'products{/*path}',
+    'categories{/*path}',
+    'media{/*path}',
+    'uploads{/*path}',
+  ])
   forward(@Req() req: Request, @Res() res: Response) {
-    return this.proxy.forward(this.config.getOrThrow('PRODUCT_SERVICE_URL'), req, res);
+    return this.proxy.forward(
+      this.config.getOrThrow('PRODUCT_SERVICE_URL'),
+      req,
+      res,
+    );
   }
 }

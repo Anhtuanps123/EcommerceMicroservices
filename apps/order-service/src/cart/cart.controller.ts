@@ -1,8 +1,8 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
 import type { JwtPayload } from '@ecommerce/shared';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import { CartService } from './cart.service.js';
-import { AddCartItemDto, UpdateCartItemDto } from './dto/cart.dto.js';
+import { AddCartItemDto, SelectCartItemsDto, UpdateCartItemDto } from './dto/cart.dto.js';
 
 @Controller('cart')
 @UseGuards(JwtAuthGuard)
@@ -19,19 +19,25 @@ export class CartController {
     return this.cartService.addItem(req.user.sub, dto);
   }
 
+  @Patch('selection')
+  select(@Body() dto: SelectCartItemsDto, @Req() req: { user: JwtPayload }) {
+    return this.cartService.select(req.user.sub, dto);
+  }
+
   @Patch('items/:productId')
   updateItem(
     @Param('productId', ParseUUIDPipe) productId: string,
+    @Query('variantId') variantId: string | undefined,
     @Body() dto: UpdateCartItemDto,
     @Req() req: { user: JwtPayload },
   ) {
-    return this.cartService.updateItem(req.user.sub, productId, dto.quantity);
+    return this.cartService.updateItem(req.user.sub, productId, dto.quantity, variantId);
   }
 
   @Delete('items/:productId')
   @HttpCode(204)
-  removeItem(@Param('productId', ParseUUIDPipe) productId: string, @Req() req: { user: JwtPayload }) {
-    return this.cartService.removeItem(req.user.sub, productId);
+  removeItem(@Param('productId', ParseUUIDPipe) productId: string, @Query('variantId') variantId: string | undefined, @Req() req: { user: JwtPayload }) {
+    return this.cartService.removeItem(req.user.sub, productId, variantId);
   }
 
   @Delete()

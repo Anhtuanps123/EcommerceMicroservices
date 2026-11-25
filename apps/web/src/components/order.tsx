@@ -3,6 +3,8 @@ import { Fragment, type ReactNode } from 'react';
 import { Check, Image as ImageIcon, Store, X } from 'lucide-react';
 import { ORDER_STATUS, formatDateTime, formatPrice, orderCode } from '@/lib/format';
 import type { Order, OrderStatus } from '@/lib/types';
+import { ReviewButton } from './review-form';
+import { Stars } from './stars';
 import { Badge, cx } from './ui';
 
 export const StatusBadge = ({ status }: { status: OrderStatus }) => <Badge tone={ORDER_STATUS[status].tone}>{ORDER_STATUS[status].label}</Badge>;
@@ -43,7 +45,8 @@ export function OrderInfo({ rows }: { rows: [string, ReactNode][] }) {
 const ITEM_GRID = 'md:grid md:grid-cols-[56px_1fr_140px_100px_140px] md:items-center md:gap-4';
 
 // Bảng item snapshot + tổng (buyer: Tổng tiền, seller: Doanh thu đơn); < md: dòng "đơn giá ×SL … thành tiền"
-export function OrderItems({ order, totalLabel }: { order: Order; totalLabel: string }) {
+// reviewable: buyer xem đơn DELIVERED → nút Đánh giá / sao đã đánh giá
+export function OrderItems({ order, totalLabel, reviewable }: { order: Order; totalLabel: string; reviewable?: boolean }) {
   return (
     <section className="rounded-md bg-surface">
       <div className={cx(ITEM_GRID, 'hidden px-6 py-4 text-fg-secondary')}>
@@ -56,7 +59,22 @@ export function OrderItems({ order, totalLabel }: { order: Order; totalLabel: st
         <div key={item.id} className={cx(ITEM_GRID, 'flex gap-3 border-t border-border px-4 py-3 max-md:nth-2:border-t-0 md:px-6')}>
           <ItemThumb />
           <div className="flex min-w-0 flex-1 flex-col gap-1 md:contents">
-            <span className="line-clamp-2">{item.name}</span>
+            <span className="min-w-0">
+              <span className="line-clamp-2">{item.name}</span>
+              {item.variantLabel && <span className="text-caption text-fg-muted">Phân loại: {item.variantLabel}</span>}
+              {reviewable && order.status === 'DELIVERED' && (
+                <span className="mt-1 flex items-center gap-2">
+                  {item.review ? (
+                    <>
+                      <Stars rating={item.review.rating} />
+                      <span className="text-caption text-fg-muted">Đã đánh giá</span>
+                    </>
+                  ) : (
+                    <ReviewButton item={item} />
+                  )}
+                </span>
+              )}
+            </span>
             <div className="flex items-center gap-2 md:contents">
               <span className="text-fg-secondary md:text-right">{formatPrice(item.price)}</span>
               <span className="text-fg-secondary md:text-center">x{item.quantity}</span>
@@ -65,9 +83,59 @@ export function OrderItems({ order, totalLabel }: { order: Order; totalLabel: st
           </div>
         </div>
       ))}
-      <p className="flex items-center justify-end gap-4 border-t border-border px-4 py-4 md:px-6">
-        {totalLabel}: <span className="text-price-lg text-brand">{formatPrice(order.total)}</span>
-      </p>
+      <div className="flex flex-col items-end gap-1 border-t border-border px-4 py-4 md:px-6">
+        <p className="text-fg-secondary">Tạm tính: {formatPrice(order.subtotal)}</p>
+        <p className="text-fg-secondary">Phí vận chuyển: {Number(order.shippingFee) ? formatPrice(order.shippingFee) : 'Miễn phí'}</p>
+        {order.voucherCode && (
+          <p className="text-success">
+            Voucher {order.voucherCode}: -{formatPrice(Number(order.discount) + Number(order.shippingDiscount))}
+          </p>
+        )}
+        <p className="flex items-center gap-4">
+          {totalLabel}: <span className="text-price-lg text-brand">{formatPrice(order.total)}</span>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+const PAYMENT_STATUS = { UNPAID: 'Chưa thanh toán', PAID: 'Đã thanh toán', CANCELLED: 'Đã huỷ', REFUNDED: 'Đã hoàn tiền' } as const;
+
+// Figma 71:6517 / 71:6693: thanh toán COD + vận đơn + lịch sử trạng thái
+export function OrderTracking({ order }: { order: Order }) {
+  return (
+    <section className="flex flex-col gap-4 rounded-md bg-surface p-4 md:p-6">
+      <h2 className="text-h3">Vận chuyển & thanh toán</h2>
+      <div className="grid gap-3 md:grid-cols-2">
+        <p className="flex flex-col">
+          <span className="text-fg-secondary">Thanh toán</span>
+          <span>
+            Thanh toán khi nhận hàng (COD) · <span className={order.paymentStatus === 'PAID' ? 'text-success' : undefined}>{PAYMENT_STATUS[order.paymentStatus]}</span>
+          </span>
+        </p>
+        <p className="flex flex-col">
+          <span className="text-fg-secondary">Vận đơn</span>
+          {order.trackingCode ? (
+            <span>
+              {order.carrier} · <span className="font-medium">{order.trackingCode}</span>
+              {order.estimatedDelivery && ` · Dự kiến ${new Date(order.estimatedDelivery).toLocaleDateString('vi-VN')}`}
+            </span>
+          ) : (
+            <span className="text-fg-muted">Chưa có (người bán nhập khi bắt đầu giao)</span>
+          )}
+        </p>
+      </div>
+      {!!order.history?.length && (
+        <ol className="flex flex-col gap-3 border-l-2 border-border pl-4">
+          {[...order.history].reverse().map((entry, i) => (
+            <li key={entry.id} className="relative">
+              <span className={cx('absolute top-1.5 -left-5.5 size-2.5 rounded-full', i === 0 ? 'bg-brand' : 'bg-border')} />
+              <p className={i === 0 ? 'font-medium' : 'text-fg-secondary'}>{ORDER_STATUS[entry.status].label}</p>
+              <p className="text-caption text-fg-muted">{formatDateTime(entry.createdAt)}</p>
+            </li>
+          ))}
+        </ol>
+      )}
     </section>
   );
 }
@@ -100,7 +168,7 @@ export function OrderCard({
           <ItemThumb />
           <div className="min-w-0 flex-1">
             <p className="line-clamp-2">{item.name}</p>
-            <p className="text-caption text-fg-muted">x{item.quantity}</p>
+            <p className="text-caption text-fg-muted">{item.variantLabel && `Phân loại: ${item.variantLabel} · `}x{item.quantity}</p>
           </div>
           <span className="shrink-0">{formatPrice(item.price)}</span>
         </div>

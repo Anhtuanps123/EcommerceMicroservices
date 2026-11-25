@@ -8,10 +8,12 @@ export interface Product {
   stock: number;
   imageUrl: string | null;
   sellerId: string;
+  variants: { id: string; option1: string; option2: string | null; sku: string; price: string; stock: number }[];
 }
 
 export interface StockItem {
   productId: string;
+  variantId?: string;
   quantity: number;
 }
 
@@ -35,9 +37,9 @@ export class ProductClient {
   }
 
   // Trừ stock + lấy giá hiện tại; thiếu stock (409) / không có sp (404) → trả nguyên lỗi
-  async reserve(items: StockItem[]): Promise<Pick<Product, 'id' | 'name' | 'price' | 'sellerId'>[]> {
+  async reserve(items: StockItem[]): Promise<(Pick<Product, 'id' | 'name' | 'price' | 'sellerId'> & { variantId?: string; variantLabel?: string; sku?: string })[]> {
     const res = await this.stock('reserve', items);
-    if (res.status === 404 || res.status === 409) {
+    if (res.status === 400 || res.status === 404 || res.status === 409) {
       const { message } = (await res.json()) as { message: string };
       throw new HttpException(message, res.status);
     }
