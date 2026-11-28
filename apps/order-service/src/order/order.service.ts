@@ -1,13 +1,13 @@
-import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
-import { type Carrier, type JwtPayload, ORDER_CREATED, ORDER_STATUS_CHANGED, type OrderStatusChangedEvent } from '@ecommerce/shared';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { type JwtPayload, shippingFee, ORDER_CREATED, ORDER_STATUS_CHANGED, type OrderStatusChangedEvent } from '@ecommerce/shared';
 import { OrderStatus } from '../generated/prisma/enums.js';
 import { CreateOrderDto, ListOrdersQuery, UpdateOrderStatusDto } from './dto/order.dto.js';
+import { VoucherService, voucherDiscount } from '../voucher/voucher.service.js';
 import { EventsService } from '../events/events.service.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { ProductClient } from '../product/product.client.js';
-import { priceOrder } from './pricing.js';
-import { randomUUID } from 'node:crypto';
 
 // Trạng thái tiếp theo hợp lệ
 const NEXT_STATUS: Record<OrderStatus, OrderStatus[]> = {
@@ -18,117 +18,79 @@ const NEXT_STATUS: Record<OrderStatus, OrderStatus[]> = {
   CANCELLED: [],
 };
 
-const ESTIMATED_DAYS = 5;
-const DETAIL = { items: true, history: { orderBy: { createdAt: 'desc' } } } satisfies Prisma.OrderInclude;
-
-function groupBySeller<T extends { sellerId: string }>(items: T[]) {
-  const bySeller = new Map<string, Omit<T, 'sellerId'>[]>();
-  for (const { sellerId, ...item } of items) bySeller.set(sellerId, [...(bySeller.get(sellerId) ?? []), item]);
-  return bySeller;
-}
-
 @Injectable()
 export class OrderService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly products: ProductClient,
     private readonly events: EventsService,
+    private readonly config: ConfigService,
+    private readonly vouchers: VoucherService,
   ) {}
 
-  // Checkout preview: giá/tồn kho hiện tại, tiền do server tính (không reserve, không ghi DB)
-  async preview(buyerId: string) {
-    const cartItems = await this.prisma.cartItem.findMany({
-      where: { cart: { userId: buyerId } },
-      orderBy: { createdAt: 'asc' },
-      select: { productId: true, quantity: true },
-    });
-    const products = await Promise.all(cartItems.map((item) => this.products.findOne(item.productId)));
+  // Checkout: item đã tick trong giỏ (hoặc 1 item Mua ngay) → reserve stock → tách Order theo seller → xoá item đã đặt khỏi giỏ; lỗi sau reserve → release
+  async create(buyerId: string, { addressId, buyNow, vouchers = [] }: CreateOrderDto, authorization?: string) {
+    if (!authorization) throw new BadRequestException('Address is required');
+    const response = await fetch(`${this.config.get<string>('AUTH_SERVICE_URL', 'http://localhost:3001')}/auth/addresses/${addressId}`, {
+      headers: { authorization },
+    }).catch(() => { throw new ServiceUnavailableException('Address service unavailable'); });
+    if (response.status === 404) throw new BadRequestException('Address is unavailable');
+    if (!response.ok) throw new ServiceUnavailableException('Address service error');
+    const address = await response.json() as { recipient: string; phone: string; province: string; district: string; ward: string; street: string };
+    const snapshot = { recipient: address.recipient, phone: address.phone, address: [address.street, address.ward, address.district, address.province].join(', ') };
+    const cartItems = buyNow
+      ? [{ id: '', productId: buyNow.productId, variantId: buyNow.variantId ?? '', quantity: buyNow.quantity }]
+      : await this.prisma.cartItem.findMany({
+          where: { cart: { userId: buyerId }, selected: true },
+          select: { id: true, productId: true, variantId: true, quantity: true },
+        });
+    if (!cartItems.length) throw new BadRequestException('No cart items selected');
 
-    const unavailable: { productId: string; reason: 'NOT_FOUND' | 'OUT_OF_STOCK' | 'NOT_ENOUGH' }[] = [];
-    const available: { productId: string; quantity: number; name: string; price: string; imageUrl: string | null; sellerId: string }[] = [];
+    const stockItems = cartItems.map(({ productId, variantId, quantity }) => ({ productId, variantId: variantId || undefined, quantity }));
+    // Reserve trả theo đúng thứ tự items
+    const reserved = await this.products.reserve(stockItems);
+
+    type Item = { productId: string; variantId?: string; variantLabel?: string; sku?: string; name: string; price: string; quantity: number };
+    const bySeller = new Map<string, Item[]>();
     cartItems.forEach(({ productId, quantity }, i) => {
-      const product = products[i];
-      const reason = !product ? 'NOT_FOUND' : !product.stock ? 'OUT_OF_STOCK' : product.stock < quantity ? 'NOT_ENOUGH' : null;
-      if (reason) unavailable.push({ productId, reason });
-      else available.push({ productId, quantity, name: product!.name, price: product!.price, imageUrl: product!.imageUrl, sellerId: product!.sellerId });
+      const { sellerId, name, price, variantId, variantLabel, sku } = reserved[i];
+      bySeller.set(sellerId, [...(bySeller.get(sellerId) ?? []), { productId, variantId, variantLabel, sku, name, price, quantity }]);
     });
 
-    const groups = [...groupBySeller(available)].map(([sellerId, items]) => ({ sellerId, items, ...priceOrder(items) }));
-    const sum = (key: 'subtotal' | 'shippingFee' | 'discountTotal' | 'total') =>
-      groups.reduce((total, group) => total.add(group[key]), new Prisma.Decimal(0));
-    return {
-      groups,
-      subtotal: sum('subtotal'),
-      shippingFee: sum('shippingFee'),
-      discountTotal: sum('discountTotal'),
-      total: sum('total'),
-      unavailable,
-    };
-  }
-
-  // Checkout: reserve stock → tách Order theo seller (tính phí ship) → xoá giỏ; lỗi sau reserve → release
-  async create(buyerId: string, { checkoutId, paymentMethod, shippingAddress: address }: CreateOrderDto) {
-    if (paymentMethod !== 'COD') throw new BadRequestException('Payment method not supported yet');
-
-    // Gửi lại cùng checkoutId (retry / bấm 2 lần) → trả đơn đã tạo
-    const existing = await this.prisma.order.findMany({ where: { checkoutId, buyerId }, include: { items: true } });
-    if (existing.length) return existing;
-
-    const cartItems = await this.prisma.cartItem.findMany({
-      where: { cart: { userId: buyerId } },
-      select: { id: true, productId: true, quantity: true },
-    });
-    if (!cartItems.length) throw new BadRequestException('Cart is empty');
-
-    const stockItems = cartItems.map(({ productId, quantity }) => ({ productId, quantity }));
-    const reservationId = randomUUID();
-    const products = new Map((await this.products.reserve(stockItems)).map((p) => [p.id, p]));
-    const bySeller = groupBySeller(
-      cartItems.map(({ productId, quantity }) => {
-        const { sellerId, name, price } = products.get(productId)!;
-        return { productId, quantity, name, price, sellerId };
-      }),
-    );
-
-    const shipping = {
-      shippingName: address.fullName,
-      shippingPhone: address.phone,
-      shippingAddress: [address.street, address.ward, address.district, address.province].join(', '),
-    };
     let orders;
     try {
       orders = await this.prisma.$transaction(async (tx) => {
-        // Chặn checkout trùng: giỏ đã bị request khác xoá → huỷ
-        const { count } = await tx.cartItem.deleteMany({ where: { id: { in: cartItems.map((i) => i.id) } } });
-        if (count !== cartItems.length) throw new ConflictException('Cart changed, please retry');
+        // Chặn checkout trùng: giỏ đã bị request khác xoá → huỷ (Mua ngay không đụng giỏ)
+        if (!buyNow) {
+          const { count } = await tx.cartItem.deleteMany({ where: { id: { in: cartItems.map((i) => i.id) } } });
+          if (count !== cartItems.length) throw new ConflictException('Cart changed, please retry');
+        }
 
         const created = [];
         for (const [sellerId, items] of bySeller) {
-          const { subtotal, shippingFee, discountTotal, total } = priceOrder(items);
-          created.push(
-            await tx.order.create({
-              data: {
-                buyerId,
-                sellerId,
-                checkoutId,
-                paymentMethod,
-                subtotal,
-                shippingFee,
-                discountTotal,
-                total,
-                ...shipping,
-                items: { create: items },
-                history: { create: { status: 'PENDING', changedBy: buyerId } },
-              },
-              include: { items: true },
-            }),
-          );
+          // Lưu phí ship / giảm giá / tổng cuối lúc đặt (không đổi khi quy tắc phí, voucher đổi)
+          const subtotal = items.reduce((sum, i) => sum.add(new Prisma.Decimal(i.price).mul(i.quantity)), new Prisma.Decimal(0));
+          const fee = shippingFee(subtotal.toNumber());
+          // Voucher: kiểm điều kiện + trừ lượt trong cùng transaction → checkout đồng thời không vượt lượt
+          const code = vouchers.find((v) => v.sellerId === sellerId)?.code;
+          const voucher = code ? await this.vouchers.apply(tx, code, buyerId, sellerId, subtotal.toNumber()) : null;
+          const { discount, shippingDiscount } = voucher ? voucherDiscount(voucher, subtotal.toNumber(), fee) : { discount: 0, shippingDiscount: 0 };
+          const order = await tx.order.create({
+            data: {
+              buyerId, sellerId, subtotal, shippingFee: fee, discount, shippingDiscount, voucherCode: voucher?.code,
+              total: subtotal.add(fee).sub(discount).sub(shippingDiscount), ...snapshot,
+              items: { create: items },
+              history: { create: { status: 'PENDING', changedBy: buyerId } },
+            },
+            include: { items: true },
+          });
+          if (voucher) await this.vouchers.recordUsage(tx, voucher.id, buyerId, order.id, voucher.code);
+          created.push(order);
         }
         return created;
       });
     } catch (e) {
-      await this.products.release(stockItems, `checkout:${reservationId}`);
-      if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') throw new ConflictException('Checkout already placed');
+      await this.products.release(stockItems);
       throw e;
     }
 
@@ -152,104 +114,52 @@ export class OrderService {
     return { items, total, page, limit };
   }
 
-  // Chỉ buyer / seller của đơn hoặc ADMIN; kèm lịch sử trạng thái (mới nhất trước)
+  // Chỉ buyer / seller của đơn hoặc ADMIN
   async findOne(id: string, user: JwtPayload) {
-    const order = await this.prisma.order.findUnique({ where: { id }, include: DETAIL });
+    const order = await this.prisma.order.findUnique({ where: { id }, include: { items: { include: { review: true } }, history: { orderBy: { createdAt: 'asc' } }, returnRequest: { select: { id: true, status: true } } } });
     if (!order) throw new NotFoundException('Order not found');
     if (user.role !== 'ADMIN' && ![order.buyerId, order.sellerId].includes(user.sub)) throw new ForbiddenException();
     return order;
   }
 
   // ADMIN / seller chủ đơn: đổi theo NEXT_STATUS; buyer chủ đơn: chỉ huỷ khi PENDING
-  async updateStatus(id: string, { status, shipping }: UpdateOrderStatusDto, user: JwtPayload) {
+  // SHIPPING: bắt buộc đơn vị vận chuyển + mã vận đơn; COD: DELIVERED → PAID, CANCELLED → CANCELLED
+  async updateStatus(id: string, { status, carrier, trackingCode, estimatedDelivery }: UpdateOrderStatusDto, user: JwtPayload) {
     const order = await this.prisma.order.findUnique({ where: { id }, include: { items: true } });
     if (!order) throw new NotFoundException('Order not found');
 
     const isManager = user.role === 'ADMIN' || order.sellerId === user.sub;
     const isBuyerCancel = order.buyerId === user.sub && order.status === 'PENDING' && status === 'CANCELLED';
     if (!isManager && !isBuyerCancel) throw new ForbiddenException();
-    const retryingRelease = status === 'CANCELLED' && order.stockReleasePending;
-    if (!retryingRelease && !NEXT_STATUS[order.status].includes(status)) {
-      throw new BadRequestException(`Cannot change ${order.status} → ${status}`);
-    }
+    if (!NEXT_STATUS[order.status].includes(status)) throw new BadRequestException(`Cannot change ${order.status} → ${status}`);
 
-    if (status === 'CANCELLED') {
-      if (!retryingRelease) {
-        const { count } = await this.prisma.order.updateMany({
-          where: { id, status: order.status, stockReleasePending: false },
-          data: { stockReleasePending: true },
-        });
-        if (!count) throw new ConflictException('Order status changed, please retry');
-      }
-      await this.products.release(
-        order.items.map(({ productId, quantity }) => ({ productId, quantity })),
-        `cancel:${id}`,
-      );
-      const count = await this.changeStatus(order, { stockReleasePending: true }, { status: 'CANCELLED', stockReleasePending: false }, user.sub);
-      if (count) this.publishStatus(order, 'CANCELLED', user.sub);
-      return this.prisma.order.findUniqueOrThrow({ where: { id }, include: DETAIL });
-    }
+    if (status === 'SHIPPING' && (!carrier?.trim() || !trackingCode?.trim()))
+      throw new BadRequestException('Carrier and tracking code are required');
 
-    // Vận chuyển / giao hàng / thanh toán COD theo trạng thái mới
-    const now = new Date();
-    const data: Prisma.OrderUpdateManyMutationInput & { status: OrderStatus } = { status };
-    if (status === 'SHIPPING') {
-      Object.assign(data, {
-        carrier: shipping!.carrier,
-        trackingCode: shipping!.trackingCode,
-        estimatedDelivery: shipping!.estimatedDelivery
-          ? new Date(shipping!.estimatedDelivery)
-          : new Date(order.createdAt.getTime() + ESTIMATED_DAYS * 86_400_000),
-        shippedAt: now,
-      });
-    }
-    if (status === 'DELIVERED') Object.assign(data, { deliveredAt: now, ...(order.paymentMethod === 'COD' && { paymentStatus: 'PAID' }) });
-
+    const data: Prisma.OrderUpdateManyMutationInput = {
+      status,
+      ...(status === 'SHIPPING' && { carrier: carrier!.trim(), trackingCode: trackingCode!.trim(), estimatedDelivery: estimatedDelivery ? new Date(estimatedDelivery) : null }),
+      ...(status === 'DELIVERED' && { paymentStatus: 'PAID' }),
+      ...(status === 'CANCELLED' && { paymentStatus: 'CANCELLED' }),
+    };
     // Chỉ cập nhật nếu status chưa bị request khác đổi
-    const count = await this.changeStatus(order, { stockReleasePending: false }, data, user.sub);
-    if (!count) throw new ConflictException('Order status changed, please retry');
-
-    const updated = await this.prisma.order.findUniqueOrThrow({ where: { id }, include: DETAIL });
-    this.publishStatus(order, status, user.sub, updated);
-    return updated;
-  }
-
-  // updateMany có điều kiện status cũ + ghi lịch sử trong cùng transaction
-  private changeStatus(
-    order: { id: string; status: OrderStatus },
-    where: Prisma.OrderWhereInput,
-    data: Prisma.OrderUpdateManyMutationInput & { status: OrderStatus },
-    changedBy: string,
-  ) {
-    return this.prisma.$transaction(async (tx) => {
-      const { count } = await tx.order.updateMany({ where: { id: order.id, status: order.status, ...where }, data });
-      if (count) await tx.orderStatusHistory.create({ data: { orderId: order.id, status: data.status, changedBy } });
+    const count = await this.prisma.$transaction(async (tx) => {
+      const { count } = await tx.order.updateMany({ where: { id, status: order.status }, data });
+      if (count) await tx.orderStatusHistory.create({ data: { orderId: id, status, changedBy: user.sub } });
+      if (count && status === 'CANCELLED') await this.vouchers.releaseForOrder(tx, id);
       return count;
     });
-  }
+    if (!count) throw new ConflictException('Order status changed, please retry');
 
-  private publishStatus(
-    order: { id: string; buyerId: string; sellerId: string; status: OrderStatus; items: { productId: string; quantity: number }[] },
-    status: OrderStatus,
-    changedBy: string,
-    updated?: { carrier: string | null; trackingCode: string | null; estimatedDelivery: Date | null },
-  ) {
+    if (status === 'CANCELLED') await this.products.release(order.items.map(({ productId, variantId, quantity }) => ({ productId, variantId: variantId ?? undefined, quantity })));
     this.events.publish(ORDER_STATUS_CHANGED, {
-      orderId: order.id,
+      orderId: id,
       buyerId: order.buyerId,
       sellerId: order.sellerId,
       from: order.status,
       to: status,
-      changedBy,
-      items: order.items.map(({ productId, quantity }) => ({ productId, quantity })),
-      ...(status === 'SHIPPING' &&
-        updated?.carrier && {
-          shipping: {
-            carrier: updated.carrier as Carrier,
-            trackingCode: updated.trackingCode!,
-            estimatedDelivery: updated.estimatedDelivery!.toISOString(),
-          },
-        }),
+      changedBy: user.sub,
     } satisfies OrderStatusChangedEvent);
+    return this.findOne(id, user);
   }
 }

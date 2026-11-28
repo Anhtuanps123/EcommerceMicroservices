@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
 import type { JwtPayload } from '@ecommerce/shared';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import { Roles } from '../auth/roles.guard.js';
@@ -11,15 +11,8 @@ export class OrderController {
 
   @Post()
   @UseGuards(JwtAuthGuard)
-  create(@Body() dto: CreateOrderDto, @Req() req: { user: JwtPayload }) {
-    return this.orderService.create(req.user.sub, dto);
-  }
-
-  @Post('preview')
-  @HttpCode(200)
-  @UseGuards(JwtAuthGuard)
-  preview(@Req() req: { user: JwtPayload }) {
-    return this.orderService.preview(req.user.sub);
+  create(@Req() req: { user: JwtPayload; headers: { authorization?: string } }, @Body() dto: CreateOrderDto) {
+    return this.orderService.create(req.user.sub, dto, req.headers.authorization);
   }
 
   @Get()

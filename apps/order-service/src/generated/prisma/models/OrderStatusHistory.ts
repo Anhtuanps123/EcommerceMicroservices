@@ -28,7 +28,6 @@ export type OrderStatusHistoryMinAggregateOutputType = {
   id: string | null
   orderId: string | null
   status: $Enums.OrderStatus | null
-  note: string | null
   changedBy: string | null
   createdAt: Date | null
 }
@@ -37,7 +36,6 @@ export type OrderStatusHistoryMaxAggregateOutputType = {
   id: string | null
   orderId: string | null
   status: $Enums.OrderStatus | null
-  note: string | null
   changedBy: string | null
   createdAt: Date | null
 }
@@ -46,7 +44,6 @@ export type OrderStatusHistoryCountAggregateOutputType = {
   id: number
   orderId: number
   status: number
-  note: number
   changedBy: number
   createdAt: number
   _all: number
@@ -57,7 +54,6 @@ export type OrderStatusHistoryMinAggregateInputType = {
   id?: true
   orderId?: true
   status?: true
-  note?: true
   changedBy?: true
   createdAt?: true
 }
@@ -66,7 +62,6 @@ export type OrderStatusHistoryMaxAggregateInputType = {
   id?: true
   orderId?: true
   status?: true
-  note?: true
   changedBy?: true
   createdAt?: true
 }
@@ -75,7 +70,6 @@ export type OrderStatusHistoryCountAggregateInputType = {
   id?: true
   orderId?: true
   status?: true
-  note?: true
   changedBy?: true
   createdAt?: true
   _all?: true
@@ -157,7 +151,6 @@ export type OrderStatusHistoryGroupByOutputType = {
   id: string
   orderId: string
   status: $Enums.OrderStatus
-  note: string | null
   changedBy: string
   createdAt: Date
   _count: OrderStatusHistoryCountAggregateOutputType | null
@@ -187,7 +180,6 @@ export type OrderStatusHistoryWhereInput = {
   id?: Prisma.StringFilter<"OrderStatusHistory"> | string
   orderId?: Prisma.StringFilter<"OrderStatusHistory"> | string
   status?: Prisma.EnumOrderStatusFilter<"OrderStatusHistory"> | $Enums.OrderStatus
-  note?: Prisma.StringNullableFilter<"OrderStatusHistory"> | string | null
   changedBy?: Prisma.StringFilter<"OrderStatusHistory"> | string
   createdAt?: Prisma.DateTimeFilter<"OrderStatusHistory"> | Date | string
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
@@ -197,7 +189,6 @@ export type OrderStatusHistoryOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  note?: Prisma.SortOrderInput | Prisma.SortOrder
   changedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   order?: Prisma.OrderOrderByWithRelationInput
@@ -210,7 +201,6 @@ export type OrderStatusHistoryWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.OrderStatusHistoryWhereInput | Prisma.OrderStatusHistoryWhereInput[]
   orderId?: Prisma.StringFilter<"OrderStatusHistory"> | string
   status?: Prisma.EnumOrderStatusFilter<"OrderStatusHistory"> | $Enums.OrderStatus
-  note?: Prisma.StringNullableFilter<"OrderStatusHistory"> | string | null
   changedBy?: Prisma.StringFilter<"OrderStatusHistory"> | string
   createdAt?: Prisma.DateTimeFilter<"OrderStatusHistory"> | Date | string
   order?: Prisma.XOR<Prisma.OrderScalarRelationFilter, Prisma.OrderWhereInput>
@@ -220,7 +210,6 @@ export type OrderStatusHistoryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  note?: Prisma.SortOrderInput | Prisma.SortOrder
   changedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.OrderStatusHistoryCountOrderByAggregateInput
@@ -235,7 +224,6 @@ export type OrderStatusHistoryScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"OrderStatusHistory"> | string
   orderId?: Prisma.StringWithAggregatesFilter<"OrderStatusHistory"> | string
   status?: Prisma.EnumOrderStatusWithAggregatesFilter<"OrderStatusHistory"> | $Enums.OrderStatus
-  note?: Prisma.StringNullableWithAggregatesFilter<"OrderStatusHistory"> | string | null
   changedBy?: Prisma.StringWithAggregatesFilter<"OrderStatusHistory"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"OrderStatusHistory"> | Date | string
 }
@@ -243,7 +231,6 @@ export type OrderStatusHistoryScalarWhereWithAggregatesInput = {
 export type OrderStatusHistoryCreateInput = {
   id?: string
   status: $Enums.OrderStatus
-  note?: string | null
   changedBy: string
   createdAt?: Date | string
   order: Prisma.OrderCreateNestedOneWithoutHistoryInput
@@ -253,7 +240,6 @@ export type OrderStatusHistoryUncheckedCreateInput = {
   id?: string
   orderId: string
   status: $Enums.OrderStatus
-  note?: string | null
   changedBy: string
   createdAt?: Date | string
 }
@@ -261,7 +247,6 @@ export type OrderStatusHistoryUncheckedCreateInput = {
 export type OrderStatusHistoryUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   order?: Prisma.OrderUpdateOneRequiredWithoutHistoryNestedInput
@@ -271,7 +256,6 @@ export type OrderStatusHistoryUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -280,7 +264,6 @@ export type OrderStatusHistoryCreateManyInput = {
   id?: string
   orderId: string
   status: $Enums.OrderStatus
-  note?: string | null
   changedBy: string
   createdAt?: Date | string
 }
@@ -288,7 +271,6 @@ export type OrderStatusHistoryCreateManyInput = {
 export type OrderStatusHistoryUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -297,7 +279,6 @@ export type OrderStatusHistoryUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -316,7 +297,6 @@ export type OrderStatusHistoryCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  note?: Prisma.SortOrder
   changedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -325,7 +305,6 @@ export type OrderStatusHistoryMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  note?: Prisma.SortOrder
   changedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -334,7 +313,6 @@ export type OrderStatusHistoryMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  note?: Prisma.SortOrder
   changedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -384,7 +362,6 @@ export type OrderStatusHistoryUncheckedUpdateManyWithoutOrderNestedInput = {
 export type OrderStatusHistoryCreateWithoutOrderInput = {
   id?: string
   status: $Enums.OrderStatus
-  note?: string | null
   changedBy: string
   createdAt?: Date | string
 }
@@ -392,7 +369,6 @@ export type OrderStatusHistoryCreateWithoutOrderInput = {
 export type OrderStatusHistoryUncheckedCreateWithoutOrderInput = {
   id?: string
   status: $Enums.OrderStatus
-  note?: string | null
   changedBy: string
   createdAt?: Date | string
 }
@@ -430,7 +406,6 @@ export type OrderStatusHistoryScalarWhereInput = {
   id?: Prisma.StringFilter<"OrderStatusHistory"> | string
   orderId?: Prisma.StringFilter<"OrderStatusHistory"> | string
   status?: Prisma.EnumOrderStatusFilter<"OrderStatusHistory"> | $Enums.OrderStatus
-  note?: Prisma.StringNullableFilter<"OrderStatusHistory"> | string | null
   changedBy?: Prisma.StringFilter<"OrderStatusHistory"> | string
   createdAt?: Prisma.DateTimeFilter<"OrderStatusHistory"> | Date | string
 }
@@ -438,7 +413,6 @@ export type OrderStatusHistoryScalarWhereInput = {
 export type OrderStatusHistoryCreateManyOrderInput = {
   id?: string
   status: $Enums.OrderStatus
-  note?: string | null
   changedBy: string
   createdAt?: Date | string
 }
@@ -446,7 +420,6 @@ export type OrderStatusHistoryCreateManyOrderInput = {
 export type OrderStatusHistoryUpdateWithoutOrderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -454,7 +427,6 @@ export type OrderStatusHistoryUpdateWithoutOrderInput = {
 export type OrderStatusHistoryUncheckedUpdateWithoutOrderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -462,7 +434,6 @@ export type OrderStatusHistoryUncheckedUpdateWithoutOrderInput = {
 export type OrderStatusHistoryUncheckedUpdateManyWithoutOrderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
-  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -473,7 +444,6 @@ export type OrderStatusHistorySelect<ExtArgs extends runtime.Types.Extensions.In
   id?: boolean
   orderId?: boolean
   status?: boolean
-  note?: boolean
   changedBy?: boolean
   createdAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
@@ -483,7 +453,6 @@ export type OrderStatusHistorySelectCreateManyAndReturn<ExtArgs extends runtime.
   id?: boolean
   orderId?: boolean
   status?: boolean
-  note?: boolean
   changedBy?: boolean
   createdAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
@@ -493,7 +462,6 @@ export type OrderStatusHistorySelectUpdateManyAndReturn<ExtArgs extends runtime.
   id?: boolean
   orderId?: boolean
   status?: boolean
-  note?: boolean
   changedBy?: boolean
   createdAt?: boolean
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
@@ -503,12 +471,11 @@ export type OrderStatusHistorySelectScalar = {
   id?: boolean
   orderId?: boolean
   status?: boolean
-  note?: boolean
   changedBy?: boolean
   createdAt?: boolean
 }
 
-export type OrderStatusHistoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "status" | "note" | "changedBy" | "createdAt", ExtArgs["result"]["orderStatusHistory"]>
+export type OrderStatusHistoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderId" | "status" | "changedBy" | "createdAt", ExtArgs["result"]["orderStatusHistory"]>
 export type OrderStatusHistoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   order?: boolean | Prisma.OrderDefaultArgs<ExtArgs>
 }
@@ -528,7 +495,6 @@ export type $OrderStatusHistoryPayload<ExtArgs extends runtime.Types.Extensions.
     id: string
     orderId: string
     status: $Enums.OrderStatus
-    note: string | null
     changedBy: string
     createdAt: Date
   }, ExtArgs["result"]["orderStatusHistory"]>
@@ -958,7 +924,6 @@ export interface OrderStatusHistoryFieldRefs {
   readonly id: Prisma.FieldRef<"OrderStatusHistory", 'String'>
   readonly orderId: Prisma.FieldRef<"OrderStatusHistory", 'String'>
   readonly status: Prisma.FieldRef<"OrderStatusHistory", 'OrderStatus'>
-  readonly note: Prisma.FieldRef<"OrderStatusHistory", 'String'>
   readonly changedBy: Prisma.FieldRef<"OrderStatusHistory", 'String'>
   readonly createdAt: Prisma.FieldRef<"OrderStatusHistory", 'DateTime'>
 }

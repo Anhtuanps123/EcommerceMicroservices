@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useActionState, useState } from 'react';
-import { Image as ImageIcon } from 'lucide-react';
+import { useActionState } from 'react';
 import { saveProduct } from '@/lib/product-actions';
 import type { Category, Product } from '@/lib/types';
 import { Banner, Button, Field, buttonClass, cx } from '@/components/ui';
+import { VariantEditor } from './variant-editor';
+import { ImagePicker } from './image-picker';
 
 const box = 'w-full rounded-sm border bg-surface px-3 text-body outline-none focus:border-brand';
 
@@ -18,9 +19,8 @@ export function ProductForm({ product, categories }: { product?: Product; catego
     price: product ? String(Number(product.price)) : '',
     stock: String(product?.stock ?? 0),
     categoryId: product?.categoryId ?? '',
-    imageUrl: product?.imageUrl ?? '',
+    images: product?.images?.length ? product.images.map((i) => i.url).join('\n') : (product?.imageUrl ?? ''),
   };
-  const [imageUrl, setImageUrl] = useState(values.imageUrl);
   const errors = state.fieldErrors ?? {};
 
   return (
@@ -34,7 +34,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
       </label>
       {/* < md dọc, md: Giá / Tồn kho / Danh mục 1 hàng, lg: Danh mục xuống dòng */}
       <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-2">
-        <Field label="Giá (₫) *" name="price" inputMode="decimal" required defaultValue={values.price} error={errors.price} />
+        <Field label="Giá (₫) *" name="price" inputMode="decimal" defaultValue={values.price} error={errors.price} />
         <Field label="Tồn kho" name="stock" inputMode="numeric" defaultValue={values.stock} error={errors.stock} />
         <label className="flex flex-col gap-1.5 lg:col-span-2">
           <span className="font-medium">Danh mục</span>
@@ -49,23 +49,8 @@ export function ProductForm({ product, categories }: { product?: Product; catego
           {errors.categoryId && <span className="text-caption text-error">{errors.categoryId}</span>}
         </label>
       </div>
-      {/* < md: ảnh xem trước trên ô link */}
-      <div className="flex flex-col-reverse gap-4 md:flex-row md:items-end">
-        <div className="md:flex-1">
-          <Field
-            label="Link ảnh"
-            name="imageUrl"
-            placeholder="https://..."
-            defaultValue={values.imageUrl}
-            onChange={(event) => setImageUrl(event.target.value)}
-            error={errors.imageUrl}
-          />
-        </div>
-        <div className="flex size-30 shrink-0 items-center justify-center overflow-hidden rounded-sm bg-page text-fg-muted">
-          {/* eslint-disable-next-line @next/next/no-img-element -- URL ảnh bất kỳ do seller nhập */}
-          {imageUrl ? <img src={imageUrl} alt="Xem trước" className="size-full object-cover" /> : <ImageIcon className="size-8" />}
-        </div>
-      </div>
+      <ImagePicker initialUrls={values.images.split('\n').filter(Boolean)} error={errors.images} />
+      <VariantEditor product={product} submitted={state.values?.variants} error={errors.variants} />
       <div className="flex justify-end gap-3 pt-2">
         <Link href="/seller/products" className={buttonClass('ghost', 'h-10 flex-1 border border-border md:flex-none')}>
           Huỷ

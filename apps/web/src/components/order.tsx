@@ -1,9 +1,10 @@
 // Hiển thị đơn hàng dùng chung buyer / seller (Figma: Order Card, Status Step)
 import { Fragment, type ReactNode } from 'react';
-import { Check, Image as ImageIcon, Store, Truck, X } from 'lucide-react';
-import { CARRIERS, ORDER_STATUS, PAYMENT_METHOD, PAYMENT_STATUS, formatDate, formatDateTime, formatPrice, orderCode } from '@/lib/format';
+import { Check, Image as ImageIcon, Store, X } from 'lucide-react';
+import { ORDER_STATUS, formatDateTime, formatPrice, orderCode } from '@/lib/format';
 import type { Order, OrderStatus } from '@/lib/types';
-import { CopyButton } from './copy-button';
+import { ReviewButton } from './review-form';
+import { Stars } from './stars';
 import { Badge, cx } from './ui';
 
 export const StatusBadge = ({ status }: { status: OrderStatus }) => <Badge tone={ORDER_STATUS[status].tone}>{ORDER_STATUS[status].label}</Badge>;
@@ -43,19 +44,9 @@ export function OrderInfo({ rows }: { rows: [string, ReactNode][] }) {
 
 const ITEM_GRID = 'md:grid md:grid-cols-[56px_1fr_140px_100px_140px] md:items-center md:gap-4';
 
-const shippingFeeText = (fee: string) => (Number(fee) ? formatPrice(fee) : 'Miễn phí');
-
-// Dòng "Thanh toán" ở Thông tin đơn: phương thức + Badge trạng thái
-export const paymentRow = (order: Order): [string, ReactNode] => [
-  'Thanh toán',
-  <span key="payment" className="inline-flex flex-wrap items-center gap-2">
-    {PAYMENT_METHOD[order.paymentMethod]}
-    <Badge tone={PAYMENT_STATUS[order.paymentStatus].tone}>{PAYMENT_STATUS[order.paymentStatus].label}</Badge>
-  </span>,
-];
-
-// Bảng item snapshot + Tạm tính · Phí vận chuyển · tổng (buyer: Tổng thanh toán, seller: Thu hộ COD); < md: dòng "đơn giá ×SL … thành tiền"
-export function OrderItems({ order, totalLabel }: { order: Order; totalLabel: string }) {
+// Bảng item snapshot + tổng (buyer: Tổng tiền, seller: Doanh thu đơn); < md: dòng "đơn giá ×SL … thành tiền"
+// reviewable: buyer xem đơn DELIVERED → nút Đánh giá / sao đã đánh giá
+export function OrderItems({ order, totalLabel, reviewable }: { order: Order; totalLabel: string; reviewable?: boolean }) {
   return (
     <section className="rounded-md bg-surface">
       <div className={cx(ITEM_GRID, 'hidden px-6 py-4 text-fg-secondary')}>
@@ -68,7 +59,22 @@ export function OrderItems({ order, totalLabel }: { order: Order; totalLabel: st
         <div key={item.id} className={cx(ITEM_GRID, 'flex gap-3 border-t border-border px-4 py-3 max-md:nth-2:border-t-0 md:px-6')}>
           <ItemThumb />
           <div className="flex min-w-0 flex-1 flex-col gap-1 md:contents">
-            <span className="line-clamp-2">{item.name}</span>
+            <span className="min-w-0">
+              <span className="line-clamp-2">{item.name}</span>
+              {item.variantLabel && <span className="text-caption text-fg-muted">Phân loại: {item.variantLabel}</span>}
+              {reviewable && order.status === 'DELIVERED' && (
+                <span className="mt-1 flex items-center gap-2">
+                  {item.review ? (
+                    <>
+                      <Stars rating={item.review.rating} />
+                      <span className="text-caption text-fg-muted">Đã đánh giá</span>
+                    </>
+                  ) : (
+                    <ReviewButton item={item} />
+                  )}
+                </span>
+              )}
+            </span>
             <div className="flex items-center gap-2 md:contents">
               <span className="text-fg-secondary md:text-right">{formatPrice(item.price)}</span>
               <span className="text-fg-secondary md:text-center">x{item.quantity}</span>
@@ -77,13 +83,14 @@ export function OrderItems({ order, totalLabel }: { order: Order; totalLabel: st
           </div>
         </div>
       ))}
-      <div className="flex flex-col items-end gap-2 border-t border-border px-4 py-4 md:px-6">
-        <p className="flex gap-4 text-fg-secondary">
-          Tạm tính <span className="w-32 text-right text-fg">{formatPrice(order.subtotal)}</span>
-        </p>
-        <p className="flex gap-4 text-fg-secondary">
-          Phí vận chuyển <span className="w-32 text-right text-fg">{shippingFeeText(order.shippingFee)}</span>
-        </p>
+      <div className="flex flex-col items-end gap-1 border-t border-border px-4 py-4 md:px-6">
+        <p className="text-fg-secondary">Tạm tính: {formatPrice(order.subtotal)}</p>
+        <p className="text-fg-secondary">Phí vận chuyển: {Number(order.shippingFee) ? formatPrice(order.shippingFee) : 'Miễn phí'}</p>
+        {order.voucherCode && (
+          <p className="text-success">
+            Voucher {order.voucherCode}: -{formatPrice(Number(order.discount) + Number(order.shippingDiscount))}
+          </p>
+        )}
         <p className="flex items-center gap-4">
           {totalLabel}: <span className="text-price-lg text-brand">{formatPrice(order.total)}</span>
         </p>
@@ -92,79 +99,44 @@ export function OrderItems({ order, totalLabel }: { order: Order; totalLabel: st
   );
 }
 
-// Mốc lịch sử đơn (timeline)
-const HISTORY_LABEL: Record<OrderStatus, string> = {
-  PENDING: 'Đặt hàng thành công',
-  CONFIRMED: 'Người bán đã xác nhận',
-  SHIPPING: 'Đã giao cho đơn vị vận chuyển',
-  DELIVERED: 'Giao hàng thành công',
-  CANCELLED: 'Đơn hàng đã huỷ',
-};
+const PAYMENT_STATUS = { UNPAID: 'Chưa thanh toán', PAID: 'Đã thanh toán', CANCELLED: 'Đã huỷ', REFUNDED: 'Đã hoàn tiền' } as const;
 
-// Thông tin vận chuyển + Lịch sử đơn hàng (Figma 4.13 Shipping Row); empty: chưa có vận đơn
-export function OrderShipping({ order, empty }: { order: Order; empty: ReactNode }) {
-  const rows: [string, ReactNode][] = order.trackingCode
-    ? [
-        ['Đơn vị vận chuyển', CARRIERS[order.carrier!]],
-        [
-          'Mã vận đơn',
-          <>
-            <span className="font-medium">{order.trackingCode}</span>
-            <CopyButton text={order.trackingCode} />
-          </>,
-        ],
-        ['Giao dự kiến', formatDate(order.estimatedDelivery!)],
-        ...(order.deliveredAt ? [['Đã giao lúc', formatDateTime(order.deliveredAt)] as [string, string]] : []),
-      ]
-    : [];
-  const note = (status: OrderStatus) =>
-    status === 'SHIPPING' && order.trackingCode
-      ? `${CARRIERS[order.carrier!]} · ${order.trackingCode}`
-      : status === 'DELIVERED' && order.paymentMethod === 'COD'
-        ? `Đã thu COD ${formatPrice(order.total)}`
-        : null;
-
+// Figma 71:6517 / 71:6693: thanh toán COD + vận đơn + lịch sử trạng thái
+export function OrderTracking({ order }: { order: Order }) {
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      <section className="flex flex-col gap-3 rounded-md bg-surface p-4 md:p-6">
-        <h2 className="flex items-center gap-2 text-h3">
-          <Truck className="size-5" />
-          Thông tin vận chuyển
-        </h2>
-        {rows.length ? (
-          rows.map(([label, value]) => (
-            <p key={label} className="flex">
-              <span className="w-34 shrink-0 text-fg-secondary">{label}</span>
-              <span className="min-w-0 break-words">{value}</span>
-            </p>
-          ))
-        ) : (
-          <div className="rounded-md bg-muted p-4 text-fg-secondary">{empty}</div>
-        )}
-      </section>
-      <section className="flex flex-col gap-3 rounded-md bg-surface p-4 md:p-6">
-        <h2 className="text-h3">Lịch sử đơn hàng</h2>
-        <ol>
-          {order.history?.map((item, index) => (
-            <li key={item.id} className="relative flex gap-3 pb-4 last:pb-0">
-              {/* line nối các mốc */}
-              {index < order.history!.length - 1 && <span className="absolute top-4 bottom-0 left-[5px] w-0.5 bg-border" />}
-              <span
-                className={cx(
-                  'relative mt-1.5 size-3 shrink-0 rounded-full',
-                  index ? 'border-2 border-border bg-surface' : item.status === 'DELIVERED' ? 'bg-success' : 'bg-brand',
-                )}
-              />
-              <div className="flex flex-col">
-                <span className={cx(index ? 'text-fg-secondary' : 'font-medium')}>{HISTORY_LABEL[item.status]}</span>
-                <span className="text-caption text-fg-muted">{formatDateTime(item.createdAt)}</span>
-                {note(item.status) && <span className="text-caption text-fg-secondary">{note(item.status)}</span>}
-              </div>
+    <section className="flex flex-col gap-4 rounded-md bg-surface p-4 md:p-6">
+      <h2 className="text-h3">Vận chuyển & thanh toán</h2>
+      <div className="grid gap-3 md:grid-cols-2">
+        <p className="flex flex-col">
+          <span className="text-fg-secondary">Thanh toán</span>
+          <span>
+            Thanh toán khi nhận hàng (COD) · <span className={order.paymentStatus === 'PAID' ? 'text-success' : undefined}>{PAYMENT_STATUS[order.paymentStatus]}</span>
+          </span>
+        </p>
+        <p className="flex flex-col">
+          <span className="text-fg-secondary">Vận đơn</span>
+          {order.trackingCode ? (
+            <span>
+              {order.carrier} · <span className="font-medium">{order.trackingCode}</span>
+              {order.estimatedDelivery && ` · Dự kiến ${new Date(order.estimatedDelivery).toLocaleDateString('vi-VN')}`}
+            </span>
+          ) : (
+            <span className="text-fg-muted">Chưa có (người bán nhập khi bắt đầu giao)</span>
+          )}
+        </p>
+      </div>
+      {!!order.history?.length && (
+        <ol className="flex flex-col gap-3 border-l-2 border-border pl-4">
+          {[...order.history].reverse().map((entry, i) => (
+            <li key={entry.id} className="relative">
+              <span className={cx('absolute top-1.5 -left-5.5 size-2.5 rounded-full', i === 0 ? 'bg-brand' : 'bg-border')} />
+              <p className={i === 0 ? 'font-medium' : 'text-fg-secondary'}>{ORDER_STATUS[entry.status].label}</p>
+              <p className="text-caption text-fg-muted">{formatDateTime(entry.createdAt)}</p>
             </li>
           ))}
         </ol>
-      </section>
-    </div>
+      )}
+    </section>
   );
 }
 
@@ -173,7 +145,7 @@ export function OrderCard({
   order,
   party,
   actions,
-  totalLabel = 'Tổng thanh toán',
+  totalLabel = 'Tổng tiền',
 }: {
   order: Order;
   party: ReactNode;
@@ -196,23 +168,13 @@ export function OrderCard({
           <ItemThumb />
           <div className="min-w-0 flex-1">
             <p className="line-clamp-2">{item.name}</p>
-            <p className="text-caption text-fg-muted">x{item.quantity}</p>
+            <p className="text-caption text-fg-muted">{item.variantLabel && `Phân loại: ${item.variantLabel} · `}x{item.quantity}</p>
           </div>
           <span className="shrink-0">{formatPrice(item.price)}</span>
         </div>
       ))}
       {/* < md: tổng tiền trên, nút chia đều full width */}
       <div className="flex flex-col gap-3 border-t border-border px-4 py-3 md:flex-row md:items-center md:justify-end md:px-6 md:py-4">
-        {/* COD · phí ship · vận đơn (Figma 4.13 Order Card) */}
-        <div className="flex flex-wrap items-center gap-2 text-caption text-fg-secondary md:mr-auto">
-          <Badge>{order.paymentMethod}</Badge>
-          {Number(order.shippingFee) ? <span>Phí vận chuyển {formatPrice(order.shippingFee)}</span> : <Badge tone="success">Miễn phí vận chuyển</Badge>}
-          {order.trackingCode && (
-            <span>
-              {CARRIERS[order.carrier!]} · {order.trackingCode}
-            </span>
-          )}
-        </div>
         <p className="flex items-center justify-end gap-3">
           {totalLabel}: <span className="text-price text-brand">{formatPrice(order.total)}</span>
         </p>
@@ -224,7 +186,7 @@ export function OrderCard({
 
 const STEPS: OrderStatus[] = ['PENDING', 'CONFIRMED', 'SHIPPING', 'DELIVERED'];
 
-// PENDING → CONFIRMED → SHIPPING → DELIVERED; CANCELLED: Chờ xác nhận → Đã huỷ (bước huỷ xem ở Lịch sử đơn hàng)
+// PENDING → CONFIRMED → SHIPPING → DELIVERED; CANCELLED: Chờ xác nhận → Đã huỷ (không biết huỷ ở bước nào, backend không lưu lịch sử)
 export function StatusSteps({ status }: { status: OrderStatus }) {
   const steps = status === 'CANCELLED' ? (['PENDING', 'CANCELLED'] as OrderStatus[]) : STEPS;
   const current = steps.indexOf(status);

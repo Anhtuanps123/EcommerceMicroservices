@@ -1,6 +1,6 @@
-import { Body, Controller, Get, Headers, HttpCode, Param, ParseUUIDPipe, Patch, Post, Query, Redirect, Req, Res, UnauthorizedException, UseGuards, ValidationPipe } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import type { Response } from 'express';
+import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Put, Query, Redirect, Req, UseGuards, ValidationPipe } from '@nestjs/common';
+import { AddressService } from './address.service.js';
+import { AddressDto } from './dto/address.dto.js';
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './dto/login.dto.js';
 import { ChangePasswordDto, ForgotPasswordDto, ResetPasswordDto } from './dto/password.dto.js';
@@ -13,13 +13,31 @@ import { Roles } from './roles.guard.js';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService, private readonly config: ConfigService) {}
+  constructor(private readonly authService: AuthService, private readonly addresses: AddressService) {}
 
-  @Get('internal/session/:id')
-  session(@Param('id', ParseUUIDPipe) id: string, @Headers('x-internal-key') key?: string) {
-    if (key !== this.config.getOrThrow('INTERNAL_API_KEY')) throw new UnauthorizedException();
-    return this.authService.session(id);
-  }
+  @Get('addresses')
+  @UseGuards(JwtAuthGuard)
+  listAddresses(@Req() req: { user: JwtPayload }) { return this.addresses.list(req.user.sub); }
+
+  @Post('addresses')
+  @UseGuards(JwtAuthGuard)
+  createAddress(@Req() req: { user: JwtPayload }, @Body() dto: AddressDto) { return this.addresses.create(req.user.sub, dto); }
+
+  @Get('addresses/:id')
+  @UseGuards(JwtAuthGuard)
+  getAddress(@Req() req: { user: JwtPayload }, @Param('id', ParseUUIDPipe) id: string) { return this.addresses.findOne(req.user.sub, id); }
+
+  @Put('addresses/:id')
+  @UseGuards(JwtAuthGuard)
+  updateAddress(@Req() req: { user: JwtPayload }, @Param('id', ParseUUIDPipe) id: string, @Body() dto: AddressDto) { return this.addresses.update(req.user.sub, id, dto); }
+
+  @Patch('addresses/:id/default')
+  @UseGuards(JwtAuthGuard)
+  defaultAddress(@Req() req: { user: JwtPayload }, @Param('id', ParseUUIDPipe) id: string) { return this.addresses.setDefault(req.user.sub, id); }
+
+  @Delete('addresses/:id')
+  @UseGuards(JwtAuthGuard)
+  deleteAddress(@Req() req: { user: JwtPayload }, @Param('id', ParseUUIDPipe) id: string) { return this.addresses.remove(req.user.sub, id); }
 
   @Post('register')
   register(@Body() dto: RegisterDto) {
@@ -81,34 +99,13 @@ export class AuthController {
 
   @Get('google')
   @Redirect()
-  async google(@Res({ passthrough: true }) res: Response) {
-    const { url, nonce } = await this.authService.googleAuthUrl();
-    if (nonce) res.cookie('google_oauth_state', nonce, this.googleStateCookieOptions);
-    return { url };
+  async google() {
+    return { url: await this.authService.googleAuthUrl() };
   }
 
   @Get('google/callback')
   @Redirect()
-  async googleCallback(@Req() req: { headers: { cookie?: string } }, @Res({ passthrough: true }) res: Response, @Query('code') code?: string, @Query('state') state?: string) {
-    const nonce = parseCookie(req.headers.cookie, 'google_oauth_state');
-    res.clearCookie('google_oauth_state', this.googleStateCookieOptions);
-    return { url: await this.authService.googleRedirectUrl(code, state, nonce) };
+  async googleCallback(@Query('code') code?: string, @Query('state') state?: string) {
+    return { url: await this.authService.googleRedirectUrl(code, state) };
   }
-
-  private get googleStateCookieOptions() {
-    return {
-      httpOnly: true,
-      secure: this.config.getOrThrow<string>('GOOGLE_CALLBACK_URL').startsWith('https://'),
-      sameSite: 'lax' as const,
-      path: '/auth/google/callback',
-      maxAge: 10 * 60_000,
-    };
-  }
-}
-
-function parseCookie(header: string | undefined, name: string) {
-  return header
-    ?.split(';')
-    .map((part) => part.trim().split('='))
-    .find(([key]) => key === name)?.[1];
 }

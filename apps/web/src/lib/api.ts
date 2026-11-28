@@ -1,8 +1,7 @@
-// URL public được nhúng vào link/socket chạy trong browser.
+// Gọi backend qua API Gateway; API_URL cho trình duyệt (socket, link Google)
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000';
-
-// Khi fetch chạy trong Server Component của container, gọi Gateway qua mạng Compose.
-const requestApiUrl = () => (typeof window === 'undefined' ? (process.env.API_INTERNAL_URL ?? API_URL) : API_URL);
+// Server (SSR / Server Action) trong Docker gọi Gateway qua mạng nội bộ (API_INTERNAL_URL=http://api-gateway:3000)
+const BASE_URL = (typeof window === 'undefined' && process.env.API_INTERNAL_URL) || API_URL;
 
 export class ApiError extends Error {
   constructor(
@@ -15,10 +14,11 @@ export class ApiError extends Error {
 
 export async function api<T>(path: string, init: RequestInit & { token?: string | null } = {}): Promise<T> {
   const { token, headers, ...rest } = init;
-  const res = await fetch(`${requestApiUrl()}${path}`, {
+  const isFormData = rest.body instanceof FormData;
+  const res = await fetch(`${BASE_URL}${path}`, {
     ...rest,
     headers: {
-      ...(rest.body ? { 'Content-Type': 'application/json' } : {}),
+      ...(rest.body && !isFormData ? { 'Content-Type': 'application/json' } : {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...headers,
     },

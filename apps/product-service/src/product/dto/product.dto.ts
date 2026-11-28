@@ -1,8 +1,31 @@
+import { PartialType } from '@nestjs/mapped-types';
 import { Type } from 'class-transformer';
-import { IsInt, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, IsUrl, IsUUID, Max, MaxLength, Min, ValidateIf } from 'class-validator';
+import { ArrayMaxSize, ArrayMinSize, IsArray, IsInt, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, IsUrl, IsUUID, Max, MaxLength, Min, ValidateNested } from 'class-validator';
 
-const MAX_PRICE = 9_999_999_999.99;
-const MAX_STOCK = 2_147_483_647;
+export class VariantGroupDto {
+  @IsString() @IsNotEmpty() @MaxLength(50)
+  name!: string;
+
+  @IsArray() @ArrayMinSize(1) @ArrayMaxSize(10) @IsString({ each: true })
+  options!: string[];
+}
+
+export class ProductVariantDto {
+  @IsString() @IsNotEmpty() @MaxLength(50)
+  option1!: string;
+
+  @IsOptional() @IsString() @MaxLength(50)
+  option2?: string;
+
+  @IsString() @IsNotEmpty() @MaxLength(100)
+  sku!: string;
+
+  @IsNumber({ maxDecimalPlaces: 2 }) @IsPositive()
+  price!: number;
+
+  @IsInt() @Min(0)
+  stock!: number;
+}
 
 export class CreateProductDto {
   @IsString()
@@ -16,18 +39,25 @@ export class CreateProductDto {
 
   @IsNumber({ maxDecimalPlaces: 2 })
   @IsPositive()
-  @Max(MAX_PRICE)
   price!: number;
 
-  @ValidateIf((_, value) => value !== undefined)
+  @IsOptional()
   @IsInt()
   @Min(0)
-  @Max(MAX_STOCK)
   stock?: number;
 
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ require_tld: false })
   imageUrl?: string;
+
+  @IsOptional() @IsArray() @ArrayMaxSize(9) @IsString({ each: true })
+  images?: string[];
+
+  @IsOptional() @IsArray() @ArrayMinSize(1) @ArrayMaxSize(2) @ValidateNested({ each: true }) @Type(() => VariantGroupDto)
+  variantGroups?: VariantGroupDto[];
+
+  @IsOptional() @IsArray() @ArrayMaxSize(100) @ValidateNested({ each: true }) @Type(() => ProductVariantDto)
+  variants?: ProductVariantDto[];
 
   // null → bỏ category
   @IsOptional()
@@ -35,37 +65,7 @@ export class CreateProductDto {
   categoryId?: string | null;
 }
 
-export class UpdateProductDto {
-  @ValidateIf((_, value) => value !== undefined)
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(200)
-  name?: string;
-
-  @IsOptional()
-  @IsString()
-  description?: string;
-
-  @ValidateIf((_, value) => value !== undefined)
-  @IsNumber({ maxDecimalPlaces: 2 })
-  @IsPositive()
-  @Max(MAX_PRICE)
-  price?: number;
-
-  @ValidateIf((_, value) => value !== undefined)
-  @IsInt()
-  @Min(0)
-  @Max(MAX_STOCK)
-  stock?: number;
-
-  @IsOptional()
-  @IsUrl()
-  imageUrl?: string;
-
-  @IsOptional()
-  @IsUUID()
-  categoryId?: string | null;
-}
+export class UpdateProductDto extends PartialType(CreateProductDto) {}
 
 export class ListProductsQuery {
   @IsOptional()

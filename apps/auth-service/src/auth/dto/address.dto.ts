@@ -1,37 +1,24 @@
-import { IsBoolean, IsNotEmpty, IsOptional, IsString, Matches, MaxLength } from 'class-validator';
+import { IsBoolean, IsOptional, IsString, Matches, MaxLength, MinLength } from 'class-validator';
 
-// Dùng cho cả tạo và sửa (PUT: gửi đủ field)
 export class AddressDto {
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(100)
-  fullName!: string;
+  @IsString() @MinLength(2) @MaxLength(100)
+  recipient: string;
 
-  // SĐT VN: 0xxxxxxxxx hoặc +84xxxxxxxxx
-  @Matches(/^(0|\+84)\d{9}$/, { message: 'phone must be a valid Vietnamese phone number' })
-  phone!: string;
+  @Matches(/^(?:\+84|0)[0-9]{9,10}$/)
+  phone: string;
 
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(100)
-  province!: string;
+  @IsString() @MinLength(2) @MaxLength(100)
+  province: string;
 
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(100)
-  district!: string;
+  @IsString() @MinLength(2) @MaxLength(100)
+  district: string;
 
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(100)
-  ward!: string;
+  @IsString() @MinLength(2) @MaxLength(100)
+  ward: string;
 
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(200)
-  street!: string;
+  @IsString() @MinLength(2) @MaxLength(255)
+  street: string;
 
-  @IsOptional()
-  @IsBoolean()
+  @IsOptional() @IsBoolean()
   isDefault?: boolean;
 }

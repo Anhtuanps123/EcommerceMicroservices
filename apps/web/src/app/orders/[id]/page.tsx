@@ -4,11 +4,13 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { api, ApiError } from '@/lib/api';
 import { getSeller } from '@/lib/catalog';
-import { formatDateTime, orderCode, shopName } from '@/lib/format';
+import { formatDateTime, orderCode, RETURN_STATUS, shopName } from '@/lib/format';
 import { authed } from '@/lib/session';
 import type { Order } from '@/lib/types';
+import { RETURN_WINDOW_DAYS } from '@ecommerce/shared';
 import { OrderButtons } from '@/components/order-buttons';
-import { OrderInfo, OrderItems, OrderShipping, OrderStatusCard, paymentRow } from '@/components/order';
+import { ReturnButton } from '@/components/return-form';
+import { OrderInfo, OrderItems, OrderStatusCard, OrderTracking } from '@/components/order';
 import { Breadcrumb, Button, buttonClass } from '@/components/ui';
 
 export const metadata: Metadata = { title: 'Chi tiết đơn hàng — MarketHub' };
@@ -29,6 +31,9 @@ async function OrderDetail({ params }: Pick<PageProps<'/orders/[id]'>, 'params'>
     throw error;
   });
   const seller = await getSeller(order.sellerId);
+  // Trả hàng (10.7): trong 7 ngày kể từ lúc giao, mỗi đơn 1 yêu cầu
+  const deliveredAt = order.history?.find((entry) => entry.status === 'DELIVERED')?.createdAt;
+  const canReturn = order.status === 'DELIVERED' && !order.returnRequest && !!deliveredAt && Date.now() - new Date(deliveredAt).getTime() < RETURN_WINDOW_DAYS * 86_400_000;
 
   return (
     <div className="flex flex-col gap-4">
@@ -49,20 +54,11 @@ async function OrderDetail({ params }: Pick<PageProps<'/orders/[id]'>, 'params'>
             </>,
           ],
           ['Ngày đặt', formatDateTime(order.createdAt)],
-          paymentRow(order),
-          ...(order.shippingName
-            ? ([
-                ['Người nhận', `${order.shippingName} · ${order.shippingPhone}`],
-                ['Địa chỉ', order.shippingAddress],
-              ] as [string, string][])
-            : []),
+          ...(order.address ? [['Nhận hàng', `${order.recipient} · ${order.phone} · ${order.address}`] as [string, string]] : []),
         ]}
       />
-      <OrderShipping
-        order={order}
-        empty={order.status === 'CANCELLED' ? 'Đơn đã huỷ, không có vận chuyển.' : 'Người bán đang chuẩn bị hàng. Mã vận đơn sẽ hiện khi đơn được giao cho đơn vị vận chuyển.'}
-      />
-      <OrderItems order={order} totalLabel="Tổng thanh toán" />
+      <OrderTracking order={order} />
+      <OrderItems order={order} totalLabel="Tổng tiền" reviewable />
 
       {/* < md: note trên, nút chia đều */}
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-end">
@@ -75,6 +71,12 @@ async function OrderDetail({ params }: Pick<PageProps<'/orders/[id]'>, 'params'>
             </Button>
           )}
           <OrderButtons orderId={order.id} status={order.status} />
+          {canReturn && <ReturnButton order={order} />}
+          {order.returnRequest && (
+            <Link href={`/returns/${order.returnRequest.id}`} className={buttonClass('secondary', 'h-10 flex-1 px-4 whitespace-nowrap md:flex-none')}>
+              Trả hàng: {RETURN_STATUS[order.returnRequest.status].label}
+            </Link>
+          )}
           <Link href="/orders" className={buttonClass('ghost', 'h-10 flex-1 border border-border bg-surface px-2 whitespace-nowrap md:flex-none md:px-4')}>
             Quay lại danh sách
           </Link>

@@ -29,5 +29,6 @@ FROM node:24-slim AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build --chown=node:node /out .
+RUN mkdir -p /app/uploads && chown node:node /app/uploads
 USER node
 CMD ["node", "dist/main.js"]

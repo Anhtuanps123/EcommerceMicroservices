@@ -2,52 +2,41 @@
 
 import Link from 'next/link';
 import { type ReactNode, useState, useTransition } from 'react';
-import { placeOrder } from '@/lib/order-actions';
+import { placeOrder, saveAddress, deleteAddress } from '@/lib/order-actions';
+import type { Address, BuyNow } from '@/lib/types';
 import { StickyBar } from '@/components/sticky-bar';
-import { Button, buttonClass, cx } from '@/components/ui';
-import type { Address } from '@/lib/types';
-import { AddressSection } from './address-section';
+import { Button, Field, buttonClass, cx } from '@/components/ui';
 
 // children: danh sách đơn theo seller (server render); lỗi đặt hàng hiện phía trên danh sách
-// Địa chỉ: mặc định chọn địa chỉ mặc định; chưa có địa chỉ → khoá nút đặt hàng
-export function PlaceOrder({
-  total,
-  breakdown,
-  summary,
-  addresses,
-  payment,
-  children,
-}: {
-  total: string;
-  breakdown: string;
-  summary: string;
-  addresses: Address[];
-  payment: ReactNode;
-  children: ReactNode;
-}) {
+// buyNow: Mua ngay (đặt thẳng 1 sp, giỏ giữ nguyên); không có → đặt các item đã tick trong giỏ
+export function PlaceOrder({ total, summary, breakdown, addresses, buyNow, vouchers, children }: { total: string; summary: string; breakdown: string; addresses: Address[]; buyNow?: BuyNow; vouchers: { sellerId: string; code: string }[]; children: ReactNode }) {
   const [error, setError] = useState<{ title: string; message: string }>();
-  const [addressId, setAddressId] = useState<string>();
+  const [selected, setSelected] = useState(addresses.find((a) => a.isDefault)?.id ?? addresses[0]?.id ?? '');
+  const [list, setList] = useState(addresses);
+  const [editing, setEditing] = useState<Address | null | 'new'>(null);
+  const [formError, setFormError] = useState('');
+  const [locating, setLocating] = useState(false);
+  const [location, setLocation] = useState<Partial<Address>>({});
   const [pending, startTransition] = useTransition();
-  // 1 id / lần mở Checkout: bấm lại sau lỗi mạng → backend trả đơn đã tạo, không đặt trùng
-  const [checkoutId] = useState(() => crypto.randomUUID());
-  const address = addresses.find((item) => item.id === addressId) ?? addresses.find((item) => item.isDefault) ?? addresses[0];
 
   const submit = () =>
     startTransition(async () => {
-      if (address) setError(await placeOrder(address.id, checkoutId));
+      setError(await placeOrder(selected, buyNow, vouchers));
     });
 
   const note = (
-    <p className={cx('text-caption', address ? 'text-fg-muted' : 'text-error')}>
-      {address ? 'Thanh toán khi nhận hàng (COD). Mỗi người bán 1 đơn, phí vận chuyển tính theo từng đơn.' : 'Vui lòng thêm địa chỉ nhận hàng trước khi đặt hàng.'}
+    <p className="text-caption text-fg-muted">
+      {breakdown}
+      <br />
+      Thanh toán khi nhận hàng (COD) · Đơn được tạo ở trạng thái Chờ xác nhận, mỗi người bán 1 đơn.
     </p>
   );
   const buttons = (className: string) => (
     <>
-      <Link href="/cart" className={buttonClass('ghost', cx('h-12 border border-border', className))}>
-        Quay lại giỏ hàng
+      <Link href={buyNow ? `/products/${buyNow.productId}` : '/cart'} className={buttonClass('ghost', cx('h-12 border border-border', className))}>
+        {buyNow ? 'Huỷ' : 'Quay lại giỏ hàng'}
       </Link>
-      <Button className={cx('h-12', className)} disabled={pending || !address} onClick={submit}>
+      <Button className={cx('h-12', className)} disabled={pending || !selected} onClick={submit}>
         {pending ? 'Đang đặt hàng...' : 'Xác nhận đặt hàng'}
       </Button>
     </>
@@ -66,13 +55,38 @@ export function PlaceOrder({
           </Link>
         </div>
       )}
-      <AddressSection addresses={addresses} selected={address} onSelect={setAddressId} />
+      <section className="rounded-md bg-surface px-4 py-5 md:px-6">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-h3 text-brand">Địa chỉ nhận hàng</h2>
+          <Button variant="secondary" onClick={() => { setLocation({}); setEditing('new'); }}>+ Thêm địa chỉ mới</Button>
+        </div>
+        {list.length ? <div className="mt-4 space-y-3">{list.map((address) => (
+          <div key={address.id} className="flex flex-wrap items-start gap-3 border-t border-border pt-3">
+            <label className="flex flex-1 cursor-pointer gap-3">
+              <input type="radio" name="delivery-address" checked={selected === address.id} onChange={() => setSelected(address.id)} />
+              <span><strong>{address.recipient} · {address.phone}</strong><br />{[address.street, address.ward, address.district, address.province].join(', ')} {address.isDefault && <span className="text-brand">· Mặc định</span>}</span>
+            </label>
+            <button className="text-brand" onClick={() => { setLocation({}); setEditing(address); }}>Sửa</button>
+            <button className="text-fg-secondary" onClick={() => startTransition(async () => { const result = await deleteAddress(address.id); if (result.error) setFormError(result.error); else { const next = list.filter((a) => a.id !== address.id); setList(next); if (selected === address.id) setSelected(next[0]?.id ?? ''); } })}>Xoá</button>
+          </div>
+        ))}</div> : <p className="mt-4 text-fg-secondary">Bạn chưa có địa chỉ nhận hàng. Thêm địa chỉ để tiếp tục đặt hàng.</p>}
+        {!selected && <p className="mt-2 text-caption text-fg-muted">Vui lòng thêm địa chỉ nhận hàng trước khi đặt hàng.</p>}
+        {formError && <p role="alert" className="mt-2 text-error">{formError}</p>}
+      </section>
+      {editing && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setEditing(null); }}>
+        <form key={editing === 'new' ? 'new' : editing.id} className="max-h-[90vh] w-full max-w-2xl overflow-auto rounded-md bg-surface p-6" onSubmit={(event) => { event.preventDefault(); const data = new FormData(event.currentTarget); const value = Object.fromEntries(['recipient', 'phone', 'province', 'district', 'ward', 'street'].map((key) => [key, String(data.get(key) ?? '').trim()])); startTransition(async () => { const result = await saveAddress({ ...value, isDefault: data.get('isDefault') === 'on' } as Omit<Address, 'id'>, editing === 'new' ? undefined : editing.id); if (result.error) setFormError(result.error); else if (result.address) { setList((current) => { const updated = current.filter((a) => a.id !== result.address.id).map((a) => ({ ...a, isDefault: result.address.isDefault ? false : a.isDefault })); return [result.address, ...updated]; }); setSelected(result.address.id); setFormError(''); setEditing(null); } }); }}>
+          <h2 className="text-h3">{editing === 'new' ? 'Thêm địa chỉ' : 'Sửa địa chỉ'}</h2>
+          <button type="button" className="mt-4 text-brand" disabled={locating} onClick={() => { setLocating(true); navigator.geolocation.getCurrentPosition(async ({ coords }) => { try { const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${coords.latitude}&lon=${coords.longitude}`); const place = (await res.json()).address; setLocation({ province: place.state ?? place.city ?? '', district: place.city_district ?? place.county ?? '', ward: place.suburb ?? place.village ?? '', street: [place.house_number, place.road].filter(Boolean).join(' ') }); setFormError('Kiểm tra lại địa chỉ tự điền trước khi lưu.'); } catch { setFormError('Không thể lấy địa chỉ từ vị trí hiện tại.'); } finally { setLocating(false); } }, () => { setFormError('Không lấy được vị trí. Hãy cấp quyền GPS hoặc nhập địa chỉ.'); setLocating(false); }); }}>📍 {locating ? 'Đang lấy vị trí...' : 'Dùng vị trí của tôi'}</button>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">{([['recipient', 'Họ và tên'], ['phone', 'Số điện thoại'], ['province', 'Tỉnh/Thành phố'], ['district', 'Quận/Huyện'], ['ward', 'Phường/Xã'], ['street', 'Địa chỉ cụ thể']] as const).map(([name, label]) => <Field key={`${name}-${location[name] ?? ''}`} name={name} label={label} required defaultValue={location[name] ?? (editing === 'new' ? '' : editing[name])} />)}</div>
+          <label className="mt-4 flex gap-2"><input type="checkbox" name="isDefault" defaultChecked={editing !== 'new' && editing.isDefault} /> Đặt làm địa chỉ mặc định</label>
+          {formError && <p role="alert" className="mt-3 text-error">{formError}</p>}
+          <div className="mt-6 flex justify-end gap-3"><Button type="button" variant="ghost" onClick={() => { setEditing(null); setFormError(''); }}>Trở lại</Button><Button type="submit" disabled={pending}>Lưu địa chỉ</Button></div>
+        </form>
+      </div>}
       {children}
-      {payment}
       {/* Summary Bar: tablet dọc (nút căn phải), desktop ngang, mobile dính đáy */}
       <section className="hidden flex-col gap-4 rounded-md bg-surface px-6 py-5 md:flex lg:flex-row lg:items-center">
         <div className="flex flex-1 flex-col gap-1">
-          <p className="text-fg-secondary">{breakdown}</p>
           <p className="flex items-center gap-3">
             Tổng thanh toán ({summary}):
             <span className="text-price-lg text-brand">{total}</span>

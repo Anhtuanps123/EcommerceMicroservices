@@ -143,6 +143,10 @@ Page `00 Design System` (variables + text/effect styles local trong file).
 - Gói Starter giới hạn số lượt gọi Figma MCP → hết lượt thì chuyển sang viết spec (mục 4.x), vẽ khi có lượt lại
 - Component bổ sung: Pagination Item, Quantity Stepper, Tab, Empty State, Toast (realtime), Status Step, Footer
 - Mọi màn: frame 1440, Header (Logged in) + Main 1200 (padding top 16–24, bottom 48) + Footer
+- Sắp xếp frame theo chức năng (2026-11-25): mỗi chức năng 1 hàng ngang, đầu hàng có text `Section — <tên>`; trong hàng: Desktop gốc + trạng thái → Mobile/Tablet → bản mở rộng `(G-x)` → `(Gr-x)`. Khoảng cách 120 giữa frame, 400 giữa hàng. Frame không dùng + nhãn cũ (Label P1/P2/Gr…) **giữ lại**, dời sang cột `Section — Không dùng` bên phải
+  - `01 Buyer`: 1 Auth · 2 Trang chủ · 3 Tìm kiếm/Lọc/Sort · 4 Chi tiết sản phẩm · 5 Shop/Theo dõi shop · 6 Giỏ hàng · 7 Thanh toán/Voucher/Đặt hàng thành công · 8 Địa chỉ · 9 Đơn hàng/Hoá đơn · 10 Đánh giá/Trả hàng · 11 Tài khoản/Wishlist · 12 Chat
+  - `02 Seller & Auth`: 1 Đăng nhập người bán · 2 Sản phẩm · 3 Đơn hàng/Giao hàng · 4 Voucher/Trả hàng/Chat · 5 Admin danh mục; cột Không dùng = Register, Forgot/Reset Password, Google OAuth, User Menu (trùng page 01) + Label P1 Seller
+  - Frame mới: đặt vào đúng hàng chức năng, không xếp thành dải theo đợt (P1/P2/Gr) nữa
 
 ### 4.4 Spec — Gian hàng seller (đã vẽ)
 

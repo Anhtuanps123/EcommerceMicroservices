@@ -57,12 +57,42 @@ export type CartItem = Prisma.CartItemModel
  */
 export type Order = Prisma.OrderModel
 /**
+ * Model OrderStatusHistory
+ * 
+ */
+export type OrderStatusHistory = Prisma.OrderStatusHistoryModel
+/**
  * Model OrderItem
  * 
  */
 export type OrderItem = Prisma.OrderItemModel
 /**
- * Model OrderStatusHistory
+ * Model Voucher
  * 
  */
-export type OrderStatusHistory = Prisma.OrderStatusHistoryModel
+export type Voucher = Prisma.VoucherModel
+/**
+ * Model VoucherUsage
+ * 
+ */
+export type VoucherUsage = Prisma.VoucherUsageModel
+/**
+ * Model Review
+ * 
+ */
+export type Review = Prisma.ReviewModel
+/**
+ * Model ReturnRequest
+ * 
+ */
+export type ReturnRequest = Prisma.ReturnRequestModel
+/**
+ * Model ReturnItem
+ * 
+ */
+export type ReturnItem = Prisma.ReturnItemModel
+/**
+ * Model ReturnHistory
+ * 
+ */
+export type ReturnHistory = Prisma.ReturnHistoryModel

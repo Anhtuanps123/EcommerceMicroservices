@@ -1,10 +1,9 @@
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtModule, JwtModuleOptions } from '@nestjs/jwt';
-import { AddressController } from './address.controller.js';
-import { AddressService } from './address.service.js';
 import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
+import { AddressService } from './address.service.js';
 
 @Module({
   imports: [
@@ -18,7 +17,7 @@ import { AuthService } from './auth.service.js';
       }),
     }),
   ],
-  controllers: [AuthController, AddressController],
+  controllers: [AuthController],
   providers: [AuthService, AddressService],
 })
 export class AuthModule {}

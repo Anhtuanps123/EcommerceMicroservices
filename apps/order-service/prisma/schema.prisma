@@ -17,25 +17,6 @@ enum OrderStatus {
   CANCELLED
 }
 
-enum PaymentMethod {
-  COD
-  VNPAY
-}
-
-enum PaymentStatus {
-  UNPAID
-  PAID
-  REFUNDED
-}
-
-enum Carrier {
-  GHN
-  GHTK
-  VIETTEL_POST
-  JT
-  OTHER
-}
-
 // userId, productId, sellerId: id bên auth/product-service, không FK chéo DB
 model Cart {
   id        String   @id @default(uuid())
@@ -50,13 +31,15 @@ model CartItem {
   id        String   @id @default(uuid())
   cartId    String
   productId String
+  variantId String @default("")
+  selected  Boolean  @default(true) // tick chọn để checkout (10.3)
   quantity  Int
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   cart Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
 
-  @@unique([cartId, productId])
+  @@unique([cartId, productId, variantId])
 }
 
 // Mỗi Order thuộc 1 seller: checkout giỏ nhiều seller → tách thành nhiều Order
@@ -65,32 +48,54 @@ model Order {
   buyerId   String
   sellerId  String
   status    OrderStatus @default(PENDING)
-  stockReleasePending Boolean @default(false)
-  checkoutId    String // 1 lần đặt hàng (idempotent), đơn cũ = id
+  subtotal  Decimal     @default(0) @db.Decimal(12, 2) // tổng tiền hàng
+  shippingFee Decimal   @default(0) @db.Decimal(12, 2)
+  discount  Decimal     @default(0) @db.Decimal(12, 2) // giảm giá voucher (tiền hàng)
+  shippingDiscount Decimal @default(0) @db.Decimal(12, 2) // voucher freeship
+  voucherCode String?                                  // snapshot mã đã áp
+  total     Decimal     @db.Decimal(12, 2)             // subtotal + shippingFee - discount - shippingDiscount
   paymentMethod PaymentMethod @default(COD)
-  paymentStatus PaymentStatus @default(UNPAID)
-  subtotal      Decimal       @db.Decimal(12, 2)
-  shippingFee   Decimal       @db.Decimal(12, 2)
-  discountTotal Decimal       @default(0) @db.Decimal(12, 2)
-  total         Decimal       @db.Decimal(12, 2) // tổng thanh toán = subtotal + shippingFee − discountTotal
-  // Snapshot địa chỉ giao lúc đặt (null: đơn cũ trước khi có địa chỉ)
-  shippingName    String?
-  shippingPhone   String?
-  shippingAddress String?
-  carrier           Carrier?
-  trackingCode      String?
+  paymentStatus PaymentStatus @default(UNPAID)          // COD: PAID khi DELIVERED, CANCELLED khi huỷ
+  carrier   String?                                    // seller nhập khi chuyển SHIPPING
+  trackingCode String?
   estimatedDelivery DateTime?
-  shippedAt         DateTime?
-  deliveredAt       DateTime?
+  recipient String?
+  phone     String?
+  address   String?
   createdAt DateTime    @default(now())
   updatedAt DateTime    @updatedAt
 
   items   OrderItem[]
   history OrderStatusHistory[]
+  voucherUsage VoucherUsage?
+  returnRequest ReturnRequest?
 
-  @@unique([checkoutId, sellerId])
   @@index([buyerId, createdAt])
   @@index([sellerId, createdAt])
+}
+
+enum PaymentMethod {
+  COD
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  CANCELLED
+  REFUNDED
+}
+
+// Lịch sử trạng thái (tracking): 1 dòng khi tạo đơn + mỗi lần đổi
+model OrderStatusHistory {
+  id        String      @id @default(uuid())
+  orderId   String
+  status    OrderStatus
+  changedBy String
+  createdAt DateTime    @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId, createdAt])
 }
 
 // Snapshot tên/giá lúc đặt, không đổi khi Product đổi
@@ -98,24 +103,143 @@ model OrderItem {
   id        String  @id @default(uuid())
   orderId   String
   productId String
+  variantId String?
+  variantLabel String?
+  sku       String?
   name      String
   price     Decimal @db.Decimal(12, 2)
   quantity  Int
 
+  review Review?
+  returnItems ReturnItem[]
   order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
 
   @@index([orderId])
 }
 
-model OrderStatusHistory {
-  id        String      @id @default(uuid())
-  orderId   String
-  status    OrderStatus
+enum VoucherType {
+  AMOUNT   // giảm số tiền cố định
+  PERCENT  // giảm % (có maxDiscount)
+  FREESHIP // giảm phí ship tối đa value
+}
+
+// sellerId null = voucher MarketHub (ADMIN tạo, dùng cho mọi shop)
+model Voucher {
+  id          String      @id @default(uuid())
+  code        String      @unique
+  sellerId    String?
+  type        VoucherType
+  value       Decimal     @db.Decimal(12, 2)
+  maxDiscount Decimal?    @db.Decimal(12, 2)
+  minOrder    Decimal     @default(0) @db.Decimal(12, 2)
+  startsAt    DateTime
+  endsAt      DateTime
+  usageLimit  Int
+  usedCount   Int         @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  usages VoucherUsage[]
+
+  @@index([sellerId, endsAt])
+}
+
+// Mỗi buyer dùng 1 voucher 1 lần; huỷ đơn → xoá usage, hoàn lượt
+model VoucherUsage {
+  id        String   @id @default(uuid())
+  voucherId String
+  buyerId   String
+  orderId   String   @unique
+  createdAt DateTime @default(now())
+
+  voucher Voucher @relation(fields: [voucherId], references: [id], onDelete: Cascade)
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@unique([voucherId, buyerId])
+}
+
+// Đánh giá: 1 OrderItem (đơn DELIVERED) tối đa 1 lần; seller phản hồi 1 lần
+model Review {
+  id           String   @id @default(uuid())
+  orderItemId  String   @unique
+  orderId      String
+  productId    String
+  sellerId     String
+  buyerId      String
+  variantLabel String?
+  rating       Int
+  content      String?
+  images       String[]
+  anonymous    Boolean  @default(false)
+  reply        String?
+  repliedAt    DateTime?
+  createdAt    DateTime @default(now())
+
+  orderItem OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+
+  @@index([productId, createdAt])
+  @@index([sellerId, createdAt])
+}
+
+// Trả hàng (10.7): 1 yêu cầu / đơn, trong 7 ngày sau giao; hoàn tiền chỉ ghi nhận (COD, seller tự chuyển khoản)
+enum ReturnStatus {
+  REQUESTED    // chờ seller xử lý, quá deadline (48h) → tự APPROVED
+  APPROVED
+  REJECTED
+  SHIPPED_BACK // buyer đã gửi hàng về
+  RECEIVED     // seller đã nhận hàng
+  REFUNDED
+}
+
+model ReturnRequest {
+  id            String       @id @default(uuid())
+  orderId       String       @unique
+  buyerId       String
+  sellerId      String
+  status        ReturnStatus @default(REQUESTED)
+  reason        String
+  description   String?
+  images        String[]
+  refundAmount  Decimal      @db.Decimal(12, 2)
+  bankName      String
+  bankAccount   String
+  accountHolder String
+  rejectReason  String?
+  carrier       String?
+  trackingCode  String?
+  deadline      DateTime
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  order   Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  items   ReturnItem[]
+  history ReturnHistory[]
+
+  @@index([buyerId, createdAt])
+  @@index([sellerId, status, createdAt])
+}
+
+model ReturnItem {
+  id          String @id @default(uuid())
+  returnId    String
+  orderItemId String
+  quantity    Int
+
+  returnRequest ReturnRequest @relation(fields: [returnId], references: [id], onDelete: Cascade)
+  orderItem     OrderItem     @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+
+  @@unique([returnId, orderItemId])
+}
+
+model ReturnHistory {
+  id        String       @id @default(uuid())
+  returnId  String
+  status    ReturnStatus
+  changedBy String       // user id hoặc SYSTEM (tự chấp nhận)
   note      String?
-  changedBy String
-  createdAt DateTime    @default(now())
+  createdAt DateTime     @default(now())
 
-  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  returnRequest ReturnRequest @relation(fields: [returnId], references: [id], onDelete: Cascade)
 
-  @@index([orderId, createdAt])
+  @@index([returnId, createdAt])
 }

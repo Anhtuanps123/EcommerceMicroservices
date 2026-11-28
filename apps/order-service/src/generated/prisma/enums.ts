@@ -21,8 +21,7 @@ export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
 
 
 export const PaymentMethod = {
-  COD: 'COD',
-  VNPAY: 'VNPAY'
+  COD: 'COD'
 } as const
 
 export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
@@ -31,18 +30,29 @@ export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
 export const PaymentStatus = {
   UNPAID: 'UNPAID',
   PAID: 'PAID',
+  CANCELLED: 'CANCELLED',
   REFUNDED: 'REFUNDED'
 } as const
 
 export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
 
 
-export const Carrier = {
-  GHN: 'GHN',
-  GHTK: 'GHTK',
-  VIETTEL_POST: 'VIETTEL_POST',
-  JT: 'JT',
-  OTHER: 'OTHER'
+export const VoucherType = {
+  AMOUNT: 'AMOUNT',
+  PERCENT: 'PERCENT',
+  FREESHIP: 'FREESHIP'
 } as const
 
-export type Carrier = (typeof Carrier)[keyof typeof Carrier]
+export type VoucherType = (typeof VoucherType)[keyof typeof VoucherType]
+
+
+export const ReturnStatus = {
+  REQUESTED: 'REQUESTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  SHIPPED_BACK: 'SHIPPED_BACK',
+  RECEIVED: 'RECEIVED',
+  REFUNDED: 'REFUNDED'
+} as const
+
+export type ReturnStatus = (typeof ReturnStatus)[keyof typeof ReturnStatus]

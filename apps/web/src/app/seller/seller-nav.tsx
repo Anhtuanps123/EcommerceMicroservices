@@ -2,12 +2,15 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Package, ShoppingBag } from 'lucide-react';
+import { Package, RotateCcw, ShoppingBag, Star, TicketPercent } from 'lucide-react';
 import { cx } from '@/components/ui';
 
 const ITEMS = [
   { href: '/seller/products', label: 'Sản phẩm', icon: Package },
   { href: '/seller/orders', label: 'Đơn hàng', icon: ShoppingBag },
+  { href: '/seller/vouchers', label: 'Voucher', icon: TicketPercent },
+  { href: '/seller/reviews', label: 'Đánh giá', icon: Star },
+  { href: '/seller/returns', label: 'Trả hàng', icon: RotateCcw },
 ];
 
 // < lg: Seller Nav 2 tab ngang; lg: sidebar
