@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { randomUUID } from 'node:crypto';
 import { type JwtPayload, shippingFee, ORDER_CREATED, ORDER_STATUS_CHANGED, type OrderStatusChangedEvent } from '@ecommerce/shared';
@@ -21,6 +21,8 @@ const NEXT_STATUS: Record<OrderStatus, OrderStatus[]> = {
 
 @Injectable()
 export class OrderService {
+  private readonly logger = new Logger(OrderService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly products: ProductClient,
@@ -53,14 +55,14 @@ export class OrderService {
     const reservationId = randomUUID();
 
     type Item = { productId: string; variantId?: string; variantLabel?: string; sku?: string; name: string; price: string; quantity: number };
-    const bySeller = new Map<string, Item[]>();
-    cartItems.forEach(({ productId, quantity }, i) => {
-      const { sellerId, name, price, variantId, variantLabel, sku } = reserved[i];
-      bySeller.set(sellerId, [...(bySeller.get(sellerId) ?? []), { productId, variantId, variantLabel, sku, name, price, quantity }]);
-    });
-
     let orders;
     try {
+      const bySeller = new Map<string, Item[]>();
+      cartItems.forEach(({ productId, quantity }, i) => {
+        const { sellerId, name, price, variantId, variantLabel, sku } = reserved[i];
+        bySeller.set(sellerId, [...(bySeller.get(sellerId) ?? []), { productId, variantId, variantLabel, sku, name, price, quantity }]);
+      });
+
       orders = await this.prisma.$transaction(async (tx) => {
         // Chặn checkout trùng: giỏ đã bị request khác xoá → huỷ (Mua ngay không đụng giỏ)
         if (!buyNow) {
@@ -77,6 +79,8 @@ export class OrderService {
           const code = vouchers.find((v) => v.sellerId === sellerId)?.code;
           const voucher = code ? await this.vouchers.apply(tx, code, buyerId, sellerId, subtotal.toNumber()) : null;
           const { discount, shippingDiscount } = voucher ? voucherDiscount(voucher, subtotal.toNumber(), fee) : { discount: 0, shippingDiscount: 0 };
+          // Voucher không giảm được gì (vd FREESHIP khi đơn đã miễn ship) → không trừ lượt của khách
+          if (voucher && !discount && !shippingDiscount) throw new BadRequestException(`${voucher.code}: Voucher không giảm được cho đơn này`);
           const order = await tx.order.create({
             data: {
               buyerId, sellerId, subtotal, shippingFee: fee, discount, shippingDiscount, voucherCode: voucher?.code,
@@ -92,7 +96,10 @@ export class OrderService {
         return created;
       });
     } catch (e) {
-      await this.products.release(stockItems, `checkout:${reservationId}`);
+      // Hoàn kho lỗi vẫn trả lỗi gốc cho client; operationId trong log để hoàn tay / retry (idempotent)
+      await this.products.release(stockItems, `checkout:${reservationId}`).catch((err: Error) =>
+        this.logger.error(`Release stock failed checkout:${reservationId} ${JSON.stringify(stockItems)}: ${err.message}`),
+      );
       throw e;
     }
 

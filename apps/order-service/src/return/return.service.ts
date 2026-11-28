@@ -46,13 +46,16 @@ export class ReturnService {
     if (Date.now() - deliveredAt.getTime() > RETURN_WINDOW_DAYS * DAY) throw new BadRequestException(`Đã quá ${RETURN_WINDOW_DAYS} ngày kể từ khi giao`);
     if (new Set(dto.items.map((item) => item.orderItemId)).size !== dto.items.length) throw new BadRequestException('Sản phẩm bị trùng');
 
-    let refundAmount = 0;
+    let itemsTotal = new Prisma.Decimal(0);
     for (const { orderItemId, quantity } of dto.items) {
       const item = order.items.find((i) => i.id === orderItemId);
       if (!item) throw new BadRequestException('Sản phẩm không thuộc đơn hàng');
       if (quantity > item.quantity) throw new BadRequestException(`${item.name}: chỉ mua ${item.quantity}`);
-      refundAmount += Number(item.price) * quantity;
+      itemsTotal = itemsTotal.add(item.price.mul(quantity));
     }
+    // Trừ phần voucher đã giảm theo tỷ lệ tiền hàng trả lại, không vượt số khách đã thanh toán
+    const paidRatio = order.subtotal.gt(0) ? new Prisma.Decimal(1).sub(order.discount.div(order.subtotal)) : new Prisma.Decimal(1);
+    const refundAmount = Prisma.Decimal.min(itemsTotal.mul(paidRatio).toDecimalPlaces(0, Prisma.Decimal.ROUND_DOWN), order.total);
 
     try {
       const request = await this.prisma.returnRequest.create({

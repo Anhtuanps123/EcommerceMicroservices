@@ -222,6 +222,13 @@ export class AuthService implements OnApplicationBootstrap {
     }).then((res) => res.json());
     if (!profile.email_verified) throw new UnauthorizedException('Google email not verified');
 
+    // Lần đầu gắn Google vào tài khoản đăng ký bằng mật khẩu (email chưa từng xác minh) → xoá mật khẩu + thu hồi phiên cũ,
+    // tránh kẻ xấu đăng ký trước bằng email nạn nhân rồi vẫn đăng nhập được; chủ thật đặt lại mật khẩu ở /account/password
+    const existing = await this.prisma.user.findUnique({ where: { email: profile.email }, select: { id: true, googleId: true, password: true } });
+    if (existing && !existing.googleId && existing.password) {
+      await this.prisma.user.update({ where: { id: existing.id }, data: { password: null, sessionVersion: { increment: 1 } } });
+    }
+
     // Link existing account by email or create new one
     const user = await this.prisma.user.upsert({
       where: { email: profile.email },

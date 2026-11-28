@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
+  // Upload ảnh qua Server Action: tối đa 9 ảnh × 5MB (+ overhead multipart); mặc định Next chỉ 1MB
+  experimental: {
+    serverActions: { bodySizeLimit: "46mb" },
+  },
   async headers() {
     return [
       {

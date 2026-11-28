@@ -252,6 +252,9 @@ Client → Gateway :3000 /socket.io (polling + WebSocket) → REALTIME_SERVICE_U
 - `src/order/order.controller.ts`: `@All(['cart{/*path}', 'orders{/*path}'])`
 - `main.ts`: `http-proxy-middleware` `pathFilter: '/socket.io'` + `server.on('upgrade', ...)` (proxy fetch không hỗ trợ WebSocket), Realtime tắt → 504
 - Upstream chết → `503 Service unavailable`
+- `/auth/internal*` → 404 tại Gateway (API nội bộ không mở ra ngoài)
+- `trust proxy` = env `TRUST_PROXY` (mặc định `loopback, uniquelocal`): `req.ip` lấy từ `X-Forwarded-For` của proxy nội bộ (web container, Caddy); web `api()` phía server forward `X-Forwarded-For` của khách → rate limit theo từng người
+- helmet `crossOriginResourcePolicy: cross-origin` (web khác origin nhúng ảnh `/uploads`)
 - Verify JWT (`ProxyService.verify`, `JWT_SECRET` trùng auth): không token → cho qua; token sai/hết hạn → 401 tại Gateway; hợp lệ → forward `Authorization` + `x-user-id`, `x-user-email`, `x-user-role` (header client tự gửi không được forward). Service vẫn tự verify JWT
 - Rate limit (`src/rate-limit/rate-limit.middleware.ts`, áp mọi route trừ `/socket.io`): fixed window 60s theo IP, đếm trong Redis `ratelimit:{all|auth}:{ip}:{window}`; `RATE_LIMIT` (300) chung, `AUTH_RATE_LIMIT` (20) cho login/register/forgot/reset/password; vượt → 429 + `Retry-After`; Redis lỗi → cho qua
 - CORS (`main.ts` `enableCors`): chỉ origin trong `CORS_ORIGINS` (phẩy ngăn cách), allow `Authorization, Content-Type`, expose `x-request-id, X-RateLimit-*, Retry-After`, preflight 204 tại Gateway; áp cả `/socket.io`
@@ -605,7 +608,7 @@ GET /auth/google/callback   ?code&state → 302 FRONTEND_URL/auth/callback#token
 
 ```text
 verify state → đổi code lấy access_token → userinfo (email_verified)
-→ upsert user theo email (link googleId) → JWT như login thường
+→ upsert user theo email (link googleId; lần đầu gắn Google vào tài khoản có mật khẩu → xoá mật khẩu + tăng sessionVersion, chống chiếm tài khoản trước) → JWT như login thường
 ```
 
 User chỉ có Google (password null) login thường → 401. Chưa cấu hình `GOOGLE_CLIENT_ID`/`SECRET` → `/auth/google` 302 `FRONTEND_URL/login?error=google`. Gateway proxy dùng `redirect: 'manual'` để trả 302.
@@ -895,9 +898,9 @@ GET   /vouchers/mine | POST /vouchers | PATCH /vouchers/:id (gửi đủ trườ
 - Biến thể (10.4): `CartItem.variantId` ("" = không biến thể), reserve/release theo `variantId`, `OrderItem` snapshot `variantLabel`, `sku`
 - Giỏ (10.3): `CartItem.selected` (mặc định true); tạo đơn chỉ lấy item đã tick, chỉ xoá item đó; `buyNow` không đụng giỏ
 - Ship (10.2): `@ecommerce/shared` `SHIPPING_FEE` 30.000 / đơn, miễn phí khi tạm tính ≥ `FREE_SHIPPING_MIN` 500.000; Order lưu `subtotal`, `shippingFee`, `discount`, `shippingDiscount`, `total`, `paymentMethod` COD, `paymentStatus` (DELIVERED → PAID, CANCELLED → CANCELLED), `carrier/trackingCode/estimatedDelivery`; `OrderStatusHistory` (GET /orders/:id kèm `history`)
-- Voucher (10.5): `AMOUNT | PERCENT (maxDiscount) | FREESHIP`, `minOrder`, thời gian, `usageLimit`; tối đa 1 voucher / đơn; trong transaction tạo đơn: kiểm điều kiện → `updateMany usedCount < usageLimit` (không vượt lượt khi đồng thời) → `VoucherUsage` unique (voucher, buyer) = mỗi buyer 1 lần; huỷ đơn → xoá usage, hoàn lượt; lỗi trả `"<MÃ>: <lý do tiếng Việt>"`
+- Voucher (10.5): `AMOUNT | PERCENT (maxDiscount) | FREESHIP`, `minOrder`, thời gian, `usageLimit`; tối đa 1 voucher / đơn; giảm 0₫ (vd FREESHIP khi đơn đã miễn ship) → 400, không trừ lượt; trong transaction tạo đơn: kiểm điều kiện → `updateMany usedCount < usageLimit` (không vượt lượt khi đồng thời) → `VoucherUsage` unique (voucher, buyer) = mỗi buyer 1 lần; huỷ đơn → xoá usage, hoàn lượt; lỗi trả `"<MÃ>: <lý do tiếng Việt>"`
 - Đánh giá (10.6): `Review` unique `orderItemId` (chỉ đơn DELIVERED của buyer, 1 lần → 409), rating 1–5, `images` ≤ 5 URL, `anonymous` (API public trả `buyerId` null), seller phản hồi 1 lần (`updateMany where reply null` → 409); `GET /orders/:id` items kèm `review`
-- Trả hàng (10.7): `ReturnRequest` (orderId unique = 1 yêu cầu / đơn, `ReturnItem`, `ReturnHistory`), chỉ đơn DELIVERED trong `RETURN_WINDOW_DAYS` 7 ngày (mốc history DELIVERED), số lượng ≤ đã mua, `refundAmount` = Σ giá × SL; luồng `REQUESTED → APPROVED | REJECTED (lý do)`, `APPROVED → SHIPPED_BACK (buyer, carrier + mã) → RECEIVED → REFUNDED` (seller/ADMIN), `REFUNDED` → Order `paymentStatus REFUNDED`; hoàn tiền chỉ ghi nhận (COD, seller tự chuyển khoản), không cộng lại tồn kho; seller quá `RETURN_RESPONSE_HOURS` 48h → tự APPROVED (`changedBy SYSTEM`, chạy khi gọi API /returns, không cron); event `return.created`, `return.status_changed` (realtime bind thêm `return.*`); `GET /orders/:id` kèm `returnRequest { id, status }`; web `/returns`, `/returns/[id]`, `/seller/returns`, nút "Trả hàng / Hoàn tiền" ở chi tiết đơn
+- Trả hàng (10.7): `ReturnRequest` (orderId unique = 1 yêu cầu / đơn, `ReturnItem`, `ReturnHistory`), chỉ đơn DELIVERED trong `RETURN_WINDOW_DAYS` 7 ngày (mốc history DELIVERED), số lượng ≤ đã mua, `refundAmount` = Σ giá × SL × (1 − discount / subtotal), trần `order.total` (trừ phần voucher đã giảm); luồng `REQUESTED → APPROVED | REJECTED (lý do)`, `APPROVED → SHIPPED_BACK (buyer, carrier + mã) → RECEIVED → REFUNDED` (seller/ADMIN), `REFUNDED` → Order `paymentStatus REFUNDED`; hoàn tiền chỉ ghi nhận (COD, seller tự chuyển khoản), không cộng lại tồn kho; seller quá `RETURN_RESPONSE_HOURS` 48h → tự APPROVED (`changedBy SYSTEM`, chạy khi gọi API /returns, không cron); event `return.created`, `return.status_changed` (realtime bind thêm `return.*`); `GET /orders/:id` kèm `returnRequest { id, status }`; web `/returns`, `/returns/[id]`, `/seller/returns`, nút "Trả hàng / Hoàn tiền" ở chi tiết đơn
 - Địa chỉ (10.1): order gọi `AUTH_SERVICE_URL/auth/addresses/:id` (forward JWT), snapshot `recipient/phone/address`
 
 ## RabbitMQ events (`src/events/`, global `EventsService`)
@@ -980,7 +983,29 @@ Next.js 16.4 (App Router, Turbopack, `cacheComponents: true`) + Tailwind 4 + `lu
 - Admin (7.7): `app/admin/` layout + sidebar (≥ lg), `session.requireAdmin(next)` (chưa đăng nhập → login, không phải ADMIN → `/`); `/admin` → `/admin/categories` (bảng + modal thêm/sửa/xoá, `category-dialogs.tsx`), Server Action `lib/category-actions.ts` (`saveCategory`, `deleteCategory`, 409 → "Tên danh mục đã tồn tại."); user-menu ADMIN có link
 - Địa chỉ giao (10.1): `/account/addresses` (`address-book.tsx`, lấy vị trí trình duyệt), Server Action `saveAddress` / `deleteAddress` trong `lib/order-actions.ts`; `/checkout` `place-order.tsx` chọn / thêm địa chỉ, `placeOrder` gửi `addressId`; chi tiết đơn buyer/seller hiện Người nhận + Địa chỉ
 - Tên shop = `fullName` của seller (`format.ts` `shopName`), null → `Người bán #<6 ký tự id>`; người mua `format.ts` `buyerName` → `Người mua #...`
+- `next.config.ts`: security headers (CSP…), `experimental.serverActions.bodySizeLimit: 46mb` (upload 9 ảnh × 5MB qua Server Action)
 - Cần `pnpm build:shared` trước khi build/dev lần đầu; không chạy `next build` song song `next dev` (dev server có thể hỏng worker → restart)
+
+# SEED DATA DEMO (`scripts/seed-demo.mjs`)
+
+```bash
+pnpm seed:demo        # cần đủ 5 service (local hoặc compose) + đã migrate; API_URL mặc định http://localhost:3000
+```
+
+- Gọi API qua Gateway (không ghi thẳng DB); đã có sản phẩm của shop demo → bỏ qua (chạy lại an toàn)
+- Tài khoản (mật khẩu `123456`): ADMIN `admin@test.com` (seed env), SELLER `shop.thoitrang@markethub.vn`, `shop.congnghe@markethub.vn`, BUYER `buyer.an@markethub.vn`, `buyer.binh@markethub.vn`
+- 7 danh mục, 20 sản phẩm (5 có biến thể, ảnh picsum.photos), địa chỉ, voucher `XINH20K` `CONGNGHE10` (shop) + `FREESHIP30K` `MARKETHUB50K` (MarketHub), đơn đủ trạng thái, đánh giá, trả hàng REQUESTED
+- Git không chứa data (volume `postgres_data` riêng mỗi máy) → máy mới / VPS: migrate rồi chạy lệnh này
+
+## Import Shopee VN (`scripts/import-shopee.mjs`)
+
+```bash
+pnpm import:shopee   # env API_URL, ADMIN_EMAIL/PASSWORD
+```
+
+- 66 sp shopee.vn trong `scripts/data/shopee-vn.json` (lọc từ mẫu miễn phí Bright Data github.com/luminati-io/Shopee-dataset-samples): tên/mô tả tiếng Việt, giá VND, 3–9 ảnh
+- Danh mục Shopee cấp 1 → 15 danh mục MarketHub (thêm Thiết bị âm thanh, Điện gia dụng, Văn phòng phẩm, Máy ảnh & Flycam, Mẹ & Bé), chia 5 shop (thêm `shop.mypham`, `shop.nhacua`, `shop.tonghop` @markethub.vn)
+- Ảnh tải về rồi upload `/media/images` (volume `media_uploads`); phân loại → biến thể cùng giá (≤ 2 nhóm, ≤ 10 lựa chọn, stock 20 / biến thể); 429 → chờ `Retry-After`; trùng tên trong shop → bỏ qua
 
 # LOAD TEST (k6, `loadtest/`)
 

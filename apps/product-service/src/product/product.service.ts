@@ -13,8 +13,8 @@ export class ProductService {
     private readonly cache: CacheService,
   ) {}
 
-  findAll({ page, limit, categoryId, sellerId, search }: ListProductsQuery) {
-    const key = `list:${JSON.stringify({ page, limit, categoryId, sellerId, search })}`;
+  findAll({ page, limit, categoryId, sellerId, search, sort = 'newest' }: ListProductsQuery) {
+    const key = `list:${JSON.stringify({ page, limit, categoryId, sellerId, search, sort })}`;
     return this.cache.wrap(key, async () => {
       const where: Prisma.ProductWhereInput = {
         categoryId,
@@ -25,7 +25,7 @@ export class ProductService {
         this.prisma.product.findMany({
           where,
           include: { category: { select: { id: true, name: true } }, images: { orderBy: { position: 'asc' } } },
-          orderBy: { createdAt: 'desc' },
+          orderBy: sort === 'newest' ? [{ createdAt: 'desc' }, { id: 'desc' }] : [{ price: sort === 'price_asc' ? 'asc' : 'desc' }, { id: 'asc' }],
           skip: (page - 1) * limit,
           take: limit,
         }),

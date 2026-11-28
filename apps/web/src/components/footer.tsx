@@ -8,8 +8,6 @@ const columns = [
   {
     title: 'Chăm sóc khách hàng',
     links: [
-      ['Trung tâm trợ giúp', '#'],
-      ['Hướng dẫn mua hàng', '#'],
       ['Theo dõi đơn hàng', '/orders'],
     ],
   },

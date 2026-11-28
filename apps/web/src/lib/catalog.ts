@@ -8,6 +8,7 @@ export interface ProductQuery {
   search?: string;
   categoryId?: string;
   sellerId?: string;
+  sort?: 'newest' | 'price_asc' | 'price_desc';
 }
 
 export const getProducts = (params: ProductQuery) => api<Paged<Product>>(`/products${query({ ...params })}`);

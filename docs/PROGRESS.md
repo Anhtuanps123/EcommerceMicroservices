@@ -23,10 +23,10 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 6 | packages/shared | ✅ |
 | 7 | Frontend Next.js | ✅ |
 | 8 | Docker hoá toàn bộ app | ✅ |
-| 9 | CI, load test, deploy, báo cáo | 🔄 (9.1, 9.2, 9.7, 9.8, 9.9 xong; 9.3 deploy Azure đang chuẩn bị; 9.5c đổi secret khi deploy) |
+| 9 | CI, load test, deploy, báo cáo | 🔄 (9.1, 9.2, 9.7–9.9, 9.11 xong; 9.10 đang test web; 9.3 deploy Azure đang chuẩn bị; 9.5c đổi secret khi deploy) |
 | 10 | Các luồng Figma mở rộng (sau bộ MVP Phase 7) | 🔄 (10.1–10.7, 10.15 xong) |
 
-**Đang làm:** — (9.9 sửa merge xong 2026-11-28)
+**Đang làm:** — (9.12, 9.16 xong 2026-11-29); còn 9.10 kiểm thử web Docker (đã có data demo từ 9.11 để test voucher / biến thể / đánh giá / trả hàng)
 **Task kế tiếp:** 9.3e tạo VM Azure → 10.8 Wishlist + theo dõi shop → 1.18 Google login (compose) → 1.10 gửi email thật (chờ Gmail App Password) → 9.3 Deploy Cloud / VPS (kèm 9.5c đổi secret thật) → 9.4 Báo cáo hiệu năng
 
 ### ▶ Phiên sau bắt đầu từ đây (ghi 2026-11-04)
@@ -212,6 +212,8 @@ Ghi chú chạy test:
 - ✅ 7.7 Trang Admin quản lý danh mục `/admin/categories` (bảng Tên · Ngày tạo · Sửa/Xoá, modal thêm/sửa (409), modal xoá; responsive theo Figma 8b) — phát sinh 2026-11-08: Figma đã vẽ nhưng FE chưa code
 - ⬜ 7.8 Cấu hình lint cho `apps/web` (tuỳ chọn)
 - ✅ 7.9 Rà soát các màn/luồng mới trong Figma qua MCP, đối chiếu backend + frontend hiện có và bổ sung task Phase 10 (2026-11-25)
+- ✅ 7.12 Đánh giá UI/UX web hiện tại bằng skill `ui-ux-pro-max`: Playwright kiểm tra trang chủ, tìm kiếm, chi tiết sản phẩm và đăng nhập trên mobile 375 px / desktop; đối chiếu code, báo cáo vấn đề theo mức độ ưu tiên. Giỏ hàng/checkout cần đăng nhập nên chỉ rà code, chưa kiểm thử luồng mua hàng đầy đủ; không sửa giao diện.
+- ✅ 7.13 Sửa các vấn đề UI/UX của 7.12 theo Figma: sắp xếp Mới nhất/Giá tăng/Giá giảm qua API và URL, nhãn hết hàng, tên sản phẩm hai dòng, gallery có tên/trạng thái truy cập được, bỏ hai link footer chưa có đích. TypeScript + Docker build web/product PASS; Playwright 375/1440 PASS.
 - ✅ 9.1 CI GitHub Actions `.github/workflows/ci.yml` (push main / PR): pnpm (theo `packageManager`) + Node 24 + cache → `install --frozen-lockfile` → `prisma generate` (auth/product/order, `DATABASE_URL` giả) → `pnpm build` (shared → 5 service + web) → `pnpm -r test`. Verify local: generate, build 6 package, test 5/5 PASS; `next build` (bản sao, API không truy cập được) PASS. Chưa chạy lint (oxlint đang lỗi realtime)
 
 ### Phase 8 – Docker hoá ✅
@@ -221,6 +223,29 @@ Ghi chú chạy test:
 - ✅ 8.3 Web Next.js vào Docker (phát sinh 2026-11-25): `apps/web/Dockerfile` (output standalone), service `web` :3005 trong compose profile `app`, SSR gọi Gateway qua `API_INTERNAL_URL=http://api-gateway:3000`, trình duyệt gọi `NEXT_PUBLIC_API_URL` (build arg, mặc định localhost:3000); build xong, http://localhost:3005 trả 200
 
 ### Phase 9 – CI / Hiệu năng / Deploy 🔄
+- ✅ 9.12 🐞 Sửa lỗi review code 2026-11-28 (nên làm trước deploy)
+  - ✅ a. Hoàn tiền trả hàng không trừ voucher → khách nhận lại nhiều hơn số đã trả (`return.service.ts`): chia phần giảm theo tỷ lệ, trần `order.total`, tính Decimal
+  - ✅ b. Ảnh upload bị trình duyệt chặn khi web khác origin: helmet Gateway đặt `Cross-Origin-Resource-Policy: same-origin` → `cross-origin`
+  - ✅ c. Upload ảnh qua Server Action giới hạn 1MB mặc định (form cho 5MB) → `serverActions.bodySizeLimit`
+  - ✅ d. Tạo đơn lỗi + hoàn kho lỗi → che lỗi gốc bằng 503, mất stock; mapping `reserved` ngoài `try` (`order.service.ts`)
+  - ✅ e. Voucher FREESHIP / giảm 0₫ vẫn trừ lượt → từ chối khi số tiền giảm = 0
+  - ✅ f. Gateway proxy `/auth/internal/*` ra Internet → trả 404
+  - ✅ g. Chiếm tài khoản trước qua Google (email chưa xác minh): link Google vào tài khoản có mật khẩu → xoá mật khẩu + tăng `sessionVersion`
+  - ✅ h. Rate limit chung 1 bucket (mọi request từ container web cùng IP) → web forward IP khách, Gateway `trust proxy`
+- ⬜ 9.13 🐞 Lỗi nhẹ từ review code 2026-11-28 (làm sau)
+  - ⬜ a. Tự duyệt trả hàng 48h: update + history chưa cùng transaction, quét không `take`
+  - ⬜ b. Giỏ gọi Product 1 request / item, không giới hạn số item (cân nhắc API lấy nhiều sp 1 lần)
+  - ⬜ c. Cùng mã MarketHub gửi cho 2 shop → 409 khó hiểu → 400 rõ ràng
+  - ⬜ d. Xoá voucher đã dùng mất lịch sử `VoucherUsage` (cascade) → chặn xoá khi `usedCount > 0`
+  - ⬜ e. Mua ngay bấm 2 lần tạo 2 đơn (chưa có idempotency key)
+  - ⬜ f. Upload ảnh: mọi user đăng nhập đều upload, không hạn mức, chỉ tin mimetype → rate limit riêng + kiểm magic bytes
+  - ⬜ g. Sửa SKU / hoán đổi phân loại làm hỏng item trong giỏ hoặc 409 sai
+  - ⬜ h. Socket realtime không bị ngắt khi token bị thu hồi (chỉ kiểm lúc handshake)
+  - ⬜ i. Mock `JwtPayload` trong file spec thiếu `sessionVersion` (`tsc` lỗi ở spec)
+- ⬜ 9.14 Đồng bộ PROGRESS + context với code (review 2026-11-28): 1.11, 1.17, 3.10, 4.9 đã có trong code nhưng ghi ⬜; context còn mô tả cũ (model Product, UpdateProductDto, token cũ khi đổi role, số Newman, type shared, mục Còn treo)
+- ✅ 9.16 Import sản phẩm Shopee VN (phát sinh 2026-11-29, thay 9.15): `pnpm import:shopee` (`scripts/import-shopee.mjs`) đọc `scripts/data/shopee-vn.json` (66 sp shopee.vn lọc từ mẫu miễn phí Bright Data github.com/luminati-io/Shopee-dataset-samples), map danh mục Shopee → 15 danh mục (thêm Thiết bị âm thanh, Điện gia dụng, Văn phòng phẩm, Máy ảnh & Flycam, Mẹ & Bé), tải ≤ 9 ảnh → `/media/images`, phân loại → biến thể cùng giá (≤ 2 nhóm × 10 lựa chọn), chia 5 shop; xoá 184 sp DummyJSON + 4 danh mục rỗng, bỏ `scripts/import-dummyjson.mjs`
+- ✅ 9.15 (đã thay bằng 9.16) Import sản phẩm mẫu từ DummyJSON (phát sinh 2026-11-29): `pnpm import:dummyjson` (`scripts/import-dummyjson.mjs`) tải 184 sp (bỏ vehicle/motorcycle), map 24 danh mục DummyJSON → 11 danh mục tiếng Việt (thêm Sắc đẹp, Bách hoá, Thể thao & Dã ngoại, Đồng hồ), giá USD × `USD_RATE` (25.000, làm tròn nghìn), stock ≥ 10, tải thumbnail + ≤ 4 ảnh → upload `/media/images` (ảnh nằm ở volume `media_uploads`), tạo sp qua Gateway chia cho 5 shop (thêm `shop.mypham`, `shop.nhacua`, `shop.tonghop` @markethub.vn, pass 123456); 429 → chờ `Retry-After`; trùng tên trong shop → bỏ qua. Tên/mô tả giữ tiếng Anh
+- ✅ 9.11 Seed data demo (phát sinh 2026-11-28): `pnpm seed:demo` (`scripts/seed-demo.mjs`) gọi API qua Gateway (env `API_URL`, `ADMIN_EMAIL/PASSWORD`), chạy lại tự bỏ qua; tạo 2 seller, 2 buyer, 7 danh mục, 20 sản phẩm (5 có biến thể, ảnh picsum), địa chỉ, 4 voucher (shop + MarketHub), 8 đơn đủ trạng thái, 2 đánh giá (1 có phản hồi), 1 yêu cầu trả hàng, giỏ 2 sp. Git không mang data → máy mới / VPS chạy lệnh này sau migrate
 - 🔄 9.10 Kiểm thử web Docker trên Chrome sau merge, đối chiếu Figma (2026-11-28): image web mới chạy healthy; thêm giỏ, tick/bỏ tick, checkout, Mua ngay giữ giỏ, COD/phí ship, chặn thiếu địa chỉ và empty review PASS. Chưa test hoàn tất đơn, voucher, biến thể, đánh giá/trả hàng vì dữ liệu hiện có chỉ 2 sản phẩm đơn giản, không voucher/địa chỉ/đơn đủ trạng thái.
 - ✅ 9.9 🐞 Sửa merge Mac (`384f0dc`) ↔ Windows Phase 10 (`ca8bb70`) (phát sinh 2026-11-28): xoá migration trùng (address, shipping_address, payment_shipping), port `sessionVersion` (9.5j) + `StockRelease`/`stockReleasePending` (9.5d) vào schema Phase 10 bằng migration mới, khôi phục Phase 9 trong PROGRESS bị mất khi merge, build + test lại. Kết quả: build 5 service + web PASS, lint sạch, unit 28/28; DB local reset + migrate không drift; Newman auth 17/17 (25), product 30/30 (38), order 55/55 (76); realtime 11/11 WebSocket + polling; huỷ đơn khi Product chết 503 → retry 200, stock hoàn đúng 1 lần; token cũ 401 sau đổi mật khẩu / role; cookie state Google qua Gateway OK
 - ✅ 9.8 Audit hệ thống theo `CODEX_SYSTEM_UPGRADE.md` (2026-11-21): cài 20 project Skills + Playwright MCP; chạy build/lint/unit, 83 Newman request, realtime 2 transport, Playwright functional + axe, dependency audit, DB EXPLAIN và performance baseline. Báo cáo tại `docs/audit/`; không sửa nghiệp vụ/source/schema trong task audit.
@@ -267,7 +292,13 @@ Ghi chú chạy test:
     - Đánh số trang: Insert → Page numbers → chân trang, More options → "Different first page" (bỏ số trang bìa), font số trang TNR
     - (Tuỳ chọn) Mục lục có số trang: xoá mục lục viết tay → Insert → Table of contents (kiểu có số) → ⟳ cập nhật
     - Rà lại nội dung, bổ sung kết quả deploy (9.3) / VNPay (9.6) khi làm xong
-- ⬜ 9.6 Thanh toán thẻ qua **VNPay sandbox** (demo, không trừ tiền thật; làm sau 9.3 vì IPN cần URL public): đăng ký merchant test → env `VNPAY_TMN_CODE/HASH_SECRET`; Order thêm trạng thái thanh toán (chờ / đã thanh toán); API tạo link thanh toán + IPN (verify chữ ký) + trang kết quả web; thanh toán xong → event realtime
+- ⬜ 9.6 Thanh toán online thử nghiệm qua **VNPay Sandbox + MoMo Test** (không thu tiền thật; giữ COD):
+  - ⬜ a. Rà soát checkout, Order Service, Gateway và trạng thái thanh toán hiện có; chốt cách gắn một giao dịch với từng đơn/seller, xử lý tạo đơn nhiều seller và tránh tạo giao dịch trùng.
+  - ⬜ b. Cấu hình riêng thông tin kết nối test qua env, không commit secret; đăng ký/lấy thông tin merchant sandbox VNPay và MoMo.
+  - ⬜ c. VNPay: API tạo URL thanh toán, Return URL cho giao diện và IPN xác thực chữ ký để cập nhật trạng thái đơn.
+  - ⬜ d. MoMo: API tạo yêu cầu thanh toán, trang kết quả và callback/IPN xác thực chữ ký để cập nhật trạng thái đơn.
+  - ⬜ e. Checkout cho chọn COD / VNPay / MoMo; thể hiện chờ, thành công, thất bại, hủy; xử lý callback lặp, sai chữ ký, sai số tiền và kết quả đến muộn; phát event realtime sau khi trạng thái đổi.
+  - ⬜ f. Kiểm thử API và web cho cả hai sandbox: thanh toán thành công, thất bại/hủy, tải lại trang kết quả, callback lặp; xác nhận COD vẫn chạy. Callback/IPN cần URL public HTTPS khi test end-to-end (có thể dùng môi trường test/tunnel trước deploy 9.3).
 
 ### Phase 10 – Các luồng Figma mở rộng 🔄
 
@@ -289,6 +320,7 @@ Ghi chú chạy test:
 - ⬜ 10.13 Mua lại và hoá đơn: từ đơn đã giao thêm lại item còn bán vào giỏ với giá/tồn kho hiện tại; trang hoá đơn A4 snapshot theo đơn, tải PDF/in, bao gồm seller/buyer, phân loại, phí ship, giảm giá và tổng. Figma `71:13851`, `71:13938`, `75:16047`, `75:16141`. Chưa có route/API/UI; cần xác định tính pháp lý của tên “hoá đơn” trước khi phát hành cho người dùng thật.
 - ⬜ 10.14 Thiết kế/QA responsive các luồng 10.1–10.13: Figma mới chủ yếu desktop; bổ sung màn mobile 375/tablet 768, trạng thái rỗng/lỗi, buyer + seller, thiết kế thêm màn seller phản hồi đánh giá (10.6, Figma chưa có); duyệt thiết kế rồi kiểm tra luồng end-to-end ở 375/768/1440. Không đánh dấu Phase 7 responsive cũ là thiếu vì bộ màn MVP đã xong.
 - ✅ 10.15 Sắp xếp frame Figma theo chức năng (chỉ đổi vị trí, giữ frame không dùng ở cột riêng); ghi cách chia vào `FIGMA_UI.md` mục Bố cục Figma
+- ✅ 10.16 Sửa lỗi nút lấy vị trí ở sổ địa chỉ và checkout: cho phép `localhost:3005` dùng vị trí trong Chrome, phân biệt lỗi quyền/GPS/hết giờ/dịch vụ địa chỉ, đặt thời gian chờ 10 giây; build và recreate web Docker. Chrome thật GPS thành công, Nominatim HTTP 200 có địa chỉ; Playwright xác nhận thông báo lỗi dịch vụ. Chưa bấm nút sau đăng nhập trên Chrome thật vì Chrome hiện cảnh báo mật khẩu test.
 
 ---
 
@@ -311,7 +343,16 @@ Ghi chú chạy test:
 
 ## 4. Nhật ký (mới nhất ở trên)
 
+### 2026-11-29
+- ✅ 7.13 Figma MCP kết nối (page `01 Buyer`), đối chiếu Search desktop/mobile và Product Detail. Product Service nhận `sort` hợp lệ, sắp xếp trên toàn tập trước phân trang và tách cache key; web giữ sort khi đổi danh mục/trang. Product Card hiện hai dòng và badge hết hàng; thumbnail gallery có `aria-label`/`aria-pressed`; bỏ hai link footer `#`. `tsc --noEmit` web/product, Docker build hai image PASS; recreate hai service, web healthy. Playwright: giá tăng 1.000→25.000₫, giá giảm 100.000.000→9.995.000₫, thumbnail đổi trạng thái, mobile 375/desktop 1440 không tràn ngang; footer không còn `#`. Chưa kiểm thử cart/checkout vì cần đăng nhập; 10.11 còn các sort/filter nâng cao.
+- ✅ 7.12 Review UI/UX web Docker `localhost:3005` với `ui-ux-pro-max` + Playwright: trang chủ và tìm kiếm mobile 375 px không tràn ngang; phát hiện sort “Mới nhất” chỉ là chữ tĩnh, sản phẩm hết hàng chỉ ghi “Kho: 0”, thumbnail gallery là nút không có accessible name, tên sản phẩm trên card bị cắt một dòng, 2 link footer trỏ `#`. Không đăng nhập nên chưa test cart/checkout; chỉ đánh giá, không sửa code.
+- ✅ 10.16 Debug lấy vị trí: macOS đã bật Dịch vụ định vị và Chrome, quyền site `localhost:3005` trước đó là “Yêu cầu”, đã chuyển “Cho phép”. Chrome thật `getCurrentPosition` thành công, Nominatim reverse trả 200 và có `address` (không ghi tọa độ); web dùng chung helper GPS, lỗi cụ thể và timeout 10 giây. `pnpm --filter web exec tsc --noEmit` và Docker build web PASS; recreate web healthy. Playwright bấm nút trên bản mới: GPS thành công, Nominatim lỗi DNS riêng môi trường Playwright, UI hiện đúng lỗi dịch vụ địa chỉ. Chrome thật chưa bấm nút trong form vì cảnh báo mật khẩu test của Chrome khi đăng nhập.
+- ✅ 9.16 Import Shopee VN: xoá 184 sp DummyJSON (khớp tên, 5 shop) + 4 danh mục rỗng (Bách hoá, Đồng hồ, Sắc đẹp, Thể thao & Dã ngoại, tạo lại khi import); import 66 sp trong ~2 phút, lỗi 0 (lần đầu 19 lỗi do nhóm phân loại rỗng `{variations:[null]}` → lọc nhóm thiếu tên); chạy lại → bỏ qua 66; tổng 86 sp, 15 danh mục; son Rom&nd 179.000₫ 8 ảnh 10 biến thể; `/uploads/*.jpg` 200; web chi tiết + search 200
+- ✅ 9.15 Import DummyJSON: chạy trên Docker local 50 giây, tạo 184 sp, lỗi 0 (tổng 204 sp); chạy lại → bỏ qua 184; ảnh `/uploads/*.webp` 200, sp Rolex 350.000.000₫ danh mục Đồng hồ 4 ảnh; `/search?search=Rolex` 200
+- ✅ 9.12 Sửa 8 lỗi review: (a) hoàn tiền = Σ giá × SL × (1 − discount/subtotal), Decimal, trần `order.total`; (b) helmet `crossOriginResourcePolicy: cross-origin`; (c) `experimental.serverActions.bodySizeLimit: 46mb`; (d) mapping `reserved` vào `try`, hoàn kho lỗi chỉ log (kèm operationId) và trả lỗi gốc; (e) voucher giảm 0₫ → 400 `<MÃ>: Voucher không giảm được cho đơn này`, `/vouchers/available` trả `error` tương ứng; (f) Gateway `/auth/internal*` → 404; (g) Google link lần đầu vào tài khoản có mật khẩu → xoá mật khẩu + tăng `sessionVersion`; (h) Gateway `trust proxy` (env `TRUST_PROXY`, mặc định `loopback, uniquelocal`), web `api()` phía server forward `X-Forwarded-For`. Test: build 5 service + web PASS, lint sạch, unit order 24/24 (thêm case hoàn tiền có voucher) + auth 5/5 (thêm 3 case Google link); Docker (rebuild gateway/auth/order/web): 9/9 case 9.12 PASS (hoàn 279.000 cho đơn 299.000 − 20.000; FREESHIP đơn ≥ 500k → 400, stock + lượt giữ nguyên; CORP; internal 404; IP khách qua XFF, SSR web mang IP trình duyệt); Newman auth 17/17, order 55/55, product 26/30 (4 request `/internal` :3002 không public trên compose, đúng thiết kế); realtime 11/11. (g) chỉ unit test (cần Google thật). Dữ liệu test để lại: buyer Bình thêm 1 đơn DELIVERED + 1 trả hàng REQUESTED, 1 đơn huỷ
+
 ### 2026-11-28
+- ✅ 9.11 Seed data demo: viết `scripts/seed-demo.mjs` + script `seed:demo` ở root, chạy trên Docker local PASS lần đầu (22 sp gồm 2 sp test `RT A`/`RT C` có sẵn từ trước, 7 danh mục; buyer An 5 đơn PENDING/CONFIRMED/SHIPPING/DELIVERED/CANCELLED + giỏ 2 sp; buyer Bình 3 đơn DELIVERED + 1 trả hàng REQUESTED; voucher áp đúng tổng: jeans 389k − 20k + ship 30k = 399k, bàn phím 1.090k − 10% (trần 100k) = 990k); chạy lại → bỏ qua; trang chủ hiện ảnh; xoá 2 sp test `RT A`/`RT C` (ADMIN, còn 20 sp demo). Commit 9.9 = `71d3e43`, thêm `.playwright-mcp/` vào `.gitignore`
 - 🔄 9.10 Sau khi recreate web, container và image cùng ID `1f31581f…`, healthy. Chrome/Playwright :3005: RT C thêm giỏ hiện thông báo thành công, giỏ 1 item; bỏ tick → tổng 0, nút đặt hàng ẩn; tick lại → checkout 1 item, 3₫ + ship 30.000₫ = 30.003₫, COD; thiếu địa chỉ → nút xác nhận disabled. Mua ngay điều hướng `/checkout?buy=...&qty=1`, quay lại giỏ vẫn 1 item; review 0 hiển thị empty state; browser console 0 error. Chưa tạo đơn hoặc kiểm chứng các trạng thái cần dữ liệu voucher/variant/review/return.
 - ✅ 8.4 Xoá COPY `apps/web/public` khỏi Dockerfile vì thư mục không tồn tại; build image `infrastructure-web` thành công, Next.js compile và TypeScript PASS. Chưa recreate container web đang chạy.
 - 🔄 9.10 Figma MCP kết nối (page `01 Buyer`): đối chiếu các frame 10.1–10.7, đặc biệt giỏ chọn item `71:7030`, Mua ngay/voucher `71:7766`, variant/review `71:7254`, COD/ship `71:6071`. `docker compose build web` FAIL tại Dockerfile:22 vì `apps/web/public` không tồn tại; image chạy :3005 vẫn từ 23/11. Chạy tạm source mới bằng Next dev :3006: Mua ngay RT C → `/checkout?buy=...&qty=1`, 1 sản phẩm 3₫ + ship 30.000₫ = 30.003₫, COD; thiếu địa chỉ nên nút đặt hàng disabled; form thêm địa chỉ mở, submit trống giữ focus tại Họ và tên. Review và Socket.IO trên :3006 bị CORS (origin chưa cấu hình), nên chưa kết luận các luồng đó. Đã tắt dev server :3006; còn test giỏ chọn item/voucher/variant/review/return trên bản Docker mới.
