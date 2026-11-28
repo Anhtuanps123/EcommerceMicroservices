@@ -37,26 +37,11 @@ export const ORDER_STATUS_CHANGED = 'order.status_changed';
 
 export type OrderStatus = 'PENDING' | 'CONFIRMED' | 'SHIPPING' | 'DELIVERED' | 'CANCELLED';
 
-// Thanh toán / vận chuyển (docs/API_CONTRACT.md mục 2)
-export type PaymentMethod = 'COD' | 'VNPAY';
-export type PaymentStatus = 'UNPAID' | 'PAID' | 'REFUNDED';
-export type Carrier = 'GHN' | 'GHTK' | 'VIETTEL_POST' | 'JT' | 'OTHER';
-
-export const SHIPPING_FEE = 30000;
-export const FREE_SHIPPING_MIN = 500000;
-
+// Gửi kèm event khi chuyển SHIPPING (toast mã vận đơn)
 export interface ShippingInfo {
-  carrier: Carrier;
+  carrier: string;
   trackingCode: string;
-  estimatedDelivery: string; // ISO
-}
-
-// Tiền: string Decimal
-export interface OrderPricing {
-  subtotal: string;
-  shippingFee: string;
-  discountTotal: string;
-  total: string;
+  estimatedDelivery: string | null; // ISO
 }
 
 export interface OrderEvent {

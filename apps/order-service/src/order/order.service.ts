@@ -1,5 +1,6 @@
 import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { randomUUID } from 'node:crypto';
 import { type JwtPayload, shippingFee, ORDER_CREATED, ORDER_STATUS_CHANGED, type OrderStatusChangedEvent } from '@ecommerce/shared';
 import { OrderStatus } from '../generated/prisma/enums.js';
 import { CreateOrderDto, ListOrdersQuery, UpdateOrderStatusDto } from './dto/order.dto.js';
@@ -49,6 +50,7 @@ export class OrderService {
     const stockItems = cartItems.map(({ productId, variantId, quantity }) => ({ productId, variantId: variantId || undefined, quantity }));
     // Reserve trả theo đúng thứ tự items
     const reserved = await this.products.reserve(stockItems);
+    const reservationId = randomUUID();
 
     type Item = { productId: string; variantId?: string; variantLabel?: string; sku?: string; name: string; price: string; quantity: number };
     const bySeller = new Map<string, Item[]>();
@@ -90,7 +92,7 @@ export class OrderService {
         return created;
       });
     } catch (e) {
-      await this.products.release(stockItems);
+      await this.products.release(stockItems, `checkout:${reservationId}`);
       throw e;
     }
 
@@ -131,7 +133,9 @@ export class OrderService {
     const isManager = user.role === 'ADMIN' || order.sellerId === user.sub;
     const isBuyerCancel = order.buyerId === user.sub && order.status === 'PENDING' && status === 'CANCELLED';
     if (!isManager && !isBuyerCancel) throw new ForbiddenException();
-    if (!NEXT_STATUS[order.status].includes(status)) throw new BadRequestException(`Cannot change ${order.status} → ${status}`);
+    // Lần huỷ trước hoàn kho lỗi (stockReleasePending) → cho gọi lại để retry
+    const retryingRelease = status === 'CANCELLED' && order.stockReleasePending;
+    if (!retryingRelease && !NEXT_STATUS[order.status].includes(status)) throw new BadRequestException(`Cannot change ${order.status} → ${status}`);
 
     if (status === 'SHIPPING' && (!carrier?.trim() || !trackingCode?.trim()))
       throw new BadRequestException('Carrier and tracking code are required');
@@ -142,16 +146,26 @@ export class OrderService {
       ...(status === 'DELIVERED' && { paymentStatus: 'PAID' }),
       ...(status === 'CANCELLED' && { paymentStatus: 'CANCELLED' }),
     };
+    // Huỷ: đánh dấu stockReleasePending → hoàn kho (idempotent theo cancel:<id>) → mới ghi CANCELLED; Product lỗi → 503, gọi lại sẽ retry
+    const cancelling = status === 'CANCELLED';
+    if (cancelling && !retryingRelease) {
+      const { count } = await this.prisma.order.updateMany({ where: { id, status: order.status, stockReleasePending: false }, data: { stockReleasePending: true } });
+      if (!count) throw new ConflictException('Order status changed, please retry');
+    }
+    if (cancelling) await this.products.release(order.items.map(({ productId, variantId, quantity }) => ({ productId, variantId: variantId ?? undefined, quantity })), `cancel:${id}`);
+
     // Chỉ cập nhật nếu status chưa bị request khác đổi
     const count = await this.prisma.$transaction(async (tx) => {
-      const { count } = await tx.order.updateMany({ where: { id, status: order.status }, data });
+      const { count } = await tx.order.updateMany({ where: { id, status: order.status, stockReleasePending: cancelling }, data: { ...data, stockReleasePending: false } });
       if (count) await tx.orderStatusHistory.create({ data: { orderId: id, status, changedBy: user.sub } });
       if (count && status === 'CANCELLED') await this.vouchers.releaseForOrder(tx, id);
       return count;
     });
-    if (!count) throw new ConflictException('Order status changed, please retry');
+    if (!count) {
+      if (cancelling) return this.findOne(id, user); // request retry khác đã ghi CANCELLED
+      throw new ConflictException('Order status changed, please retry');
+    }
 
-    if (status === 'CANCELLED') await this.products.release(order.items.map(({ productId, variantId, quantity }) => ({ productId, variantId: variantId ?? undefined, quantity })));
     this.events.publish(ORDER_STATUS_CHANGED, {
       orderId: id,
       buyerId: order.buyerId,
@@ -159,6 +173,8 @@ export class OrderService {
       from: order.status,
       to: status,
       changedBy: user.sub,
+      items: order.items.map(({ productId, variantId, quantity }) => ({ productId, variantId: variantId ?? undefined, quantity })),
+      ...(status === 'SHIPPING' && { shipping: { carrier: carrier!.trim(), trackingCode: trackingCode!.trim(), estimatedDelivery: estimatedDelivery ?? null } }),
     } satisfies OrderStatusChangedEvent);
     return this.findOne(id, user);
   }

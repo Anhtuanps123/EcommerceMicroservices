@@ -1,6 +1,10 @@
-import { PartialType } from '@nestjs/mapped-types';
+import { OmitType, PartialType } from '@nestjs/mapped-types';
 import { Type } from 'class-transformer';
-import { ArrayMaxSize, ArrayMinSize, IsArray, IsInt, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, IsUrl, IsUUID, Max, MaxLength, Min, ValidateNested } from 'class-validator';
+import { ArrayMaxSize, ArrayMinSize, IsArray, IsInt, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, IsUrl, IsUUID, Max, MaxLength, Min, ValidateIf, ValidateNested } from 'class-validator';
+
+// Giới hạn theo Decimal(12,2) và PostgreSQL Int
+const MAX_PRICE = 9_999_999_999.99;
+const MAX_STOCK = 2_147_483_647;
 
 export class VariantGroupDto {
   @IsString() @IsNotEmpty() @MaxLength(50)
@@ -20,10 +24,10 @@ export class ProductVariantDto {
   @IsString() @IsNotEmpty() @MaxLength(100)
   sku!: string;
 
-  @IsNumber({ maxDecimalPlaces: 2 }) @IsPositive()
+  @IsNumber({ maxDecimalPlaces: 2 }) @IsPositive() @Max(MAX_PRICE)
   price!: number;
 
-  @IsInt() @Min(0)
+  @IsInt() @Min(0) @Max(MAX_STOCK)
   stock!: number;
 }
 
@@ -39,11 +43,13 @@ export class CreateProductDto {
 
   @IsNumber({ maxDecimalPlaces: 2 })
   @IsPositive()
+  @Max(MAX_PRICE)
   price!: number;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsInt()
   @Min(0)
+  @Max(MAX_STOCK)
   stock?: number;
 
   @IsOptional()
@@ -65,7 +71,26 @@ export class CreateProductDto {
   categoryId?: string | null;
 }
 
-export class UpdateProductDto extends PartialType(CreateProductDto) {}
+// name / price / stock: được bỏ qua nhưng không nhận null
+export class UpdateProductDto extends PartialType(OmitType(CreateProductDto, ['name', 'price', 'stock'] as const)) {
+  @ValidateIf((_, value) => value !== undefined)
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(200)
+  name?: string;
+
+  @ValidateIf((_, value) => value !== undefined)
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @IsPositive()
+  @Max(MAX_PRICE)
+  price?: number;
+
+  @ValidateIf((_, value) => value !== undefined)
+  @IsInt()
+  @Min(0)
+  @Max(MAX_STOCK)
+  stock?: number;
+}
 
 export class ListProductsQuery {
   @IsOptional()

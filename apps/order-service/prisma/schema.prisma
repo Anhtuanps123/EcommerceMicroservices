@@ -48,6 +48,7 @@ model Order {
   buyerId   String
   sellerId  String
   status    OrderStatus @default(PENDING)
+  stockReleasePending Boolean @default(false) // huỷ đơn: đang chờ hoàn kho thành công mới ghi CANCELLED
   subtotal  Decimal     @default(0) @db.Decimal(12, 2) // tổng tiền hàng
   shippingFee Decimal   @default(0) @db.Decimal(12, 2)
   discount  Decimal     @default(0) @db.Decimal(12, 2) // giảm giá voucher (tiền hàng)

@@ -47,6 +47,7 @@ export type OrderMinAggregateOutputType = {
   buyerId: string | null
   sellerId: string | null
   status: $Enums.OrderStatus | null
+  stockReleasePending: boolean | null
   subtotal: runtime.Decimal | null
   shippingFee: runtime.Decimal | null
   discount: runtime.Decimal | null
@@ -70,6 +71,7 @@ export type OrderMaxAggregateOutputType = {
   buyerId: string | null
   sellerId: string | null
   status: $Enums.OrderStatus | null
+  stockReleasePending: boolean | null
   subtotal: runtime.Decimal | null
   shippingFee: runtime.Decimal | null
   discount: runtime.Decimal | null
@@ -93,6 +95,7 @@ export type OrderCountAggregateOutputType = {
   buyerId: number
   sellerId: number
   status: number
+  stockReleasePending: number
   subtotal: number
   shippingFee: number
   discount: number
@@ -134,6 +137,7 @@ export type OrderMinAggregateInputType = {
   buyerId?: true
   sellerId?: true
   status?: true
+  stockReleasePending?: true
   subtotal?: true
   shippingFee?: true
   discount?: true
@@ -157,6 +161,7 @@ export type OrderMaxAggregateInputType = {
   buyerId?: true
   sellerId?: true
   status?: true
+  stockReleasePending?: true
   subtotal?: true
   shippingFee?: true
   discount?: true
@@ -180,6 +185,7 @@ export type OrderCountAggregateInputType = {
   buyerId?: true
   sellerId?: true
   status?: true
+  stockReleasePending?: true
   subtotal?: true
   shippingFee?: true
   discount?: true
@@ -290,6 +296,7 @@ export type OrderGroupByOutputType = {
   buyerId: string
   sellerId: string
   status: $Enums.OrderStatus
+  stockReleasePending: boolean
   subtotal: runtime.Decimal
   shippingFee: runtime.Decimal
   discount: runtime.Decimal
@@ -336,6 +343,7 @@ export type OrderWhereInput = {
   buyerId?: Prisma.StringFilter<"Order"> | string
   sellerId?: Prisma.StringFilter<"Order"> | string
   status?: Prisma.EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
+  stockReleasePending?: Prisma.BoolFilter<"Order"> | boolean
   subtotal?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -363,6 +371,7 @@ export type OrderOrderByWithRelationInput = {
   buyerId?: Prisma.SortOrder
   sellerId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  stockReleasePending?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   shippingFee?: Prisma.SortOrder
   discount?: Prisma.SortOrder
@@ -393,6 +402,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   buyerId?: Prisma.StringFilter<"Order"> | string
   sellerId?: Prisma.StringFilter<"Order"> | string
   status?: Prisma.EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
+  stockReleasePending?: Prisma.BoolFilter<"Order"> | boolean
   subtotal?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -420,6 +430,7 @@ export type OrderOrderByWithAggregationInput = {
   buyerId?: Prisma.SortOrder
   sellerId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  stockReleasePending?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   shippingFee?: Prisma.SortOrder
   discount?: Prisma.SortOrder
@@ -451,6 +462,7 @@ export type OrderScalarWhereWithAggregatesInput = {
   buyerId?: Prisma.StringWithAggregatesFilter<"Order"> | string
   sellerId?: Prisma.StringWithAggregatesFilter<"Order"> | string
   status?: Prisma.EnumOrderStatusWithAggregatesFilter<"Order"> | $Enums.OrderStatus
+  stockReleasePending?: Prisma.BoolWithAggregatesFilter<"Order"> | boolean
   subtotal?: Prisma.DecimalWithAggregatesFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: Prisma.DecimalWithAggregatesFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalWithAggregatesFilter<"Order"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -474,6 +486,7 @@ export type OrderCreateInput = {
   buyerId: string
   sellerId: string
   status?: $Enums.OrderStatus
+  stockReleasePending?: boolean
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -501,6 +514,7 @@ export type OrderUncheckedCreateInput = {
   buyerId: string
   sellerId: string
   status?: $Enums.OrderStatus
+  stockReleasePending?: boolean
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -528,6 +542,7 @@ export type OrderUpdateInput = {
   buyerId?: Prisma.StringFieldUpdateOperationsInput | string
   sellerId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  stockReleasePending?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -555,6 +570,7 @@ export type OrderUncheckedUpdateInput = {
   buyerId?: Prisma.StringFieldUpdateOperationsInput | string
   sellerId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  stockReleasePending?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -582,6 +598,7 @@ export type OrderCreateManyInput = {
   buyerId: string
   sellerId: string
   status?: $Enums.OrderStatus
+  stockReleasePending?: boolean
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -605,6 +622,7 @@ export type OrderUpdateManyMutationInput = {
   buyerId?: Prisma.StringFieldUpdateOperationsInput | string
   sellerId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  stockReleasePending?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -628,6 +646,7 @@ export type OrderUncheckedUpdateManyInput = {
   buyerId?: Prisma.StringFieldUpdateOperationsInput | string
   sellerId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  stockReleasePending?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -651,6 +670,7 @@ export type OrderCountOrderByAggregateInput = {
   buyerId?: Prisma.SortOrder
   sellerId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  stockReleasePending?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   shippingFee?: Prisma.SortOrder
   discount?: Prisma.SortOrder
@@ -682,6 +702,7 @@ export type OrderMaxOrderByAggregateInput = {
   buyerId?: Prisma.SortOrder
   sellerId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  stockReleasePending?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   shippingFee?: Prisma.SortOrder
   discount?: Prisma.SortOrder
@@ -705,6 +726,7 @@ export type OrderMinOrderByAggregateInput = {
   buyerId?: Prisma.SortOrder
   sellerId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  stockReleasePending?: Prisma.SortOrder
   subtotal?: Prisma.SortOrder
   shippingFee?: Prisma.SortOrder
   discount?: Prisma.SortOrder
@@ -825,6 +847,7 @@ export type OrderCreateWithoutHistoryInput = {
   buyerId: string
   sellerId: string
   status?: $Enums.OrderStatus
+  stockReleasePending?: boolean
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -851,6 +874,7 @@ export type OrderUncheckedCreateWithoutHistoryInput = {
   buyerId: string
   sellerId: string
   status?: $Enums.OrderStatus
+  stockReleasePending?: boolean
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -893,6 +917,7 @@ export type OrderUpdateWithoutHistoryInput = {
   buyerId?: Prisma.StringFieldUpdateOperationsInput | string
   sellerId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  stockReleasePending?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -919,6 +944,7 @@ export type OrderUncheckedUpdateWithoutHistoryInput = {
   buyerId?: Prisma.StringFieldUpdateOperationsInput | string
   sellerId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  stockReleasePending?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -945,6 +971,7 @@ export type OrderCreateWithoutItemsInput = {
   buyerId: string
   sellerId: string
   status?: $Enums.OrderStatus
+  stockReleasePending?: boolean
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -971,6 +998,7 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   buyerId: string
   sellerId: string
   status?: $Enums.OrderStatus
+  stockReleasePending?: boolean
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1013,6 +1041,7 @@ export type OrderUpdateWithoutItemsInput = {
   buyerId?: Prisma.StringFieldUpdateOperationsInput | string
   sellerId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  stockReleasePending?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1039,6 +1068,7 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   buyerId?: Prisma.StringFieldUpdateOperationsInput | string
   sellerId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  stockReleasePending?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1065,6 +1095,7 @@ export type OrderCreateWithoutVoucherUsageInput = {
   buyerId: string
   sellerId: string
   status?: $Enums.OrderStatus
+  stockReleasePending?: boolean
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1091,6 +1122,7 @@ export type OrderUncheckedCreateWithoutVoucherUsageInput = {
   buyerId: string
   sellerId: string
   status?: $Enums.OrderStatus
+  stockReleasePending?: boolean
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1133,6 +1165,7 @@ export type OrderUpdateWithoutVoucherUsageInput = {
   buyerId?: Prisma.StringFieldUpdateOperationsInput | string
   sellerId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  stockReleasePending?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1159,6 +1192,7 @@ export type OrderUncheckedUpdateWithoutVoucherUsageInput = {
   buyerId?: Prisma.StringFieldUpdateOperationsInput | string
   sellerId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  stockReleasePending?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1185,6 +1219,7 @@ export type OrderCreateWithoutReturnRequestInput = {
   buyerId: string
   sellerId: string
   status?: $Enums.OrderStatus
+  stockReleasePending?: boolean
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1211,6 +1246,7 @@ export type OrderUncheckedCreateWithoutReturnRequestInput = {
   buyerId: string
   sellerId: string
   status?: $Enums.OrderStatus
+  stockReleasePending?: boolean
   subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1253,6 +1289,7 @@ export type OrderUpdateWithoutReturnRequestInput = {
   buyerId?: Prisma.StringFieldUpdateOperationsInput | string
   sellerId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  stockReleasePending?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1279,6 +1316,7 @@ export type OrderUncheckedUpdateWithoutReturnRequestInput = {
   buyerId?: Prisma.StringFieldUpdateOperationsInput | string
   sellerId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+  stockReleasePending?: Prisma.BoolFieldUpdateOperationsInput | boolean
   subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   shippingFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1345,6 +1383,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   buyerId?: boolean
   sellerId?: boolean
   status?: boolean
+  stockReleasePending?: boolean
   subtotal?: boolean
   shippingFee?: boolean
   discount?: boolean
@@ -1373,6 +1412,7 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   buyerId?: boolean
   sellerId?: boolean
   status?: boolean
+  stockReleasePending?: boolean
   subtotal?: boolean
   shippingFee?: boolean
   discount?: boolean
@@ -1396,6 +1436,7 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   buyerId?: boolean
   sellerId?: boolean
   status?: boolean
+  stockReleasePending?: boolean
   subtotal?: boolean
   shippingFee?: boolean
   discount?: boolean
@@ -1419,6 +1460,7 @@ export type OrderSelectScalar = {
   buyerId?: boolean
   sellerId?: boolean
   status?: boolean
+  stockReleasePending?: boolean
   subtotal?: boolean
   shippingFee?: boolean
   discount?: boolean
@@ -1437,7 +1479,7 @@ export type OrderSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "buyerId" | "sellerId" | "status" | "subtotal" | "shippingFee" | "discount" | "shippingDiscount" | "voucherCode" | "total" | "paymentMethod" | "paymentStatus" | "carrier" | "trackingCode" | "estimatedDelivery" | "recipient" | "phone" | "address" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "buyerId" | "sellerId" | "status" | "stockReleasePending" | "subtotal" | "shippingFee" | "discount" | "shippingDiscount" | "voucherCode" | "total" | "paymentMethod" | "paymentStatus" | "carrier" | "trackingCode" | "estimatedDelivery" | "recipient" | "phone" | "address" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
   history?: boolean | Prisma.Order$historyArgs<ExtArgs>
@@ -1461,6 +1503,7 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     buyerId: string
     sellerId: string
     status: $Enums.OrderStatus
+    stockReleasePending: boolean
     subtotal: runtime.Decimal
     shippingFee: runtime.Decimal
     discount: runtime.Decimal
@@ -1908,6 +1951,7 @@ export interface OrderFieldRefs {
   readonly buyerId: Prisma.FieldRef<"Order", 'String'>
   readonly sellerId: Prisma.FieldRef<"Order", 'String'>
   readonly status: Prisma.FieldRef<"Order", 'OrderStatus'>
+  readonly stockReleasePending: Prisma.FieldRef<"Order", 'Boolean'>
   readonly subtotal: Prisma.FieldRef<"Order", 'Decimal'>
   readonly shippingFee: Prisma.FieldRef<"Order", 'Decimal'>
   readonly discount: Prisma.FieldRef<"Order", 'Decimal'>

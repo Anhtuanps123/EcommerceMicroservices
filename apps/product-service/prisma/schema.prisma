@@ -65,3 +65,9 @@ model ProductVariant {
   @@unique([sellerId, sku])
   @@index([productId])
 }
+
+// Mỗi lần hoàn stock (huỷ đơn / tạo đơn lỗi) ghi 1 operationId → retry không cộng stock 2 lần
+model StockRelease {
+  operationId String   @id
+  createdAt   DateTime @default(now())
+}

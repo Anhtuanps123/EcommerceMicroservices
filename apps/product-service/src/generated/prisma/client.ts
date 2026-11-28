@@ -61,3 +61,8 @@ export type ProductImage = Prisma.ProductImageModel
  * 
  */
 export type ProductVariant = Prisma.ProductVariantModel
+/**
+ * Model StockRelease
+ * 
+ */
+export type StockRelease = Prisma.StockReleaseModel

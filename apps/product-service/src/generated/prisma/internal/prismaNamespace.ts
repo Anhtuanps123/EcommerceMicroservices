@@ -400,7 +400,8 @@ export const ModelName = {
   Category: 'Category',
   Product: 'Product',
   ProductImage: 'ProductImage',
-  ProductVariant: 'ProductVariant'
+  ProductVariant: 'ProductVariant',
+  StockRelease: 'StockRelease'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -416,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "category" | "product" | "productImage" | "productVariant"
+    modelProps: "category" | "product" | "productImage" | "productVariant" | "stockRelease"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -716,6 +717,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    StockRelease: {
+      payload: Prisma.$StockReleasePayload<ExtArgs>
+      fields: Prisma.StockReleaseFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StockReleaseFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReleasePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StockReleaseFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReleasePayload>
+        }
+        findFirst: {
+          args: Prisma.StockReleaseFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReleasePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StockReleaseFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReleasePayload>
+        }
+        findMany: {
+          args: Prisma.StockReleaseFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReleasePayload>[]
+        }
+        create: {
+          args: Prisma.StockReleaseCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReleasePayload>
+        }
+        createMany: {
+          args: Prisma.StockReleaseCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StockReleaseCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReleasePayload>[]
+        }
+        delete: {
+          args: Prisma.StockReleaseDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReleasePayload>
+        }
+        update: {
+          args: Prisma.StockReleaseUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReleasePayload>
+        }
+        deleteMany: {
+          args: Prisma.StockReleaseDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StockReleaseUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StockReleaseUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReleasePayload>[]
+        }
+        upsert: {
+          args: Prisma.StockReleaseUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockReleasePayload>
+        }
+        aggregate: {
+          args: Prisma.StockReleaseAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStockRelease>
+        }
+        groupBy: {
+          args: Prisma.StockReleaseGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StockReleaseGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StockReleaseCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StockReleaseCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -804,6 +879,14 @@ export const ProductVariantScalarFieldEnum = {
 } as const
 
 export type ProductVariantScalarFieldEnum = (typeof ProductVariantScalarFieldEnum)[keyof typeof ProductVariantScalarFieldEnum]
+
+
+export const StockReleaseScalarFieldEnum = {
+  operationId: 'operationId',
+  createdAt: 'createdAt'
+} as const
+
+export type StockReleaseScalarFieldEnum = (typeof StockReleaseScalarFieldEnum)[keyof typeof StockReleaseScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1091,6 +1174,7 @@ export type GlobalOmitConfig = {
   product?: Prisma.ProductOmit
   productImage?: Prisma.ProductImageOmit
   productVariant?: Prisma.ProductVariantOmit
+  stockRelease?: Prisma.StockReleaseOmit
 }
 
 /* Types for Logging */

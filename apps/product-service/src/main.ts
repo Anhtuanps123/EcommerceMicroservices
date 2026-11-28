@@ -1,11 +1,13 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import { assertProductionSecrets } from '@ecommerce/shared';
 import { static as expressStatic } from 'express';
 import { mkdir } from 'node:fs/promises';
 import { AppModule, ObserveInstrument } from './app.module.js';
 import { uploadDirectory } from './media/media.constants.js';
 
 async function bootstrap() {
+  assertProductionSecrets(process.env);
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });

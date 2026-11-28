@@ -1,4 +1,6 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Put, Query, Redirect, Req, UseGuards, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Headers, HttpCode, Param, ParseUUIDPipe, Patch, Post, Put, Query, Redirect, Req, Res, UnauthorizedException, UseGuards, ValidationPipe } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import type { Response } from 'express';
 import { AddressService } from './address.service.js';
 import { AddressDto } from './dto/address.dto.js';
 import { AuthService } from './auth.service.js';
@@ -13,7 +15,14 @@ import { Roles } from './roles.guard.js';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService, private readonly addresses: AddressService) {}
+  constructor(private readonly authService: AuthService, private readonly addresses: AddressService, private readonly config: ConfigService) {}
+
+  // Gateway / Realtime kiểm tra sessionVersion + role hiện tại (thu hồi JWT cũ)
+  @Get('internal/session/:id')
+  session(@Param('id', ParseUUIDPipe) id: string, @Headers('x-internal-key') key?: string) {
+    if (key !== this.config.getOrThrow('INTERNAL_API_KEY')) throw new UnauthorizedException();
+    return this.authService.session(id);
+  }
 
   @Get('addresses')
   @UseGuards(JwtAuthGuard)
@@ -99,13 +108,34 @@ export class AuthController {
 
   @Get('google')
   @Redirect()
-  async google() {
-    return { url: await this.authService.googleAuthUrl() };
+  async google(@Res({ passthrough: true }) res: Response) {
+    const { url, nonce } = await this.authService.googleAuthUrl();
+    if (nonce) res.cookie('google_oauth_state', nonce, this.googleStateCookieOptions);
+    return { url };
   }
 
   @Get('google/callback')
   @Redirect()
-  async googleCallback(@Query('code') code?: string, @Query('state') state?: string) {
-    return { url: await this.authService.googleRedirectUrl(code, state) };
+  async googleCallback(@Req() req: { headers: { cookie?: string } }, @Res({ passthrough: true }) res: Response, @Query('code') code?: string, @Query('state') state?: string) {
+    const nonce = parseCookie(req.headers.cookie, 'google_oauth_state');
+    res.clearCookie('google_oauth_state', this.googleStateCookieOptions);
+    return { url: await this.authService.googleRedirectUrl(code, state, nonce) };
   }
+
+  private get googleStateCookieOptions() {
+    return {
+      httpOnly: true,
+      secure: this.config.getOrThrow<string>('GOOGLE_CALLBACK_URL').startsWith('https://'),
+      sameSite: 'lax' as const,
+      path: '/auth/google/callback',
+      maxAge: 10 * 60_000,
+    };
+  }
+}
+
+function parseCookie(header: string | undefined, name: string) {
+  return header
+    ?.split(';')
+    .map((part) => part.trim().split('='))
+    .find(([key]) => key === name)?.[1];
 }

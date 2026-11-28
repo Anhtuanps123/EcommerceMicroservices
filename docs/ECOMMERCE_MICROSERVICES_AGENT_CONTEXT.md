@@ -467,6 +467,7 @@ model User {
   googleId  String?  @unique
   fullName  String?
   role      Role     @default(BUYER)
+  sessionVersion Int @default(0)   // tăng khi đổi/reset mật khẩu, đổi role → JWT cũ 401
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -475,7 +476,7 @@ model User {
 }
 
 model Address {            // sổ địa chỉ giao hàng
-  id, userId (FK cascade), fullName, phone, province, district, ward, street
+  id, userId (FK cascade), recipient, phone, province, district, ward, street
   isDefault Boolean @default(false), createdAt, updatedAt   @@index([userId])
 }
 
@@ -621,15 +622,27 @@ Không trả email. `fullName` có thể null → UI fallback `#<6 ký tự id>`
 ### Sổ địa chỉ (JWT, `src/auth/address.*`)
 
 ```http
-GET    /auth/addresses              → [Address] (mặc định trước, mới nhất trước, không trả userId)
-POST   /auth/addresses              { fullName, phone, province, district, ward, street, isDefault? } → 201
+GET    /auth/addresses              → [Address] (mặc định trước, mới nhất trước)
+GET    /auth/addresses/:id          → Address (Order Service gọi khi tạo đơn, forward JWT)
+POST   /auth/addresses              { recipient, phone, province, district, ward, street, isDefault? } → 201
 PUT    /auth/addresses/:id          body như POST (gửi đủ field)
 PATCH  /auth/addresses/:id/default  → địa chỉ (bỏ mặc định các địa chỉ khác)
-DELETE /auth/addresses/:id          → 204
+DELETE /auth/addresses/:id          → 200 { deleted: true }
 ```
 
-- Địa chỉ đầu tiên tự mặc định, luôn ≤ 1 mặc định (transaction); sửa không bỏ được cờ mặc định
-- Xoá địa chỉ mặc định → 400, tối đa 10 → 400, SĐT `^(0|\+84)\d{9}$`, địa chỉ người khác / không có → 404
+- Route nằm trong `auth.controller.ts`, logic `address.service.ts`
+- Địa chỉ đầu tiên tự mặc định, luôn ≤ 1 mặc định (transaction); sửa không bỏ được cờ mặc định; xoá địa chỉ mặc định → địa chỉ mới nhất còn lại thành mặc định
+- SĐT `^(?:\+84|0)[0-9]{9,10}$`, địa chỉ người khác / không có → 404
+
+### Thu hồi JWT (9.5j)
+
+```http
+GET /auth/internal/session/:id   header x-internal-key → { sessionVersion, role } | null
+```
+
+- JWT chứa `sessionVersion`; đổi/reset mật khẩu, đổi role, become-seller → tăng version
+- Auth guard, Gateway (`ProxyService.verify`) và Realtime so `sessionVersion` + `role` hiện tại → lệch → 401
+- Google OAuth: `/auth/google` đặt cookie httpOnly `google_oauth_state` (nonce, 10 phút, path callback), callback so nonce trong state JWT (chống login-CSRF); Gateway forward `cookie` / `set-cookie`
 
 ### Role
 
@@ -768,7 +781,7 @@ DELETE /products/:id    SELLER (chủ sp) / ADMIN → 204
 
 ```http
 POST /internal/products/reserve   header x-internal-key   { "items": [{ "productId", "quantity" }] }
-     → 200 [{ id, name, price, sellerId, stock }]   (giá để Order lưu snapshot)
+     → 200 [{ id, name, price, sellerId, variantId?, variantLabel?, sku? }]   (giá / phân loại để Order lưu snapshot)
 POST /internal/products/release   { "operationId": "...", "items": [...] } → 204 (hoàn stock idempotent khi huỷ đơn / tạo đơn lỗi)
 ```
 
@@ -801,17 +814,16 @@ create/update/delete product, update/delete category → cache.invalidate() = IN
 enum OrderStatus { PENDING CONFIRMED SHIPPING DELIVERED CANCELLED }
 
 model Cart      { id, userId @unique, items CartItem[] }
-model CartItem  { id, cartId, productId, quantity   @@unique([cartId, productId]) }
+model CartItem  { id, cartId, productId, variantId @default(""), selected @default(true), quantity   @@unique([cartId, productId, variantId]) }
 model Order     { id, buyerId, sellerId, status @default(PENDING), stockReleasePending Boolean @default(false),
-                  checkoutId (@@unique [checkoutId, sellerId]), paymentMethod COD|VNPAY, paymentStatus UNPAID|PAID|REFUNDED,
-                  subtotal, shippingFee, discountTotal, total Decimal(12,2)   // total = tổng thanh toán (gồm phí ship)
-                  shippingName?, shippingPhone?, shippingAddress?   // snapshot địa chỉ giao, null = đơn cũ
-                  carrier? (GHN|GHTK|VIETTEL_POST|JT|OTHER), trackingCode?, estimatedDelivery?, shippedAt?, deliveredAt?
-                  history OrderStatusHistory[]
-                  items OrderItem[]
+                  subtotal, shippingFee, discount, shippingDiscount, voucherCode?, total Decimal(12,2)   // total = subtotal + ship - giảm
+                  paymentMethod COD, paymentStatus UNPAID|PAID|CANCELLED|REFUNDED,
+                  carrier? (text), trackingCode?, estimatedDelivery?, recipient?, phone?, address?   // snapshot địa chỉ giao
+                  items OrderItem[], history OrderStatusHistory[], voucherUsage?, returnRequest?
                   @@index([buyerId, createdAt]) @@index([sellerId, createdAt]) }
-model OrderItem { id, orderId, productId, name, price Decimal(12,2), quantity }   // snapshot lúc đặt
+model OrderItem { id, orderId, productId, variantId?, variantLabel?, sku?, name, price Decimal(12,2), quantity }   // snapshot lúc đặt
 model OrderStatusHistory { id, orderId, status, note?, changedBy, createdAt }   // 1 dòng / lần đổi trạng thái
+// + Voucher, VoucherUsage, Review, ReturnRequest, ReturnItem, ReturnHistory (Phase 10)
 ```
 
 - userId/buyerId/sellerId/productId: id bên service khác, không FK chéo DB
@@ -836,21 +848,19 @@ DELETE /cart                       → 204
 ## Order APIs (JWT)
 
 ```http
-POST  /orders/preview      → { groups: [{ sellerId, items, subtotal, shippingFee, freeShippingRemaining, discountTotal, total }], subtotal, shippingFee, discountTotal, total, unavailable }  (giỏ hiện tại, không ghi DB)
-POST  /orders              { checkoutId (uuid), paymentMethod: 'COD', shippingAddress: { fullName, phone, province, district, ward, street } } → 201 [Order kèm items]   (1 Order / seller)
-PATCH /orders/:id/status   { status, shipping?: { carrier, trackingCode, estimatedDelivery? } } → Order kèm items + history
+POST  /orders              { addressId, buyNow?, vouchers? } → 201 [Order kèm items]   (1 Order / seller, chi tiết ở Phase 10)
+PATCH /orders/:id/status   { status, carrier?, trackingCode?, estimatedDelivery? } → Order kèm items + history
 GET   /orders              ?page&limit(max 100)&status → đơn của buyer { items, total, page, limit }
 GET   /orders/seller       SELLER/ADMIN, cùng query → đơn có sellerId = mình
 GET   /orders/:id          buyer / seller của đơn / ADMIN, khác → 403
 ```
 
 ```text
-validate shippingAddress (thiếu / sai → 400; web lấy từ sổ địa chỉ Auth theo addressId)
-→ cartItems (rỗng → 400)
+lấy địa chỉ từ Auth (addressId) → item giỏ đã tick (hoặc buyNow; rỗng → 400)
 → ProductClient.reserve (thiếu stock 409 / sp không có 404, Product tự rollback)
 → group theo sellerId
-→ transaction: deleteMany cartItems (count ≠ số item → 409 checkout trùng) + create Order (PENDING, total) + OrderItem (snapshot)
-→ lỗi sau reserve → release
+→ transaction: deleteMany cartItems (count ≠ số item → 409 checkout trùng) + voucher + create Order + OrderItem (snapshot) + history PENDING
+→ lỗi sau reserve → release(items, "checkout:<uuid>")
 ```
 
 Đổi trạng thái:
@@ -859,12 +869,11 @@ validate shippingAddress (thiếu / sai → 400; web lấy từ sổ địa ch�
 PENDING → CONFIRMED | CANCELLED,  CONFIRMED → SHIPPING | CANCELLED,  SHIPPING → DELIVERED
 ```
 
-- Phí ship (`src/order/pricing.ts`): 30.000₫ / đơn (1 seller), miễn phí khi tạm tính ≥ 500.000₫; `SHIPPING_FEE`, `FREE_SHIPPING_MIN` ở shared; client không gửi tiền
-- `checkoutId`: gửi lại → trả đơn đã tạo (không đặt trùng); VNPAY → 400 (task 9.6)
-- SHIPPING bắt buộc `shipping` (estimatedDelivery trống → ngày đặt + 5), ghi `shippedAt`; DELIVERED → `deliveredAt`, COD → `PAID`; mỗi lần đổi ghi `OrderStatusHistory` cùng transaction; `GET /orders/:id` kèm `history` (mới nhất trước)
 - ADMIN / seller chủ đơn: mọi bước hợp lệ; buyer chủ đơn: chỉ huỷ khi PENDING; còn lại 403
 - Bước không hợp lệ → 400; updateMany `where status = cũ` → đổi đồng thời 409
 - CANCELLED → atomically đánh dấu `stockReleasePending`, gọi `ProductClient.release(..., "cancel:<orderId>")`; chỉ ghi `CANCELLED` sau khi hoàn kho thành công. Nếu Product Service lỗi, API trả 503 và lần gọi sau retry an toàn; operation id ngăn hoàn kho hai lần.
+
+- Event `order.status_changed` kèm `items` và `shipping` (khi SHIPPING) để web toast mã vận đơn
 
 ## Phase 10 (2026-11-25)
 
@@ -969,7 +978,7 @@ Next.js 16.4 (App Router, Turbopack, `cacheComponents: true`) + Tailwind 4 + `lu
 - Realtime (7.6): `components/realtime.tsx` (client, `socket.io-client`) trong Header `Account`, token từ Server Component (`getToken()`) → `io(API_URL, { auth: { token } })`, `key={token}`; `order.created` → toast seller, `order.status_changed` → toast bên không thực hiện (`changedBy`); chấm số trên Bell; event / reconnect → `router.refresh()`
 - Responsive (7.0a-v.9, spec `docs/FIGMA_UI.md` 4.11): mobile-first, `md:` ≥768 (tablet), `lg:` ≥1024 (desktop); Header mobile 2 hàng / md 1 hàng / tên user ≥ lg; Footer (client, `usePathname`) mobile gọn, ẩn mobile ở /cart, /checkout, /checkout/success; `components/sticky-bar.tsx` `StickyBar({ spacer })` = thanh dính đáy < md (Product Detail, Cart, Checkout); bảng giỏ/checkout chỉ ≥ lg, < lg card (`lg:contents`); bảng item chi tiết đơn ≥ md; `components/scroll-tabs.tsx` hàng tab cuộn ngang mobile (Status Tabs đơn hàng); `/seller` < lg Seller Nav ngang (lg sidebar)
 - Admin (7.7): `app/admin/` layout + sidebar (≥ lg), `session.requireAdmin(next)` (chưa đăng nhập → login, không phải ADMIN → `/`); `/admin` → `/admin/categories` (bảng + modal thêm/sửa/xoá, `category-dialogs.tsx`), Server Action `lib/category-actions.ts` (`saveCategory`, `deleteCategory`, 409 → "Tên danh mục đã tồn tại."); user-menu ADMIN có link
-- Địa chỉ giao (7.10): `components/address-form.tsx` (`AddressText`, `AddressForm` + nút "Dùng vị trí hiện tại" = `navigator.geolocation` → Nominatim reverse, `Permissions-Policy geolocation=(self)`), `lib/addresses.ts` `getAddresses`, Server Action `lib/address-actions.ts` (`saveAddress` chỉ gửi field Auth nhận, `setDefaultAddress`, `deleteAddress`); `/checkout` `address-section.tsx` (Address Card + modal chọn / thêm / sửa, chưa có địa chỉ → khoá nút), `placeOrder(addressId)` lấy lại địa chỉ từ Auth rồi gửi snapshot; `/account/addresses` (Sổ địa chỉ); `ui.tsx` `Modal` dùng chung; chi tiết đơn buyer/seller hiện Người nhận + Địa chỉ
+- Địa chỉ giao (10.1): `/account/addresses` (`address-book.tsx`, lấy vị trí trình duyệt), Server Action `saveAddress` / `deleteAddress` trong `lib/order-actions.ts`; `/checkout` `place-order.tsx` chọn / thêm địa chỉ, `placeOrder` gửi `addressId`; chi tiết đơn buyer/seller hiện Người nhận + Địa chỉ
 - Tên shop = `fullName` của seller (`format.ts` `shopName`), null → `Người bán #<6 ký tự id>`; người mua `format.ts` `buyerName` → `Người mua #...`
 - Cần `pnpm build:shared` trước khi build/dev lần đầu; không chạy `next build` song song `next dev` (dev server có thể hỏng worker → restart)
 

@@ -109,6 +109,7 @@ export const OrderScalarFieldEnum = {
   buyerId: 'buyerId',
   sellerId: 'sellerId',
   status: 'status',
+  stockReleasePending: 'stockReleasePending',
   subtotal: 'subtotal',
   shippingFee: 'shippingFee',
   discount: 'discount',

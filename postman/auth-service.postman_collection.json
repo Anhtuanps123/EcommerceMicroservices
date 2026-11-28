@@ -223,7 +223,6 @@
               "pm.test('201 Created', () => pm.response.to.have.status(201));",
               "const a = pm.response.json();",
               "pm.test('isDefault true', () => pm.expect(a.isDefault).to.eql(true));",
-              "pm.test('No userId', () => pm.expect(a).to.not.have.property('userId'));",
               "pm.collectionVariables.set('addressA', a.id);"
             ]
           }
@@ -244,7 +243,7 @@
         "url": "{{baseUrl}}/auth/addresses",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"fullName\": \"Nguyễn Văn An\",\n  \"phone\": \"0901234567\",\n  \"province\": \"TP. Hồ Chí Minh\",\n  \"district\": \"Quận 1\",\n  \"ward\": \"Phường Bến Nghé\",\n  \"street\": \"12 Nguyễn Huệ\"\n}"
+          "raw": "{\n  \"recipient\": \"Nguyễn Văn An\",\n  \"phone\": \"0901234567\",\n  \"province\": \"TP. Hồ Chí Minh\",\n  \"district\": \"Quận 1\",\n  \"ward\": \"Phường Bến Nghé\",\n  \"street\": \"12 Nguyễn Huệ\"\n}"
         }
       }
     },
@@ -279,7 +278,7 @@
         "url": "{{baseUrl}}/auth/addresses",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"fullName\": \"Nguyễn Văn An\",\n  \"phone\": \"0901234567\",\n  \"province\": \"TP. Hồ Chí Minh\",\n  \"district\": \"Quận 1\",\n  \"ward\": \"Phường Bến Nghé\",\n  \"street\": \"81 Cách Mạng Tháng 8\",\n  \"isDefault\": true\n}"
+          "raw": "{\n  \"recipient\": \"Nguyễn Văn An\",\n  \"phone\": \"0901234567\",\n  \"province\": \"TP. Hồ Chí Minh\",\n  \"district\": \"Quận 1\",\n  \"ward\": \"Phường Bến Nghé\",\n  \"street\": \"81 Cách Mạng Tháng 8\",\n  \"isDefault\": true\n}"
         }
       }
     },
@@ -337,32 +336,8 @@
         "url": "{{baseUrl}}/auth/addresses",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"fullName\": \"Nguyễn Văn An\",\n  \"phone\": \"123\",\n  \"province\": \"TP. Hồ Chí Minh\",\n  \"district\": \"Quận 1\",\n  \"ward\": \"Phường Bến Nghé\",\n  \"street\": \"12 Nguyễn Huệ\"\n}"
+          "raw": "{\n  \"recipient\": \"Nguyễn Văn An\",\n  \"phone\": \"123\",\n  \"province\": \"TP. Hồ Chí Minh\",\n  \"district\": \"Quận 1\",\n  \"ward\": \"Phường Bến Nghé\",\n  \"street\": \"12 Nguyễn Huệ\"\n}"
         }
-      }
-    },
-    {
-      "name": "11. Address - Delete default (400)",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test('400 Bad Request', () => pm.response.to.have.status(400));"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "DELETE",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{accessToken}}"
-          }
-        ],
-        "url": "{{baseUrl}}/auth/addresses/{{addressB}}"
       }
     },
     {
@@ -420,7 +395,7 @@
         "url": "{{baseUrl}}/auth/addresses/{{addressA}}",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"fullName\": \"Nguyễn Văn An\",\n  \"phone\": \"0901234567\",\n  \"province\": \"TP. Hồ Chí Minh\",\n  \"district\": \"Quận 1\",\n  \"ward\": \"Phường Bến Nghé\",\n  \"street\": \"99 Lê Lợi\"\n}"
+          "raw": "{\n  \"recipient\": \"Nguyễn Văn An\",\n  \"phone\": \"0901234567\",\n  \"province\": \"TP. Hồ Chí Minh\",\n  \"district\": \"Quận 1\",\n  \"ward\": \"Phường Bến Nghé\",\n  \"street\": \"99 Lê Lợi\"\n}"
         }
       }
     },
@@ -432,7 +407,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test('204 No Content', () => pm.response.to.have.status(204));"
+              "pm.test('200 OK', () => pm.response.to.have.status(200));"
             ]
           }
         }

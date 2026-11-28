@@ -4,7 +4,7 @@ import { CacheService } from '../cache/cache.service.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateProductDto, ListProductsQuery, UpdateProductDto, VariantGroupDto, ProductVariantDto } from './dto/product.dto.js';
-import { StockDto } from './dto/stock.dto.js';
+import { ReleaseStockDto, StockDto } from './dto/stock.dto.js';
 
 @Injectable()
 export class ProductService {
@@ -128,8 +128,11 @@ export class ProductService {
   }
 
   // Hoàn stock (huỷ đơn / tạo đơn lỗi), product đã bị xoá thì bỏ qua
-  async release({ items }: StockDto) {
+  // Hoàn stock idempotent: cùng operationId chỉ cộng stock một lần (retry huỷ đơn an toàn)
+  async release({ items, operationId }: ReleaseStockDto) {
     await this.prisma.$transaction(async (tx) => {
+      const { count: created } = await tx.stockRelease.createMany({ data: { operationId }, skipDuplicates: true });
+      if (!created) return;
       for (const { productId, variantId, quantity } of items) {
         if (variantId) {
           const { count } = await tx.productVariant.updateMany({ where: { id: variantId, productId }, data: { stock: { increment: quantity } } });

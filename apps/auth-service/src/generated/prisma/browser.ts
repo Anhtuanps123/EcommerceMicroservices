@@ -32,8 +32,3 @@ export type Address = Prisma.AddressModel
  * 
  */
 export type PasswordResetToken = Prisma.PasswordResetTokenModel
-/**
- * Model Address
- * 
- */
-export type Address = Prisma.AddressModel

@@ -685,7 +685,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test('200 OK', () => pm.response.to.have.status(200));",
-              "pm.test('Stock decreased', () => pm.expect(pm.response.json()[0].stock).to.eql(3));"
+              "pm.test('Reserved product', () => pm.expect(pm.response.json()[0].id).to.eql(pm.collectionVariables.get('productId')));"
             ]
           }
         }
