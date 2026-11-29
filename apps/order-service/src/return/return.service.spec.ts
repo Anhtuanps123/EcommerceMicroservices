@@ -18,7 +18,7 @@ const order = (deliveredDaysAgo: number, status = 'DELIVERED', discount = 0) => 
   history: [{ createdAt: new Date(Date.now() - deliveredDaysAgo * DAY) }],
 });
 const dto = (quantity = 1) => ({ orderId: 'order', items: [{ orderItemId: 'item', quantity }], reason: 'Lỗi', bankName: 'VCB', bankAccount: '0123456', accountHolder: 'A' });
-const setup = (prisma: Record<string, unknown>) => new ReturnService(prisma as never, { publish: vi.fn() } as never);
+const setup = (prisma: Record<string, unknown>) => new ReturnService({ ...prisma, $transaction: (fn: (tx: unknown) => Promise<unknown>) => fn(prisma) } as never, { enqueue: vi.fn() } as never);
 const user = (sub: string) => ({ sub, email: '', role: 'BUYER' as const, sessionVersion: 0 });
 
 describe('ReturnService.create', () => {

@@ -17,14 +17,18 @@ const PLACE_ERRORS: Record<number, { title: string; message: string }> = {
 };
 
 // POST /orders: item đã tick trong giỏ (hoặc buyNow 1 sp) → 1 đơn / seller → màn thành công
-export async function placeOrder(addressId: string, buyNow?: BuyNow, vouchers: { sellerId: string; code: string }[] = []) {
+export async function placeOrder(addressId: string, buyNow?: BuyNow, vouchers: { sellerId: string; code: string }[] = [], idempotencyKey?: string) {
   let orders: Order[];
   try {
     orders = await authed('/checkout', (token) =>
-      api<Order[]>('/orders', { method: 'POST', token, body: JSON.stringify({ addressId, buyNow, vouchers }) }),
+      api<Order[]>('/orders', { method: 'POST', token, headers: idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : undefined, body: JSON.stringify({ addressId, buyNow, vouchers }) }),
     );
   } catch (error) {
     unstable_rethrow(error);
+    if (error instanceof ApiError && error.status === 409 && /still processing/i.test(error.message))
+      return { title: 'Đơn đang được xử lý', message: 'Vui lòng thử lại sau ít giây. Giữ nguyên thao tác đặt hàng này.', retrySameKey: true };
+    if (error instanceof ApiError && error.status === 503)
+      return { title: 'Chưa xác nhận được kết quả', message: 'Kết nối tạm thời gián đoạn. Hãy thử lại để kiểm tra cùng yêu cầu đặt hàng.', retrySameKey: true };
     // Lỗi voucher (backend trả "<MÃ>: <lý do>" tiếng Việt): hết hạn / hết lượt / đã dùng / không đủ điều kiện
     if (error instanceof ApiError && /^[A-Z0-9_-]{4,20}: /.test(error.message))
       return { title: 'Voucher không dùng được', message: `${error.message}. Hãy chọn voucher khác hoặc bỏ voucher.` };

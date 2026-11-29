@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luồng hoạt động của các service · MarketHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box}body{margin:0;background:#f5f5f5;color:#222;font-family:'Be Vietnam Pro',system-ui,sans-serif;padding:40px 24px}.frame{max-width:1320px;margin:auto}.eyebrow{color:#595959;font:500 11px 'Geist Mono',monospace;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px}h1{font-size:30px;line-height:1.25;font-weight:600;letter-spacing:-.025em;margin:0 0 8px}h2{font-size:26px;line-height:1.3;margin:0 0 8px}h3{font-size:16px;line-height:1.4;margin:0 0 10px}.intro{color:#595959;font-size:14px;line-height:1.6;margin:0 0 22px}.diagram-container{overflow-x:auto;width:100%;border:1px solid #e5e5e5;background:#fff}svg{display:block;width:100%;min-width:1280px}.caption{display:flex;gap:24px;flex-wrap:wrap;font-size:12px;color:#595959;margin:15px 0 0}.caption span::before{content:'';display:inline-block;width:16px;border-top:2px solid #2563eb;vertical-align:middle;margin-right:7px}.caption span:nth-child(2)::before{border-color:#c2410c}.caption span:nth-child(3)::before{border-color:#666;border-top-style:dashed}.checkout-flow{border-top:1px solid #d9d9d9;margin-top:52px;padding-top:44px}.explain-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:20px}.explain-grid>div{background:#fff;border:1px solid #e5e5e5;padding:20px}.explain-grid p{font-size:13px;line-height:1.65;color:#595959;margin:0}.explain-grid code{font:12px 'Geist Mono',monospace;color:#222}.n{font:600 15px 'Be Vietnam Pro',system-ui,sans-serif;fill:#222}.s{font:400 11px 'Geist Mono',monospace;fill:#595959}.z{font:600 10px 'Geist Mono',monospace;fill:#666;letter-spacing:.13em}.lab{font:500 11px 'Geist Mono',monospace;fill:#595959}.accent{fill:#c2410c}@media(max-width:800px){.explain-grid{grid-template-columns:1fr}}@media print{body{padding:0}.diagram-container{overflow:visible}svg{min-width:0}}
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <p class="eyebrow">Architecture · hiện trạng · 29.11.2026</p>
+    <h1>Luồng hoạt động của các service</h1>
+    <p class="intro">MarketHub Ecommerce · mũi tên xanh là HTTP; màu cam là luồng đặt hàng; nét đứt là sự kiện bất đồng bộ.</p>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 704" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="service-flow-title service-flow-desc">
+        <title id="service-flow-title">Luồng hoạt động của các service</title>
+        <desc id="service-flow-desc">Trình duyệt tải trang từ Next.js Web; Web gọi API Gateway; trình duyệt kết nối Socket.IO thẳng tới Gateway. Gateway đếm rate limit trong Redis, kiểm phiên qua Auth rồi chuyển request tới Product, Auth, Order và Realtime. Order gọi Auth lấy địa chỉ, gọi Product đọc sản phẩm và reserve/release kho, phát sự kiện RabbitMQ cho Realtime. Product cache catalog trong Redis. Mỗi service có database riêng trong PostgreSQL.</desc>
+        <defs>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2563eb"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#c2410c"/></marker>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#666"/></marker>
+        </defs>
+        <rect width="1280" height="704" fill="#fff"/>
+        <!-- Three tiers: entry, business, data & messaging. -->
+        <rect x="16" y="64" width="248" height="616" rx="8" fill="#fafafa" stroke="#e5e5e5"/>
+        <rect x="276" y="64" width="432" height="616" rx="8" fill="#fafafa" stroke="#e5e5e5"/>
+        <rect x="720" y="64" width="544" height="616" rx="8" fill="#fafafa" stroke="#e5e5e5"/>
+        <rect x="28" y="68" width="106" height="16" fill="#fff"/><text x="36" y="80" class="z">PUBLIC ENTRY</text>
+        <rect x="288" y="68" width="132" height="16" fill="#fff"/><text x="296" y="80" class="z">BUSINESS SERVICES</text>
+        <rect x="732" y="68" width="124" height="16" fill="#fff"/><text x="740" y="80" class="z">DATA &amp; MESSAGING</text>
+
+        <rect x="924" y="108" width="312" height="380" rx="8" fill="#f5f5f5" stroke="#cfcfcf"/>
+        <text x="940" y="126" class="z">POSTGRESQL · DB RIÊNG / SERVICE</text>
+
+        <!-- Entry: browser → web → gateway; browser → gateway for Socket.IO / images -->
+        <g fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-link)">
+          <path d="M 144 200 V 270"/>
+          <path d="M 144 336 V 406"/>
+          <path d="M 64 184 H 48 Q 40 184 40 192 V 432 Q 40 440 48 440 H 62" stroke-width="1.5"/>
+        </g>
+        <text x="152" y="240" class="lab">trang HTML</text>
+        <text x="152" y="376" class="lab">API (SSR)</text>
+        <text x="33" y="312" class="lab" text-anchor="middle" transform="rotate(-90 33 312)">Socket.IO · ảnh</text>
+
+        <!-- Gateway → services (shared trunk) -->
+        <g fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-link)">
+          <path d="M 224 440 H 498"/>
+          <path d="M 224 440 H 292 Q 300 440 300 432 V 176 Q 300 168 308 168 H 498"/>
+          <path d="M 224 440 H 292 Q 300 440 300 432 V 312 Q 300 304 308 304 H 498"/>
+          <path d="M 224 440 H 292 Q 300 440 300 448 V 568 Q 300 576 308 576 H 498"/>
+        </g>
+        <text x="312" y="160" class="lab">/products /categories</text>
+        <text x="312" y="296" class="lab">/auth/* + kiểm phiên</text>
+        <text x="312" y="432" class="lab">/cart /orders /returns</text>
+        <text x="312" y="568" class="lab">Socket.IO (WS)</text>
+
+        <!-- Gateway → Redis rate limit -->
+        <path d="M 144 472 V 632 Q 144 640 152 640 H 1072 Q 1080 640 1080 632 V 610" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <text x="312" y="632" class="lab">rate limit theo IP</text>
+
+        <!-- Order calls (checkout) -->
+        <g fill="none" stroke="#c2410c" stroke-width="2" marker-end="url(#arrow-accent)">
+          <path d="M 590 408 V 338"/>
+          <path d="M 680 416 H 688 Q 696 416 696 408 V 196 Q 696 188 688 188 H 682"/>
+        </g>
+        <text x="598" y="378" class="lab accent">địa chỉ</text>
+        <text x="688" y="240" class="lab accent" text-anchor="end">GET sp · reserve / release</text>
+
+        <!-- Services → own DB, Product → Redis cache -->
+        <g fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#arrow)">
+          <path d="M 680 160 H 938"/>
+          <path d="M 680 304 H 938"/>
+          <path d="M 680 440 H 938"/>
+          <path d="M 620 136 V 104 Q 620 96 628 96 H 1240 Q 1248 96 1248 104 V 568 Q 1248 576 1240 576 H 1222"/>
+        </g>
+        <text x="1000" y="90" class="lab">cache catalog</text>
+
+        <!-- Events -->
+        <g fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)">
+          <path d="M 680 464 H 812 Q 820 464 820 472 V 542"/>
+          <path d="M 740 576 H 682"/>
+        </g>
+        <text x="828" y="508" class="lab">order.* / return.*</text>
+        <text x="710" y="566" class="lab" text-anchor="middle">event</text>
+
+        <!-- Entry nodes -->
+        <rect x="64" y="136" width="160" height="64" rx="6" fill="#fff" stroke="#cfcfcf"/>
+        <text x="80" y="164" class="n">Trình duyệt</text><text x="80" y="186" class="s">buyer / seller</text>
+        <rect x="64" y="272" width="160" height="64" rx="6" fill="#fff" stroke="#cfcfcf"/>
+        <text x="80" y="300" class="n">Next.js Web</text><text x="80" y="322" class="s">:3005 · SSR + UI</text>
+        <rect x="64" y="408" width="160" height="64" rx="6" fill="rgba(194,65,12,.08)" stroke="#c2410c" stroke-width="1.5"/>
+        <text x="80" y="436" class="n">API Gateway</text><text x="80" y="458" class="s">:3000 · JWT / proxy</text>
+
+        <!-- Business nodes -->
+        <rect x="500" y="136" width="180" height="64" rx="6" fill="#fff" stroke="#cfcfcf"/>
+        <text x="516" y="164" class="n">Product Service</text><text x="516" y="186" class="s">:3002 · catalog · stock</text>
+        <rect x="500" y="272" width="180" height="64" rx="6" fill="#fff" stroke="#cfcfcf"/>
+        <text x="516" y="300" class="n">Auth Service</text><text x="516" y="322" class="s">:3001 · users · phiên</text>
+        <rect x="500" y="408" width="180" height="64" rx="6" fill="rgba(194,65,12,.08)" stroke="#c2410c" stroke-width="1.5"/>
+        <text x="516" y="436" class="n">Order Service</text><text x="516" y="458" class="s">:3003 · checkout</text>
+        <rect x="500" y="544" width="180" height="64" rx="6" fill="#fff" stroke="#cfcfcf"/>
+        <text x="516" y="572" class="n">Realtime Service</text><text x="516" y="594" class="s">:3004 · Socket.IO</text>
+
+        <!-- Data nodes -->
+        <rect x="940" y="136" width="280" height="64" rx="6" fill="#fff" stroke="#cfcfcf"/>
+        <text x="956" y="164" class="n">product_db</text><text x="956" y="186" class="s">sản phẩm · biến thể · tồn kho</text>
+        <rect x="940" y="272" width="280" height="64" rx="6" fill="#fff" stroke="#cfcfcf"/>
+        <text x="956" y="300" class="n">auth_db</text><text x="956" y="322" class="s">user · địa chỉ · sessionVersion</text>
+        <rect x="940" y="408" width="280" height="64" rx="6" fill="#fff" stroke="#cfcfcf"/>
+        <text x="956" y="436" class="n">order_db</text><text x="956" y="458" class="s">giỏ · đơn · voucher · review · return</text>
+        <rect x="740" y="544" width="160" height="64" rx="6" fill="#fff" stroke="#cfcfcf"/>
+        <text x="756" y="572" class="n">RabbitMQ</text><text x="756" y="594" class="s">exchange orders</text>
+        <rect x="940" y="544" width="280" height="64" rx="6" fill="#fff" stroke="#cfcfcf"/>
+        <text x="956" y="572" class="n">Redis</text><text x="956" y="594" class="s">cache catalog · rate limit</text>
+      </svg>
+    </div>
+    <p class="caption"><span>HTTP / API</span><span>Checkout đồng bộ</span><span>Event bất đồng bộ</span></p>
+    <p class="intro" style="margin-top:10px">HTTP response đi ngược đường request. Mũi tên xám nét liền là đọc/ghi dữ liệu; Gateway và Realtime đều hỏi Auth <code>/auth/internal/session</code> để so <code>sessionVersion</code> trước khi cho qua.</p>
+
+    <section class="checkout-flow" aria-labelledby="checkout-heading">
+      <p class="eyebrow">Sequence · checkout · nhiều request đồng thời</p>
+      <h2 id="checkout-heading">Từ API Gateway đến lúc tạo đơn</h2>
+      <p class="intro">Mỗi request chạy luồng riêng. Product DB quyết định còn hàng bằng cập nhật tồn kho có điều kiện; cache Redis không tham gia quyết định checkout.</p>
+      <div class="diagram-container">
+        <svg viewBox="0 0 1280 960" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="checkout-title checkout-desc">
+          <title id="checkout-title">Trình tự xử lý checkout</title>
+          <desc id="checkout-desc">Gateway kiểm phiên qua Auth rồi chuyển POST orders tới Order. Order lấy địa chỉ, gọi Product reserve. Product đọc và trừ kho trực tiếp trong product_db; Order lưu đơn trong order_db. Request tranh kho thất bại nhận 409; transaction Order lỗi thì gọi release hoàn kho. Redis cache không được đọc khi reserve.</desc>
+          <defs>
+            <marker id="checkout-call" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2563eb"/></marker>
+            <marker id="checkout-return" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#666"/></marker>
+            <marker id="checkout-success" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#c2410c"/></marker>
+          </defs>
+          <rect width="1280" height="960" fill="#fff"/>
+          <text x="40" y="42" class="z">TIME ↓</text>
+          <!-- Five lifelines: database label names the independent databases used by each call. -->
+          <line x1="132" y1="126" x2="132" y2="874" stroke="#cfcfcf" stroke-dasharray="4 4"/>
+          <line x1="376" y1="126" x2="376" y2="874" stroke="#cfcfcf" stroke-dasharray="4 4"/>
+          <line x1="620" y1="126" x2="620" y2="874" stroke="#cfcfcf" stroke-dasharray="4 4"/>
+          <line x1="864" y1="126" x2="864" y2="874" stroke="#cfcfcf" stroke-dasharray="4 4"/>
+          <line x1="1108" y1="126" x2="1108" y2="874" stroke="#cfcfcf" stroke-dasharray="4 4"/>
+          <!-- Actor headers -->
+          <rect x="40" y="72" width="184" height="56" rx="6" fill="rgba(194,65,12,.08)" stroke="#c2410c"/>
+          <text x="56" y="96" class="n">API Gateway</text><text x="56" y="116" class="s">:3000</text>
+          <rect x="284" y="72" width="184" height="56" rx="6" fill="#fff" stroke="#cfcfcf"/>
+          <text x="300" y="96" class="n">Auth Service</text><text x="300" y="116" class="s">:3001</text>
+          <rect x="528" y="72" width="184" height="56" rx="6" fill="rgba(194,65,12,.08)" stroke="#c2410c"/>
+          <text x="544" y="96" class="n">Order Service</text><text x="544" y="116" class="s">:3003</text>
+          <rect x="772" y="72" width="184" height="56" rx="6" fill="#fff" stroke="#cfcfcf"/>
+          <text x="788" y="96" class="n">Product Service</text><text x="788" y="116" class="s">:3002</text>
+          <rect x="1016" y="72" width="184" height="56" rx="6" fill="#fff" stroke="#cfcfcf"/>
+          <text x="1032" y="96" class="n">PostgreSQL</text><text x="1032" y="116" class="s">DB riêng / service</text>
+          <!-- Activation bars -->
+          <rect x="128" y="148" width="8" height="678" fill="#f0f0f0" stroke="#cfcfcf"/>
+          <rect x="372" y="172" width="8" height="156" fill="#f0f0f0" stroke="#cfcfcf"/>
+          <rect x="616" y="288" width="8" height="538" fill="#f0f0f0" stroke="#cfcfcf"/>
+          <rect x="860" y="460" width="8" height="160" fill="#f0f0f0" stroke="#cfcfcf"/>
+          <rect x="860" y="770" width="8" height="30" fill="#f0f0f0" stroke="#cfcfcf"/>
+          <rect x="1104" y="396" width="8" height="334" fill="#f0f0f0" stroke="#cfcfcf"/>
+          <!-- Messages: time travels downward. -->
+          <line x1="136" y1="172" x2="372" y2="172" stroke="#2563eb" stroke-width="1.5" marker-end="url(#checkout-call)"/>
+          <text x="152" y="162" class="lab">1 · kiểm phiên (internal/session)</text>
+          <line x1="372" y1="220" x2="136" y2="220" stroke="#666" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#checkout-return)"/>
+          <text x="172" y="210" class="lab">sessionVersion khớp</text>
+          <line x1="136" y1="288" x2="616" y2="288" stroke="#2563eb" stroke-width="1.5" marker-end="url(#checkout-call)"/>
+          <text x="238" y="278" class="lab">2 · POST /orders × N request song song</text>
+          <line x1="616" y1="328" x2="380" y2="328" stroke="#2563eb" stroke-width="1.5" marker-end="url(#checkout-call)"/>
+          <text x="420" y="318" class="lab">3 · lấy địa chỉ</text>
+          <line x1="380" y1="364" x2="616" y2="364" stroke="#666" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#checkout-return)"/>
+          <text x="424" y="354" class="lab">snapshot địa chỉ</text>
+          <line x1="624" y1="396" x2="1104" y2="396" stroke="#2563eb" stroke-width="1.5" marker-end="url(#checkout-call)"/>
+          <text x="660" y="386" class="lab">3b · đọc item giỏ đã tick (Mua ngay: bỏ qua)</text>
+          <line x1="1104" y1="424" x2="624" y2="424" stroke="#666" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#checkout-return)"/>
+          <text x="900" y="416" class="lab">cart items</text>
+          <line x1="624" y1="460" x2="860" y2="460" stroke="#2563eb" stroke-width="1.5" marker-end="url(#checkout-call)"/>
+          <text x="654" y="450" class="lab">4 · mỗi request reserve(items)</text>
+          <!-- Branch is inside one ALT fragment, not a floating if/else. -->
+          <rect x="744" y="480" width="480" height="170" rx="4" fill="rgba(34,34,34,.02)" stroke="#cfcfcf"/>
+          <rect x="744" y="480" width="44" height="18" rx="2" fill="#fff" stroke="#cfcfcf"/>
+          <text x="754" y="493" class="z">ALT</text>
+          <text x="880" y="495" class="s">cùng SKU, cùng thời điểm</text>
+          <line x1="868" y1="520" x2="1104" y2="520" stroke="#2563eb" stroke-width="1.5" marker-end="url(#checkout-call)"/>
+          <text x="884" y="510" class="lab">A: stock ≥ qty → trừ trực tiếp</text>
+          <line x1="1104" y1="552" x2="868" y2="552" stroke="#666" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#checkout-return)"/>
+          <text x="920" y="542" class="lab">A: commit / stock mới</text>
+          <line x1="756" y1="570" x2="1212" y2="570" stroke="#cfcfcf" stroke-dasharray="4 3"/>
+          <text x="880" y="590" class="s">B: stock &lt; qty → 409; dừng tại đây</text>
+          <line x1="868" y1="618" x2="624" y2="618" stroke="#666" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#checkout-return)"/>
+          <text x="648" y="608" class="lab">5 · giá + seller / hoặc 409</text>
+          <line x1="624" y1="690" x2="1104" y2="690" stroke="#2563eb" stroke-width="1.5" marker-end="url(#checkout-call)"/>
+          <text x="704" y="680" class="lab">6 · chỉ A: order_db xóa cart, áp voucher, tạo đơn</text>
+          <line x1="1104" y1="730" x2="624" y2="730" stroke="#666" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#checkout-return)"/>
+          <text x="772" y="720" class="lab">commit / hoặc rollback</text>
+          <line x1="624" y1="770" x2="860" y2="770" stroke="#c2410c" stroke-width="1.5" marker-end="url(#checkout-success)"/>
+          <text x="644" y="760" class="lab accent">6b · lỗi → release(checkout:uuid)</text>
+          <line x1="616" y1="826" x2="136" y2="826" stroke="#c2410c" stroke-width="1.8" marker-end="url(#checkout-success)"/>
+          <text x="272" y="816" class="lab accent">7 · trả danh sách đơn / lỗi</text>
+          <text x="40" y="904" class="s">Bước 1: Gateway tự verify chữ ký JWT; Auth chỉ trả sessionVersion + role để so.</text>
+          <text x="40" y="924" class="s">Bước 6b: transaction lỗi (vd giỏ đã bị request khác xoá → 409) → hoàn kho, idempotent theo operationId.</text>
+          <text x="40" y="944" class="s">Sau commit: Order phát order.created sang RabbitMQ; Realtime gửi thông báo. Luồng này không quyết định thành công của checkout.</text>
+        </svg>
+      </div>
+      <div class="explain-grid">
+        <div><h3>Nhiều khách cùng mua món cuối</h3><p>Mỗi request gọi <code>reserve</code>. Product đọc bản ghi thật trong <code>product_db</code>, rồi cập nhật chỉ khi <code>stock ≥ quantity</code>. Transaction thắng trừ kho; request còn lại nhận <code>409</code>. Không dùng giá hoặc tồn kho cache để quyết định.</p></div>
+        <div><h3>Cùng khách gửi lặp request</h3><p>Với giỏ hàng, cả hai có thể reserve nếu kho đủ; transaction Order đầu xóa item đã chọn, request sau thấy số item xóa không khớp, rollback và gọi hoàn kho. Với <em>Mua ngay</em>, hiện chưa có idempotency key nên hai request đều có thể tạo đơn nếu kho đủ.</p></div>
+        <div><h3>Nếu Product cache trống</h3><p>API xem sản phẩm <code>GET /products</code> hoặc <code>GET /products/:id</code> kiểm Redis; miss thì đọc <code>product_db</code> và cache 60 giây. Checkout dùng endpoint nội bộ <code>/internal/products/reserve</code> đọc DB trực tiếp. Redis lỗi thì API xem sản phẩm cũng đọc DB trực tiếp.</p></div>
+      </div>
+    </section>
+    <section class="checkout-flow" aria-labelledby="business-heading">
+      <p class="eyebrow">Service map · nghiệp vụ &amp; giao tiếp</p>
+      <h2 id="business-heading">Ai xử lý từng nghiệp vụ?</h2>
+      <p class="intro">Mỗi hàng là một luồng riêng. Gateway định tuyến request HTTP; service sở hữu dữ liệu tự đọc DB của mình. Chỉ thông báo đơn và trả hàng đi qua RabbitMQ.</p>
+      <div class="diagram-container">
+        <svg viewBox="0 0 1280 672" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="business-title business-desc">
+          <title id="business-title">Bản đồ nghiệp vụ và giao tiếp giữa các service</title>
+          <desc id="business-desc">Đăng nhập: Gateway tới Auth. Xem sản phẩm: Gateway tới Product, Product đọc Redis hoặc Product DB. Giỏ hàng: Gateway tới Order, Order gọi Product để lấy thông tin hiện tại. Đặt hoặc hủy đơn: Order gọi Auth lấy địa chỉ, Product reserve hoặc release stock, lưu Order DB rồi phát sự kiện tới Realtime. Đánh giá và trả hàng nằm trong Order DB; sự kiện trả hàng gửi Realtime.</desc>
+          <defs><marker id="business-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2563eb"/></marker><marker id="business-event" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0,8 3,0 6" fill="none" stroke="#666" stroke-width="1.2"/></marker></defs>
+          <rect width="1280" height="672" fill="#fff"/>
+          <text x="40" y="44" class="z">NGHIỆP VỤ</text><text x="308" y="44" class="z">HTTP ĐỒNG BỘ · QUA GATEWAY</text><text x="836" y="44" class="z">DỮ LIỆU / SỰ KIỆN</text>
+          <g fill="#fafafa" stroke="#e5e5e5"><rect x="24" y="68" width="1232" height="104" rx="5"/><rect x="24" y="180" width="1232" height="104" rx="5"/><rect x="24" y="292" width="1232" height="104" rx="5"/><rect x="24" y="404" width="1232" height="104" rx="5"/><rect x="24" y="516" width="1232" height="104" rx="5"/></g>
+          <g fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#business-arrow)"><path d="M 248 120 H 304"/><path d="M 752 120 H 824"/><path d="M 248 232 H 304"/><path d="M 752 232 H 824"/><path d="M 248 344 H 304"/><path d="M 752 344 H 824"/><path d="M 248 456 H 304"/><path d="M 752 456 H 824"/><path d="M 248 568 H 304"/><path d="M 752 568 H 824"/></g>
+          <g fill="#fff" stroke="#cfcfcf"><rect x="40" y="88" width="208" height="64" rx="5"/><rect x="304" y="88" width="448" height="64" rx="5"/><rect x="824" y="88" width="416" height="64" rx="5"/><rect x="40" y="200" width="208" height="64" rx="5"/><rect x="304" y="200" width="448" height="64" rx="5"/><rect x="824" y="200" width="416" height="64" rx="5"/><rect x="40" y="312" width="208" height="64" rx="5"/><rect x="304" y="312" width="448" height="64" rx="5"/><rect x="824" y="312" width="416" height="64" rx="5"/><rect x="40" y="424" width="208" height="64" rx="5"/><rect x="304" y="424" width="448" height="64" rx="5"/><rect x="824" y="424" width="416" height="64" rx="5"/><rect x="40" y="536" width="208" height="64" rx="5"/><rect x="304" y="536" width="448" height="64" rx="5"/><rect x="824" y="536" width="416" height="64" rx="5"/></g>
+          <text x="56" y="114" class="n">Đăng nhập</text><text x="56" y="138" class="s">buyer / seller</text><text x="320" y="114" class="n">Gateway → Auth</text><text x="320" y="138" class="s">POST /auth/login · JWT / phiên</text><text x="840" y="114" class="n">auth_db</text><text x="840" y="138" class="s">user · role · sessionVersion</text>
+          <text x="56" y="226" class="n">Xem sản phẩm</text><text x="56" y="250" class="s">list / detail</text><text x="320" y="226" class="n">Gateway → Product</text><text x="320" y="250" class="s">GET /products · /products/:id</text><text x="840" y="226" class="n">Redis → product_db khi miss</text><text x="840" y="250" class="s">chi tiết ở sơ đồ bên dưới</text>
+          <text x="56" y="338" class="n">Giỏ hàng</text><text x="56" y="362" class="s">thêm / xem / sửa</text><text x="320" y="338" class="n">Gateway → Order → Product</text><text x="320" y="362" class="s">Order gọi GET /products/:id</text><text x="840" y="338" class="n">order_db + catalog hiện tại</text><text x="840" y="362" class="s">item lưu ở Order; Product trả giá/tồn kho</text>
+          <text x="56" y="450" class="n">Đặt / hủy đơn</text><text x="56" y="474" class="s">checkout / status</text><text x="320" y="450" class="n">Gateway → Order → Auth / Product</text><text x="320" y="474" class="s">địa chỉ · reserve / release stock</text><text x="840" y="450" class="n">order_db → RabbitMQ → Realtime</text><text x="840" y="474" class="s">order.created / order.status_changed</text>
+          <text x="56" y="562" class="n">Sau giao hàng</text><text x="56" y="586" class="s">review / return</text><text x="320" y="562" class="n">Gateway → Order</text><text x="320" y="586" class="s">reviews · returns · kiểm quyền / trạng thái</text><text x="840" y="562" class="n">order_db → RabbitMQ → Realtime</text><text x="840" y="586" class="s">review ở order_db; return.* phát sự kiện</text>
+          <text x="40" y="652" class="s">Socket.IO: Realtime xác thực phiên qua Auth rồi gửi thông báo vào room buyer / seller qua Gateway.</text>
+        </svg>
+      </div>
+    </section>
+    <section class="checkout-flow" aria-labelledby="product-read-heading">
+      <p class="eyebrow">Data flow · Product read</p>
+      <h2 id="product-read-heading">Product lấy dữ liệu khi có request đọc</h2>
+      <p class="intro">Áp dụng cho GET danh sách và chi tiết sản phẩm. Web đi qua Gateway; Order gọi Product trực tiếp khi xem hoặc kiểm giỏ. Khóa cache có phiên bản và tham số truy vấn; TTL 60 giây.</p>
+      <div class="diagram-container">
+        <svg viewBox="0 0 1280 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="product-read-title product-read-desc">
+          <title id="product-read-title">Luồng đọc dữ liệu Product qua Redis và PostgreSQL</title>
+          <desc id="product-read-desc">Request GET qua Gateway đến Product. Nếu cache tắt hoặc Redis lỗi, Product đọc trực tiếp product_db rồi trả luôn, không ghi cache. Nếu Redis có dữ liệu, trả ngay. Nếu Redis cache miss, Product truy vấn product_db, ghi cache 60 giây rồi trả kết quả. Khi tạo, sửa, xóa hoặc thay đổi stock, Product tăng version key để vô hiệu hóa cache cũ. Reserve stock luôn đọc và cập nhật DB trong transaction, không lấy từ cache.</desc>
+          <defs><marker id="read-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#2563eb"/></marker><marker id="read-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#c2410c"/></marker></defs>
+          <rect width="1280" height="560" fill="#fff"/>
+          <g fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#read-arrow)"><path d="M 260 124 H 316"/><path d="M 572 124 H 628"/><path d="M 884 124 H 940"/><path d="M 940 140 H 920 V 268 H 836"/><path d="M 836 300 H 940"/><path d="M 1196 124 H 1212 Q 1220 124 1220 132 V 364 Q 1220 372 1212 372 H 436 Q 428 372 428 380 V 386"/></g>
+          <path d="M 1068 316 V 372" fill="none" stroke="#2563eb" stroke-width="1.6"/><circle cx="1068" cy="372" r="3.5" fill="#2563eb"/>
+          <path d="M 740 316 V 372" fill="none" stroke="#c2410c" stroke-width="1.6"/><circle cx="740" cy="372" r="3.5" fill="#c2410c"/>
+          <g fill="none" stroke="#c2410c" stroke-width="1.6" marker-end="url(#read-accent)"><path d="M 756 156 V 252"/></g>
+          <g fill="#fff" stroke="#cfcfcf"><rect x="40" y="92" width="220" height="64" rx="5"/><rect x="316" y="92" width="256" height="64" rx="5"/><rect x="628" y="92" width="256" height="64" rx="5"/><rect x="940" y="92" width="256" height="64" rx="5"/><rect x="644" y="252" width="192" height="64" rx="5"/><rect x="940" y="252" width="256" height="64" rx="5"/><rect x="288" y="388" width="280" height="64" rx="5"/></g>
+          <text x="56" y="118" class="n">Web</text><text x="56" y="142" class="s">GET catalog / detail</text><text x="332" y="118" class="n">API Gateway</text><text x="332" y="142" class="s">proxy HTTP</text><text x="644" y="118" class="n">Product Service</text><text x="644" y="142" class="s">cache.wrap(key, load)</text><text x="956" y="118" class="n">Redis</text><text x="956" y="142" class="s">version + key · TTL 60s</text>
+          <text x="660" y="278" class="n">product_db</text><text x="660" y="302" class="s">Prisma query</text><text x="956" y="278" class="n">Ghi cache 60 giây</text><text x="956" y="302" class="s">sau khi đọc DB</text><text x="304" y="414" class="n">Trả kết quả</text><text x="304" y="438" class="s">JSON / 404 nếu detail không có</text>
+          <text x="1212" y="196" class="lab" text-anchor="end">HIT → trả ngay</text><text x="928" y="214" class="lab">MISS</text><text x="764" y="210" class="lab accent">Redis lỗi / tắt</text><text x="848" y="292" class="lab">MISS</text><text x="1076" y="352" class="lab">sau khi ghi</text><text x="748" y="352" class="lab accent">không ghi cache</text><text x="40" y="476" class="s">Order → Product GET /products/:id đi trực tiếp, cùng cơ chế cache.</text>
+          <rect x="40" y="484" width="1160" height="48" rx="5" fill="rgba(194,65,12,.07)" stroke="#c2410c"/>
+          <text x="56" y="504" class="s">CHECKOUT: POST /internal/products/reserve → product_db transaction + cập nhật stock có điều kiện.</text>
+          <text x="56" y="522" class="s">Sau create / update / delete / reserve / release: tăng products:version; cache cũ tự hết hạn sau TTL.</text>
+        </svg>
+      </div>
+      <div class="explain-grid">
+        <div><h3>Cache hit</h3><p>Product đọc version và key trong Redis, giải mã JSON rồi trả ngay. Không truy vấn <code>product_db</code>.</p></div>
+        <div><h3>Cache miss</h3><p>Product query DB; danh sách lấy <code>items</code> và <code>total</code>, chi tiết lấy category, images, variants. Sau đó ghi Redis với TTL 60 giây.</p></div>
+        <div><h3>Redis lỗi hoặc cache tắt</h3><p>Product đọc DB trực tiếp. Nếu lỗi xảy ra lúc ghi cache, kết quả DB vẫn trả về; việc tăng version khi ghi dữ liệu cũng là best effort.</p></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

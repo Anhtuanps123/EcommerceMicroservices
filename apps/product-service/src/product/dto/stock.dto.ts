@@ -14,12 +14,20 @@ class StockItemDto {
 }
 
 export class StockDto {
+  @IsOptional() @IsUUID()
+  reservationId?: string;
+
   @IsArray()
   @ArrayNotEmpty()
   @ArrayMaxSize(100)
   @ValidateNested({ each: true })
   @Type(() => StockItemDto)
   items!: StockItemDto[];
+}
+
+export class ReservationDto {
+  @IsUUID()
+  reservationId!: string;
 }
 
 export class ReleaseStockDto extends StockDto {

@@ -244,3 +244,31 @@ model ReturnHistory {
 
   @@index([returnId, createdAt])
 }
+
+// Sự kiện được ghi cùng transaction nghiệp vụ; worker gửi RabbitMQ sau commit.
+model OutboxEvent {
+  id          String    @id @default(uuid())
+  routingKey  String
+  payload     Json
+  createdAt   DateTime  @default(now())
+  publishedAt DateTime?
+  attempts    Int       @default(0)
+  nextAttemptAt DateTime @default(now())
+
+  @@index([publishedAt, nextAttemptAt, createdAt])
+}
+
+model CheckoutAttempt {
+  id          String   @id @default(uuid())
+  buyerId     String
+  key         String
+  requestHash String
+  status      String   @default("PENDING")
+  orderIds    String[]
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([buyerId, key])
+  @@index([status, expiresAt])
+}

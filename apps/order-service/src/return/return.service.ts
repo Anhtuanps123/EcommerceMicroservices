@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, NotFoundException, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import {
   RETURN_CREATED,
   RETURN_RESPONSE_HOURS,
@@ -27,11 +27,24 @@ const STEPS: Partial<Record<ReturnStatus, Partial<Record<ReturnStatus, 'seller' 
 };
 
 @Injectable()
-export class ReturnService {
+export class ReturnService implements OnModuleInit, OnModuleDestroy {
+  private readonly logger = new Logger(ReturnService.name);
+  private timer?: ReturnType<typeof setInterval>;
+  private running = false;
   constructor(
     private readonly prisma: PrismaService,
     private readonly events: EventsService,
   ) {}
+
+  onModuleInit() {
+    this.timer = setInterval(() => void this.autoApprove(), 60_000);
+    this.timer.unref();
+    void this.autoApprove();
+  }
+
+  onModuleDestroy() {
+    if (this.timer) clearInterval(this.timer);
+  }
 
   // Buyer gửi yêu cầu: đơn DELIVERED của mình, trong 7 ngày sau giao, số lượng ≤ đã mua; 1 yêu cầu / đơn
   async create(dto: CreateReturnDto, buyerId: string) {
@@ -58,7 +71,8 @@ export class ReturnService {
     const refundAmount = Prisma.Decimal.min(itemsTotal.mul(paidRatio).toDecimalPlaces(0, Prisma.Decimal.ROUND_DOWN), order.total);
 
     try {
-      const request = await this.prisma.returnRequest.create({
+      return await this.prisma.$transaction(async (tx) => {
+      const request = await tx.returnRequest.create({
         data: {
           orderId: order.id,
           buyerId,
@@ -76,8 +90,9 @@ export class ReturnService {
         },
         include,
       });
-      this.publish(RETURN_CREATED, request, null, buyerId);
+      await this.publish(tx, RETURN_CREATED, request, null, buyerId);
       return request;
+      });
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') throw new ConflictException('Đơn này đã có yêu cầu trả hàng');
       throw error;
@@ -85,7 +100,6 @@ export class ReturnService {
   }
 
   async list(query: ReturnQuery, user: JwtPayload, as: 'buyer' | 'seller') {
-    await this.autoApprove();
     const where: Prisma.ReturnRequestWhereInput = {
       ...(as === 'buyer' ? { buyerId: user.sub } : user.role !== 'ADMIN' && { sellerId: user.sub }),
       ...(query.status && { status: query.status }),
@@ -98,7 +112,6 @@ export class ReturnService {
   }
 
   async findOne(id: string, user: JwtPayload) {
-    await this.autoApprove();
     const request = await this.prisma.returnRequest.findUnique({ where: { id }, include: { ...include, history: { orderBy: { createdAt: 'asc' } } } });
     if (!request) throw new NotFoundException('Return request not found');
     if (user.role !== 'ADMIN' && ![request.buyerId, request.sellerId].includes(user.sub)) throw new ForbiddenException();
@@ -107,7 +120,6 @@ export class ReturnService {
 
   // Đổi trạng thái theo STEPS; updateMany where status cũ → đổi đồng thời 409; REFUNDED → đơn paymentStatus REFUNDED
   async updateStatus(id: string, dto: UpdateReturnStatusDto, user: JwtPayload) {
-    await this.autoApprove();
     const request = await this.prisma.returnRequest.findUnique({ where: { id } });
     if (!request) throw new NotFoundException('Return request not found');
     const actor = STEPS[request.status]?.[dto.status];
@@ -129,23 +141,36 @@ export class ReturnService {
       if (!count) throw new ConflictException('Yêu cầu vừa được cập nhật, tải lại trang');
       await tx.returnHistory.create({ data: { returnId: id, status: dto.status, changedBy: user.sub, note: dto.rejectReason?.trim() } });
       if (dto.status === 'REFUNDED') await tx.order.update({ where: { id: request.orderId }, data: { paymentStatus: 'REFUNDED' } });
+      await this.publish(tx, RETURN_STATUS_CHANGED, request, request.status, user.sub, dto.status);
     });
-    this.publish(RETURN_STATUS_CHANGED, request, request.status, user.sub, dto.status);
     return this.findOne(id, user);
   }
 
-  // Seller quá 48h chưa xử lý → tự chấp nhận (chạy lười khi đọc/ghi, không cần cron)
+  // Seller quá 48h chưa xử lý → worker định kỳ; update có điều kiện để nhiều instance không ghi lặp.
   private async autoApprove() {
-    const overdue = await this.prisma.returnRequest.findMany({ where: { status: 'REQUESTED', deadline: { lt: new Date() } } });
-    for (const request of overdue) {
-      const { count } = await this.prisma.returnRequest.updateMany({ where: { id: request.id, status: 'REQUESTED' }, data: { status: 'APPROVED' } });
-      if (!count) continue;
-      await this.prisma.returnHistory.create({ data: { returnId: request.id, status: 'APPROVED', changedBy: 'SYSTEM', note: `Tự chấp nhận sau ${RETURN_RESPONSE_HOURS}h` } });
-      this.publish(RETURN_STATUS_CHANGED, request, 'REQUESTED', 'SYSTEM', 'APPROVED');
+    if (this.running) return;
+    this.running = true;
+    try {
+      const overdue = await this.prisma.returnRequest.findMany({ where: { status: 'REQUESTED', deadline: { lt: new Date() } }, orderBy: { deadline: 'asc' }, take: 100 });
+      for (const request of overdue) {
+        const changed = await this.prisma.$transaction(async (tx) => {
+          const { count } = await tx.returnRequest.updateMany({ where: { id: request.id, status: 'REQUESTED' }, data: { status: 'APPROVED' } });
+          if (!count) return false;
+          await tx.returnHistory.create({ data: { returnId: request.id, status: 'APPROVED', changedBy: 'SYSTEM', note: `Tự chấp nhận sau ${RETURN_RESPONSE_HOURS}h` } });
+          await this.publish(tx, RETURN_STATUS_CHANGED, request, 'REQUESTED', 'SYSTEM', 'APPROVED');
+          return true;
+        });
+        if (changed) this.logger.log(`Auto approved return ${request.id}`);
+      }
+    } catch (error) {
+      this.logger.error(`Auto approve failed: ${(error as Error).message}`);
+    } finally {
+      this.running = false;
     }
   }
 
   private publish(
+    tx: Prisma.TransactionClient,
     key: string,
     request: { id: string; orderId: string; buyerId: string; sellerId: string; status: ReturnStatus },
     from: ReturnStatus | null,
@@ -153,6 +178,6 @@ export class ReturnService {
     to: ReturnStatus = request.status,
   ) {
     const event: ReturnStatusChangedEvent = { returnId: request.id, orderId: request.orderId, buyerId: request.buyerId, sellerId: request.sellerId, from, to, changedBy };
-    this.events.publish(key, event);
+    return this.events.enqueue(tx, key, event);
   }
 }

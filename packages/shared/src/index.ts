@@ -80,3 +80,5 @@ export interface ReturnStatusChangedEvent extends OrderEvent {
   to: ReturnStatus;
   changedBy: string;
 }
+
+export { callService, type ServiceCallOptions } from './service-call.js';

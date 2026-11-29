@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { type ReactNode, useState, useTransition } from 'react';
+import { type ReactNode, useRef, useState, useTransition } from 'react';
 import { placeOrder, saveAddress, deleteAddress } from '@/lib/order-actions';
 import type { Address, BuyNow } from '@/lib/types';
 import { StickyBar } from '@/components/sticky-bar';
@@ -19,11 +19,18 @@ export function PlaceOrder({ total, summary, breakdown, addresses, buyNow, vouch
   const [locating, setLocating] = useState(false);
   const [location, setLocation] = useState<Partial<Address>>({});
   const [pending, startTransition] = useTransition();
+  const intent = useRef<{ fingerprint: string; key: string } | null>(null);
 
-  const submit = () =>
+  const submit = () => {
+    const fingerprint = JSON.stringify({ selected, buyNow, vouchers });
+    if (intent.current?.fingerprint !== fingerprint) intent.current = { fingerprint, key: crypto.randomUUID() };
+    const key = intent.current.key;
     startTransition(async () => {
-      setError(await placeOrder(selected, buyNow, vouchers));
+      const result = await placeOrder(selected, buyNow, vouchers, key);
+      if (result && !('retrySameKey' in result && result.retrySameKey)) intent.current = null;
+      setError(result);
     });
+  };
 
   const note = (
     <p className="text-caption text-fg-muted">

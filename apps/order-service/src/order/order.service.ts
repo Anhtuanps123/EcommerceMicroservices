@@ -1,7 +1,7 @@
 import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, NotFoundException, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { randomUUID } from 'node:crypto';
-import { type JwtPayload, shippingFee, ORDER_CREATED, ORDER_STATUS_CHANGED, type OrderStatusChangedEvent } from '@ecommerce/shared';
+import { createHash, randomUUID } from 'node:crypto';
+import { callService, type JwtPayload, shippingFee, ORDER_CREATED, ORDER_STATUS_CHANGED, type OrderStatusChangedEvent } from '@ecommerce/shared';
 import { OrderStatus } from '../generated/prisma/enums.js';
 import { CreateOrderDto, ListOrdersQuery, UpdateOrderStatusDto } from './dto/order.dto.js';
 import { VoucherService, voucherDiscount } from '../voucher/voucher.service.js';
@@ -32,27 +32,54 @@ export class OrderService {
   ) {}
 
   // Checkout: item đã tick trong giỏ (hoặc 1 item Mua ngay) → reserve stock → tách Order theo seller → xoá item đã đặt khỏi giỏ; lỗi sau reserve → release
-  async create(buyerId: string, { addressId, buyNow, vouchers = [] }: CreateOrderDto, authorization?: string) {
+  async create(buyerId: string, { addressId, buyNow, vouchers = [] }: CreateOrderDto, authorization?: string, idempotencyKey?: string) {
     if (!authorization) throw new BadRequestException('Address is required');
-    const response = await fetch(`${this.config.get<string>('AUTH_SERVICE_URL', 'http://localhost:3001')}/auth/addresses/${addressId}`, {
+    if (idempotencyKey && !/^[a-f0-9-]{36}$/i.test(idempotencyKey)) throw new BadRequestException('Invalid idempotency key');
+    const response = await callService(`${this.config.get<string>('AUTH_SERVICE_URL', 'http://localhost:3001')}/auth/addresses/${addressId}`, {
+      service: 'auth', timeoutMs: 3_000, retries: 1, logger: this.logger,
       headers: { authorization },
     }).catch(() => { throw new ServiceUnavailableException('Address service unavailable'); });
     if (response.status === 404) throw new BadRequestException('Address is unavailable');
     if (!response.ok) throw new ServiceUnavailableException('Address service error');
     const address = await response.json() as { recipient: string; phone: string; province: string; district: string; ward: string; street: string };
     const snapshot = { recipient: address.recipient, phone: address.phone, address: [address.street, address.ward, address.district, address.province].join(', ') };
+    const key = idempotencyKey ?? randomUUID();
+    const requestHash = createHash('sha256').update(JSON.stringify({ addressId, buyNow, vouchers })).digest('hex');
+    let createdAttempt = true;
+    const attempt = await this.prisma.checkoutAttempt.create({ data: { buyerId, key, requestHash, orderIds: [], expiresAt: new Date(Date.now() + 15 * 60_000) } }).catch(async (error: unknown) => {
+      if (!(error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002')) throw error;
+      createdAttempt = false;
+      return this.prisma.checkoutAttempt.findUniqueOrThrow({ where: { buyerId_key: { buyerId, key } } });
+    });
+    if (attempt.requestHash !== requestHash) throw new ConflictException('Idempotency key reused with different request');
+    if (attempt.status === 'COMMITTED') {
+      const existing = await this.prisma.order.findMany({ where: { id: { in: attempt.orderIds }, buyerId }, include: { items: true } });
+      return attempt.orderIds.map((id) => existing.find((order) => order.id === id)!);
+    }
+    if (attempt.status !== 'PENDING' || attempt.expiresAt <= new Date()) throw new ConflictException('Checkout attempt expired; start a new checkout');
+    if (!createdAttempt) throw new ConflictException('Checkout is still processing; retry shortly');
     const cartItems = buyNow
       ? [{ id: '', productId: buyNow.productId, variantId: buyNow.variantId ?? '', quantity: buyNow.quantity }]
       : await this.prisma.cartItem.findMany({
           where: { cart: { userId: buyerId }, selected: true },
           select: { id: true, productId: true, variantId: true, quantity: true },
         });
-    if (!cartItems.length) throw new BadRequestException('No cart items selected');
+    if (!cartItems.length) {
+      await this.prisma.checkoutAttempt.updateMany({ where: { id: attempt.id, status: 'PENDING' }, data: { status: 'EXPIRED' } });
+      throw new BadRequestException('No cart items selected');
+    }
 
     const stockItems = cartItems.map(({ productId, variantId, quantity }) => ({ productId, variantId: variantId || undefined, quantity }));
     // Reserve trả theo đúng thứ tự items
-    const reserved = await this.products.reserve(stockItems);
-    const reservationId = randomUUID();
+    let reserved;
+    try {
+      reserved = await this.products.reserve(stockItems, attempt.id);
+    } catch (error) {
+      await this.prisma.checkoutAttempt.updateMany({ where: { id: attempt.id, status: 'PENDING' }, data: { status: 'EXPIRED' } });
+      // Không chờ: Product có thể đang treo, worker đối soát sẽ hoàn kho nếu lần này lỗi
+      void this.products.releaseReservation(attempt.id).catch((releaseError: Error) => this.logger.error(`Release reservation ${attempt.id}: ${releaseError.message}`));
+      throw error;
+    }
 
     type Item = { productId: string; variantId?: string; variantLabel?: string; sku?: string; name: string; price: string; quantity: number };
     let orders;
@@ -64,6 +91,8 @@ export class OrderService {
       });
 
       orders = await this.prisma.$transaction(async (tx) => {
+        const { count: active } = await tx.checkoutAttempt.updateMany({ where: { id: attempt.id, status: 'PENDING', expiresAt: { gt: new Date() } }, data: { status: 'COMMITTED' } });
+        if (!active) throw new ConflictException('Checkout attempt expired');
         // Chặn checkout trùng: giỏ đã bị request khác xoá → huỷ (Mua ngay không đụng giỏ)
         if (!buyNow) {
           const { count } = await tx.cartItem.deleteMany({ where: { id: { in: cartItems.map((i) => i.id) } } });
@@ -91,20 +120,31 @@ export class OrderService {
             include: { items: true },
           });
           if (voucher) await this.vouchers.recordUsage(tx, voucher.id, buyerId, order.id, voucher.code);
+          await this.events.enqueue(tx, ORDER_CREATED, order);
           created.push(order);
         }
+        await tx.checkoutAttempt.update({ where: { id: attempt.id }, data: { orderIds: created.map((order) => order.id) } });
         return created;
       });
     } catch (e) {
-      // Hoàn kho lỗi vẫn trả lỗi gốc cho client; operationId trong log để hoàn tay / retry (idempotent)
-      await this.products.release(stockItems, `checkout:${reservationId}`).catch((err: Error) =>
-        this.logger.error(`Release stock failed checkout:${reservationId} ${JSON.stringify(stockItems)}: ${err.message}`),
-      );
+      await this.prisma.checkoutAttempt.updateMany({ where: { id: attempt.id, status: 'PENDING' }, data: { status: 'EXPIRED' } });
+      await this.products.releaseReservation(attempt.id).catch((err: Error) =>
+        this.logger.error(`Release reservation failed ${attempt.id}: ${err.message}`));
       throw e;
     }
 
-    for (const order of orders) this.events.publish(ORDER_CREATED, order);
+    await this.products.confirmReservation(attempt.id).catch((err: Error) => this.logger.error(`Confirm reservation ${attempt.id}: ${err.message}`));
     return orders;
+  }
+
+  async reconcileAttempt(id: string) {
+    const attempt = await this.prisma.checkoutAttempt.findUnique({ where: { id } });
+    if (!attempt) throw new NotFoundException('Checkout attempt not found');
+    if (attempt.status === 'PENDING' && attempt.expiresAt <= new Date()) {
+      await this.prisma.checkoutAttempt.updateMany({ where: { id, status: 'PENDING', expiresAt: { lte: new Date() } }, data: { status: 'EXPIRED' } });
+      return { status: (await this.prisma.checkoutAttempt.findUniqueOrThrow({ where: { id } })).status };
+    }
+    return { status: attempt.status };
   }
 
   // where: { buyerId } hoặc { sellerId }, mới nhất trước
@@ -166,6 +206,12 @@ export class OrderService {
       const { count } = await tx.order.updateMany({ where: { id, status: order.status, stockReleasePending: cancelling }, data: { ...data, stockReleasePending: false } });
       if (count) await tx.orderStatusHistory.create({ data: { orderId: id, status, changedBy: user.sub } });
       if (count && status === 'CANCELLED') await this.vouchers.releaseForOrder(tx, id);
+      if (count) await this.events.enqueue(tx, ORDER_STATUS_CHANGED, {
+        orderId: id, buyerId: order.buyerId, sellerId: order.sellerId,
+        from: order.status, to: status, changedBy: user.sub,
+        items: order.items.map(({ productId, variantId, quantity }) => ({ productId, variantId: variantId ?? undefined, quantity })),
+        ...(status === 'SHIPPING' && { shipping: { carrier: carrier!.trim(), trackingCode: trackingCode!.trim(), estimatedDelivery: estimatedDelivery ?? null } }),
+      } satisfies OrderStatusChangedEvent);
       return count;
     });
     if (!count) {
@@ -173,16 +219,6 @@ export class OrderService {
       throw new ConflictException('Order status changed, please retry');
     }
 
-    this.events.publish(ORDER_STATUS_CHANGED, {
-      orderId: id,
-      buyerId: order.buyerId,
-      sellerId: order.sellerId,
-      from: order.status,
-      to: status,
-      changedBy: user.sub,
-      items: order.items.map(({ productId, variantId, quantity }) => ({ productId, variantId: variantId ?? undefined, quantity })),
-      ...(status === 'SHIPPING' && { shipping: { carrier: carrier!.trim(), trackingCode: trackingCode!.trim(), estimatedDelivery: estimatedDelivery ?? null } }),
-    } satisfies OrderStatusChangedEvent);
     return this.findOne(id, user);
   }
 }

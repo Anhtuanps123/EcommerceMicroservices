@@ -42,3 +42,8 @@ export type ProductVariant = Prisma.ProductVariantModel
  * 
  */
 export type StockRelease = Prisma.StockReleaseModel
+/**
+ * Model StockReservation
+ * 
+ */
+export type StockReservation = Prisma.StockReservationModel
