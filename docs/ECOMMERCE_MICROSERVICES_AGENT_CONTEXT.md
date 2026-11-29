@@ -316,6 +316,7 @@ Stack thực tế: pnpm 12, NestJS 12 (Express 5), TypeScript 6, ESM (import có
 
 ### packages/shared (`@ecommerce/shared`)
 
+- `callService(url, { service, timeoutMs, retries?, logger })`: gọi service khác có deadline, retry khi lỗi kết nối / 5xx (không retry timeout), log `dependency=<service> <method> <path> <status|timeout|error> <ms> attempt=n` khi lỗi hoặc > 1s. Dùng ở Gateway / Realtime (kiểm phiên, retry 1), Order (địa chỉ, ProductClient: đọc / confirm / release retry 1, reserve 0), Product worker đối soát
 - Type + hằng số (+ `assertProductionSecrets`): `Role`, `JwtPayload` (có `sessionVersion`), `ORDER_EXCHANGE`, `ORDER_CREATED`, `ORDER_STATUS_CHANGED`, `OrderStatus`, `OrderEvent`, `OrderStatusChangedEvent` (có `items`, `shipping?`), `PaymentMethod`, `PaymentStatus`, `SHIPPING_FEE`, `FREE_SHIPPING_MIN`, `shippingFee`, `ShippingInfo`, `RETURN_WINDOW_DAYS`, `RETURN_RESPONSE_HOURS`, `RETURN_CREATED`, `RETURN_STATUS_CHANGED`, `ReturnStatus`, `ReturnStatusChangedEvent`. Không có export `Carrier` hoặc `OrderPricing`.
 - Hợp đồng API giai đoạn 7.11: `docs/API_CONTRACT.md`; phần 10.1–10.7 đã triển khai, cần đối chiếu code khi dùng lại tài liệu này
 - Service khai báo `"@ecommerce/shared": "workspace:*"`, import `from '@ecommerce/shared'`
@@ -926,7 +927,7 @@ order.created          payload = Order kèm items (1 event / đơn), sau transac
 order.status_changed   { orderId, buyerId, sellerId, from, to, changedBy, items: [{ productId, quantity }], shipping? (khi SHIPPING) }, sau đổi trạng thái
 ```
 
-- Transactional outbox (9.22): `EventsService.enqueue(tx, key, payload)` ghi `OutboxEvent` cùng transaction Order/Return; worker 2s lấy 50 dòng chưa gửi → publish (kèm `eventId`, `messageId`) → `publishedAt`; lỗi → `attempts` + backoff tới 60s. RabbitMQ chết / Order restart không mất event
+- Transactional outbox (9.22): `EventsService.enqueue(tx, key, payload)` ghi `OutboxEvent` cùng transaction Order/Return; worker 2s lấy 50 dòng chưa gửi → publish (kèm `eventId`, `messageId`) → `publishedAt`; lỗi → `attempts` + backoff tới 60s. RabbitMQ chết / Order restart không mất event; publish timeout 5s; worker 60s xoá đã gửi > 7 ngày + log `Outbox pending= failing= oldestAge=`
 - `amqp-connection-manager`: tự reconnect
 - Consumer (Realtime) tự tạo queue và bind routing key (`order.*`)
 
@@ -940,7 +941,7 @@ Port `3004`, không DB. `.env`: `PORT=3004`, `JWT_SECRET` (trùng auth), `RABBIT
 Order Service → RabbitMQ exchange `orders` → queue exclusive (bind order.*) → RealtimeGateway → room user:{buyerId}, user:{sellerId}
 ```
 
-- `src/realtime/realtime.gateway.ts`: `@WebSocketGateway()` (không CORS, browser đi qua Gateway), middleware `server.use` verify JWT (`handshake.auth.token` hoặc header `Authorization: Bearer`), sai → `connect_error` "Unauthorized"; connect → join `user:{sub}`
+- `src/realtime/realtime.gateway.ts`: `@WebSocketGateway()` (không CORS, browser đi qua Gateway), middleware `server.use` verify JWT (`handshake.auth.token` hoặc header `Authorization: Bearer`), sai / thu hồi → `connect_error` "Unauthorized", Auth lỗi / treo → "Service unavailable" (web `realtime.tsx` kết nối lại sau 5s); connect → join `user:{sub}`
 - `src/realtime/order-events.consumer.ts`: `amqp-connection-manager` (tự reconnect, setup chạy lại → tạo lại queue), `noAck`, emit tên event = routing key (`order.created`, `order.status_changed`), payload giữ nguyên từ Order Service
 - Queue exclusive mỗi instance → scale nhiều instance vẫn đủ event; event lúc client offline thì mất → client reconnect gọi lại API
 - Client: `io('http://localhost:3000', { auth: { token } })` → `socket.on('order.created' | 'order.status_changed', ...)`

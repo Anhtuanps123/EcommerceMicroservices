@@ -26,7 +26,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 9 | CI, load test, deploy, báo cáo | 🔄 (9.1, 9.2, 9.7–9.9, 9.11 xong; 9.10 đang test web; 9.3 deploy Azure đang chuẩn bị; 9.5c đổi secret khi deploy) |
 | 10 | Các luồng Figma mở rộng (sau bộ MVP Phase 7) | 🔄 (10.1–10.7, 10.15 xong) |
 
-**Đang làm:** 9.24 outbox cleanup + chỉ số, 9.25 deadline/retry/log dependency. Kế tiếp: 9.13 lỗi nhẹ còn lại, 9.23 tách use case, 9.6 thanh toán, 9.3 deploy
+**Đang làm:** — (9.22, 9.24, 9.25 xong 2026-11-29). Kế tiếp: 9.13 lỗi nhẹ còn lại, 9.23 tách use case, 9.6 thanh toán, 9.3 deploy
 **Hoàn tất bổ sung:** 9.18 vẽ luồng checkout chi tiết, xử lý nhiều request và trường hợp Product cache miss (2026-11-29).
 **Task kế tiếp:** 9.3e tạo VM Azure → 10.8 Wishlist + theo dõi shop → 1.18 Google login (compose) → 1.10 gửi email thật (chờ Gmail App Password) → 9.3 Deploy Cloud / VPS (kèm 9.5c đổi secret thật) → 9.4 Báo cáo hiệu năng
 
@@ -224,12 +224,12 @@ Ghi chú chạy test:
 - ✅ 8.3 Web Next.js vào Docker (phát sinh 2026-11-25): `apps/web/Dockerfile` (output standalone), service `web` :3005 trong compose profile `app`, SSR gọi Gateway qua `API_INTERNAL_URL=http://api-gateway:3000`, trình duyệt gọi `NEXT_PUBLIC_API_URL` (build arg, mặc định localhost:3000); build xong, http://localhost:3005 trả 200
 
 ### Phase 9 – CI / Hiệu năng / Deploy 🔄
-- 🔄 9.25 Hoàn thiện deadline/lỗi (mục D, phát sinh 2026-11-29): Realtime phân biệt Auth lỗi (Service unavailable) với token sai; retry 1 lần cho lời gọi đọc (Gateway kiểm phiên, Order đọc địa chỉ / sản phẩm); log dependency lỗi/chậm (service, path, status, ms)
+- ✅ 9.25 Hoàn thiện deadline/lỗi (mục D, phát sinh 2026-11-29): Realtime phân biệt Auth lỗi (Service unavailable) với token sai; retry 1 lần cho lời gọi đọc (Gateway kiểm phiên, Order đọc địa chỉ / sản phẩm); log dependency lỗi/chậm (service, path, status, ms)
   - ✅ a. Code: helper `callService` trong `@ecommerce/shared` (deadline, retry khi lỗi kết nối / 5xx, không retry khi timeout, log `dependency=...`); dùng ở Gateway kiểm phiên, Realtime, Order (địa chỉ, ProductClient: đọc / confirm / release retry 1, reserve 0), Product worker đối soát; Realtime trả "Service unavailable" khi Auth lỗi, web tự kết nối lại sau 5s. Build 4 service + unit + tsc web PASS; test helper 5 ca PASS
-  - ⬜ b. Rebuild compose + test Auth chết với socket, log dependency, hồi quy
-- 🔄 9.24 Hoàn thiện outbox (mục C, phát sinh 2026-11-29): xoá `OutboxEvent` đã gửi > 7 ngày; log định kỳ pending / thử lại nhiều lần / tuổi event cũ nhất
+  - ✅ b. Compose: Auth chết → socket `connect_error: Service unavailable`, token sai `Unauthorized`, Auth bật lại connect OK; HTTP 503 / 401 / public 200; log `dependency=auth ... attempt=1/2` ở Gateway + Realtime, `dependency=product reserve timeout 5010ms` ở Order. Chưa test tay web tự kết nối lại sau 5s trên trình duyệt
+- ✅ 9.24 Hoàn thiện outbox (mục C, phát sinh 2026-11-29): xoá `OutboxEvent` đã gửi > 7 ngày; log định kỳ pending / thử lại nhiều lần / tuổi event cũ nhất
   - ✅ a. Code: worker báo cáo 60s (xoá đã gửi > 7 ngày, log pending / failing ≥ 5 lần / oldestAge, warn khi failing hoặc > 5 phút); publish timeout 5s để `attempts` + backoff hoạt động khi RabbitMQ chết, lỗi 1 dòng thì dừng lượt. Build + unit PASS
-  - ⬜ b. Rebuild compose + test tắt RabbitMQ
+  - ✅ b. Compose: tắt RabbitMQ → attempts 2 sau 25s, log warn từng event + `Outbox pending=2 failing=2 oldestAge=85s`; bật lại → pending 0. Message timeout bị xoá khỏi hàng đợi RAM (không gửi trùng từ RAM; vẫn at-least-once, có `eventId`)
 - ⬜ 9.23 Tách checkout use case/port (mục F `DESIGN_SYSTEM_BUG.md`, P2): làm trước khi thêm VNPay/MoMo 9.6
 - ✅ 9.22 Triển khai + nghiệm thu backlog A–E từ `DESIGN_SYSTEM_BUG.md` (mốc 1–4): reservation/checkout idempotency, outbox, deadline/lỗi, worker trả hàng. F tách sang 9.23.
   - ✅ a. Code A–E (chưa commit): CheckoutAttempt + StockReservation + worker đối soát, Idempotency-Key, OutboxEvent, timeout + 401/503 Gateway, worker tự duyệt trả hàng; build 4 service + unit PASS
@@ -348,7 +348,7 @@ Ghi chú chạy test:
 - `apps/web` chưa có lint (7.8)
 - Figma: gói Starter tối đa 3 page; vẽ bằng figma-ui-mcp (plugin bridge 2.5.30, không tính lượt MCP chính thức; Figma MCP chính thức gói Starter đã hết lượt)
 - Realtime: event phát lúc client mất kết nối / realtime-service tắt thì mất (queue exclusive) → frontend reconnect nên gọi lại API lấy đơn; chạy nhiều instance realtime vẫn đúng (mỗi instance nhận đủ event)
-- Outbox (9.22): chưa dọn `OutboxEvent` đã gửi, chưa có chỉ số pending/failed; Realtime vẫn `noAck` + queue exclusive (thông báo tạm thời). Gateway/Order chưa retry có giới hạn, chưa telemetry dependency; Realtime coi Auth lỗi là Unauthorized. Tách use case/port (F) chưa làm
+- Outbox: Realtime vẫn `noAck` + queue exclusive (thông báo tạm thời). Dependency mới có log (`dependency=`), chưa có metrics/dashboard. Tách use case/port (F, 9.23) chưa làm
 
 - Forgot password chưa gửi email thật (đang log link `FRONTEND_URL/reset-password?token=...` ra console)
 - `JWT_SECRET` còn giá trị mẫu
@@ -361,6 +361,9 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-11-29 (9.24, 9.25)
+- ✅ 9.24 + 9.25 test trên compose (commit `08589e4` + image mới): outbox khi RabbitMQ tắt tăng attempts, báo cáo pending/failing, bật lại gửi hết; socket/HTTP phân biệt Auth lỗi (503 / Service unavailable) với token sai (401 / Unauthorized), log dependency có retry. Hồi quy: idempotency 7/7, reservation 3 ca, Product treo 503 ~5,1s + RELEASED, Newman auth 17/17, order 55/55, product 26/30 (internal).
 
 ### 2026-11-29 (9.22)
 - ✅ 9.22 Test lại sau rebuild: Product treo lúc checkout 3/3 → 503 "Product service unavailable" ~5,1s, reservation RELEASED ngay, stock 50 → 50, attempt EXPIRED (thêm retry release khi P2002 do reserve song song commit trước). Hồi quy idempotency 7/7, reservation 3 ca, Newman order 55/55 PASS. 9.22 ✅, F tách sang 9.23.
