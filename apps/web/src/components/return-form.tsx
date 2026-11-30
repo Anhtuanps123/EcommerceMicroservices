@@ -19,7 +19,10 @@ export function ReturnButton({ order }: { order: Order }) {
   const [pending, startTransition] = useTransition();
 
   const selected = order.items.filter((item) => checked[item.id]);
-  const refund = selected.reduce((sum, item) => sum + Number(item.price) * quantities[item.id], 0);
+  const itemsTotal = selected.reduce((sum, item) => sum + Number(item.price) * quantities[item.id], 0);
+  const subtotal = Number(order.subtotal);
+  const paidRatio = subtotal > 0 ? 1 - Number(order.discount) / subtotal : 1;
+  const refund = Math.min(Math.floor(itemsTotal * paidRatio + 1e-9), Number(order.total));
 
   const addFiles = (list: FileList | null) => {
     const next = Array.from(list ?? []);

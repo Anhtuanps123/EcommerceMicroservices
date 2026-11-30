@@ -20,6 +20,8 @@ export function Gallery({ product }: { product: Product }) {
               key={url}
               type="button"
               onClick={() => setActive(i)}
+              aria-label={`Xem ảnh ${i + 1} trên ${urls.length} của ${product.name}`}
+              aria-pressed={i === active}
               className={`size-16 shrink-0 overflow-hidden rounded-sm border-2 ${i === active ? 'border-brand' : 'border-transparent'}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- ảnh URL bất kỳ */}

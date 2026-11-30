@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { type ReactNode, useState, useTransition } from 'react';
+import { type ReactNode, useRef, useState, useTransition } from 'react';
 import { placeOrder, saveAddress, deleteAddress } from '@/lib/order-actions';
 import type { Address, BuyNow } from '@/lib/types';
 import { StickyBar } from '@/components/sticky-bar';
 import { Button, Field, buttonClass, cx } from '@/components/ui';
+import { getCurrentAddress } from '@/lib/current-location';
 
 // children: danh sách đơn theo seller (server render); lỗi đặt hàng hiện phía trên danh sách
 // buyNow: Mua ngay (đặt thẳng 1 sp, giỏ giữ nguyên); không có → đặt các item đã tick trong giỏ
@@ -18,11 +19,18 @@ export function PlaceOrder({ total, summary, breakdown, addresses, buyNow, vouch
   const [locating, setLocating] = useState(false);
   const [location, setLocation] = useState<Partial<Address>>({});
   const [pending, startTransition] = useTransition();
+  const intent = useRef<{ fingerprint: string; key: string } | null>(null);
 
-  const submit = () =>
+  const submit = () => {
+    const fingerprint = JSON.stringify({ selected, buyNow, vouchers });
+    if (intent.current?.fingerprint !== fingerprint) intent.current = { fingerprint, key: crypto.randomUUID() };
+    const key = intent.current.key;
     startTransition(async () => {
-      setError(await placeOrder(selected, buyNow, vouchers));
+      const result = await placeOrder(selected, buyNow, vouchers, key);
+      if (result && !('retrySameKey' in result && result.retrySameKey)) intent.current = null;
+      setError(result);
     });
+  };
 
   const note = (
     <p className="text-caption text-fg-muted">
@@ -76,7 +84,7 @@ export function PlaceOrder({ total, summary, breakdown, addresses, buyNow, vouch
       {editing && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setEditing(null); }}>
         <form key={editing === 'new' ? 'new' : editing.id} className="max-h-[90vh] w-full max-w-2xl overflow-auto rounded-md bg-surface p-6" onSubmit={(event) => { event.preventDefault(); const data = new FormData(event.currentTarget); const value = Object.fromEntries(['recipient', 'phone', 'province', 'district', 'ward', 'street'].map((key) => [key, String(data.get(key) ?? '').trim()])); startTransition(async () => { const result = await saveAddress({ ...value, isDefault: data.get('isDefault') === 'on' } as Omit<Address, 'id'>, editing === 'new' ? undefined : editing.id); if (result.error) setFormError(result.error); else if (result.address) { setList((current) => { const updated = current.filter((a) => a.id !== result.address.id).map((a) => ({ ...a, isDefault: result.address.isDefault ? false : a.isDefault })); return [result.address, ...updated]; }); setSelected(result.address.id); setFormError(''); setEditing(null); } }); }}>
           <h2 className="text-h3">{editing === 'new' ? 'Thêm địa chỉ' : 'Sửa địa chỉ'}</h2>
-          <button type="button" className="mt-4 text-brand" disabled={locating} onClick={() => { setLocating(true); navigator.geolocation.getCurrentPosition(async ({ coords }) => { try { const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${coords.latitude}&lon=${coords.longitude}`); const place = (await res.json()).address; setLocation({ province: place.state ?? place.city ?? '', district: place.city_district ?? place.county ?? '', ward: place.suburb ?? place.village ?? '', street: [place.house_number, place.road].filter(Boolean).join(' ') }); setFormError('Kiểm tra lại địa chỉ tự điền trước khi lưu.'); } catch { setFormError('Không thể lấy địa chỉ từ vị trí hiện tại.'); } finally { setLocating(false); } }, () => { setFormError('Không lấy được vị trí. Hãy cấp quyền GPS hoặc nhập địa chỉ.'); setLocating(false); }); }}>📍 {locating ? 'Đang lấy vị trí...' : 'Dùng vị trí của tôi'}</button>
+          <button type="button" className="mt-4 text-brand" disabled={locating} onClick={async () => { setLocating(true); try { setLocation(await getCurrentAddress()); setFormError('Kiểm tra lại địa chỉ tự điền trước khi lưu.'); } catch (cause) { setFormError(cause instanceof Error ? cause.message : 'Không lấy được địa chỉ. Hãy nhập địa chỉ thủ công.'); } finally { setLocating(false); } }}>📍 {locating ? 'Đang lấy vị trí...' : 'Dùng vị trí của tôi'}</button>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">{([['recipient', 'Họ và tên'], ['phone', 'Số điện thoại'], ['province', 'Tỉnh/Thành phố'], ['district', 'Quận/Huyện'], ['ward', 'Phường/Xã'], ['street', 'Địa chỉ cụ thể']] as const).map(([name, label]) => <Field key={`${name}-${location[name] ?? ''}`} name={name} label={label} required defaultValue={location[name] ?? (editing === 'new' ? '' : editing[name])} />)}</div>
           <label className="mt-4 flex gap-2"><input type="checkbox" name="isDefault" defaultChecked={editing !== 'new' && editing.isDefault} /> Đặt làm địa chỉ mặc định</label>
           {formError && <p role="alert" className="mt-3 text-error">{formError}</p>}

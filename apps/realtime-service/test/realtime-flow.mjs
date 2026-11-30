@@ -12,7 +12,7 @@ async function call(base, method, path, token, body) {
   const res = await fetch(base + path, {
     method,
     headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) },
-    body: body && JSON.stringify(body),
+    ...(body && { body: JSON.stringify(body) }),
   });
   return { status: res.status, body: res.status === 204 ? null : await res.json() };
 }
@@ -52,7 +52,8 @@ const pA = (await call(product, 'POST', '/products', sellerToken, { name: 'RT A'
 const pC = (await call(product, 'POST', '/products', adminToken, { name: 'RT C', price: 3, stock: 5 })).body.id;
 await call(order, 'POST', '/cart/items', buyers[0], { productId: pA, quantity: 1 });
 await call(order, 'POST', '/cart/items', buyers[0], { productId: pC, quantity: 2 });
-const orders = (await call(order, 'POST', '/orders', buyers[0])).body;
+const address = (await call(auth, 'POST', '/auth/addresses', buyers[0], { recipient: 'RT Buyer', phone: '0901234567', province: 'HCM', district: 'Quan 1', ward: 'Ben Nghe', street: '12 Nguyen Hue' })).body;
+const orders = (await call(order, 'POST', '/orders', buyers[0], { addressId: address.id })).body;
 await sleep(500);
 const count = (c, event) => c.socket.events.filter((e) => e.event === event).length;
 check('buyer nhận 2 order.created', count(buyer, 'order.created') === 2);

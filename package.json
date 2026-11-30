@@ -7,7 +7,9 @@
   "scripts": {
     "build": "pnpm -r build",
     "build:shared": "pnpm --filter @ecommerce/shared build",
-    "lint": "pnpm -r lint"
+    "seed:demo": "node scripts/seed-demo.mjs",
+    "lint": "pnpm -r lint",
+    "import:shopee": "node scripts/import-shopee.mjs"
   },
   "keywords": [],
   "author": "",

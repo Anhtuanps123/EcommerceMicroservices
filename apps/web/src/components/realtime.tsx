@@ -38,6 +38,11 @@ export function Realtime({ token, userId }: { token: string; userId: string }) {
       if (connected) router.refresh();
       connected = true;
     });
+    // Auth tạm lỗi khi handshake → Socket.IO không tự thử lại lỗi middleware, kết nối lại sau 5s
+    let retry: ReturnType<typeof setTimeout> | undefined;
+    socket.on('connect_error', (error) => {
+      if (error.message === 'Service unavailable') retry = setTimeout(() => socket.connect(), 5000);
+    });
 
     // Buyer vừa tự đặt đơn → không toast, chỉ seller nhận "Đơn hàng mới"
     socket.on(ORDER_CREATED, (order: Order) => {
@@ -75,6 +80,7 @@ export function Realtime({ token, userId }: { token: string; userId: string }) {
     socket.on(RETURN_STATUS_CHANGED, onReturn);
 
     return () => {
+      clearTimeout(retry);
       socket.disconnect();
     };
   }, [token, userId, router]);

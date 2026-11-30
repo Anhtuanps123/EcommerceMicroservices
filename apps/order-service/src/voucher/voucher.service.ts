@@ -69,11 +69,11 @@ export class VoucherService {
       include: { usages: { where: { buyerId }, select: { id: true } } },
       orderBy: [{ sellerId: 'asc' }, { endsAt: 'asc' }],
     });
-    return vouchers.map(({ usages, ...voucher }) => ({
-      ...voucher,
-      error: usages.length ? 'Bạn đã dùng voucher này' : voucherError(voucher, sellerId, subtotal, now),
-      ...voucherDiscount(voucher, subtotal, shippingFee),
-    }));
+    return vouchers.map(({ usages, ...voucher }) => {
+      const amount = voucherDiscount(voucher, subtotal, shippingFee);
+      const error = usages.length ? 'Bạn đã dùng voucher này' : voucherError(voucher, sellerId, subtotal, now);
+      return { ...voucher, ...amount, error: error ?? (amount.discount || amount.shippingDiscount ? null : 'Voucher không giảm được cho đơn này') };
+    });
   }
 
   // Áp voucher trong transaction tạo đơn: kiểm điều kiện → trừ lượt nguyên tử → ghi usage (unique voucher+buyer)

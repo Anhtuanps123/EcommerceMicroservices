@@ -1,20 +1,35 @@
-import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
-import type { JwtPayload } from '@ecommerce/shared';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, NotFoundException, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { callService, type JwtPayload } from '@ecommerce/shared';
 import { CacheService } from '../cache/cache.service.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateProductDto, ListProductsQuery, UpdateProductDto, VariantGroupDto, ProductVariantDto } from './dto/product.dto.js';
-import { StockDto } from './dto/stock.dto.js';
+import { ReleaseStockDto, StockDto } from './dto/stock.dto.js';
 
 @Injectable()
-export class ProductService {
+export class ProductService implements OnModuleInit, OnModuleDestroy {
+  private readonly logger = new Logger(ProductService.name);
+  private timer?: ReturnType<typeof setInterval>;
+  private reconciling = false;
   constructor(
     private readonly prisma: PrismaService,
     private readonly cache: CacheService,
+    private readonly config: ConfigService,
   ) {}
 
-  findAll({ page, limit, categoryId, sellerId, search }: ListProductsQuery) {
-    const key = `list:${JSON.stringify({ page, limit, categoryId, sellerId, search })}`;
+  onModuleInit() {
+    this.timer = setInterval(() => void this.reconcileReservations(), 60_000);
+    this.timer.unref();
+    void this.reconcileReservations();
+  }
+
+  onModuleDestroy() {
+    if (this.timer) clearInterval(this.timer);
+  }
+
+  findAll({ page, limit, categoryId, sellerId, search, sort = 'newest' }: ListProductsQuery) {
+    const key = `list:${JSON.stringify({ page, limit, categoryId, sellerId, search, sort })}`;
     return this.cache.wrap(key, async () => {
       const where: Prisma.ProductWhereInput = {
         categoryId,
@@ -25,7 +40,7 @@ export class ProductService {
         this.prisma.product.findMany({
           where,
           include: { category: { select: { id: true, name: true } }, images: { orderBy: { position: 'asc' } } },
-          orderBy: { createdAt: 'desc' },
+          orderBy: sort === 'newest' ? [{ createdAt: 'desc' }, { id: 'desc' }] : [{ price: sort === 'price_asc' ? 'asc' : 'desc' }, { id: 'asc' }],
           skip: (page - 1) * limit,
           take: limit,
         }),
@@ -105,8 +120,17 @@ export class ProductService {
 
   // Trừ stock tất cả item trong 1 transaction, thiếu 1 item → rollback toàn bộ
   // Trả giá/seller hiện tại để Order Service lưu snapshot
-  async reserve({ items }: StockDto) {
+  async reserve({ items, reservationId }: StockDto) {
+    if (reservationId) {
+      const existing = await this.prisma.stockReservation.findUnique({ where: { id: reservationId } });
+      if (existing) {
+        if (existing.status === 'RELEASED') throw new ConflictException('Reservation already released');
+        if (JSON.stringify(existing.items) !== JSON.stringify(items)) throw new ConflictException('Reservation payload changed');
+        return existing.snapshot;
+      }
+    }
     const products = await this.prisma.$transaction(async (tx) => {
+      if (reservationId) await tx.stockReservation.create({ data: { id: reservationId, items: items as unknown as Prisma.InputJsonValue, snapshot: [], expiresAt: new Date(Date.now() + 15 * 60_000) } });
       const reserved: { id: string; variantId?: string; name: string; price: Prisma.Decimal; sellerId: string; variantLabel?: string; sku?: string }[] = [];
       for (const { productId, variantId, quantity } of items) {
         const product = await tx.product.findUnique({ where: { id: productId }, include: { variants: true } });
@@ -121,15 +145,84 @@ export class ProductService {
         reserved.push({ id: productId, variantId, name: product.name, price: variant?.price ?? product.price, sellerId: product.sellerId,
           variantLabel: variant ? [variant.option1, variant.option2].filter(Boolean).join(' · ') : undefined, sku: variant?.sku });
       }
+      if (reservationId) await tx.stockReservation.update({ where: { id: reservationId }, data: { snapshot: reserved as unknown as Prisma.InputJsonValue } });
       return reserved;
+    }).catch(async (error: unknown) => {
+      if (reservationId && error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+        const existing = await this.prisma.stockReservation.findUnique({ where: { id: reservationId } });
+        if (existing && JSON.stringify(existing.items) === JSON.stringify(items) && existing.status !== 'RELEASED') return existing.snapshot;
+      }
+      throw error;
     });
     await this.cache.invalidate();
     return products;
   }
 
+  async confirmReservation(id: string) {
+    const { count } = await this.prisma.stockReservation.updateMany({ where: { id, status: 'HELD' }, data: { status: 'CONFIRMED' } });
+    if (!count && !(await this.prisma.stockReservation.findFirst({ where: { id, status: 'CONFIRMED' } }))) throw new ConflictException('Reservation unavailable');
+  }
+
+  async releaseReservation(id: string, retry = true): Promise<void> {
+    const changed = await this.prisma.$transaction(async (tx) => {
+      const reservation = await tx.stockReservation.findUnique({ where: { id } });
+      // Release đến trước reserve (request reserve còn treo) → ghi RELEASED để reserve đến sau bị từ chối
+      if (!reservation) {
+        await tx.stockReservation.create({ data: { id, items: [], snapshot: [], status: 'RELEASED', expiresAt: new Date() } });
+        return false;
+      }
+      if (reservation.status === 'RELEASED') return false;
+      const { count } = await tx.stockReservation.updateMany({ where: { id, status: 'HELD' }, data: { status: 'RELEASED' } });
+      if (!count) return false;
+      for (const item of reservation.items as unknown as { productId: string; variantId?: string; quantity: number }[]) {
+        if (item.variantId) {
+          const { count: updated } = await tx.productVariant.updateMany({ where: { id: item.variantId, productId: item.productId }, data: { stock: { increment: item.quantity } } });
+          if (updated) await tx.product.updateMany({ where: { id: item.productId }, data: { stock: { increment: item.quantity } } });
+        } else await tx.product.updateMany({ where: { id: item.productId }, data: { stock: { increment: item.quantity } } });
+      }
+      return true;
+    }).catch((error: unknown) => {
+      // Reserve song song vừa commit trước bản ghi RELEASED → reservation đã có, release lại 1 lần
+      if (retry && error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') return this.releaseReservation(id, false).then(() => false);
+      throw error;
+    });
+    if (changed) await this.cache.invalidate();
+  }
+
+  private async reconcileReservations() {
+    if (this.reconciling) return;
+    this.reconciling = true;
+    try {
+      const expired = await this.prisma.stockReservation.findMany({ where: { status: 'HELD', expiresAt: { lt: new Date() } }, orderBy: { expiresAt: 'asc' }, take: 50 });
+      for (const reservation of expired) {
+        try {
+          const response = await callService(`${this.config.getOrThrow('ORDER_SERVICE_URL')}/internal/checkout-attempts/${reservation.id}/reconcile`, {
+            service: 'order', timeoutMs: 3_000, logger: this.logger,
+            method: 'POST', headers: { 'x-internal-key': this.config.getOrThrow('INTERNAL_API_KEY') },
+          });
+          // Order không có attempt (chưa từng tạo đơn) → hoàn kho
+          if (response.status === 404) { await this.releaseReservation(reservation.id); continue; }
+          if (!response.ok) continue;
+          const { status } = await response.json() as { status: string };
+          if (status === 'COMMITTED') await this.confirmReservation(reservation.id);
+          if (status === 'EXPIRED') await this.releaseReservation(reservation.id);
+        } catch (error) {
+          this.logger.warn(`Reservation ${reservation.id} reconcile failed: ${(error as Error).message}`);
+        }
+      }
+    } catch (error) {
+      this.logger.error(`Reservation scan failed: ${(error as Error).message}`);
+    } finally {
+      this.reconciling = false;
+    }
+  }
+
   // Hoàn stock (huỷ đơn / tạo đơn lỗi), product đã bị xoá thì bỏ qua
-  async release({ items }: StockDto) {
+  // Hoàn stock idempotent: cùng operationId chỉ cộng stock một lần (retry huỷ đơn an toàn)
+  async release({ items, operationId }: ReleaseStockDto) {
     await this.prisma.$transaction(async (tx) => {
+      const { count: created } = await tx.stockRelease.createMany({ data: { operationId }, skipDuplicates: true });
+      if (!created) return;
       for (const { productId, variantId, quantity } of items) {
         if (variantId) {
           const { count } = await tx.productVariant.updateMany({ where: { id: variantId, productId }, data: { stock: { increment: quantity } } });

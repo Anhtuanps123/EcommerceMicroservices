@@ -1,5 +1,6 @@
 import { HttpException, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { callService } from '@ecommerce/shared';
 
 export interface Product {
   id: string;
@@ -30,15 +31,15 @@ export class ProductClient {
   }
 
   async findOne(id: string): Promise<Product | null> {
-    const res = await this.request(`/products/${id}`);
+    const res = await this.request(`/products/${id}`, {}, 1);
     if (res.status === 404) return null;
     if (!res.ok) throw new ServiceUnavailableException('Product service error');
     return res.json() as Promise<Product>;
   }
 
   // Trừ stock + lấy giá hiện tại; thiếu stock (409) / không có sp (404) → trả nguyên lỗi
-  async reserve(items: StockItem[]): Promise<(Pick<Product, 'id' | 'name' | 'price' | 'sellerId'> & { variantId?: string; variantLabel?: string; sku?: string })[]> {
-    const res = await this.stock('reserve', items);
+  async reserve(items: StockItem[], reservationId?: string): Promise<(Pick<Product, 'id' | 'name' | 'price' | 'sellerId'> & { variantId?: string; variantLabel?: string; sku?: string })[]> {
+    const res = await this.stock('reserve', items, undefined, reservationId);
     if (res.status === 400 || res.status === 404 || res.status === 409) {
       const { message } = (await res.json()) as { message: string };
       throw new HttpException(message, res.status);
@@ -47,22 +48,36 @@ export class ProductClient {
     return res.json() as Promise<Pick<Product, 'id' | 'name' | 'price' | 'sellerId'>[]>;
   }
 
-  // Hoàn stock; lỗi chỉ log để không che lỗi gốc
-  async release(items: StockItem[]) {
-    const res = await this.stock('release', items).catch(() => null);
-    if (!res?.ok) this.logger.error(`Release stock failed: ${JSON.stringify(items)}`);
+  // Hoàn stock idempotent: cùng operationId chỉ tăng stock một lần
+  async release(items: StockItem[], operationId: string) {
+    const res = await this.stock('release', items, operationId);
+    if (!res.ok) {
+      this.logger.error(`Release stock failed: ${operationId}`);
+      throw new ServiceUnavailableException('Could not release stock');
+    }
   }
 
-  private stock(action: 'reserve' | 'release', items: StockItem[]) {
+  async confirmReservation(reservationId: string) {
+    const res = await this.request('/internal/products/confirm', { method: 'POST', headers: { 'content-type': 'application/json', 'x-internal-key': this.internalKey }, body: JSON.stringify({ reservationId }) }, 1);
+    if (!res.ok) throw new ServiceUnavailableException('Could not confirm reservation');
+  }
+
+  async releaseReservation(reservationId: string) {
+    const res = await this.request('/internal/products/release-reservation', { method: 'POST', headers: { 'content-type': 'application/json', 'x-internal-key': this.internalKey }, body: JSON.stringify({ reservationId }) }, 1);
+    if (!res.ok) throw new ServiceUnavailableException('Could not release reservation');
+  }
+
+  private stock(action: 'reserve' | 'release', items: StockItem[], operationId?: string, reservationId?: string) {
     return this.request(`/internal/products/${action}`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-internal-key': this.internalKey },
-      body: JSON.stringify({ items }),
-    });
+      body: JSON.stringify({ items, ...(operationId && { operationId }), ...(reservationId && { reservationId }) }),
+    }, action === 'release' ? 1 : 0);
   }
 
-  private request(path: string, init?: RequestInit) {
-    return fetch(`${this.baseUrl}${path}`, init).catch(() => {
+  // retries chỉ cho đọc / thao tác idempotent (confirm, release theo id); reserve không retry
+  private request(path: string, init: RequestInit = {}, retries = 0) {
+    return callService(`${this.baseUrl}${path}`, { ...init, service: 'product', timeoutMs: 5_000, retries, logger: this.logger }).catch(() => {
       throw new ServiceUnavailableException('Product service unavailable');
     });
   }

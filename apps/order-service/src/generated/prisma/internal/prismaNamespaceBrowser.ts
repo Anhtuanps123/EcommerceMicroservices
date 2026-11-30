@@ -61,7 +61,9 @@ export const ModelName = {
   Review: 'Review',
   ReturnRequest: 'ReturnRequest',
   ReturnItem: 'ReturnItem',
-  ReturnHistory: 'ReturnHistory'
+  ReturnHistory: 'ReturnHistory',
+  OutboxEvent: 'OutboxEvent',
+  CheckoutAttempt: 'CheckoutAttempt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -109,6 +111,7 @@ export const OrderScalarFieldEnum = {
   buyerId: 'buyerId',
   sellerId: 'sellerId',
   status: 'status',
+  stockReleasePending: 'stockReleasePending',
   subtotal: 'subtotal',
   shippingFee: 'shippingFee',
   discount: 'discount',
@@ -252,12 +255,47 @@ export const ReturnHistoryScalarFieldEnum = {
 export type ReturnHistoryScalarFieldEnum = (typeof ReturnHistoryScalarFieldEnum)[keyof typeof ReturnHistoryScalarFieldEnum]
 
 
+export const OutboxEventScalarFieldEnum = {
+  id: 'id',
+  routingKey: 'routingKey',
+  payload: 'payload',
+  createdAt: 'createdAt',
+  publishedAt: 'publishedAt',
+  attempts: 'attempts',
+  nextAttemptAt: 'nextAttemptAt'
+} as const
+
+export type OutboxEventScalarFieldEnum = (typeof OutboxEventScalarFieldEnum)[keyof typeof OutboxEventScalarFieldEnum]
+
+
+export const CheckoutAttemptScalarFieldEnum = {
+  id: 'id',
+  buyerId: 'buyerId',
+  key: 'key',
+  requestHash: 'requestHash',
+  status: 'status',
+  orderIds: 'orderIds',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CheckoutAttemptScalarFieldEnum = (typeof CheckoutAttemptScalarFieldEnum)[keyof typeof CheckoutAttemptScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -274,4 +312,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

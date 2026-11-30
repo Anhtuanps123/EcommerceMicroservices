@@ -69,7 +69,6 @@ async function OrderList({ searchParams }: Pick<PageProps<'/seller/orders'>, 'se
               key={order.id}
               order={order}
               party={buyerName(buyers.get(order.buyerId), order.buyerId)}
-              totalLabel="Doanh thu đơn"
               actions={
                 <>
                   <Link href={`/seller/orders/${order.id}`} className={buttonClass('ghost', 'h-10 flex-1 border border-border md:w-30 md:flex-none')}>

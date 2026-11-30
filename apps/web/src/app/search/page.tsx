@@ -7,6 +7,7 @@ import { getCategories, getProducts, idParam, pageParam, textParam } from '@/lib
 import { Breadcrumb, EmptyState, chipClass, cx } from '@/components/ui';
 import { Pagination } from '@/components/pagination';
 import { ProductCard } from '@/components/product-card';
+import { SearchSort } from './search-sort';
 
 export const metadata: Metadata = { title: 'Tìm kiếm — MarketHub' };
 
@@ -25,11 +26,13 @@ async function Results({ searchParams }: Pick<PageProps<'/search'>, 'searchParam
   const search = textParam(params.search);
   const categoryId = idParam(params.categoryId);
   const page = pageParam(params.page);
-  const [categories, { items, total }] = await Promise.all([getCategories(), getProducts({ search, categoryId, page, limit: LIMIT })]);
+  const requestedSort = textParam(params.sort);
+  const sort = requestedSort === 'price_asc' || requestedSort === 'price_desc' ? requestedSort : 'newest';
+  const [categories, { items, total }] = await Promise.all([getCategories(), getProducts({ search, categoryId, page, limit: LIMIT, sort })]);
   const category = categories.find((item) => item.id === categoryId);
   const categoryItems = [{ id: '', name: 'Tất cả' }, ...categories];
   // Giữ từ khoá khi đổi danh mục / trang
-  const href = (next: { categoryId?: string; page?: number }) => `/search${query({ search, categoryId, ...next })}`;
+  const href = (next: { categoryId?: string; page?: number }) => `/search${query({ search, categoryId, sort: sort === 'newest' ? undefined : sort, ...next })}`;
 
   const breadcrumb = (
     <Breadcrumb
@@ -44,6 +47,7 @@ async function Results({ searchParams }: Pick<PageProps<'/search'>, 'searchParam
   if (!items.length)
     return (
       <div className="flex flex-col gap-4">
+        <h1 className="sr-only">Kết quả tìm kiếm</h1>
         {breadcrumb}
         <div className="flex flex-col items-center gap-6 rounded-md bg-surface pb-12">
           <EmptyState icon={Search} title="Không tìm thấy sản phẩm" description="Thử từ khoá khác hoặc chọn danh mục khác." />
@@ -60,6 +64,7 @@ async function Results({ searchParams }: Pick<PageProps<'/search'>, 'searchParam
 
   return (
     <div className="flex flex-col gap-4">
+      <h1 className="sr-only">Kết quả tìm kiếm</h1>
       {breadcrumb}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-5">
         {/* < lg: sidebar → card chip (mobile cuộn ngang, tablet wrap) */}
@@ -101,9 +106,7 @@ async function Results({ searchParams }: Pick<PageProps<'/search'>, 'searchParam
               <span className="hidden md:inline"> · {total} sản phẩm</span>
             </p>
             <p className="text-fg-secondary md:hidden">{total} sản phẩm</p>
-            <p className="text-fg-secondary">
-              Sắp xếp: <span className="font-medium text-fg">Mới nhất</span>
-            </p>
+            <SearchSort value={sort} />
           </div>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
             {items.map((product) => (

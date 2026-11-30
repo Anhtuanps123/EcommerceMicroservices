@@ -12,14 +12,27 @@ export class ApiError extends Error {
   }
 }
 
+// Server (SSR / Server Action): chuyển IP khách cho Gateway để rate limit theo từng người, không theo IP container web
+async function clientIp() {
+  if (typeof window !== 'undefined') return null;
+  try {
+    const { headers } = await import('next/headers');
+    return (await headers()).get('x-forwarded-for');
+  } catch {
+    return null; // ngoài request (build / prerender)
+  }
+}
+
 export async function api<T>(path: string, init: RequestInit & { token?: string | null } = {}): Promise<T> {
   const { token, headers, ...rest } = init;
   const isFormData = rest.body instanceof FormData;
+  const ip = await clientIp();
   const res = await fetch(`${BASE_URL}${path}`, {
     ...rest,
     headers: {
       ...(rest.body && !isFormData ? { 'Content-Type': 'application/json' } : {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(ip ? { 'X-Forwarded-For': ip } : {}),
       ...headers,
     },
   });

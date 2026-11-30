@@ -72,3 +72,13 @@ export type ReturnItem = Prisma.ReturnItemModel
  * 
  */
 export type ReturnHistory = Prisma.ReturnHistoryModel
+/**
+ * Model OutboxEvent
+ * 
+ */
+export type OutboxEvent = Prisma.OutboxEventModel
+/**
+ * Model CheckoutAttempt
+ * 
+ */
+export type CheckoutAttempt = Prisma.CheckoutAttemptModel

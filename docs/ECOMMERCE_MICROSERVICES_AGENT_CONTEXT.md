@@ -229,7 +229,7 @@ apps/order-service :3003  → model Cart/Order, Cart API, Create order, đổi t
 apps/realtime-service :3004 → Socket.IO + JWT, consume order.* → push buyer/seller ✅
 apps/auth-service  :3001  → register / login / JWT / me / forgot+reset password / Google OAuth ✅
 infrastructure     → Postgres(5433) + Redis + RabbitMQ (Docker)  ✅
-postman            → auth 9/9, product 30/30, order 44/44 PASS (newman, qua Gateway) ✅
+postman            → auth 18/18, product 30/30, order 46/46 PASS (newman, qua Gateway) ✅
 apps/web           :3005  → Next.js 16 + Tailwind 4, design token Figma, Header/Footer, API client (7.1), Auth + Tài khoản (7.2), sản phẩm (7.3), giỏ + đặt hàng + đơn của tôi (7.4), kênh người bán (7.5), thông báo realtime (7.6), responsive, Admin danh mục (7.7) ✅
 ```
 
@@ -251,8 +251,11 @@ Client → Gateway :3000 /socket.io (polling + WebSocket) → REALTIME_SERVICE_U
 - `src/product/product.controller.ts`: `@All(['products{/*path}', 'categories{/*path}'])` (`{/*path}` = khớp cả `/products` lẫn `/products/:id`)
 - `src/order/order.controller.ts`: `@All(['cart{/*path}', 'orders{/*path}'])`
 - `main.ts`: `http-proxy-middleware` `pathFilter: '/socket.io'` + `server.on('upgrade', ...)` (proxy fetch không hỗ trợ WebSocket), Realtime tắt → 504
-- Upstream chết → `503 Service unavailable`
-- Verify JWT (`ProxyService.verify`, `JWT_SECRET` trùng auth): không token → cho qua; token sai/hết hạn → 401 tại Gateway; hợp lệ → forward `Authorization` + `x-user-id`, `x-user-email`, `x-user-role` (header client tự gửi không được forward). Service vẫn tự verify JWT
+- Upstream chết / quá 10s → `503 Service unavailable`; header `Idempotency-Key` được forward
+- `/auth/internal*` → 404 tại Gateway (API nội bộ không mở ra ngoài)
+- `trust proxy` = env `TRUST_PROXY` (mặc định `loopback, uniquelocal`): `req.ip` lấy từ `X-Forwarded-For` của proxy nội bộ (web container, Caddy); web `api()` phía server forward `X-Forwarded-For` của khách → rate limit theo từng người
+- helmet `crossOriginResourcePolicy: cross-origin` (web khác origin nhúng ảnh `/uploads`)
+- Verify JWT (`ProxyService.verify`, `JWT_SECRET` trùng auth): không token → cho qua; token sai/hết hạn/thu hồi → 401 tại Gateway, Auth lỗi/treo (timeout 3s) → 503; hợp lệ → forward `Authorization` + `x-user-id`, `x-user-email`, `x-user-role` (header client tự gửi không được forward). Service vẫn tự verify JWT
 - Rate limit (`src/rate-limit/rate-limit.middleware.ts`, áp mọi route trừ `/socket.io`): fixed window 60s theo IP, đếm trong Redis `ratelimit:{all|auth}:{ip}:{window}`; `RATE_LIMIT` (300) chung, `AUTH_RATE_LIMIT` (20) cho login/register/forgot/reset/password; vượt → 429 + `Retry-After`; Redis lỗi → cho qua
 - CORS (`main.ts` `enableCors`): chỉ origin trong `CORS_ORIGINS` (phẩy ngăn cách), allow `Authorization, Content-Type`, expose `x-request-id, X-RateLimit-*, Retry-After`, preflight 204 tại Gateway; áp cả `/socket.io`
 - Log (`src/logging/request-logger.ts`, `app.use` đầu tiên trong `main.ts`): 1 dòng/request `GET /products 200 12ms ip=... user=<id|-> rid=<uuid>`, ≥400 warn, ≥500 error, không log query; `x-request-id` tạo mới mỗi request → header response + forward xuống service
@@ -313,7 +316,9 @@ Stack thực tế: pnpm 12, NestJS 12 (Express 5), TypeScript 6, ESM (import có
 
 ### packages/shared (`@ecommerce/shared`)
 
-- Chỉ type + hằng số, không logic: `Role`, `JwtPayload`, `ORDER_EXCHANGE`, `ORDER_CREATED`, `ORDER_STATUS_CHANGED`, `OrderStatus`, `OrderEvent`, `OrderStatusChangedEvent`
+- `callService(url, { service, timeoutMs, retries?, logger })`: gọi service khác có deadline, retry khi lỗi kết nối / 5xx (không retry timeout), log `dependency=<service> <method> <path> <status|timeout|error> <ms> attempt=n` khi lỗi hoặc > 1s. Dùng ở Gateway / Realtime (kiểm phiên, retry 1), Order (địa chỉ, ProductClient: đọc / confirm / release retry 1, reserve 0), Product worker đối soát
+- Type + hằng số (+ `assertProductionSecrets`): `Role`, `JwtPayload` (có `sessionVersion`), `ORDER_EXCHANGE`, `ORDER_CREATED`, `ORDER_STATUS_CHANGED`, `OrderStatus`, `OrderEvent`, `OrderStatusChangedEvent` (có `items`, `shipping?`), `PaymentMethod`, `PaymentStatus`, `SHIPPING_FEE`, `FREE_SHIPPING_MIN`, `shippingFee`, `ShippingInfo`, `RETURN_WINDOW_DAYS`, `RETURN_RESPONSE_HOURS`, `RETURN_CREATED`, `RETURN_STATUS_CHANGED`, `ReturnStatus`, `ReturnStatusChangedEvent`. Không có export `Carrier` hoặc `OrderPricing`.
+- Hợp đồng API giai đoạn 7.11: `docs/API_CONTRACT.md`; phần 10.1–10.7 đã triển khai, cần đối chiếu code khi dùng lại tài liệu này
 - Service khai báo `"@ecommerce/shared": "workspace:*"`, import `from '@ecommerce/shared'`
 - Build tsc → `dist/` (gitignore): clone mới hoặc sửa shared → `pnpm build:shared`; `pnpm build` ở root = `pnpm -r build` (shared build trước)
 
@@ -466,10 +471,17 @@ model User {
   googleId  String?  @unique
   fullName  String?
   role      Role     @default(BUYER)
+  sessionVersion Int @default(0)   // tăng khi đổi/reset mật khẩu, đổi role → JWT cũ 401
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   resetTokens PasswordResetToken[]
+  addresses   Address[]
+}
+
+model Address {            // sổ địa chỉ giao hàng
+  id, userId (FK cascade), recipient, phone, province, district, ward, street
+  isDefault Boolean @default(false), createdAt, updatedAt   @@index([userId])
 }
 
 model PasswordResetToken {
@@ -597,7 +609,7 @@ GET /auth/google/callback   ?code&state → 302 FRONTEND_URL/auth/callback#token
 
 ```text
 verify state → đổi code lấy access_token → userinfo (email_verified)
-→ upsert user theo email (link googleId) → JWT như login thường
+→ upsert user theo email (link googleId; lần đầu gắn Google vào tài khoản có mật khẩu → xoá mật khẩu + tăng sessionVersion, chống chiếm tài khoản trước) → JWT như login thường
 ```
 
 User chỉ có Google (password null) login thường → 401. Chưa cấu hình `GOOGLE_CLIENT_ID`/`SECRET` → `/auth/google` 302 `FRONTEND_URL/login?error=google`. Gateway proxy dùng `redirect: 'manual'` để trả 302.
@@ -611,6 +623,31 @@ GET /auth/users?ids=a,b,c    public → [{ id, fullName, role }] (tối đa 100 
 
 Không trả email. `fullName` có thể null → UI fallback `#<6 ký tự id>`. Query dùng `ValidationPipe({ transform: true })` riêng (global không bật transform).
 
+### Sổ địa chỉ (JWT, `src/auth/address.*`)
+
+```http
+GET    /auth/addresses              → [Address] (mặc định trước, mới nhất trước)
+GET    /auth/addresses/:id          → Address (Order Service gọi khi tạo đơn, forward JWT)
+POST   /auth/addresses              { recipient, phone, province, district, ward, street, isDefault? } → 201
+PUT    /auth/addresses/:id          body như POST (gửi đủ field)
+PATCH  /auth/addresses/:id/default  → địa chỉ (bỏ mặc định các địa chỉ khác)
+DELETE /auth/addresses/:id          → 200 { deleted: true }
+```
+
+- Route nằm trong `auth.controller.ts`, logic `address.service.ts`
+- Địa chỉ đầu tiên tự mặc định, luôn ≤ 1 mặc định (transaction); sửa không bỏ được cờ mặc định; xoá địa chỉ mặc định → địa chỉ mới nhất còn lại thành mặc định
+- SĐT `^(?:\+84|0)[0-9]{9,10}$`, địa chỉ người khác / không có → 404
+
+### Thu hồi JWT (9.5j)
+
+```http
+GET /auth/internal/session/:id   header x-internal-key → { sessionVersion, role } | null
+```
+
+- JWT chứa `sessionVersion`; đổi/reset mật khẩu, đổi role, become-seller → tăng version
+- Auth guard, Gateway (`ProxyService.verify`) và Realtime so `sessionVersion` + `role` hiện tại → lệch → 401
+- Google OAuth: `/auth/google` đặt cookie httpOnly `google_oauth_state` (nonce, 10 phút, path callback), callback so nonce trong state JWT (chống login-CSRF); Gateway forward `cookie` / `set-cookie`
+
 ### Role
 
 ```http
@@ -619,7 +656,7 @@ PATCH /auth/users/:id/role   ADMIN  { "role": "BUYER" | "SELLER" | "ADMIN" } →
 ```
 
 - become-seller: chỉ BUYER (`updateMany where role = BUYER`), khác → 400; client phải thay token cũ bằng token mới
-- Đổi role: không đổi được role chính mình → 400, id không phải uuid → 400, không có → 404; token cũ của user bị đổi vẫn mang role cũ tới khi hết hạn (chưa có refresh/revoke)
+- Đổi role: không đổi được role chính mình → 400, id không phải uuid → 400, không có → 404; `sessionVersion` tăng, token cũ bị từ chối 401. Chưa có refresh token.
 - Seed ADMIN (`onApplicationBootstrap`): có `ADMIN_EMAIL` + `ADMIN_PASSWORD` → upsert user ADMIN (đã có → chỉ nâng role, giữ mật khẩu)
 
 ## 15. JWT payload
@@ -702,11 +739,16 @@ model Category {
 }
 
 model Product {
-  id, name, description?, price Decimal(12,2), stock Int @default(0), imageUrl?
-  sellerId   String   // User.id bên auth-service, không FK chéo DB
-  categoryId String?  // xoá Category → SET NULL
+  id, name, description?, price Decimal(12,2), stock Int @default(0), imageUrl?, variantGroups Json?
+  sellerId String   // User.id bên auth-service, không FK chéo DB
+  categoryId String? // xoá Category → SET NULL
+  images ProductImage[]; variants ProductVariant[]
   index: sellerId, categoryId, name
 }
+
+model ProductImage { id, productId, url, position; unique(productId, position) }
+model ProductVariant { id, productId, sellerId, option1, option2?, sku, price Decimal(12,2), stock; unique(productId, option1, option2), unique(sellerId, sku) }
+model StockRelease { operationId String @id, createdAt }
 ```
 
 `.env`: `PORT=3002`, `DATABASE_URL=.../product_db`, `JWT_SECRET` (trùng auth-service để verify token), `REDIS_URL="redis://localhost:6379"`, `INTERNAL_API_KEY` (key cho API nội bộ, Order Service dùng cùng giá trị).
@@ -729,18 +771,20 @@ Tên trùng → 409 (P2002), id không tồn tại → 404 (P2025), id không ph
 ## Product APIs
 
 ```http
-GET    /products        public  ?page=1&limit=20(max 100)&categoryId&sellerId&search
-                        → { items (kèm category {id,name}), total, page, limit }, mới nhất trước
-GET    /products/:id    public  → product kèm category {id,name}, không có → 404
-POST   /products        SELLER/ADMIN  { name, price, description?, stock?, imageUrl?, categoryId? }
-PATCH  /products/:id    SELLER (chủ sp) / ADMIN, body như POST nhưng tất cả optional
+GET    /products        public  ?page=1&limit=20(max 100)&categoryId&sellerId&search&sort=newest|price_asc|price_desc
+                        → { items (kèm category {id,name}), total, page, limit }; sort trước phân trang
+GET    /products/:id    public  → product kèm category, images, variants; không có → 404
+POST   /products        SELLER/ADMIN  { name, price, description?, stock?, imageUrl?, images?, variantGroups?, variants?, categoryId? }
+PATCH  /products/:id    SELLER (chủ sp) / ADMIN, các trường trên đều optional
 DELETE /products/:id    SELLER (chủ sp) / ADMIN → 204
+POST   /media/images    JWT, multipart `files` (1–9 JPG/PNG/WebP ≤ 5MB mỗi file) → { urls }; GET /uploads/:filename public
 ```
 
 - `sellerId` lấy từ JWT (`sub`), client không được gửi
 - Không phải chủ → 403, không có → 404, `categoryId` không tồn tại → 400 (P2003), `categoryId: null` → bỏ category
 - `price` trả về dạng string (Decimal), vd `"999.99"`
-- `UpdateProductDto = PartialType(CreateProductDto)` (`@nestjs/mapped-types`)
+- `UpdateProductDto` dùng `PartialType(OmitType(CreateProductDto, ['name', 'price', 'stock']))` và khai báo lại 3 trường này để bỏ qua được nhưng không nhận `null`
+- Upload hiện kiểm `mimetype` và kích thước; giới hạn quyền/rate và magic bytes còn ở task 9.13f
 - `search`: `name` ILIKE `%...%` (không dùng được btree index, sau cân nhắc pg_trgm)
 - Global `ValidationPipe` bật `transform: true` (query string → number, DTO có default)
 
@@ -748,11 +792,17 @@ DELETE /products/:id    SELLER (chủ sp) / ADMIN → 204
 
 ```http
 POST /internal/products/reserve   header x-internal-key   { "items": [{ "productId", "quantity" }] }
-     → 200 [{ id, name, price, sellerId, stock }]   (giá để Order lưu snapshot)
-POST /internal/products/release   cùng body → 204 (hoàn stock khi huỷ đơn / tạo đơn lỗi)
+     → 200 [{ id, name, price, sellerId, variantId?, variantLabel?, sku? }]   (giá / phân loại để Order lưu snapshot)
+POST /internal/products/release   { "operationId": "...", "items": [...] } → 204 (hoàn stock idempotent khi huỷ đơn)
+POST /internal/products/confirm               { reservationId } → 204 (Order đã commit đơn)
+POST /internal/products/release-reservation   { reservationId } → 204 (tạo đơn lỗi → hoàn kho theo reservation)
 ```
 
+- Reservation (9.22): reserve kèm `reservationId` (= `CheckoutAttempt.id` bên Order) → `StockReservation { items, snapshot, status HELD|CONFIRMED|RELEASED, expiresAt 15 phút }` cùng transaction trừ kho; retry cùng id trả lại snapshot, khác payload / đã RELEASED → 409; release-reservation chưa thấy reservation → ghi RELEASED trước để reserve đến muộn bị từ chối
+- Worker đối soát (60s, batch 50): reservation HELD quá hạn → `POST ORDER_SERVICE_URL/internal/checkout-attempts/:id/reconcile` → COMMITTED: confirm, EXPIRED / 404: hoàn kho (product `.env` cần `ORDER_SERVICE_URL`)
+
 - Reserve: 1 transaction, mỗi item `updateMany where stock >= qty → decrement` (atomic, không oversell), thiếu → 409 rollback toàn bộ, không có → 404
+- Release: transaction tạo `StockRelease(operationId unique)` rồi increment stock; operation đã tồn tại thì bỏ qua, nên retry không cộng stock hai lần.
 - Release: product đã xoá thì bỏ qua
 - Sai/thiếu key → 401 (`src/auth/internal.guard.ts`); cả 2 đều `cache.invalidate()`
 
@@ -780,16 +830,22 @@ create/update/delete product, update/delete category → cache.invalidate() = IN
 enum OrderStatus { PENDING CONFIRMED SHIPPING DELIVERED CANCELLED }
 
 model Cart      { id, userId @unique, items CartItem[] }
-model CartItem  { id, cartId, productId, quantity   @@unique([cartId, productId]) }
-model Order     { id, buyerId, sellerId, status @default(PENDING), total Decimal(12,2), items OrderItem[]
+model CartItem  { id, cartId, productId, variantId @default(""), selected @default(true), quantity   @@unique([cartId, productId, variantId]) }
+model Order     { id, buyerId, sellerId, status @default(PENDING), stockReleasePending Boolean @default(false),
+                  subtotal, shippingFee, discount, shippingDiscount, voucherCode?, total Decimal(12,2)   // total = subtotal + ship - giảm
+                  paymentMethod COD, paymentStatus UNPAID|PAID|CANCELLED|REFUNDED,
+                  carrier? (text), trackingCode?, estimatedDelivery?, recipient?, phone?, address?   // snapshot địa chỉ giao
+                  items OrderItem[], history OrderStatusHistory[], voucherUsage?, returnRequest?
                   @@index([buyerId, createdAt]) @@index([sellerId, createdAt]) }
-model OrderItem { id, orderId, productId, name, price Decimal(12,2), quantity }   // snapshot lúc đặt
+model OrderItem { id, orderId, productId, variantId?, variantLabel?, sku?, name, price Decimal(12,2), quantity }   // snapshot lúc đặt
+model OrderStatusHistory { id, orderId, status, note?, changedBy, createdAt }   // 1 dòng / lần đổi trạng thái
+// + Voucher, VoucherUsage, Review, ReturnRequest, ReturnItem, ReturnHistory (Phase 10)
 ```
 
 - userId/buyerId/sellerId/productId: id bên service khác, không FK chéo DB
 - Mỗi Order thuộc **1 seller**: checkout giỏ nhiều seller → tách nhiều Order (seller chỉ thấy/cập nhật đơn của mình)
 
-`src/product/product.client.ts` (global `ProductClient`): `findOne(id)` → `GET PRODUCT_SERVICE_URL/products/:id`, 404 → null; `reserve/release(items)` → `/internal/products/*` + `x-internal-key` (404/409 trả nguyên lỗi, release lỗi chỉ log); không kết nối được → 503.
+`src/product/product.client.ts` (global `ProductClient`): `findOne(id)` → `GET PRODUCT_SERVICE_URL/products/:id`, 404 → null; `reserve(items)` / `release(items, operationId)` → `/internal/products/*` + `x-internal-key`; lỗi upstream trả 503 thay vì nuốt lỗi.
 
 ## Cart APIs (JWT, mọi role)
 
@@ -808,19 +864,22 @@ DELETE /cart                       → 204
 ## Order APIs (JWT)
 
 ```http
-POST  /orders              → 201 [Order kèm items]   (1 Order / seller)
-PATCH /orders/:id/status   { status } → Order kèm items
+POST  /orders              header Idempotency-Key? (uuid)  { addressId, buyNow?, vouchers? } → 201 [Order kèm items]   (1 Order / seller, chi tiết ở Phase 10)
+POST  /internal/checkout-attempts/:id/reconcile   x-internal-key → { status }   (Product worker gọi, Gateway không proxy /internal)
+PATCH /orders/:id/status   { status, carrier?, trackingCode?, estimatedDelivery? } → Order kèm items + history
 GET   /orders              ?page&limit(max 100)&status → đơn của buyer { items, total, page, limit }
 GET   /orders/seller       SELLER/ADMIN, cùng query → đơn có sellerId = mình
 GET   /orders/:id          buyer / seller của đơn / ADMIN, khác → 403
 ```
 
 ```text
-cartItems (rỗng → 400)
-→ ProductClient.reserve (thiếu stock 409 / sp không có 404, Product tự rollback)
+lấy địa chỉ từ Auth (addressId) → CheckoutAttempt (buyerId + Idempotency-Key unique, requestHash, PENDING, hết hạn 15 phút)
+  (cùng key: COMMITTED → trả lại đơn cũ, đang chạy → 409 retry, khác payload → 409)
+→ item giỏ đã tick (hoặc buyNow; rỗng → 400)
+→ ProductClient.reserve(items, attempt.id) (thiếu stock 409 / sp không có 404, Product tự rollback)
 → group theo sellerId
-→ transaction: deleteMany cartItems (count ≠ số item → 409 checkout trùng) + create Order (PENDING, total) + OrderItem (snapshot)
-→ lỗi sau reserve → release
+→ transaction: attempt PENDING → COMMITTED + deleteMany cartItems (count ≠ số item → 409 checkout trùng) + voucher + create Order + OrderItem (snapshot) + history PENDING + outbox order.created
+→ thành công → confirm reservation; lỗi → attempt EXPIRED + release-reservation (lỗi thì worker Product đối soát)
 ```
 
 Đổi trạng thái:
@@ -831,7 +890,9 @@ PENDING → CONFIRMED | CANCELLED,  CONFIRMED → SHIPPING | CANCELLED,  SHIPPIN
 
 - ADMIN / seller chủ đơn: mọi bước hợp lệ; buyer chủ đơn: chỉ huỷ khi PENDING; còn lại 403
 - Bước không hợp lệ → 400; updateMany `where status = cũ` → đổi đồng thời 409
-- CANCELLED → `ProductClient.release` hoàn stock
+- CANCELLED → atomically đánh dấu `stockReleasePending`, gọi `ProductClient.release(..., "cancel:<orderId>")`; chỉ ghi `CANCELLED` sau khi hoàn kho thành công. Nếu Product Service lỗi, API trả 503 và lần gọi sau retry an toàn; operation id ngăn hoàn kho hai lần.
+
+- Event `order.status_changed` kèm `items` và `shipping` (khi SHIPPING) để web toast mã vận đơn
 
 ## Phase 10 (2026-11-25)
 
@@ -853,9 +914,9 @@ GET   /vouchers/mine | POST /vouchers | PATCH /vouchers/:id (gửi đủ trườ
 - Biến thể (10.4): `CartItem.variantId` ("" = không biến thể), reserve/release theo `variantId`, `OrderItem` snapshot `variantLabel`, `sku`
 - Giỏ (10.3): `CartItem.selected` (mặc định true); tạo đơn chỉ lấy item đã tick, chỉ xoá item đó; `buyNow` không đụng giỏ
 - Ship (10.2): `@ecommerce/shared` `SHIPPING_FEE` 30.000 / đơn, miễn phí khi tạm tính ≥ `FREE_SHIPPING_MIN` 500.000; Order lưu `subtotal`, `shippingFee`, `discount`, `shippingDiscount`, `total`, `paymentMethod` COD, `paymentStatus` (DELIVERED → PAID, CANCELLED → CANCELLED), `carrier/trackingCode/estimatedDelivery`; `OrderStatusHistory` (GET /orders/:id kèm `history`)
-- Voucher (10.5): `AMOUNT | PERCENT (maxDiscount) | FREESHIP`, `minOrder`, thời gian, `usageLimit`; tối đa 1 voucher / đơn; trong transaction tạo đơn: kiểm điều kiện → `updateMany usedCount < usageLimit` (không vượt lượt khi đồng thời) → `VoucherUsage` unique (voucher, buyer) = mỗi buyer 1 lần; huỷ đơn → xoá usage, hoàn lượt; lỗi trả `"<MÃ>: <lý do tiếng Việt>"`
+- Voucher (10.5): `AMOUNT | PERCENT (maxDiscount) | FREESHIP`, `minOrder`, thời gian, `usageLimit`; tối đa 1 voucher / đơn; giảm 0₫ (vd FREESHIP khi đơn đã miễn ship) → 400, không trừ lượt; trong transaction tạo đơn: kiểm điều kiện → `updateMany usedCount < usageLimit` (không vượt lượt khi đồng thời) → `VoucherUsage` unique (voucher, buyer) = mỗi buyer 1 lần; huỷ đơn → xoá usage, hoàn lượt; lỗi trả `"<MÃ>: <lý do tiếng Việt>"`
 - Đánh giá (10.6): `Review` unique `orderItemId` (chỉ đơn DELIVERED của buyer, 1 lần → 409), rating 1–5, `images` ≤ 5 URL, `anonymous` (API public trả `buyerId` null), seller phản hồi 1 lần (`updateMany where reply null` → 409); `GET /orders/:id` items kèm `review`
-- Trả hàng (10.7): `ReturnRequest` (orderId unique = 1 yêu cầu / đơn, `ReturnItem`, `ReturnHistory`), chỉ đơn DELIVERED trong `RETURN_WINDOW_DAYS` 7 ngày (mốc history DELIVERED), số lượng ≤ đã mua, `refundAmount` = Σ giá × SL; luồng `REQUESTED → APPROVED | REJECTED (lý do)`, `APPROVED → SHIPPED_BACK (buyer, carrier + mã) → RECEIVED → REFUNDED` (seller/ADMIN), `REFUNDED` → Order `paymentStatus REFUNDED`; hoàn tiền chỉ ghi nhận (COD, seller tự chuyển khoản), không cộng lại tồn kho; seller quá `RETURN_RESPONSE_HOURS` 48h → tự APPROVED (`changedBy SYSTEM`, chạy khi gọi API /returns, không cron); event `return.created`, `return.status_changed` (realtime bind thêm `return.*`); `GET /orders/:id` kèm `returnRequest { id, status }`; web `/returns`, `/returns/[id]`, `/seller/returns`, nút "Trả hàng / Hoàn tiền" ở chi tiết đơn
+- Trả hàng (10.7): `ReturnRequest` (orderId unique = 1 yêu cầu / đơn, `ReturnItem`, `ReturnHistory`), chỉ đơn DELIVERED trong `RETURN_WINDOW_DAYS` 7 ngày (mốc history DELIVERED), số lượng ≤ đã mua, `refundAmount` = Σ giá × SL × (1 − discount / subtotal), trần `order.total` (trừ phần voucher đã giảm); luồng `REQUESTED → APPROVED | REJECTED (lý do)`, `APPROVED → SHIPPED_BACK (buyer, carrier + mã) → RECEIVED → REFUNDED` (seller/ADMIN), `REFUNDED` → Order `paymentStatus REFUNDED`; hoàn tiền chỉ ghi nhận (COD, seller tự chuyển khoản), không cộng lại tồn kho; seller quá `RETURN_RESPONSE_HOURS` 48h → tự APPROVED (`changedBy SYSTEM`, worker 60s trong Order Service, batch 100, status + history + outbox 1 transaction, nhiều instance không ghi lặp); event `return.created`, `return.status_changed` (realtime bind thêm `return.*`); `GET /orders/:id` kèm `returnRequest { id, status }`; web `/returns`, `/returns/[id]`, `/seller/returns`, nút "Trả hàng / Hoàn tiền" ở chi tiết đơn
 - Địa chỉ (10.1): order gọi `AUTH_SERVICE_URL/auth/addresses/:id` (forward JWT), snapshot `recipient/phone/address`
 
 ## RabbitMQ events (`src/events/`, global `EventsService`)
@@ -863,11 +924,11 @@ GET   /vouchers/mine | POST /vouchers | PATCH /vouchers/:id (gửi đủ trườ
 ```text
 exchange: orders (topic, durable), message JSON persistent
 order.created          payload = Order kèm items (1 event / đơn), sau transaction tạo đơn
-order.status_changed   { orderId, buyerId, sellerId, from, to, changedBy }, sau đổi trạng thái
+order.status_changed   { orderId, buyerId, sellerId, from, to, changedBy, items: [{ productId, quantity }], shipping? (khi SHIPPING) }, sau đổi trạng thái
 ```
 
-- `amqp-connection-manager`: tự reconnect, RabbitMQ chết → message chờ trong RAM, gửi bù khi kết nối lại
-- `publish()` không await → request không chậm/lỗi vì RabbitMQ
+- Transactional outbox (9.22): `EventsService.enqueue(tx, key, payload)` ghi `OutboxEvent` cùng transaction Order/Return; worker 2s lấy 50 dòng chưa gửi → publish (kèm `eventId`, `messageId`) → `publishedAt`; lỗi → `attempts` + backoff tới 60s. RabbitMQ chết / Order restart không mất event; publish timeout 5s; worker 60s xoá đã gửi > 7 ngày + log `Outbox pending= failing= oldestAge=`
+- `amqp-connection-manager`: tự reconnect
 - Consumer (Realtime) tự tạo queue và bind routing key (`order.*`)
 
 ---
@@ -880,7 +941,7 @@ Port `3004`, không DB. `.env`: `PORT=3004`, `JWT_SECRET` (trùng auth), `RABBIT
 Order Service → RabbitMQ exchange `orders` → queue exclusive (bind order.*) → RealtimeGateway → room user:{buyerId}, user:{sellerId}
 ```
 
-- `src/realtime/realtime.gateway.ts`: `@WebSocketGateway()` (không CORS, browser đi qua Gateway), middleware `server.use` verify JWT (`handshake.auth.token` hoặc header `Authorization: Bearer`), sai → `connect_error` "Unauthorized"; connect → join `user:{sub}`
+- `src/realtime/realtime.gateway.ts`: `@WebSocketGateway()` (không CORS, browser đi qua Gateway), middleware `server.use` verify JWT (`handshake.auth.token` hoặc header `Authorization: Bearer`), sai / thu hồi → `connect_error` "Unauthorized", Auth lỗi / treo → "Service unavailable" (web `realtime.tsx` kết nối lại sau 5s); connect → join `user:{sub}`
 - `src/realtime/order-events.consumer.ts`: `amqp-connection-manager` (tự reconnect, setup chạy lại → tạo lại queue), `noAck`, emit tên event = routing key (`order.created`, `order.status_changed`), payload giữ nguyên từ Order Service
 - Queue exclusive mỗi instance → scale nhiều instance vẫn đủ event; event lúc client offline thì mất → client reconnect gọi lại API
 - Client: `io('http://localhost:3000', { auth: { token } })` → `socket.on('order.created' | 'order.status_changed', ...)`
@@ -915,7 +976,7 @@ docker compose --profile app up -d --build        # + migrate + 5 service
 - Web (`apps/web/Dockerfile`, build context root, `output: standalone`): `NEXT_PUBLIC_API_URL` = build arg `PUBLIC_API_URL` (URL Gateway trình duyệt gọi, mặc định `http://localhost:3000`); server (SSR / Server Action) dùng `API_INTERNAL_URL=http://api-gateway:3000`
 - Secret qua biến môi trường / `infrastructure/.env` (gitignore): `JWT_SECRET`, `INTERNAL_API_KEY`, `GOOGLE_CLIENT_*`, `SMTP_*`/`MAIL_FROM` (trống → log link reset), `ADMIN_EMAIL`/`ADMIN_PASSWORD` (trống → không seed), `OBSERVE_APP_KEY`/`OBSERVE_APP_SECRET` (trống → tắt), `RATE_LIMIT`, `AUTH_RATE_LIMIT` (mặc định 20, chạy newman đặt 100), `CORS_ORIGINS`; mặc định giá trị dev
 - Build trên máy 8GB: build lần lượt (`docker compose --profile app build <service>`), cần trống ~20GB đĩa
-- Newman: auth 9/9, order 44/44; product 26/30 (4 request `/internal` gọi thẳng :3002, compose không public → đúng thiết kế)
+- Newman gần nhất qua Docker/Gateway (9.12): auth 17/17, order 55/55, product 26/30 (4 request `/internal` gọi thẳng :3002, compose không public → đúng thiết kế)
 - Đang chạy service local thì tắt trước (trùng port 3000)
 
 ---
@@ -927,7 +988,7 @@ Next.js 16.4 (App Router, Turbopack, `cacheComponents: true`) + Tailwind 4 + `lu
 - Next 16 khác bản cũ: đọc `apps/web/node_modules/next/dist/docs/` trước khi code (xem `apps/web/AGENTS.md`). Server Component đọc dữ liệu động phải nằm trong `<Suspense>`.
 - `src/app/globals.css`: `@theme` = token Figma → class `bg-brand`, `text-fg-secondary`, `border-border`, `rounded-sm|md|lg`, `shadow-card|popover`, `text-display|h1|h2|h3|body|caption|price|price-lg|button`, `max-w-page` (1200)
 - `src/lib/api.ts`: `api<T>(path, { method, body, token })` → JSON, lỗi → `ApiError(status, message)`; `src/lib/types.ts` kiểu response (Role, OrderStatus từ `@ecommerce/shared`); `src/lib/format.ts` `formatPrice` (VND `1.290.000 ₫`), `displayName`
-- `src/components/ui.tsx`: Button + `buttonClass()` (dùng cho Link dạng nút), Input, Field (label + hint/error), Banner, Badge (tone), Chip; `header.tsx` (Guest / Logged in), `user-menu.tsx`, `footer.tsx`
+- `src/components/ui.tsx`: Button + `buttonClass()` (dùng cho Link dạng nút), Input (`type="password"` → `password-input.tsx` có nút ẩn/hiện), Field (label + hint/error), Banner, Badge (tone), Chip; `header.tsx` (Guest / Logged in), `user-menu.tsx`, `footer.tsx`
 - Auth: JWT lưu cookie httpOnly `token` (1 ngày), đặt/xoá trong Server Action `src/lib/auth-actions.ts` (login, register → tự login, forgotPassword, resetPassword, googleSession, logout); `src/lib/session.ts` `getToken()`, `getCurrentUser()` (`/auth/me`, React `cache`) → đọc cookie nên component phải nằm trong `<Suspense>`
 - Trang: `(auth)/login` (`?next=` chỉ path nội bộ, `?error=google`), `register`, `forgot-password`, `reset-password?token=`; `auth/callback` (đọc `#token` → `googleSession`); `account` (chưa đăng nhập → `/login?next=/account`), `account/password` (đổi mật khẩu / đặt mật khẩu nếu `hasPassword` false, Server Action `changePassword`)
 - Sản phẩm (7.3): `src/lib/catalog.ts` (`getProducts/getProduct/getCategories/getSeller`, `pageParam/textParam/idParam` — categoryId không phải UUID bị bỏ qua), `api.ts` thêm `query()` + `errorMessage()`; trang `/` (LoadMore client), `/search?search&categoryId&page` (20/trang), `/products/[id]`, `/shop/[sellerId]` (12/trang); `components/product-card.tsx`, `pagination.tsx`, `search-box.tsx`; ui thêm `chipClass`, EmptyState, Breadcrumb, QuantityStepper; `lib/cart-actions.ts` `addToCart` (Server Action, chưa đăng nhập → login `?next`)
@@ -936,8 +997,31 @@ Next.js 16.4 (App Router, Turbopack, `cacheComponents: true`) + Tailwind 4 + `lu
 - Realtime (7.6): `components/realtime.tsx` (client, `socket.io-client`) trong Header `Account`, token từ Server Component (`getToken()`) → `io(API_URL, { auth: { token } })`, `key={token}`; `order.created` → toast seller, `order.status_changed` → toast bên không thực hiện (`changedBy`); chấm số trên Bell; event / reconnect → `router.refresh()`
 - Responsive (7.0a-v.9, spec `docs/FIGMA_UI.md` 4.11): mobile-first, `md:` ≥768 (tablet), `lg:` ≥1024 (desktop); Header mobile 2 hàng / md 1 hàng / tên user ≥ lg; Footer (client, `usePathname`) mobile gọn, ẩn mobile ở /cart, /checkout, /checkout/success; `components/sticky-bar.tsx` `StickyBar({ spacer })` = thanh dính đáy < md (Product Detail, Cart, Checkout); bảng giỏ/checkout chỉ ≥ lg, < lg card (`lg:contents`); bảng item chi tiết đơn ≥ md; `components/scroll-tabs.tsx` hàng tab cuộn ngang mobile (Status Tabs đơn hàng); `/seller` < lg Seller Nav ngang (lg sidebar)
 - Admin (7.7): `app/admin/` layout + sidebar (≥ lg), `session.requireAdmin(next)` (chưa đăng nhập → login, không phải ADMIN → `/`); `/admin` → `/admin/categories` (bảng + modal thêm/sửa/xoá, `category-dialogs.tsx`), Server Action `lib/category-actions.ts` (`saveCategory`, `deleteCategory`, 409 → "Tên danh mục đã tồn tại."); user-menu ADMIN có link
+- Địa chỉ giao (10.1): `/account/addresses` (`address-book.tsx`, lấy vị trí trình duyệt), Server Action `saveAddress` / `deleteAddress` trong `lib/order-actions.ts`; `/checkout` `place-order.tsx` chọn / thêm địa chỉ, `placeOrder` gửi `addressId`; chi tiết đơn buyer/seller hiện Người nhận + Địa chỉ
 - Tên shop = `fullName` của seller (`format.ts` `shopName`), null → `Người bán #<6 ký tự id>`; người mua `format.ts` `buyerName` → `Người mua #...`
+- `next.config.ts`: security headers (CSP…), `experimental.serverActions.bodySizeLimit: 46mb` (upload 9 ảnh × 5MB qua Server Action)
 - Cần `pnpm build:shared` trước khi build/dev lần đầu; không chạy `next build` song song `next dev` (dev server có thể hỏng worker → restart)
+
+# SEED DATA DEMO (`scripts/seed-demo.mjs`)
+
+```bash
+pnpm seed:demo        # cần đủ 5 service (local hoặc compose) + đã migrate; API_URL mặc định http://localhost:3000
+```
+
+- Gọi API qua Gateway (không ghi thẳng DB); đã có sản phẩm của shop demo → bỏ qua (chạy lại an toàn)
+- Tài khoản (mật khẩu `123456`): ADMIN `admin@test.com` (seed env), SELLER `shop.thoitrang@markethub.vn`, `shop.congnghe@markethub.vn`, BUYER `buyer.an@markethub.vn`, `buyer.binh@markethub.vn`
+- 7 danh mục, 20 sản phẩm (5 có biến thể, ảnh picsum.photos), địa chỉ, voucher `XINH20K` `CONGNGHE10` (shop) + `FREESHIP30K` `MARKETHUB50K` (MarketHub), đơn đủ trạng thái, đánh giá, trả hàng REQUESTED
+- Git không chứa data (volume `postgres_data` riêng mỗi máy) → máy mới / VPS: migrate rồi chạy lệnh này
+
+## Import Shopee VN (`scripts/import-shopee.mjs`)
+
+```bash
+pnpm import:shopee   # env API_URL, ADMIN_EMAIL/PASSWORD
+```
+
+- 66 sp shopee.vn trong `scripts/data/shopee-vn.json` (lọc từ mẫu miễn phí Bright Data github.com/luminati-io/Shopee-dataset-samples): tên/mô tả tiếng Việt, giá VND, 3–9 ảnh
+- Danh mục Shopee cấp 1 → 15 danh mục MarketHub (thêm Thiết bị âm thanh, Điện gia dụng, Văn phòng phẩm, Máy ảnh & Flycam, Mẹ & Bé), chia 5 shop (thêm `shop.mypham`, `shop.nhacua`, `shop.tonghop` @markethub.vn)
+- Ảnh tải về rồi upload `/media/images` (volume `media_uploads`); phân loại → biến thể cùng giá (≤ 2 nhóm, ≤ 10 lựa chọn, stock 20 / biến thể); 429 → chờ `Retry-After`; trùng tên trong shop → bỏ qua
 
 # LOAD TEST (k6, `loadtest/`)
 
@@ -1135,7 +1219,7 @@ Lưu ý:
 5. Login                                           ✅
 6. JWT                                             ✅
 7. GET /auth/me                                    ✅
-8. Test Postman (9/9 request PASS)                 ✅
+8. Test Postman Auth (17/17 gần nhất)             ✅
 9. Gateway → Auth Service (test qua :3000 PASS)    ✅
 10. Forgot / reset password (token log ra console) ✅
 11. Login with Google (test thật PASS)             ✅
@@ -1146,7 +1230,7 @@ Lưu ý:
 13. Gateway → Product Service                      ✅
 14. Redis cache cho Product                        ✅
 14a. API stock nội bộ (reserve/release)           ✅
-14b. Postman Product (30/30 PASS)                  ✅
+14b. Postman Product (30/30 khi gọi cả internal trực tiếp; qua compose/Gateway 26/30) ✅
 15a. Order Service: scaffold (:3003, order_db)      ✅
 15b. Order models + migration init                ✅
 15c. Cart API                                      ✅
@@ -1154,7 +1238,7 @@ Lưu ý:
 15e. Cập nhật trạng thái đơn                       ✅
 15f. Lịch sử đơn buyer / seller / chi tiết         ✅
 15g. Publish event RabbitMQ                        ✅
-15h. Postman Order (44/44 PASS)                    ✅
+15h. Postman Order (55/55 gần nhất)               ✅
 15i. Gateway → Order Service                       ✅
 16a. Realtime Service: Socket.IO + JWT + consume RabbitMQ ✅
 16b. Gateway proxy WebSocket /socket.io             ✅
@@ -1172,12 +1256,14 @@ Lưu ý:
 Tiếp theo:
 
 ```text
-20. CI GitHub Actions (9.1) ✅, load test k6 (9.2) ✅, deploy (9.3), báo cáo (9.4)
+20. CI GitHub Actions (9.1) ✅, load test k6 (9.2) ✅, Docker web E2E (9.10) ✅; reservation + idempotency + outbox (9.22) ✅; tiếp: lỗi review 9.13, tách checkout use case 9.23, thanh toán sandbox 9.6, deploy 9.3, báo cáo 9.4, luồng Figma 10.8–10.14
 ```
 
 Còn treo:
 - Forgot password: code gửi email xong, chưa test SMTP thật (1.10)
-- Đổi `JWT_SECRET`, `INTERNAL_API_KEY` thật
+- Google login trên compose cần cấu hình OAuth/test thật (1.18); refresh token tuỳ chọn chưa có (1.11)
+- Lỗi review 9.13, thanh toán thử VNPay/MoMo 9.6, luồng Figma 10.8–10.14
+- Deploy 9.3: đổi `JWT_SECRET`, `INTERNAL_API_KEY` thật, domain/HTTPS, kiểm thử production; báo cáo 9.4
 
 Repo: https://github.com/Anhtuanps123/EcommerceMicroservices (branch `main`)
 

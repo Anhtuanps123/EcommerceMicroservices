@@ -7,3 +7,6 @@ coverage/
 src/generated/
 
 captures/
+
+# Log / ảnh Playwright MCP khi test UI
+.playwright-mcp/

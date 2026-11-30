@@ -1,13 +1,21 @@
 import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import { assertProductionSecrets } from '@ecommerce/shared';
+import helmet from 'helmet';
 import { createProxyMiddleware } from 'http-proxy-middleware';
 import { AppModule, ObserveInstrument } from './app.module.js';
 import { requestLogger } from './logging/request-logger.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
+  assertProductionSecrets(process.env);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     instrument: ObserveInstrument,
   });
 
+  // req.ip lấy từ X-Forwarded-For chỉ khi request đến từ proxy tin cậy (web container, Caddy trong mạng nội bộ) → rate limit đúng từng khách
+  app.set('trust proxy', process.env.TRUST_PROXY ?? 'loopback, uniquelocal');
+  // Ảnh /uploads được web ở origin khác (:3005 / domain web) nhúng → cho phép cross-origin
+  app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
   app.use(requestLogger);
 
   // CORS chỉ cho frontend trong CORS_ORIGINS (cách nhau dấu phẩy); preflight OPTIONS trả 204 tại Gateway.

@@ -22,6 +22,7 @@ model User {
   googleId  String?  @unique
   fullName  String?
   role      Role     @default(BUYER)
+  sessionVersion Int @default(0) // tăng khi đổi/reset mật khẩu, đổi role → JWT cũ hết hiệu lực
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

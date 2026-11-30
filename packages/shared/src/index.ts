@@ -7,6 +7,27 @@ export interface JwtPayload {
   sub: string;
   email: string;
   role: Role;
+  sessionVersion: number;
+}
+
+const INSECURE_SECRET_VALUES = new Set([
+  'change_this_secret',
+  'change_this_internal_key',
+  'your_jwt_secret',
+  'your_internal_api_key',
+  'changeme',
+]);
+
+/** Fail closed when a production process still uses missing, short, or documented sample secrets. */
+export function assertProductionSecrets(env: Record<string, string | undefined>): void {
+  if (env.NODE_ENV !== 'production') return;
+
+  for (const name of ['JWT_SECRET', 'INTERNAL_API_KEY'] as const) {
+    const value = env[name]?.trim() ?? '';
+    if (value.length < 32 || INSECURE_SECRET_VALUES.has(value.toLowerCase())) {
+      throw new Error(`${name} must be a non-sample secret of at least 32 characters in production`);
+    }
+  }
 }
 
 // RabbitMQ: Order Service publish, Realtime consume
@@ -15,6 +36,13 @@ export const ORDER_CREATED = 'order.created';
 export const ORDER_STATUS_CHANGED = 'order.status_changed';
 
 export type OrderStatus = 'PENDING' | 'CONFIRMED' | 'SHIPPING' | 'DELIVERED' | 'CANCELLED';
+
+// Gửi kèm event khi chuyển SHIPPING (toast mã vận đơn)
+export interface ShippingInfo {
+  carrier: string;
+  trackingCode: string;
+  estimatedDelivery: string | null; // ISO
+}
 
 export interface OrderEvent {
   buyerId: string;
@@ -26,6 +54,8 @@ export interface OrderStatusChangedEvent extends OrderEvent {
   from: OrderStatus;
   to: OrderStatus;
   changedBy: string;
+  items: { productId: string; variantId?: string; quantity: number }[];
+  shipping?: ShippingInfo;
 }
 
 // Vận chuyển (10.2): phí cố định mỗi đơn (1 seller), miễn phí khi tạm tính đơn ≥ ngưỡng
@@ -50,3 +80,5 @@ export interface ReturnStatusChangedEvent extends OrderEvent {
   to: ReturnStatus;
   changedBy: string;
 }
+
+export { callService, type ServiceCallOptions } from './service-call.js';

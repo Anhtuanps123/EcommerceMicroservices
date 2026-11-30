@@ -1,7 +1,9 @@
 import { NestFactory } from '@nestjs/core';
+import { assertProductionSecrets } from '@ecommerce/shared';
 import { AppModule, ObserveInstrument } from './app.module.js';
 
 async function bootstrap() {
+  assertProductionSecrets(process.env);
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
