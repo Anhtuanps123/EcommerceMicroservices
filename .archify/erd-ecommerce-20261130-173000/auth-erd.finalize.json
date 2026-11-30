@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "erd",
+  "quality": "standard",
+  "startedAt": "2026-11-30T10:21:44.247Z",
+  "specification": {
+    "path": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\auth-candidate.json",
+    "sha256": "2026301a0e7fcfe1958e98a15a5d3cd701cf7ff1566ab735d65143ebb5987058",
+    "bytes": 4443
+  },
+  "artifact": {
+    "path": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\auth-erd.html",
+    "sha256": "c4b46fef53f9ffac7d6e5a6f9ecc8008e8e676b6ed5c3c654ddc97e2ade92512",
+    "bytes": 945955
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Ecommerce\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "erd",
+        "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\auth-candidate.json",
+        "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\auth-erd.html",
+        "--quality",
+        "standard",
+        "--repo-root",
+        "D:\\Ecommerce",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "2026301a0e7fcfe1958e98a15a5d3cd701cf7ff1566ab735d65143ebb5987058",
+          "bytes": 4443
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 619,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Ecommerce\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "erd",
+        "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\auth-candidate.json",
+        "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\auth-erd.html",
+        "--quality",
+        "standard",
+        "--repo-root",
+        "D:\\Ecommerce",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "9d10d9dd-8457-458b-92bc-046d0f3a098e",
+        "ok": true,
+        "command": "deliver",
+        "type": "erd",
+        "input": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\auth-candidate.json",
+        "output": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\auth-erd.html",
+        "specification": {
+          "sha256": "2026301a0e7fcfe1958e98a15a5d3cd701cf7ff1566ab735d65143ebb5987058",
+          "bytes": 4443
+        },
+        "artifact": {
+          "sha256": "c4b46fef53f9ffac7d6e5a6f9ecc8008e8e676b6ed5c3c654ddc97e2ade92512",
+          "bytes": 945955
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/Anhtuanps123/EcommerceMicroservices",
+          "revision": "d071db57b8584666a77e880c926f0812bde23b45",
+          "references": 3
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 203,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Ecommerce\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\auth-erd.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\auth-erd.html",
+        "artifact": {
+          "sha256": "c4b46fef53f9ffac7d6e5a6f9ecc8008e8e676b6ed5c3c654ddc97e2ade92512",
+          "bytes": 945955
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "standard",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": null,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 9,
+            "maxBends": 0,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 100,
+            "minInteriorSegmentPx": null,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "user"
+            },
+            "minimumSourceTextPx": 9,
+            "minimumProjectedTextPx": 9,
+            "semanticTextCount": 61
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "9d10d9dd-8457-458b-92bc-046d0f3a098e"
+      }
+    },
+    "browser-check": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 803,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Ecommerce\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "browser-check",
+        "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\auth-erd.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "fail",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "9d10d9dd-8457-458b-92bc-046d0f3a098e",
+        "artifact": {
+          "path": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\auth-erd.html",
+          "sha256": "c4b46fef53f9ffac7d6e5a6f9ecc8008e8e676b6ed5c3c654ddc97e2ade92512",
+          "bytes": 945955
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/browser-check-runtime",
+            "severity": "error",
+            "message": "browser-check could not complete its Chrome inspection.",
+            "subject": {
+              "artifact": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\auth-erd.html"
+            },
+            "evidence": {
+              "reason": "Chrome DevTools write pipe failed: stream closed\nChrome process: still running.\nChrome stderr:\n[9204:31040:1130/172145.484:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:272] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\r\n[9204:27884:1130/172145.601:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:31040:1130/172145.602:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-Bua8ao\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[9204:27884:1130/172145.630:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:27884:1130/172145.639:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:21880:1130/172145.639:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-Bua8ao\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[9204:24200:1130/172145.651:ERROR:services\\device\\public\\cpp\\geolocation\\system_geolocation_source_win.cc:124] Failed to create IAppCapability: Access is denied. (0x80070005)\r\n[9204:27884:1130/172145.654:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:27884:1130/172145.665:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:40992:1130/172145.666:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-Bua8ao\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[9204:27884:1130/172145.674:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:27884:1130/172145.674:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.\nChrome transport: Node v24.21.0, libuv 1.52.1, win32; pid=9204, exitCode=null, signalCode=null.\nChrome read pipe: readable=true, ended=false, destroyed=false, receivedBytes=840, messages=4, bufferedBytes=0.\nChrome write pipe: writable=false, ended=true, destroyed=true, completedWrites=4, writtenBytes=332, bufferedBytes=0."
+            },
+            "supportedFixes": [
+              "resolve the reported Chrome inspection error, then rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "fail",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "fail",
+          "viewports": []
+        },
+        "readability": {
+          "status": "fail",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "fail",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "auth-erd.browser-check.json",
+          "files": []
+        },
+        "error": "Chrome DevTools write pipe failed: stream closed\nChrome process: still running.\nChrome stderr:\n[9204:31040:1130/172145.484:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:272] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\r\n[9204:27884:1130/172145.601:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:31040:1130/172145.602:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-Bua8ao\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[9204:27884:1130/172145.630:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:27884:1130/172145.639:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:21880:1130/172145.639:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-Bua8ao\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[9204:24200:1130/172145.651:ERROR:services\\device\\public\\cpp\\geolocation\\system_geolocation_source_win.cc:124] Failed to create IAppCapability: Access is denied. (0x80070005)\r\n[9204:27884:1130/172145.654:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:27884:1130/172145.665:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:40992:1130/172145.666:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-Bua8ao\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[9204:27884:1130/172145.674:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:27884:1130/172145.674:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.\nChrome transport: Node v24.21.0, libuv 1.52.1, win32; pid=9204, exitCode=null, signalCode=null.\nChrome read pipe: readable=true, ended=false, destroyed=false, receivedBytes=840, messages=4, bufferedBytes=0.\nChrome write pipe: writable=false, ended=true, destroyed=true, completedWrites=4, writtenBytes=332, bufferedBytes=0."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\auth-erd.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools write pipe failed: stream closed\nChrome process: still running.\nChrome stderr:\n[9204:31040:1130/172145.484:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:272] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\r\n[9204:27884:1130/172145.601:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:31040:1130/172145.602:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-Bua8ao\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[9204:27884:1130/172145.630:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:27884:1130/172145.639:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:21880:1130/172145.639:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-Bua8ao\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[9204:24200:1130/172145.651:ERROR:services\\device\\public\\cpp\\geolocation\\system_geolocation_source_win.cc:124] Failed to create IAppCapability: Access is denied. (0x80070005)\r\n[9204:27884:1130/172145.654:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:27884:1130/172145.665:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:40992:1130/172145.666:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-Bua8ao\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[9204:27884:1130/172145.674:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[9204:27884:1130/172145.674:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.\nChrome transport: Node v24.21.0, libuv 1.52.1, win32; pid=9204, exitCode=null, signalCode=null.\nChrome read pipe: readable=true, ended=false, destroyed=false, receivedBytes=840, messages=4, bufferedBytes=0.\nChrome write pipe: writable=false, ended=true, destroyed=true, completedWrites=4, writtenBytes=332, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\auth-erd.finalize.json",
+    "summaryReceipt": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\auth-erd.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\auth-erd.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-11-30T10:21:46.091Z",
+  "durationMs": 1844,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.2",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-30T10:15:18.429Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

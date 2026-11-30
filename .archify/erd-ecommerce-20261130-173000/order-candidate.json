@@ -1,0 +1,842 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "order_db ERD",
+    "output": ".archify/erd-ecommerce-20261130-173000/order-erd.html",
+    "quality_profile": "standard",
+    "repository": {
+      "url": "https://github.com/Anhtuanps123/EcommerceMicroservices.git",
+      "revision": "d071db57b8584666a77e880c926f0812bde23b45"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 100,
+    "gapY": 60
+  },
+  "entities": [
+    {
+      "id": "cart",
+      "label": "Cart",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "userId",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamp(3)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/order-service/prisma/schema.prisma",
+          "line": 21,
+          "end_line": 28
+        }
+      ]
+    },
+    {
+      "id": "cartitem",
+      "label": "CartItem",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "cartId",
+          "type": "text",
+          "key": "fk",
+          "references": "cart.id"
+        },
+        {
+          "name": "productId",
+          "type": "text"
+        },
+        {
+          "name": "variantId",
+          "type": "text"
+        },
+        {
+          "name": "selected",
+          "type": "boolean"
+        },
+        {
+          "name": "quantity",
+          "type": "integer"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamp(3)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/order-service/prisma/schema.prisma",
+          "line": 30,
+          "end_line": 43
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "label": "Order",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "buyerId",
+          "type": "text"
+        },
+        {
+          "name": "sellerId",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "OrderStatus"
+        },
+        {
+          "name": "stockReleasePending",
+          "type": "boolean"
+        },
+        {
+          "name": "subtotal",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "shippingFee",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "discount",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "shippingDiscount",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "voucherCode",
+          "type": "text NULL"
+        },
+        {
+          "name": "total",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "paymentMethod",
+          "type": "PaymentMethod"
+        },
+        {
+          "name": "paymentStatus",
+          "type": "PaymentStatus"
+        },
+        {
+          "name": "carrier",
+          "type": "text NULL"
+        },
+        {
+          "name": "trackingCode",
+          "type": "text NULL"
+        },
+        {
+          "name": "estimatedDelivery",
+          "type": "timestamp(3) NULL"
+        },
+        {
+          "name": "recipient",
+          "type": "text NULL"
+        },
+        {
+          "name": "phone",
+          "type": "text NULL"
+        },
+        {
+          "name": "address",
+          "type": "text NULL"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamp(3)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/order-service/prisma/schema.prisma",
+          "line": 46,
+          "end_line": 76
+        }
+      ]
+    },
+    {
+      "id": "orderstatushistory",
+      "label": "OrderStatusHistory",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "orderId",
+          "type": "text",
+          "key": "fk",
+          "references": "order.id"
+        },
+        {
+          "name": "status",
+          "type": "OrderStatus"
+        },
+        {
+          "name": "changedBy",
+          "type": "text"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/order-service/prisma/schema.prisma",
+          "line": 90,
+          "end_line": 100
+        }
+      ]
+    },
+    {
+      "id": "orderitem",
+      "label": "OrderItem",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "orderId",
+          "type": "text",
+          "key": "fk",
+          "references": "order.id"
+        },
+        {
+          "name": "productId",
+          "type": "text"
+        },
+        {
+          "name": "variantId",
+          "type": "text NULL"
+        },
+        {
+          "name": "variantLabel",
+          "type": "text NULL"
+        },
+        {
+          "name": "sku",
+          "type": "text NULL"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "price",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "quantity",
+          "type": "integer"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/order-service/prisma/schema.prisma",
+          "line": 103,
+          "end_line": 119
+        }
+      ]
+    },
+    {
+      "id": "voucher",
+      "label": "Voucher",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "code",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "sellerId",
+          "type": "text NULL"
+        },
+        {
+          "name": "type",
+          "type": "VoucherType"
+        },
+        {
+          "name": "value",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "maxDiscount",
+          "type": "decimal(12,2) NULL"
+        },
+        {
+          "name": "minOrder",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "startsAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "endsAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "usageLimit",
+          "type": "integer"
+        },
+        {
+          "name": "usedCount",
+          "type": "integer"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamp(3)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/order-service/prisma/schema.prisma",
+          "line": 128,
+          "end_line": 146
+        }
+      ]
+    },
+    {
+      "id": "voucherusage",
+      "label": "VoucherUsage",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "voucherId",
+          "type": "text",
+          "key": "fk",
+          "references": "voucher.id"
+        },
+        {
+          "name": "buyerId",
+          "type": "text"
+        },
+        {
+          "name": "orderId",
+          "type": "text",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "order.id"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/order-service/prisma/schema.prisma",
+          "line": 149,
+          "end_line": 160
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "label": "Review",
+      "row": 2,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "orderItemId",
+          "type": "text",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "orderitem.id"
+        },
+        {
+          "name": "orderId",
+          "type": "text"
+        },
+        {
+          "name": "productId",
+          "type": "text"
+        },
+        {
+          "name": "sellerId",
+          "type": "text"
+        },
+        {
+          "name": "buyerId",
+          "type": "text"
+        },
+        {
+          "name": "variantLabel",
+          "type": "text NULL"
+        },
+        {
+          "name": "rating",
+          "type": "integer"
+        },
+        {
+          "name": "content",
+          "type": "text NULL"
+        },
+        {
+          "name": "images",
+          "type": "text[]"
+        },
+        {
+          "name": "anonymous",
+          "type": "boolean"
+        },
+        {
+          "name": "reply",
+          "type": "text NULL"
+        },
+        {
+          "name": "repliedAt",
+          "type": "timestamp(3) NULL"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/order-service/prisma/schema.prisma",
+          "line": 163,
+          "end_line": 183
+        }
+      ]
+    },
+    {
+      "id": "returnrequest",
+      "label": "ReturnRequest",
+      "row": 2,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "orderId",
+          "type": "text",
+          "key": [
+            "fk",
+            "uk"
+          ],
+          "references": "order.id"
+        },
+        {
+          "name": "buyerId",
+          "type": "text"
+        },
+        {
+          "name": "sellerId",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "ReturnStatus"
+        },
+        {
+          "name": "reason",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "type": "text NULL"
+        },
+        {
+          "name": "images",
+          "type": "text[]"
+        },
+        {
+          "name": "refundAmount",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "bankName",
+          "type": "text"
+        },
+        {
+          "name": "bankAccount",
+          "type": "text"
+        },
+        {
+          "name": "accountHolder",
+          "type": "text"
+        },
+        {
+          "name": "rejectReason",
+          "type": "text NULL"
+        },
+        {
+          "name": "carrier",
+          "type": "text NULL"
+        },
+        {
+          "name": "trackingCode",
+          "type": "text NULL"
+        },
+        {
+          "name": "deadline",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamp(3)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/order-service/prisma/schema.prisma",
+          "line": 195,
+          "end_line": 221
+        }
+      ]
+    },
+    {
+      "id": "returnitem",
+      "label": "ReturnItem",
+      "row": 3,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "returnId",
+          "type": "text",
+          "key": "fk",
+          "references": "returnrequest.id"
+        },
+        {
+          "name": "orderItemId",
+          "type": "text",
+          "key": "fk",
+          "references": "orderitem.id"
+        },
+        {
+          "name": "quantity",
+          "type": "integer"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/order-service/prisma/schema.prisma",
+          "line": 223,
+          "end_line": 233
+        }
+      ]
+    },
+    {
+      "id": "returnhistory",
+      "label": "ReturnHistory",
+      "row": 3,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "returnId",
+          "type": "text",
+          "key": "fk",
+          "references": "returnrequest.id"
+        },
+        {
+          "name": "status",
+          "type": "ReturnStatus"
+        },
+        {
+          "name": "changedBy",
+          "type": "text"
+        },
+        {
+          "name": "note",
+          "type": "text NULL"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/order-service/prisma/schema.prisma",
+          "line": 235,
+          "end_line": 246
+        }
+      ]
+    },
+    {
+      "id": "outboxevent",
+      "label": "OutboxEvent",
+      "row": 3,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "routingKey",
+          "type": "text"
+        },
+        {
+          "name": "payload",
+          "type": "jsonb"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "publishedAt",
+          "type": "timestamp(3) NULL"
+        },
+        {
+          "name": "attempts",
+          "type": "integer"
+        },
+        {
+          "name": "nextAttemptAt",
+          "type": "timestamp(3)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/order-service/prisma/schema.prisma",
+          "line": 249,
+          "end_line": 259
+        }
+      ]
+    },
+    {
+      "id": "checkoutattempt",
+      "label": "CheckoutAttempt",
+      "row": 4,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "buyerId",
+          "type": "text"
+        },
+        {
+          "name": "key",
+          "type": "text"
+        },
+        {
+          "name": "requestHash",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "orderIds",
+          "type": "text[]"
+        },
+        {
+          "name": "expiresAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamp(3)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/order-service/prisma/schema.prisma",
+          "line": 261,
+          "end_line": 274
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "cartitem_cart_cartid",
+      "from": "cartitem",
+      "to": "cart",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "orderstatushistory_order_orderid",
+      "from": "orderstatushistory",
+      "to": "order",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "orderitem_order_orderid",
+      "from": "orderitem",
+      "to": "order",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "voucherusage_voucher_voucherid",
+      "from": "voucherusage",
+      "to": "voucher",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "voucherusage_order_orderid",
+      "from": "voucherusage",
+      "to": "order",
+      "fromCardinality": "one",
+      "toCardinality": "one"
+    },
+    {
+      "id": "review_orderitem_orderitemid",
+      "from": "review",
+      "to": "orderitem",
+      "fromCardinality": "one",
+      "toCardinality": "one"
+    },
+    {
+      "id": "returnrequest_order_orderid",
+      "from": "returnrequest",
+      "to": "order",
+      "fromCardinality": "one",
+      "toCardinality": "one"
+    },
+    {
+      "id": "returnitem_returnrequest_returnid",
+      "from": "returnitem",
+      "to": "returnrequest",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "returnitem_orderitem_orderitemid",
+      "from": "returnitem",
+      "to": "orderitem",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "returnhistory_returnrequest_returnid",
+      "from": "returnhistory",
+      "to": "returnrequest",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "How to read this database",
+      "items": [
+        "Solid links represent Prisma relations enforced inside order_db.",
+        "buyerId, sellerId, productId and variantId refer to other services by ID only; no cross-database FK exists.",
+        "CheckoutAttempt.orderIds is a text array and OutboxEvent.payload is JSON; neither creates a physical relation."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Column notation",
+      "items": [
+        "Types reflect PostgreSQL mappings of Prisma fields. NULL marks optional fields.",
+        "PK and UK badges mark individual keys; composite unique constraints remain in the linked Prisma source."
+      ]
+    }
+  ]
+}

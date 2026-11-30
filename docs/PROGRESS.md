@@ -224,6 +224,10 @@ Ghi chú chạy test:
 - ✅ 8.3 Web Next.js vào Docker (phát sinh 2026-11-25): `apps/web/Dockerfile` (output standalone), service `web` :3005 trong compose profile `app`, SSR gọi Gateway qua `API_INTERNAL_URL=http://api-gateway:3000`, trình duyệt gọi `NEXT_PUBLIC_API_URL` (build arg, mặc định localhost:3000); build xong, http://localhost:3005 trả 200
 
 ### Phase 9 – CI / Hiệu năng / Deploy 🔄
+- ✅ 9.29 Gộp sơ đồ kiến trúc và 3 ERD Archify vào một HTML tương tác tự chứa tại `.archify/ecommerce-diagrams.html`, có điều hướng giữa 4 sơ đồ; Chrome headless xác nhận cả 4 tải PASS.
+- ✅ 9.28 Tạo 3 ERD Archify tương tác tại `.archify/erd-ecommerce-20261130-173000/` cho auth_db (3 bảng, 2 FK), product_db (6 bảng, 3 FK), order_db (13 bảng, 10 FK); đầy đủ cột vật lý, phân biệt FK thật với ID tham chiếu giữa service, kiểm tra nguồn/HTML/Chrome PASS.
+- ✅ 9.27 Dùng Archify phân tích repository và tạo sơ đồ kiến trúc HTML tương tác tại `.archify/architecture-ecommerce-20261130-171334/ecommerce-architecture.html` (frontend, backend, API, database, authentication, external services); nguồn tham chiếu được xác minh, kiểm tra HTML/Chrome PASS.
+- ✅ 9.26 Cài Archify (`archify`, `archify-pr`) cho Codex trong project; danh sách đúng 2 skill, không có xung đột thư mục đích, `doctor` PASS.
 - ✅ 9.25 Hoàn thiện deadline/lỗi (mục D, phát sinh 2026-11-29): Realtime phân biệt Auth lỗi (Service unavailable) với token sai; retry 1 lần cho lời gọi đọc (Gateway kiểm phiên, Order đọc địa chỉ / sản phẩm); log dependency lỗi/chậm (service, path, status, ms)
   - ✅ a. Code: helper `callService` trong `@ecommerce/shared` (deadline, retry khi lỗi kết nối / 5xx, không retry khi timeout, log `dependency=...`); dùng ở Gateway kiểm phiên, Realtime, Order (địa chỉ, ProductClient: đọc / confirm / release retry 1, reserve 0), Product worker đối soát; Realtime trả "Service unavailable" khi Auth lỗi, web tự kết nối lại sau 5s. Build 4 service + unit + tsc web PASS; test helper 5 ca PASS
   - ✅ b. Compose: Auth chết → socket `connect_error: Service unavailable`, token sai `Unauthorized`, Auth bật lại connect OK; HTTP 503 / 401 / public 200; log `dependency=auth ... attempt=1/2` ở Gateway + Realtime, `dependency=product reserve timeout 5010ms` ở Order. Chưa test tay web tự kết nối lại sau 5s trên trình duyệt
@@ -361,6 +365,12 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-11-30 (9.26)
+- ✅ 9.29 Đóng gói 4 HTML Archify vào `.archify/ecommerce-diagrams.html` (tự chứa, 5,2 MB), thêm tab điều hướng; Chrome headless self-test `architecture/auth/product/order:PASS`.
+- ✅ 9.28 Đọc ba Prisma schema, tạo ERD auth/product/order với 22 bảng, 184 cột và 15 quan hệ FK; `finalize` PASS cả ba, `visual-check` order_db PASS và đã xem ảnh desktop. Các ID xuyên database là tham chiếu logic, không vẽ thành FK.
+- ✅ 9.27 Đối chiếu Compose và mã của web, Gateway, Auth, Product, Order, Realtime; tạo sơ đồ Archify với 27 tham chiếu nguồn tại commit `d071db57`. `finalize` và `visual-check` PASS, đã xem ảnh desktop; còn 4 giao điểm đường nối nhưng nhãn và luồng chính đọc được.
+- ✅ 9.26 Cài `archify` và `archify-pr` cho Codex tại `.agents/skills/` bằng bản sao; CLI cập nhật `skills-lock.json`. `node .agents/skills/archify/bin/archify.mjs doctor` PASS toàn bộ kiểm tra.
 
 ### 2026-11-29 (9.24, 9.25)
 - ✅ 9.24 + 9.25 test trên compose (commit `08589e4` + image mới): outbox khi RabbitMQ tắt tăng attempts, báo cáo pending/failing, bật lại gửi hết; socket/HTTP phân biệt Auth lỗi (503 / Service unavailable) với token sai (401 / Unauthorized), log dependency có retry. Hồi quy: idempotency 7/7, reservation 3 ca, Product treo 503 ~5,1s + RELEASED, Newman auth 17/17, order 55/55, product 26/30 (internal).

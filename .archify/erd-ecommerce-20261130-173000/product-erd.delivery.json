@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ea997e51-8f4c-4398-ba4b-6df0f655882e",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\product-candidate.json",
+  "output": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\product-erd.html",
+  "specification": {
+    "sha256": "a7351ede44fe05ea91380e519f52aa0f98a5476f81d1f0296e6210a6198415f2",
+    "bytes": 6653
+  },
+  "artifact": {
+    "sha256": "eee97c85785fd7acbd8d227f9298aa4ae2889043d9f5493156d004ed09775a4e",
+    "bytes": 957840
+  }
+}

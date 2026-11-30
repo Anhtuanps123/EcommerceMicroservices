@@ -1,0 +1,660 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-11-30T10:14:13.824Z",
+  "specification": {
+    "path": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\candidate.json",
+    "sha256": "31bca9d54d282739126ed41ca231b19ab54167eee21f7e34fbb5390b00399d39",
+    "bytes": 7405
+  },
+  "artifact": {
+    "path": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.html",
+    "sha256": "fb745cea819eeed92a15e9911f024dbf5f35d5f09aed2e7a78df3350b7175afe",
+    "bytes": 981851
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Ecommerce\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "architecture",
+        "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\candidate.json",
+        "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "D:\\Ecommerce",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "31bca9d54d282739126ed41ca231b19ab54167eee21f7e34fbb5390b00399d39",
+          "bytes": 7405
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 52238,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Ecommerce\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "architecture",
+        "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\candidate.json",
+        "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "D:\\Ecommerce",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "0ec652d2-e9e2-43bc-b691-f1114a045c79",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\candidate.json",
+        "output": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.html",
+        "specification": {
+          "sha256": "31bca9d54d282739126ed41ca231b19ab54167eee21f7e34fbb5390b00399d39",
+          "bytes": 7405
+        },
+        "artifact": {
+          "sha256": "fb745cea819eeed92a15e9911f024dbf5f35d5f09aed2e7a78df3350b7175afe",
+          "bytes": 981851
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/Anhtuanps123/EcommerceMicroservices",
+          "revision": "d071db57b8584666a77e880c926f0812bde23b45",
+          "references": 27
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 257,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Ecommerce\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.html",
+        "artifact": {
+          "sha256": "fb745cea819eeed92a15e9911f024dbf5f35d5f09aed2e7a78df3350b7175afe",
+          "bytes": 981851
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 8,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 7.8,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 7.5,
+            "maxBends": 4,
+            "routesOverSuggestedBends": 2,
+            "maxStretch": 1.543,
+            "routesOverSuggestedStretch": 2,
+            "minSegmentPx": 11,
+            "minInteriorSegmentPx": 35,
+            "shortSegmentCount": 1,
+            "shortEndpointSegmentCount": 1,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [
+              {
+                "left": {
+                  "from": "gateway",
+                  "to": "auth",
+                  "label": "Auth routes + session check",
+                  "collectionIndex": 2,
+                  "artifactIndex": 3
+                },
+                "right": {
+                  "from": "gateway",
+                  "to": "realtime",
+                  "label": "Socket.IO proxy",
+                  "collectionIndex": 5,
+                  "artifactIndex": 6
+                },
+                "point": [
+                  496.25,
+                  426
+                ],
+                "sharedNode": "gateway"
+              },
+              {
+                "left": {
+                  "from": "gateway",
+                  "to": "auth",
+                  "label": "Auth routes + session check",
+                  "collectionIndex": 2,
+                  "artifactIndex": 3
+                },
+                "right": {
+                  "from": "realtime",
+                  "to": "gateway",
+                  "label": "Push over proxied socket",
+                  "collectionIndex": 18,
+                  "artifactIndex": 19
+                },
+                "point": [
+                  635.5,
+                  426
+                ],
+                "sharedNode": "gateway"
+              },
+              {
+                "left": {
+                  "from": "gateway",
+                  "to": "product",
+                  "label": "Catalog API",
+                  "collectionIndex": 3,
+                  "artifactIndex": 4
+                },
+                "right": {
+                  "from": "gateway",
+                  "to": "redis",
+                  "label": "Rate limits",
+                  "collectionIndex": 6,
+                  "artifactIndex": 7
+                },
+                "point": [
+                  263,
+                  576
+                ],
+                "sharedNode": "gateway"
+              },
+              {
+                "left": {
+                  "from": "gateway",
+                  "to": "realtime",
+                  "label": "Socket.IO proxy",
+                  "collectionIndex": 5,
+                  "artifactIndex": 6
+                },
+                "right": {
+                  "from": "realtime",
+                  "to": "gateway",
+                  "label": "Push over proxied socket",
+                  "collectionIndex": 18,
+                  "artifactIndex": 19
+                },
+                "point": [
+                  496.25,
+                  408
+                ],
+                "sharedNode": "gateway"
+              },
+              {
+                "left": {
+                  "from": "gateway",
+                  "to": "redis",
+                  "label": "Rate limits",
+                  "collectionIndex": 6,
+                  "artifactIndex": 7
+                },
+                "right": {
+                  "from": "product",
+                  "to": "productdb",
+                  "label": "Catalog / stock",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "point": [
+                  263,
+                  590
+                ]
+              },
+              {
+                "left": {
+                  "from": "order",
+                  "to": "orderdb",
+                  "label": "Cart / orders / outbox",
+                  "collectionIndex": 12,
+                  "artifactIndex": 13
+                },
+                "right": {
+                  "from": "order",
+                  "to": "auth",
+                  "label": "Address lookup",
+                  "collectionIndex": 13,
+                  "artifactIndex": 14
+                },
+                "point": [
+                  498,
+                  544
+                ],
+                "sharedNode": "order"
+              },
+              {
+                "left": {
+                  "from": "order",
+                  "to": "auth",
+                  "label": "Address lookup",
+                  "collectionIndex": 13,
+                  "artifactIndex": 14
+                },
+                "right": {
+                  "from": "order",
+                  "to": "rabbit",
+                  "label": "Publish outbox events",
+                  "collectionIndex": 15,
+                  "artifactIndex": 16
+                },
+                "point": [
+                  480,
+                  544
+                ],
+                "sharedNode": "order"
+              },
+              {
+                "left": {
+                  "from": "order",
+                  "to": "auth",
+                  "label": "Address lookup",
+                  "collectionIndex": 13,
+                  "artifactIndex": 14
+                },
+                "right": {
+                  "from": "rabbit",
+                  "to": "realtime",
+                  "label": "Consume events",
+                  "collectionIndex": 16,
+                  "artifactIndex": 17
+                },
+                "point": [
+                  708,
+                  544
+                ]
+              }
+            ],
+            "detours": [
+              {
+                "relationship": {
+                  "from": "gateway",
+                  "to": "product",
+                  "label": "Catalog API",
+                  "collectionIndex": 3,
+                  "artifactIndex": 4
+                },
+                "bends": 2,
+                "stretch": 1.543,
+                "directCorridorBlockers": [
+                  {
+                    "id": "order",
+                    "label": "Order Service",
+                    "box": [
+                      278,
+                      432,
+                      191,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "from": "gateway",
+                  "to": "redis",
+                  "label": "Rate limits",
+                  "collectionIndex": 6,
+                  "artifactIndex": 7
+                },
+                "bends": 4,
+                "stretch": 1.226,
+                "directCorridorBlockers": [
+                  {
+                    "id": "product",
+                    "label": "Product Service",
+                    "box": [
+                      284,
+                      560,
+                      179,
+                      60
+                    ]
+                  },
+                  {
+                    "id": "order",
+                    "label": "Order Service",
+                    "box": [
+                      278,
+                      432,
+                      191,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "from": "order",
+                  "to": "rabbit",
+                  "label": "Publish outbox events",
+                  "collectionIndex": 15,
+                  "artifactIndex": 16
+                },
+                "bends": 3,
+                "stretch": 1.094
+              },
+              {
+                "relationship": {
+                  "from": "gateway",
+                  "to": "web",
+                  "label": "API response / live event",
+                  "collectionIndex": 19,
+                  "artifactIndex": 20
+                },
+                "bends": 2,
+                "stretch": 1.423
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 48,
+            "emptyTopRatio": 0.059,
+            "occupiedTop": 48,
+            "viewBoxTop": 0,
+            "canvasHeight": 816,
+            "typicalNodeHeight": 60,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "recognized-declared-wide",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 1260.75,
+            "actualBudgetPx": 1260.75,
+            "actualReaderWidth": 1290.75,
+            "desiredReaderWidth": 1290.75,
+            "viewportCap": 1376,
+            "limit": "source-size",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "edge",
+              "id": null,
+              "from": "browser",
+              "to": "web"
+            },
+            "minimumSourceTextPx": 10,
+            "minimumProjectedTextPx": 7.5,
+            "semanticTextCount": 51
+          },
+          "issues": [
+            {
+              "severity": "info",
+              "code": "composition/label-route-ownership",
+              "label": "API response / live event",
+              "labelRelationship": {
+                "from": "gateway",
+                "to": "web",
+                "label": "API response / live event",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "otherRelationship": {
+                "from": "web",
+                "to": "nominatim",
+                "label": "Reverse geocode in browser",
+                "collectionIndex": 20,
+                "artifactIndex": 21
+              },
+              "ownClearance": 14,
+              "otherClearance": 7.8,
+              "labelRect": {
+                "x": 501,
+                "y": 268,
+                "width": 130,
+                "height": 14
+              },
+              "detail": "Label \"API response / live event\" is closer to relationship \"web\" -> \"nominatim\" than to its own route."
+            }
+          ]
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "0ec652d2-e9e2-43bc-b691-f1114a045c79"
+      }
+    },
+    "browser-check": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 1099,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Ecommerce\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "browser-check",
+        "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "fail",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "0ec652d2-e9e2-43bc-b691-f1114a045c79",
+        "artifact": {
+          "path": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.html",
+          "sha256": "fb745cea819eeed92a15e9911f024dbf5f35d5f09aed2e7a78df3350b7175afe",
+          "bytes": 981851
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/browser-check-runtime",
+            "severity": "error",
+            "message": "browser-check could not complete its Chrome inspection.",
+            "subject": {
+              "artifact": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.html"
+            },
+            "evidence": {
+              "reason": "Chrome DevTools write pipe failed: stream closed\nChrome process: still running.\nChrome stderr:\n[16448:34232:1130/171506.961:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:272] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\r\n[16448:36500:1130/171507.115:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:40900:1130/171507.116:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-G54gSy\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[16448:36500:1130/171507.158:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:36500:1130/171507.170:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:24448:1130/171507.170:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-G54gSy\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[16448:13768:1130/171507.188:ERROR:services\\device\\public\\cpp\\geolocation\\system_geolocation_source_win.cc:124] Failed to create IAppCapability: Access is denied. (0x80070005)\r\n[16448:36500:1130/171507.192:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:36500:1130/171507.203:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:24448:1130/171507.204:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-G54gSy\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[16448:36500:1130/171507.214:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:36500:1130/171507.214:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.\nChrome transport: Node v24.21.0, libuv 1.52.1, win32; pid=16448, exitCode=null, signalCode=null.\nChrome read pipe: readable=true, ended=false, destroyed=false, receivedBytes=840, messages=4, bufferedBytes=0.\nChrome write pipe: writable=false, ended=true, destroyed=true, completedWrites=4, writtenBytes=332, bufferedBytes=0."
+            },
+            "supportedFixes": [
+              "resolve the reported Chrome inspection error, then rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "fail",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "fail",
+          "viewports": []
+        },
+        "readability": {
+          "status": "fail",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "fail",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "ecommerce-architecture.browser-check.json",
+          "files": []
+        },
+        "error": "Chrome DevTools write pipe failed: stream closed\nChrome process: still running.\nChrome stderr:\n[16448:34232:1130/171506.961:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:272] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\r\n[16448:36500:1130/171507.115:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:40900:1130/171507.116:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-G54gSy\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[16448:36500:1130/171507.158:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:36500:1130/171507.170:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:24448:1130/171507.170:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-G54gSy\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[16448:13768:1130/171507.188:ERROR:services\\device\\public\\cpp\\geolocation\\system_geolocation_source_win.cc:124] Failed to create IAppCapability: Access is denied. (0x80070005)\r\n[16448:36500:1130/171507.192:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:36500:1130/171507.203:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:24448:1130/171507.204:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-G54gSy\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[16448:36500:1130/171507.214:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:36500:1130/171507.214:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.\nChrome transport: Node v24.21.0, libuv 1.52.1, win32; pid=16448, exitCode=null, signalCode=null.\nChrome read pipe: readable=true, ended=false, destroyed=false, receivedBytes=840, messages=4, bufferedBytes=0.\nChrome write pipe: writable=false, ended=true, destroyed=true, completedWrites=4, writtenBytes=332, bufferedBytes=0."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools write pipe failed: stream closed\nChrome process: still running.\nChrome stderr:\n[16448:34232:1130/171506.961:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:272] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\r\n[16448:36500:1130/171507.115:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:40900:1130/171507.116:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-G54gSy\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[16448:36500:1130/171507.158:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:36500:1130/171507.170:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:24448:1130/171507.170:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-G54gSy\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[16448:13768:1130/171507.188:ERROR:services\\device\\public\\cpp\\geolocation\\system_geolocation_source_win.cc:124] Failed to create IAppCapability: Access is denied. (0x80070005)\r\n[16448:36500:1130/171507.192:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:36500:1130/171507.203:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:24448:1130/171507.204:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-G54gSy\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[16448:36500:1130/171507.214:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:36500:1130/171507.214:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.\nChrome transport: Node v24.21.0, libuv 1.52.1, win32; pid=16448, exitCode=null, signalCode=null.\nChrome read pipe: readable=true, ended=false, destroyed=false, receivedBytes=840, messages=4, bufferedBytes=0.\nChrome write pipe: writable=false, ended=true, destroyed=true, completedWrites=4, writtenBytes=332, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.finalize.json",
+    "summaryReceipt": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-11-30T10:15:07.695Z",
+  "durationMs": 53870,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "cache-unavailable"
+  }
+}

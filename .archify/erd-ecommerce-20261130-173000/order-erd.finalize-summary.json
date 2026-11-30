@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "standard",
+  "specification": {
+    "path": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\order-candidate.json",
+    "sha256": "088e6cbd1a69b53a13de27c83411df2f559ed16dc47218c5664c457beb2acb77",
+    "bytes": 17569
+  },
+  "artifact": {
+    "path": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\order-erd.html",
+    "sha256": "bca174eb5d5dc2e7af159644402353e09d168d1638edfc0f7d063c7b329d2e56",
+    "bytes": 1013806
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\order-erd.finalize.json",
+    "summaryReceipt": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\order-erd.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\order-erd.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "d071db57b8584666a77e880c926f0812bde23b45",
+    "count": 13
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.2",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-30T10:15:18.429Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3306,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 2,
+      "routesOverSuggestedStretch": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "voucherusage_order_orderid",
+            "from": "voucherusage",
+            "to": "order",
+            "label": "",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "bends": 3,
+          "stretch": 1
+        },
+        {
+          "relationship": {
+            "id": "returnrequest_order_orderid",
+            "from": "returnrequest",
+            "to": "order",
+            "label": "",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "bends": 4,
+          "stretch": 1.692,
+          "directCorridorBlockers": [
+            {
+              "id": "voucher",
+              "label": "Voucher",
+              "box": [
+                738,
+                556,
+                248,
+                296
+              ]
+            }
+          ]
+        }
+      ],
+      "truncated": false
+    },
+    "repair": "Advisory only: this mode places or routes these relationships itself. Report them; do not remove relationships or meaning to reduce crossings."
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "auth_db ERD",
+    "output": ".archify/erd-ecommerce-20261130-173000/auth-erd.html",
+    "quality_profile": "standard",
+    "repository": {
+      "url": "https://github.com/Anhtuanps123/EcommerceMicroservices.git",
+      "revision": "d071db57b8584666a77e880c926f0812bde23b45"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 100,
+    "gapY": 60
+  },
+  "entities": [
+    {
+      "id": "user",
+      "label": "User",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "password",
+          "type": "text NULL"
+        },
+        {
+          "name": "googleId",
+          "type": "text NULL",
+          "key": "uk"
+        },
+        {
+          "name": "fullName",
+          "type": "text NULL"
+        },
+        {
+          "name": "role",
+          "type": "Role"
+        },
+        {
+          "name": "sessionVersion",
+          "type": "integer"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamp(3)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/auth-service/prisma/schema.prisma",
+          "line": 18,
+          "end_line": 31
+        }
+      ]
+    },
+    {
+      "id": "address",
+      "label": "Address",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "userId",
+          "type": "text",
+          "key": "fk",
+          "references": "user.id"
+        },
+        {
+          "name": "recipient",
+          "type": "text"
+        },
+        {
+          "name": "phone",
+          "type": "text"
+        },
+        {
+          "name": "province",
+          "type": "text"
+        },
+        {
+          "name": "district",
+          "type": "text"
+        },
+        {
+          "name": "ward",
+          "type": "text"
+        },
+        {
+          "name": "street",
+          "type": "text"
+        },
+        {
+          "name": "isDefault",
+          "type": "boolean"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamp(3)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/auth-service/prisma/schema.prisma",
+          "line": 33,
+          "end_line": 48
+        }
+      ]
+    },
+    {
+      "id": "passwordresettoken",
+      "label": "PasswordResetToken",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "tokenHash",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "expiresAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "userId",
+          "type": "text",
+          "key": "fk",
+          "references": "user.id"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/auth-service/prisma/schema.prisma",
+          "line": 50,
+          "end_line": 57
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "address_user_userid",
+      "from": "address",
+      "to": "user",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "passwordresettoken_user_userid",
+      "from": "passwordresettoken",
+      "to": "user",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "How to read this database",
+      "items": [
+        "User owns addresses and password reset tokens.",
+        "Other databases retain user IDs as plain text; PostgreSQL does not enforce cross-database FKs."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Column notation",
+      "items": [
+        "Types reflect PostgreSQL mappings of Prisma fields. NULL marks optional fields.",
+        "PK and UK badges mark individual keys; composite unique constraints remain in the linked Prisma source."
+      ]
+    }
+  ]
+}
