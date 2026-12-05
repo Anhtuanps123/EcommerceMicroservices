@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b095045c-39d5-4d15-9abc-2dfbcdc83564",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\candidate.json",
+  "output": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.html",
+  "specification": {
+    "sha256": "36093ad13d284a37cbb1b8ad60e61fbff9cf714340402c2566ee64c4ce07ace2",
+    "bytes": 23861
+  },
+  "artifact": {
+    "sha256": "4610c13ed04c8e11380a6b391e20b5befe0b011caffcec272803a444d3e5271c",
+    "bytes": 980425
+  }
+}

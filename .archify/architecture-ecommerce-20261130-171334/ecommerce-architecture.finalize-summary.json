@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\candidate.json",
+    "sha256": "31bca9d54d282739126ed41ca231b19ab54167eee21f7e34fbb5390b00399d39",
+    "bytes": 7405
+  },
+  "artifact": {
+    "path": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.html",
+    "sha256": "fb745cea819eeed92a15e9911f024dbf5f35d5f09aed2e7a78df3350b7175afe",
+    "bytes": 981851
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "fail"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools write pipe failed: stream closed\nChrome process: still running.\nChrome stderr:\n[16448:34232:1130/171506.961:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:272] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\r\n[16448:36500:1130/171507.115:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:40900:1130/171507.116:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-G54gSy\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[16448:36500:1130/171507.158:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:36500:1130/171507.170:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:24448:1130/171507.170:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-G54gSy\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[16448:13768:1130/171507.188:ERROR:services\\device\\public\\cpp\\geolocation\\system_geolocation_source_win.cc:124] Failed to create IAppCapability: Access is denied. (0x80070005)\r\n[16448:36500:1130/171507.192:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:36500:1130/171507.203:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:24448:1130/171507.204:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"C:\\Users\\D2M-DEV-003\\AppData\\Local\\Temp\\archify-visual-check-profile-G54gSy\\GPUPersistentCache\\DawnGraphiteCache\\NDWEEXLJMJ6C2FVOJVYE645YJQVCYHRX\", error: 0: The process cannot access the file because it is being used by another process. (0x20)\r\n[16448:36500:1130/171507.214:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[16448:36500:1130/171507.214:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.\nChrome transport: Node v24.21.0, libuv 1.52.1, win32; pid=16448, exitCode=null, signalCode=null.\nChrome read pipe: readable=true, ended=false, destroyed=false, receivedBytes=840, messages=4, bufferedBytes=0.\nChrome write pipe: writable=false, ended=true, destroyed=true, completedWrites=4, writtenBytes=332, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.finalize.json",
+    "summaryReceipt": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 53870,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

@@ -23,12 +23,12 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 6 | packages/shared | ✅ |
 | 7 | Frontend Next.js | ✅ |
 | 8 | Docker hoá toàn bộ app | ✅ |
-| 9 | CI, load test, deploy, báo cáo | 🔄 (9.1, 9.2, 9.7–9.9, 9.11 xong; 9.10 đang test web; 9.3 deploy Azure đang chuẩn bị; 9.5c đổi secret khi deploy) |
+| 9 | CI, load test, deploy, báo cáo | 🔄 (9.1, 9.2, 9.7–9.9, 9.11 xong; 9.10 đang test web; 9.3 deploy Azure: đã tạo VM 2026-12-05; 9.5c đổi secret khi deploy) |
 | 10 | Các luồng Figma mở rộng (sau bộ MVP Phase 7) | 🔄 (10.1–10.7, 10.15 xong) |
 
-**Đang làm:** — (9.22, 9.24, 9.25 xong 2026-11-29). Kế tiếp: 9.13 lỗi nhẹ còn lại, 9.23 tách use case, 9.6 thanh toán, 9.3 deploy
+**Đang làm:** 9.3 deploy Azure (VM `markethub-vm` East Asia, `52.175.126.50`, SSH OK, đang **Stopped (deallocated)** — Start trên Portal trước khi làm tiếp; người dùng tự cài Docker / deploy, Claude hỗ trợ); 9.13 đã sửa và kiểm thử trên Docker. 9.6 thanh toán còn chờ.
 **Hoàn tất bổ sung:** 9.18 vẽ luồng checkout chi tiết, xử lý nhiều request và trường hợp Product cache miss (2026-11-29).
-**Task kế tiếp:** 9.3e tạo VM Azure → 10.8 Wishlist + theo dõi shop → 1.18 Google login (compose) → 1.10 gửi email thật (chờ Gmail App Password) → 9.3 Deploy Cloud / VPS (kèm 9.5c đổi secret thật) → 9.4 Báo cáo hiệu năng
+**Task kế tiếp:** 9.3e SSH + cài Docker trên VM → 10.8 Wishlist + theo dõi shop → 1.18 Google login (compose) → 1.10 gửi email thật (chờ Gmail App Password) → 9.3 Deploy Cloud / VPS (kèm 9.5c đổi secret thật) → 9.4 Báo cáo hiệu năng
 
 ### ▶ Phiên sau bắt đầu từ đây (ghi 2026-11-04)
 
@@ -224,13 +224,17 @@ Ghi chú chạy test:
 - ✅ 8.3 Web Next.js vào Docker (phát sinh 2026-11-25): `apps/web/Dockerfile` (output standalone), service `web` :3005 trong compose profile `app`, SSR gọi Gateway qua `API_INTERNAL_URL=http://api-gateway:3000`, trình duyệt gọi `NEXT_PUBLIC_API_URL` (build arg, mặc định localhost:3000); build xong, http://localhost:3005 trả 200
 
 ### Phase 9 – CI / Hiệu năng / Deploy 🔄
+- ✅ 9.29 Gộp sơ đồ kiến trúc và 3 ERD Archify vào một HTML tương tác tự chứa tại `.archify/ecommerce-diagrams.html`, có điều hướng giữa 4 sơ đồ; Chrome headless xác nhận cả 4 tải PASS.
+- ✅ 9.28 Tạo 3 ERD Archify tương tác tại `.archify/erd-ecommerce-20261130-173000/` cho auth_db (3 bảng, 2 FK), product_db (6 bảng, 3 FK), order_db (13 bảng, 10 FK); đầy đủ cột vật lý, phân biệt FK thật với ID tham chiếu giữa service, kiểm tra nguồn/HTML/Chrome PASS.
+- ✅ 9.27 Dùng Archify phân tích repository và tạo sơ đồ kiến trúc HTML tương tác tại `.archify/architecture-ecommerce-20261130-171334/ecommerce-architecture.html` (frontend, backend, API, database, authentication, external services); nguồn tham chiếu được xác minh, kiểm tra HTML/Chrome PASS.
+- ✅ 9.26 Cài Archify (`archify`, `archify-pr`) cho Codex trong project; danh sách đúng 2 skill, không có xung đột thư mục đích, `doctor` PASS.
 - ✅ 9.25 Hoàn thiện deadline/lỗi (mục D, phát sinh 2026-11-29): Realtime phân biệt Auth lỗi (Service unavailable) với token sai; retry 1 lần cho lời gọi đọc (Gateway kiểm phiên, Order đọc địa chỉ / sản phẩm); log dependency lỗi/chậm (service, path, status, ms)
   - ✅ a. Code: helper `callService` trong `@ecommerce/shared` (deadline, retry khi lỗi kết nối / 5xx, không retry khi timeout, log `dependency=...`); dùng ở Gateway kiểm phiên, Realtime, Order (địa chỉ, ProductClient: đọc / confirm / release retry 1, reserve 0), Product worker đối soát; Realtime trả "Service unavailable" khi Auth lỗi, web tự kết nối lại sau 5s. Build 4 service + unit + tsc web PASS; test helper 5 ca PASS
   - ✅ b. Compose: Auth chết → socket `connect_error: Service unavailable`, token sai `Unauthorized`, Auth bật lại connect OK; HTTP 503 / 401 / public 200; log `dependency=auth ... attempt=1/2` ở Gateway + Realtime, `dependency=product reserve timeout 5010ms` ở Order. Chưa test tay web tự kết nối lại sau 5s trên trình duyệt
 - ✅ 9.24 Hoàn thiện outbox (mục C, phát sinh 2026-11-29): xoá `OutboxEvent` đã gửi > 7 ngày; log định kỳ pending / thử lại nhiều lần / tuổi event cũ nhất
   - ✅ a. Code: worker báo cáo 60s (xoá đã gửi > 7 ngày, log pending / failing ≥ 5 lần / oldestAge, warn khi failing hoặc > 5 phút); publish timeout 5s để `attempts` + backoff hoạt động khi RabbitMQ chết, lỗi 1 dòng thì dừng lượt. Build + unit PASS
   - ✅ b. Compose: tắt RabbitMQ → attempts 2 sau 25s, log warn từng event + `Outbox pending=2 failing=2 oldestAge=85s`; bật lại → pending 0. Message timeout bị xoá khỏi hàng đợi RAM (không gửi trùng từ RAM; vẫn at-least-once, có `eventId`)
-- ⬜ 9.23 Tách checkout use case/port (mục F `DESIGN_SYSTEM_BUG.md`, P2): làm trước khi thêm VNPay/MoMo 9.6
+- ✅ 9.23 Tách checkout use case/port (mục F `DESIGN_SYSTEM_BUG.md`, P2): `CheckoutUseCase` thuần TypeScript điều phối attempt, cart, inventory, commit, bù trừ; `OrderService` nối adapter HTTP/Prisma/Outbox. Test in-memory và hồi quy API qua Docker PASS.
 - ✅ 9.22 Triển khai + nghiệm thu backlog A–E từ `DESIGN_SYSTEM_BUG.md` (mốc 1–4): reservation/checkout idempotency, outbox, deadline/lỗi, worker trả hàng. F tách sang 9.23.
   - ✅ a. Code A–E (chưa commit): CheckoutAttempt + StockReservation + worker đối soát, Idempotency-Key, OutboxEvent, timeout + 401/503 Gateway, worker tự duyệt trả hàng; build 4 service + unit PASS
   - ✅ b. Rebuild compose (order, product, gateway, realtime, web) + apply migration `20261129090000_outbox` / `_stock_reservation`
@@ -252,16 +256,16 @@ Ghi chú chạy test:
   - ✅ f. Gateway proxy `/auth/internal/*` ra Internet → trả 404
   - ✅ g. Chiếm tài khoản trước qua Google (email chưa xác minh): link Google vào tài khoản có mật khẩu → xoá mật khẩu + tăng `sessionVersion`
   - ✅ h. Rate limit chung 1 bucket (mọi request từ container web cùng IP) → web forward IP khách, Gateway `trust proxy`
-- ⬜ 9.13 🐞 Lỗi nhẹ từ review code 2026-11-28 (làm sau)
+- ✅ 9.13 🐞 Tái hiện, sửa và kiểm thử lại các lỗi review code còn mở (b–d, f–i; 2026-11-30)
   - ✅ a. Tự duyệt trả hàng 48h: worker 60s, batch 100, status + history + outbox 1 transaction (9.22)
-  - ⬜ b. Giỏ gọi Product 1 request / item, không giới hạn số item (cân nhắc API lấy nhiều sp 1 lần)
-  - ⬜ c. Cùng mã MarketHub gửi cho 2 shop → 409 khó hiểu → 400 rõ ràng
-  - ⬜ d. Xoá voucher đã dùng mất lịch sử `VoucherUsage` (cascade) → chặn xoá khi `usedCount > 0`
+  - ✅ b. Giỏ lấy Product theo batch (tối đa 100 ID/request) và giới hạn 100 dòng giỏ
+  - ✅ c. Trùng mã voucher trong cùng checkout → 400 rõ ràng trước khi reserve kho
+  - ✅ d. Voucher đã dùng hoặc có usage → chặn xoá, giữ lịch sử
   - ✅ e. Mua ngay bấm 2 lần tạo 2 đơn → `Idempotency-Key` + `CheckoutAttempt` (9.22)
-  - ⬜ f. Upload ảnh: mọi user đăng nhập đều upload, không hạn mức, chỉ tin mimetype → rate limit riêng + kiểm magic bytes
-  - ⬜ g. Sửa SKU / hoán đổi phân loại làm hỏng item trong giỏ hoặc 409 sai
-  - ⬜ h. Socket realtime không bị ngắt khi token bị thu hồi (chỉ kiểm lúc handshake)
-  - ⬜ i. Mock `JwtPayload` trong file spec thiếu `sessionVersion` (`tsc` lỗi ở spec)
+  - ✅ f. Upload chỉ cho SELLER/ADMIN, rate limit riêng 20/phút/IP tại Gateway, kiểm magic bytes và xoá file lỗi
+  - ✅ g. Giữ variant ID theo tổ hợp phân loại khi đổi/hoán đổi SKU; đổi SKU hai giai đoạn để tránh unique conflict
+  - ✅ h. Realtime kiểm lại JWT + session mỗi 30 giây; ngắt socket khi phiên bị thu hồi
+  - ✅ i. Không tái hiện: mock đã có `sessionVersion`, `tsc --noEmit` Order/Product/Realtime PASS
 - ✅ 9.14 Đồng bộ PROGRESS + context với code (2026-11-29): 1.17, 3.10, 4.9 đã xong; 1.11 còn refresh token tuỳ chọn, phần thu hồi JWT đã xong ở 9.5j. Sửa mô tả cũ về Phase 10, model Product, DTO, token khi đổi role, số Newman, exports shared và các việc còn treo.
 - ✅ 9.16 Import sản phẩm Shopee VN (phát sinh 2026-11-29, thay 9.15): `pnpm import:shopee` (`scripts/import-shopee.mjs`) đọc `scripts/data/shopee-vn.json` (66 sp shopee.vn lọc từ mẫu miễn phí Bright Data github.com/luminati-io/Shopee-dataset-samples), map danh mục Shopee → 15 danh mục (thêm Thiết bị âm thanh, Điện gia dụng, Văn phòng phẩm, Máy ảnh & Flycam, Mẹ & Bé), tải ≤ 9 ảnh → `/media/images`, phân loại → biến thể cùng giá (≤ 2 nhóm × 10 lựa chọn), chia 5 shop; xoá 184 sp DummyJSON + 4 danh mục rỗng, bỏ `scripts/import-dummyjson.mjs`
 - ✅ 9.15 (đã thay bằng 9.16) Import sản phẩm mẫu từ DummyJSON (phát sinh 2026-11-29): `pnpm import:dummyjson` (`scripts/import-dummyjson.mjs`) tải 184 sp (bỏ vehicle/motorcycle), map 24 danh mục DummyJSON → 11 danh mục tiếng Việt (thêm Sắc đẹp, Bách hoá, Thể thao & Dã ngoại, Đồng hồ), giá USD × `USD_RATE` (25.000, làm tròn nghìn), stock ≥ 10, tải thumbnail + ≤ 4 ảnh → upload `/media/images` (ảnh nằm ở volume `media_uploads`), tạo sp qua Gateway chia cho 5 shop (thêm `shop.mypham`, `shop.nhacua`, `shop.tonghop` @markethub.vn, pass 123456); 429 → chờ `Retry-After`; trùng tên trong shop → bỏ qua. Tên/mô tả giữ tiếng Anh
@@ -288,15 +292,16 @@ Ghi chú chạy test:
   - ✅ i. **[P1] Google callback cấu hình qua compose:** `GOOGLE_CALLBACK_URL=${GOOGLE_CALLBACK_URL:-http://localhost:3000/auth/google/callback}`; production còn phải điền URL HTTPS trong `.env` server.
   - ✅ j. **[P1] Thu hồi JWT cũ sau đổi/reset mật khẩu và đổi role:** thêm `User.sessionVersion` + migration; JWT chứa version, đổi/reset mật khẩu và role tăng version; Auth guard, Gateway và Realtime kiểm tra version/role hiện tại qua internal endpoint có key. Test thật qua Gateway: token cũ 401 sau cả 3 luồng, token mới 200; migration local đã apply, build/unit/lint PASS.
   - 🔄 k. **[P2] Dọn test và cảnh báo:** ✅ đã sửa đủ 3 lint warning, `pnpm lint` sạch; còn thêm unit/integration test nghiệp vụ cho 9.5d–j và cấu hình lint web (7.8).
-- ⬜ 9.3 Deploy Cloud / VPS
+- 🔄 9.3 Deploy Cloud / VPS
   - ⬜ a. Email quên mật khẩu (1.10): đặt `SMTP_*`, `MAIL_FROM` trong `.env` server (cấu hình 1 lần, người dùng không cần làm gì); Gmail chỉ cho demo (~500 mail/ngày, dễ vào Spam) → production dùng Brevo / Resend / SendGrid, gửi từ `no-reply@<domain>` (chỉ đổi env, không sửa code)
   - ⬜ b. `FRONTEND_URL` = domain thật (link reset mật khẩu + redirect Google), `GOOGLE_CALLBACK_URL` = domain Gateway thật (thêm vào Authorized redirect URIs trên Google Console), `CORS_ORIGINS` = domain web
   - ⬜ c. Secret (`SMTP_PASS`, `GOOGLE_CLIENT_SECRET`, `JWT_SECRET`, `INTERNAL_API_KEY`) chỉ để trong `.env` server, không commit
   - ⬜ d. Google login cho người dùng thật: cần domain + HTTPS (Google không nhận callback IP trần, trừ localhost) → Google Console: Credentials thêm Authorized redirect URI `https://api.<domain>/auth/google/callback` (giữ localhost để dev); Google Auth Platform → **Branding** điền đủ (tên app, email hỗ trợ, domain, link Privacy policy / Terms) thì nút **Publish app** ở **Audience** mới bấm được (Testing chỉ đảm bảo cho tối đa 100 test user; thực tế 2026-11-17 tài khoản ngoài danh sách vẫn vào được vì chỉ xin scope cơ bản, nhưng Google không cam kết), scope `openid email profile` cơ bản nên thường không cần duyệt (thêm logo/tên → có thể phải xác minh vài ngày)
   - 🔄 e. Hạ tầng: **Azure for Students** (đã kích hoạt 2026-11-24, $100 credit, hết hạn 24/11/2027; DigitalOcean không còn trong GitHub Student Pack). Web Next.js lên Vercel (free) hoặc chung VPS (`Dockerfile.web`) — chờ chọn
-    - ⬜ Tạo VM (Virtual machines → Create): Subscription Azure for Students · Resource group `markethub-rg` · Region Southeast Asia (lỗi → East Asia / Japan East) · Image **Ubuntu Server 24.04 LTS** · Size **B2s** (2 vCPU, 4GB; không có → B2as_v2 / B2ls_v2) · Auth **SSH public key**, user `azureuser` · Inbound 22, 80, 443 · OS disk Standard SSD **64GB**
-    - ⬜ Lưu file `.pem` (mất là không SSH được); đặt DNS name `*.cloudapp.azure.com` (miễn phí) hoặc IP Static để IP không đổi sau Stop/Start
-    - ⬜ Ghi lại IP public → làm tiếp: cài Docker, f–j
+    - Rà soát 2026-11-30: máy local chưa có Azure CLI, chưa có phiên Azure Portal/VM/IP để thao tác; `gh auth status` báo token không hợp lệ, nên chưa thể push image GHCR. Compose hiện là cấu hình local (Postgres/Redis/RabbitMQ public port, DB password mẫu); cần cấu hình production trước khi chạy trên VM. Chưa tạo tài nguyên Azure hoặc phát sinh chi phí.
+    - ✅ Tạo VM (2026-12-05, Portal qua Claude in Chrome): `markethub-vm` · RG `Markethub-rg` · **East Asia** (Southeast Asia: mọi size `NotAvailableForSubscription` với gói Student) · Ubuntu Server 24.04 LTS x64 · **Standard_B2als_v2** (2 vCPU, 4GB, ~$38.4/tháng; không có B2s) · SSH key `~/.ssh/id_ed25519.pub`, user `azureuser` · Inbound 22, 80, 443 · OS disk 64GB StandardSSD_LRS · xoá IP/NIC cùng VM · không bật auto-shutdown (demo cần chạy liên tục)
+    - ✅ IP public **Static `52.175.126.50`**, DNS **`markethub-demo.eastasia.cloudapp.azure.com`** (đã resolve)
+    - ✅ SSH `ssh azureuser@52.175.126.50` (key `id_ed25519` có passphrase → `ssh-add --apple-use-keychain ~/.ssh/id_ed25519` một lần); VM 2 vCPU, 3.8GB RAM, disk 61GB, chưa có Docker → tiếp: cài Docker, f–j
     - Chi phí: tính theo giờ chạy, B2s ~30–40 USD/tháng nếu 24/7. Không dùng → **Stop trên Portal** (Stopped (deallocated), chỉ còn phí disk ~5 USD/tháng); `shutdown` trong Ubuntu vẫn tính tiền
   - ⬜ f. Domain: `api.<domain>` → VPS, `<domain>` → web
   - ⬜ g. HTTPS: Caddy reverse proxy trước Gateway :3000 (tự cấp cert)
@@ -348,7 +353,7 @@ Ghi chú chạy test:
 - `apps/web` chưa có lint (7.8)
 - Figma: gói Starter tối đa 3 page; vẽ bằng figma-ui-mcp (plugin bridge 2.5.30, không tính lượt MCP chính thức; Figma MCP chính thức gói Starter đã hết lượt)
 - Realtime: event phát lúc client mất kết nối / realtime-service tắt thì mất (queue exclusive) → frontend reconnect nên gọi lại API lấy đơn; chạy nhiều instance realtime vẫn đúng (mỗi instance nhận đủ event)
-- Outbox: Realtime vẫn `noAck` + queue exclusive (thông báo tạm thời). Dependency mới có log (`dependency=`), chưa có metrics/dashboard. Tách use case/port (F, 9.23) chưa làm
+- Outbox: Realtime vẫn `noAck` + queue exclusive (thông báo tạm thời). Dependency mới có log (`dependency=`), chưa có metrics/dashboard.
 
 - Forgot password chưa gửi email thật (đang log link `FRONTEND_URL/reset-password?token=...` ra console)
 - `JWT_SECRET` còn giá trị mẫu
@@ -361,6 +366,17 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-11-30 (9.13)
+- ✅ Tái hiện lỗi giỏ gọi Product theo từng item và xoá voucher đã dùng bằng unit test đỏ; sửa batch lookup, giới hạn giỏ, chặn trùng mã voucher, bảo toàn usage. Gia cố upload (role, magic bytes, 20 request/phút/IP), giữ ID biến thể khi đổi/hoán đổi SKU, kiểm lại session socket mỗi 30 giây. Mục i đã được sửa trước phiên này, `tsc --noEmit` PASS.
+- Kiểm thử: Order 34/34, Product 6/6, Realtime 2/2; build cả bốn service, `pnpm lint` exit 0 (còn warning cũ), `git diff --check` sạch. Rebuild/recreate Gateway, Order, Product, Realtime trên Docker; Gateway healthy, `GET /products` 200, upload không đăng nhập 401, trang chủ Playwright tải thành công. Chưa kiểm luồng có tài khoản trên Docker vì không dùng credential trong phiên này.
+
+### 2026-11-30 (9.23, 9.26–9.29)
+- ✅ 9.23 Tách `CheckoutUseCase` và các port address/attempt/cart/inventory/orders; chuyển quy tắc gom item theo seller sang hàm thuần, giữ transaction Prisma + voucher + outbox trong adapter `OrderService`. Test adapter giả: thành công, replay, reserve lỗi, commit lỗi, confirm lỗi, snapshot sai thứ tự; Order unit 31/31, build/lint PASS. Rebuild/recreate Order trên Docker, Postman Order 55 request qua Gateway exit 0. Không đổi API, không commit.
+- ✅ 9.29 Đóng gói 4 HTML Archify vào `.archify/ecommerce-diagrams.html` (tự chứa, 5,2 MB), thêm tab điều hướng; Chrome headless self-test `architecture/auth/product/order:PASS`.
+- ✅ 9.28 Đọc ba Prisma schema, tạo ERD auth/product/order với 22 bảng, 184 cột và 15 quan hệ FK; `finalize` PASS cả ba, `visual-check` order_db PASS và đã xem ảnh desktop. Các ID xuyên database là tham chiếu logic, không vẽ thành FK.
+- ✅ 9.27 Đối chiếu Compose và mã của web, Gateway, Auth, Product, Order, Realtime; tạo sơ đồ Archify với 27 tham chiếu nguồn tại commit `d071db57`. `finalize` và `visual-check` PASS, đã xem ảnh desktop; còn 4 giao điểm đường nối nhưng nhãn và luồng chính đọc được.
+- ✅ 9.26 Cài `archify` và `archify-pr` cho Codex tại `.agents/skills/` bằng bản sao; CLI cập nhật `skills-lock.json`. `node .agents/skills/archify/bin/archify.mjs doctor` PASS toàn bộ kiểm tra.
 
 ### 2026-11-29 (9.24, 9.25)
 - ✅ 9.24 + 9.25 test trên compose (commit `08589e4` + image mới): outbox khi RabbitMQ tắt tăng attempts, báo cáo pending/failing, bật lại gửi hết; socket/HTTP phân biệt Auth lỗi (503 / Service unavailable) với token sai (401 / Unauthorized), log dependency có retry. Hồi quy: idempotency 7/7, reservation 3 ca, Product treo 503 ~5,1s + RELEASED, Newman auth 17/17, order 55/55, product 26/30 (internal).
@@ -405,6 +421,9 @@ Ghi chú chạy test:
 - ✅ 10.1 Sổ địa chỉ: schema + migration auth/order, API địa chỉ theo chủ tài khoản, địa chỉ mặc định, trang `/account/addresses`, chọn/thêm/sửa/xoá ở checkout, GPS tự điền có thể sửa, chặn đặt hàng nếu thiếu/sai địa chỉ và snapshot người nhận/điện thoại/địa chỉ cho từng đơn. Typecheck order/web PASS; test auth/order 2/2 mỗi service PASS. Auth typecheck còn lỗi môi trường thiếu `nodemailer` trong node_modules (đã khai báo dependency); chưa chạy E2E với PostgreSQL.
 - ✅ 7.9 Dùng `figma-ui-mcp` 2.5.30 đọc các frame trang `01 Buyer` và `02 Seller & Auth` (gồm luồng G/Gr), đối chiếu route FE, Prisma schema và API hiện có. Ghi 14 task full-stack còn thiếu vào Phase 10, kèm ID frame; tách rõ VNPay đang ghi “Sắp có” và responsive màn mới chưa thiết kế. Chỉ sửa tài liệu, không chạy test ứng dụng. Bổ sung: 10.11 sort áp dụng cả `/shop/[sellerId]`; 10.14 thêm thiết kế màn seller phản hồi đánh giá (đối chiếu page `02 Seller & Auth`).
 - ✅ 10.15 Sắp xếp lại frame 2 page `01 Buyer` (12 hàng) và `02 Seller & Auth` (5 hàng) theo chức năng qua `figma-ui-mcp`; không sửa nội dung frame; frame trùng/nhãn cũ dời sang cột Không dùng.
+
+### 2026-12-05
+- ✅ 9.3e Tạo VM Azure trên Portal (Claude in Chrome): `markethub-vm`, East Asia, Standard_B2als_v2, Ubuntu 24.04, disk 64GB Standard SSD, cổng 22/80/443; IP Static `52.175.126.50`, DNS `markethub-demo.eastasia.cloudapp.azure.com`. Southeast Asia không cho gói Student tạo VM. SSH OK sau khi `ssh-add` key; cuối phiên Stop VM (deallocated)
 
 ### 2026-11-24
 - 🔄 9.3e Đăng ký GitHub Student Pack + **Azure for Students** ($100, không cần thẻ) thành công; ghi cấu hình VM cần tạo vào 9.3e, phiên sau tạo VM

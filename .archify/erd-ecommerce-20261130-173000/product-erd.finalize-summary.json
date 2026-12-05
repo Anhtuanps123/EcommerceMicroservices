@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "standard",
+  "specification": {
+    "path": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\product-candidate.json",
+    "sha256": "a7351ede44fe05ea91380e519f52aa0f98a5476f81d1f0296e6210a6198415f2",
+    "bytes": 6653
+  },
+  "artifact": {
+    "path": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\product-erd.html",
+    "sha256": "eee97c85785fd7acbd8d227f9298aa4ae2889043d9f5493156d004ed09775a4e",
+    "bytes": 957840
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\product-erd.finalize.json",
+    "summaryReceipt": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\product-erd.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Ecommerce\\.archify\\erd-ecommerce-20261130-173000\\product-erd.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "d071db57b8584666a77e880c926f0812bde23b45",
+    "count": 6
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.2",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-30T10:15:18.429Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2808,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

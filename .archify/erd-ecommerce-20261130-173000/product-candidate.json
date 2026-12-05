@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "product_db ERD",
+    "output": ".archify/erd-ecommerce-20261130-173000/product-erd.html",
+    "quality_profile": "standard",
+    "repository": {
+      "url": "https://github.com/Anhtuanps123/EcommerceMicroservices.git",
+      "revision": "d071db57b8584666a77e880c926f0812bde23b45"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 100,
+    "gapY": 60
+  },
+  "entities": [
+    {
+      "id": "category",
+      "label": "Category",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "key": "uk"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamp(3)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/product-service/prisma/schema.prisma",
+          "line": 12,
+          "end_line": 19
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "label": "Product",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "type": "text NULL"
+        },
+        {
+          "name": "price",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "stock",
+          "type": "integer"
+        },
+        {
+          "name": "imageUrl",
+          "type": "text NULL"
+        },
+        {
+          "name": "variantGroups",
+          "type": "jsonb NULL"
+        },
+        {
+          "name": "sellerId",
+          "type": "text"
+        },
+        {
+          "name": "categoryId",
+          "type": "text NULL",
+          "key": "fk",
+          "references": "category.id"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamp(3)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/product-service/prisma/schema.prisma",
+          "line": 21,
+          "end_line": 41
+        }
+      ]
+    },
+    {
+      "id": "productimage",
+      "label": "ProductImage",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "productId",
+          "type": "text",
+          "key": "fk",
+          "references": "product.id"
+        },
+        {
+          "name": "url",
+          "type": "text"
+        },
+        {
+          "name": "position",
+          "type": "integer"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/product-service/prisma/schema.prisma",
+          "line": 43,
+          "end_line": 51
+        }
+      ]
+    },
+    {
+      "id": "productvariant",
+      "label": "ProductVariant",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "productId",
+          "type": "text",
+          "key": "fk",
+          "references": "product.id"
+        },
+        {
+          "name": "sellerId",
+          "type": "text"
+        },
+        {
+          "name": "option1",
+          "type": "text"
+        },
+        {
+          "name": "option2",
+          "type": "text NULL"
+        },
+        {
+          "name": "sku",
+          "type": "text"
+        },
+        {
+          "name": "price",
+          "type": "decimal(12,2)"
+        },
+        {
+          "name": "stock",
+          "type": "integer"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/product-service/prisma/schema.prisma",
+          "line": 53,
+          "end_line": 67
+        }
+      ]
+    },
+    {
+      "id": "stockrelease",
+      "label": "StockRelease",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "operationId",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/product-service/prisma/schema.prisma",
+          "line": 70,
+          "end_line": 73
+        }
+      ]
+    },
+    {
+      "id": "stockreservation",
+      "label": "StockReservation",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "items",
+          "type": "jsonb"
+        },
+        {
+          "name": "snapshot",
+          "type": "jsonb"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "expiresAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamp(3)"
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamp(3)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "apps/product-service/prisma/schema.prisma",
+          "line": 75,
+          "end_line": 85
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "product_category_categoryid",
+      "from": "product",
+      "to": "category",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true
+    },
+    {
+      "id": "productimage_product_productid",
+      "from": "productimage",
+      "to": "product",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "productvariant_product_productid",
+      "from": "productvariant",
+      "to": "product",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "How to read this database",
+      "items": [
+        "Category, Product, ProductImage and ProductVariant have physical FKs.",
+        "Product.sellerId and ProductVariant.sellerId reference Auth user IDs logically, without a database FK.",
+        "StockReservation and StockRelease track stock operations; their JSON and IDs are not relational FKs."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Column notation",
+      "items": [
+        "Types reflect PostgreSQL mappings of Prisma fields. NULL marks optional fields.",
+        "PK and UK badges mark individual keys; composite unique constraints remain in the linked Prisma source."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-11-30T10:17:24.740Z",
+  "specification": {
+    "path": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\candidate.json",
+    "sha256": "3d2b41da40f277a8f7b6e751a68d22a15482aea199a12c1e2657c62b86f95149",
+    "bytes": 23821
+  },
+  "artifact": {
+    "path": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.html",
+    "sha256": "fb745cea819eeed92a15e9911f024dbf5f35d5f09aed2e7a78df3350b7175afe",
+    "bytes": 981851
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Ecommerce\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "architecture",
+        "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\candidate.json",
+        "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "D:\\Ecommerce",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "fddc2026-eaac-4872-b92e-05028f8f08f4",
+        "stage": "input",
+        "type": "architecture",
+        "input": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\candidate.json",
+        "output": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.html",
+        "error": "Could not read delivery input \"D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\candidate.json\": Unexpected token '﻿', \"﻿{\r\n    \"s\"... is not valid JSON",
+        "diagnostics": [
+          {
+            "code": "input/json-parse",
+            "severity": "error",
+            "message": "Input JSON could not be parsed: Unexpected token '﻿', \"﻿{\r\n    \"s\"... is not valid JSON",
+            "subject": {
+              "input": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\candidate.json"
+            },
+            "evidence": {
+              "reason": "Unexpected token '﻿', \"﻿{\r\n    \"s\"... is not valid JSON"
+            },
+            "supportedFixes": [
+              "repair the JSON syntax and run validation again"
+            ]
+          }
+        ],
+        "provenance": "failed"
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "input/json-parse",
+      "severity": "error",
+      "message": "Input JSON could not be parsed: Unexpected token '﻿', \"﻿{\r\n    \"s\"... is not valid JSON",
+      "subject": {
+        "input": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\candidate.json"
+      },
+      "evidence": {
+        "reason": "Unexpected token '﻿', \"﻿{\r\n    \"s\"... is not valid JSON"
+      },
+      "supportedFixes": [
+        "repair the JSON syntax and run validation again"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\review-3\\ecommerce-architecture.finalize.json",
+    "summaryReceipt": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\review-3\\ecommerce-architecture.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-11-30T10:17:25.035Z",
+  "durationMs": 295,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.2",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-30T10:15:18.429Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

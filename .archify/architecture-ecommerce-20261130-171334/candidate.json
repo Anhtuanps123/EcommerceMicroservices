@@ -1,0 +1,478 @@
+{
+    "schema_version":  1,
+    "diagram_type":  "architecture",
+    "meta":  {
+                 "title":  "Ecommerce microservices architecture",
+                 "output":  ".archify/architecture-ecommerce-20261130-171334/ecommerce-architecture.html",
+                 "quality_profile":  "showcase",
+                 "repository":  {
+                                    "url":  "https://github.com/Anhtuanps123/EcommerceMicroservices.git",
+                                    "revision":  "d071db57b8584666a77e880c926f0812bde23b45"
+                                }
+             },
+    "layout":  {
+                   "mode":  "auto"
+               },
+    "components":  [
+                       {
+                           "id":  "browser",
+                           "type":  "external",
+                           "label":  "User browser",
+                           "sublabel":  "Buyer / seller / admin",
+                           "sources":  [
+                                           {
+                                               "path":  "apps/web/src/lib/api.ts",
+                                               "line":  1,
+                                               "end_line":  4
+                                           }
+                                       ],
+                           "pos":  [
+                                       300,
+                                       40
+                                   ]
+                       },
+                       {
+                           "id":  "web",
+                           "type":  "frontend",
+                           "label":  "Next.js frontend",
+                           "sublabel":  "UI + server rendering :3005",
+                           "sources":  [
+                                           {
+                                               "path":  "apps/web/src/lib/api.ts",
+                                               "line":  1,
+                                               "end_line":  34
+                                           },
+                                           {
+                                               "path":  "apps/web/src/components/realtime.tsx",
+                                               "line":  25,
+                                               "end_line":  59
+                                           }
+                                       ],
+                           "pos":  [
+                                       300,
+                                       170
+                                   ]
+                       },
+                       {
+                           "id":  "gateway",
+                           "type":  "backend",
+                           "label":  "API Gateway",
+                           "sublabel":  "HTTP API + Socket.IO :3000",
+                           "sources":  [
+                                           {
+                                               "path":  "apps/api-gateway/src/proxy/proxy.service.ts",
+                                               "line":  17,
+                                               "end_line":  88
+                                           },
+                                           {
+                                               "path":  "apps/api-gateway/src/main.ts",
+                                               "line":  27,
+                                               "end_line":  34
+                                           }
+                                       ],
+                           "pos":  [
+                                       300,
+                                       300
+                                   ]
+                       },
+                       {
+                           "id":  "auth",
+                           "type":  "security",
+                           "label":  "Auth Service",
+                           "sublabel":  "Users, JWT, Google OAuth :3001",
+                           "sources":  [
+                                           {
+                                               "path":  "apps/auth-service/src/auth/auth.service.ts",
+                                               "line":  35,
+                                               "end_line":  60
+                                           },
+                                           {
+                                               "path":  "apps/auth-service/src/auth/auth.service.ts",
+                                               "line":  175,
+                                               "end_line":  242
+                                           }
+                                       ],
+                           "pos":  [
+                                       910,
+                                       300
+                                   ]
+                       },
+                       {
+                           "id":  "product",
+                           "type":  "backend",
+                           "label":  "Product Service",
+                           "sublabel":  "Catalog, stock, media :3002",
+                           "sources":  [
+                                           {
+                                               "path":  "apps/product-service/src/product/product.service.ts",
+                                               "line":  26,
+                                               "end_line":  56
+                                           },
+                                           {
+                                               "path":  "apps/product-service/src/product/product.service.ts",
+                                               "line":  123,
+                                               "end_line":  162
+                                           }
+                                       ],
+                           "pos":  [
+                                       50,
+                                       580
+                                   ]
+                       },
+                       {
+                           "id":  "order",
+                           "type":  "backend",
+                           "label":  "Order Service",
+                           "sublabel":  "Cart, checkout, returns :3003",
+                           "sources":  [
+                                           {
+                                               "path":  "apps/order-service/src/order/order.service.ts",
+                                               "line":  34,
+                                               "end_line":  136
+                                           },
+                                           {
+                                               "path":  "apps/order-service/src/events/events.service.ts",
+                                               "line":  30,
+                                               "end_line":  71
+                                           }
+                                       ],
+                           "pos":  [
+                                       300,
+                                       450
+                                   ]
+                       },
+                       {
+                           "id":  "realtime",
+                           "type":  "backend",
+                           "label":  "Realtime Service",
+                           "sublabel":  "Socket.IO notifications :3004",
+                           "sources":  [
+                                           {
+                                               "path":  "apps/realtime-service/src/realtime/realtime.gateway.ts",
+                                               "line":  18,
+                                               "end_line":  41
+                                           },
+                                           {
+                                               "path":  "apps/realtime-service/src/realtime/order-events.consumer.ts",
+                                               "line":  7,
+                                               "end_line":  40
+                                           }
+                                       ],
+                           "pos":  [
+                                       630,
+                                       450
+                                   ]
+                       },
+                       {
+                           "id":  "authdb",
+                           "type":  "database",
+                           "label":  "auth_db",
+                           "sublabel":  "PostgreSQL users + sessions",
+                           "sources":  [
+                                           {
+                                               "path":  "infrastructure/docker-compose.yml",
+                                               "line":  76,
+                                               "end_line":  85
+                                           },
+                                           {
+                                               "path":  "apps/auth-service/src/prisma/prisma.service.ts",
+                                               "line":  6,
+                                               "end_line":  11
+                                           }
+                                       ],
+                           "pos":  [
+                                       1030,
+                                       440
+                                   ]
+                       },
+                       {
+                           "id":  "productdb",
+                           "type":  "database",
+                           "label":  "product_db",
+                           "sublabel":  "PostgreSQL catalog + stock",
+                           "sources":  [
+                                           {
+                                               "path":  "infrastructure/docker-compose.yml",
+                                               "line":  97,
+                                               "end_line":  103
+                                           },
+                                           {
+                                               "path":  "apps/product-service/src/product/product.service.ts",
+                                               "line":  39,
+                                               "end_line":  55
+                                           }
+                                       ],
+                           "pos":  [
+                                       50,
+                                       710
+                                   ]
+                       },
+                       {
+                           "id":  "orderdb",
+                           "type":  "database",
+                           "label":  "order_db",
+                           "sublabel":  "PostgreSQL orders + outbox",
+                           "sources":  [
+                                           {
+                                               "path":  "infrastructure/docker-compose.yml",
+                                               "line":  112,
+                                               "end_line":  119
+                                           },
+                                           {
+                                               "path":  "apps/order-service/src/events/events.service.ts",
+                                               "line":  30,
+                                               "end_line":  31
+                                           }
+                                       ],
+                           "pos":  [
+                                       520,
+                                       580
+                                   ]
+                       },
+                       {
+                           "id":  "redis",
+                           "type":  "database",
+                           "label":  "Redis",
+                           "sublabel":  "Product cache + rate limits",
+                           "sources":  [
+                                           {
+                                               "path":  "apps/product-service/src/cache/cache.service.ts",
+                                               "line":  13,
+                                               "end_line":  39
+                                           },
+                                           {
+                                               "path":  "apps/api-gateway/src/rate-limit/rate-limit.middleware.ts",
+                                               "line":  14,
+                                               "end_line":  32
+                                           }
+                                       ],
+                           "pos":  [
+                                       300,
+                                       710
+                                   ]
+                       },
+                       {
+                           "id":  "rabbit",
+                           "type":  "messagebus",
+                           "label":  "RabbitMQ",
+                           "sublabel":  "Order / return events",
+                           "sources":  [
+                                           {
+                                               "path":  "apps/order-service/src/events/events.service.ts",
+                                               "line":  8,
+                                               "end_line":  31
+                                           },
+                                           {
+                                               "path":  "apps/realtime-service/src/realtime/order-events.consumer.ts",
+                                               "line":  7,
+                                               "end_line":  24
+                                           }
+                                       ],
+                           "pos":  [
+                                       760,
+                                       580
+                                   ]
+                       },
+                       {
+                           "id":  "google",
+                           "type":  "external",
+                           "label":  "Google OAuth",
+                           "sublabel":  "Optional sign-in provider",
+                           "sources":  [
+                                           {
+                                               "path":  "apps/auth-service/src/auth/auth.service.ts",
+                                               "line":  175,
+                                               "end_line":  222
+                                           }
+                                       ],
+                           "pos":  [
+                                       1250,
+                                       280
+                                   ]
+                       },
+                       {
+                           "id":  "smtp",
+                           "type":  "external",
+                           "label":  "SMTP provider",
+                           "sublabel":  "Optional password reset email",
+                           "sources":  [
+                                           {
+                                               "path":  "apps/auth-service/src/auth/auth.service.ts",
+                                               "line":  24,
+                                               "end_line":  31
+                                           },
+                                           {
+                                               "path":  "apps/auth-service/src/auth/auth.service.ts",
+                                               "line":  128,
+                                               "end_line":  137
+                                           }
+                                       ],
+                           "pos":  [
+                                       1250,
+                                       420
+                                   ]
+                       },
+                       {
+                           "id":  "nominatim",
+                           "type":  "external",
+                           "label":  "Nominatim",
+                           "sublabel":  "Optional reverse geocoding",
+                           "sources":  [
+                                           {
+                                               "path":  "apps/web/src/lib/current-location.ts",
+                                               "line":  20,
+                                               "end_line":  31
+                                           }
+                                       ],
+                           "pos":  [
+                                       600,
+                                       170
+                                   ]
+                       }
+                   ],
+    "connections":  [
+                        {
+                            "from":  "browser",
+                            "to":  "web",
+                            "label":  "Open UI",
+                            "variant":  "emphasis"
+                        },
+                        {
+                            "from":  "web",
+                            "to":  "gateway",
+                            "label":  "HTTP API / Socket.IO",
+                            "variant":  "emphasis"
+                        },
+                        {
+                            "from":  "gateway",
+                            "to":  "auth",
+                            "label":  "Auth routes + session check",
+                            "variant":  "security"
+                        },
+                        {
+                            "from":  "gateway",
+                            "to":  "product",
+                            "label":  "Catalog API"
+                        },
+                        {
+                            "from":  "gateway",
+                            "to":  "order",
+                            "label":  "Cart / order API",
+                            "labelDy":  24
+                        },
+                        {
+                            "from":  "gateway",
+                            "to":  "realtime",
+                            "label":  "Socket.IO proxy"
+                        },
+                        {
+                            "from":  "gateway",
+                            "to":  "redis",
+                            "label":  "Rate limits"
+                        },
+                        {
+                            "from":  "auth",
+                            "to":  "authdb",
+                            "label":  "Users / sessions"
+                        },
+                        {
+                            "from":  "auth",
+                            "to":  "google",
+                            "label":  "OAuth when enabled",
+                            "variant":  "security"
+                        },
+                        {
+                            "from":  "auth",
+                            "to":  "smtp",
+                            "label":  "Reset email if configured",
+                            "variant":  "dashed"
+                        },
+                        {
+                            "from":  "product",
+                            "to":  "productdb",
+                            "label":  "Catalog / stock"
+                        },
+                        {
+                            "from":  "product",
+                            "to":  "redis",
+                            "label":  "Read-through cache"
+                        },
+                        {
+                            "from":  "order",
+                            "to":  "orderdb",
+                            "label":  "Cart / orders / outbox"
+                        },
+                        {
+                            "from":  "order",
+                            "to":  "auth",
+                            "label":  "Address lookup",
+                            "variant":  "security"
+                        },
+                        {
+                            "from":  "order",
+                            "to":  "product",
+                            "label":  "Reserve / release stock"
+                        },
+                        {
+                            "from":  "order",
+                            "to":  "rabbit",
+                            "label":  "Publish outbox events",
+                            "variant":  "dashed"
+                        },
+                        {
+                            "from":  "rabbit",
+                            "to":  "realtime",
+                            "label":  "Consume events",
+                            "variant":  "dashed"
+                        },
+                        {
+                            "from":  "realtime",
+                            "to":  "auth",
+                            "label":  "Socket session check",
+                            "variant":  "security"
+                        },
+                        {
+                            "from":  "realtime",
+                            "to":  "gateway",
+                            "label":  "Push over proxied socket",
+                            "variant":  "dashed"
+                        },
+                        {
+                            "from":  "gateway",
+                            "to":  "web",
+                            "label":  "API response / live event"
+                        },
+                        {
+                            "from":  "web",
+                            "to":  "nominatim",
+                            "label":  "Reverse geocode in browser",
+                            "variant":  "dashed"
+                        }
+                    ],
+    "cards":  [
+                  {
+                      "dot":  "cyan",
+                      "title":  "API entry",
+                      "items":  [
+                                    "Browser uses the public Gateway URL; Next.js server rendering uses the internal Gateway URL.",
+                                    "Gateway forwards auth, product, cart and order requests. Protected calls verify JWT and current session with Auth."
+                                ]
+                  },
+                  {
+                      "dot":  "emerald",
+                      "title":  "Checkout and data",
+                      "items":  [
+                                    "Order asks Auth for an address and Product to reserve stock, then commits orders and outbox events in order_db.",
+                                    "Each service owns its PostgreSQL database. Product uses Redis as a cache; Gateway uses Redis for rate limits."
+                                ]
+                  },
+                  {
+                      "dot":  "violet",
+                      "title":  "Notifications and optional providers",
+                      "items":  [
+                                    "Order publishes saved outbox events to RabbitMQ; Realtime consumes them and emits Socket.IO messages through Gateway to the browser.",
+                                    "Google OAuth and SMTP require configuration. The browser calls Nominatim only when reverse geocoding is requested."
+                                ]
+                  }
+              ]
+}

@@ -1,6 +1,6 @@
 import { Body, Controller, HttpCode, Post, UseGuards } from '@nestjs/common';
 import { InternalGuard } from '../auth/internal.guard.js';
-import { ReleaseStockDto, ReservationDto, StockDto } from './dto/stock.dto.js';
+import { LookupProductsDto, ReleaseStockDto, ReservationDto, StockDto } from './dto/stock.dto.js';
 import { ProductService } from './product.service.js';
 
 // API nội bộ cho Order Service, Gateway không proxy /internal
@@ -31,5 +31,11 @@ export class InternalController {
   @HttpCode(204)
   releaseReservation(@Body() dto: ReservationDto) {
     return this.productService.releaseReservation(dto.reservationId);
+  }
+
+  @Post('lookup')
+  @HttpCode(200)
+  lookup(@Body() dto: LookupProductsDto) {
+    return this.productService.lookup(dto.ids);
   }
 }

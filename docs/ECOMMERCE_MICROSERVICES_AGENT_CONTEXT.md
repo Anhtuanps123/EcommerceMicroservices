@@ -1256,7 +1256,7 @@ Lưu ý:
 Tiếp theo:
 
 ```text
-20. CI GitHub Actions (9.1) ✅, load test k6 (9.2) ✅, Docker web E2E (9.10) ✅; reservation + idempotency + outbox (9.22) ✅; tiếp: lỗi review 9.13, tách checkout use case 9.23, thanh toán sandbox 9.6, deploy 9.3, báo cáo 9.4, luồng Figma 10.8–10.14
+20. CI GitHub Actions (9.1) ✅, load test k6 (9.2) ✅, Docker web E2E (9.10) ✅; reservation + idempotency + outbox (9.22) ✅, checkout use case/port (9.23) ✅; tiếp: lỗi review 9.13, thanh toán sandbox 9.6, deploy 9.3, báo cáo 9.4, luồng Figma 10.8–10.14
 ```
 
 Còn treo:

@@ -37,6 +37,18 @@ export class ProductClient {
     return res.json() as Promise<Product>;
   }
 
+  async findMany(ids: string[]): Promise<Product[]> {
+    const unique = [...new Set(ids)];
+    if (!unique.length) return [];
+    const batches = [];
+    for (let i = 0; i < unique.length; i += 100) batches.push(unique.slice(i, i + 100));
+    const responses = await Promise.all(batches.map((batch) => this.request('/internal/products/lookup', {
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-internal-key': this.internalKey }, body: JSON.stringify({ ids: batch }),
+    }, 1)));
+    if (responses.some((response) => !response.ok)) throw new ServiceUnavailableException('Product service error');
+    return (await Promise.all(responses.map((response) => response.json() as Promise<Product[]>))).flat();
+  }
+
   // Trừ stock + lấy giá hiện tại; thiếu stock (409) / không có sp (404) → trả nguyên lỗi
   async reserve(items: StockItem[], reservationId?: string): Promise<(Pick<Product, 'id' | 'name' | 'price' | 'sellerId'> & { variantId?: string; variantLabel?: string; sku?: string })[]> {
     const res = await this.stock('reserve', items, undefined, reservationId);

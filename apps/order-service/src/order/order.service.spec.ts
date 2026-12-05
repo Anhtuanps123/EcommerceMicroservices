@@ -49,3 +49,14 @@ describe('OrderService idempotency', () => {
     expect(products.reserve).not.toHaveBeenCalled();
   });
 });
+
+describe('OrderService voucher selection', () => {
+  it('returns 400 before reserving stock when one code is submitted for two shops', async () => {
+    const reserve = vi.fn();
+    const service = new OrderService({} as never, { reserve } as never, {} as never, {} as never, {} as never);
+    await expect(service.create('buyer', { addressId: 'address', vouchers: [
+      { sellerId: 'shop-a', code: 'MARKET10' }, { sellerId: 'shop-b', code: 'MARKET10' },
+    ] }, 'Bearer token')).rejects.toMatchObject({ status: 400 });
+    expect(reserve).not.toHaveBeenCalled();
+  });
+});

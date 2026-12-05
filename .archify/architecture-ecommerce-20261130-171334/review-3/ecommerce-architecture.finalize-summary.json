@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\candidate.json",
+    "sha256": "3d2b41da40f277a8f7b6e751a68d22a15482aea199a12c1e2657c62b86f95149",
+    "bytes": 23821
+  },
+  "artifact": {
+    "path": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\ecommerce-architecture.html",
+    "sha256": "fb745cea819eeed92a15e9911f024dbf5f35d5f09aed2e7a78df3350b7175afe",
+    "bytes": 981851
+  },
+  "gates": {
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "input/json-parse",
+      "severity": "error",
+      "message": "Input JSON could not be parsed: Unexpected token '﻿', \"﻿{\r\n    \"s\"... is not valid JSON",
+      "subject": {
+        "input": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\candidate.json"
+      },
+      "evidence": {
+        "reason": "Unexpected token '﻿', \"﻿{\r\n    \"s\"... is not valid JSON"
+      },
+      "supportedFixes": [
+        "repair the JSON syntax and run validation again"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\review-3\\ecommerce-architecture.finalize.json",
+    "summaryReceipt": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\review-3\\ecommerce-architecture.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.2",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-30T10:15:18.429Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 295,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "D:\\Ecommerce\\.archify\\architecture-ecommerce-20261130-171334\\candidate.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
+  }
+}
