@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><title>Luồng đặt hàng đa cửa hàng</title>
+<style>
+body{margin:0;background:#fff;font-family:Arial,sans-serif} svg{display:block;width:min(100%,1000px);height:auto}text{text-anchor:middle;fill:#163449;font-size:23px}.head{font-weight:700}.node{fill:#fff;stroke:#8299a7;stroke-width:2}.way{fill:none;stroke:#205852;stroke-width:3;marker-end:url(#arrow)}.split{fill:#d9eee9;stroke:#427e74}
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 438" role="img" aria-labelledby="title desc">
+<title id="title">Luồng đặt hàng đa cửa hàng</title><desc id="desc">Khách đặt COD một lần. MarketHub giữ hàng và tách đơn. Từng cửa hàng xử lý phần hàng của mình. Khách theo dõi từng đơn độc lập.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.8" markerHeight="3.8" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#205852"/></marker></defs>
+<rect width="1000" height="438" fill="#f5f8f9"/><rect width="1000" height="52" fill="#e2edef"/>
+<path d="M250 0V438 M500 0V438 M750 0V438" stroke="#c7d5d9" stroke-dasharray="5 4"/>
+<g class="head"><text x="125" y="35">Khách hàng</text><text x="375" y="35">MarketHub</text><text x="625" y="35">Cửa hàng A</text><text x="875" y="35">Cửa hàng B</text></g>
+<g class="way"><path d="M230 108H268"/><path d="M375 141V169"/><path d="M480 206H624V251"/><path d="M624 206H875V251"/><path d="M625 319V355H480"/><path d="M875 319V383H480"/><path d="M270 369H231"/></g>
+<circle cx="625" cy="206" r="5" fill="#205852"/>
+<g class="node"><rect x="20" y="76" width="210" height="65" rx="8"/><rect x="270" y="76" width="210" height="65" rx="8"/><rect class="split" x="270" y="172" width="210" height="67" rx="8"/><rect x="520" y="253" width="210" height="66" rx="8"/><rect x="770" y="253" width="210" height="66" rx="8"/><rect x="270" y="333" width="210" height="74" rx="8"/><rect x="20" y="333" width="210" height="74" rx="8"/></g>
+<text x="125" y="103">Chọn hàng A + B<tspan x="125" dy="26">và đặt COD</tspan></text>
+<text x="375" y="103">Kiểm tra và<tspan x="375" dy="26">giữ tồn kho</tspan></text>
+<text x="375" y="198">Tạo đơn riêng<tspan x="375" dy="27">cho từng cửa hàng</tspan></text>
+<text x="625" y="280">Xác nhận, giao<tspan x="625" dy="26">hàng của đơn A</tspan></text>
+<text x="875" y="280">Xác nhận, giao<tspan x="875" dy="26">hàng của đơn B</tspan></text>
+<text x="375" y="364">Cập nhật trạng thái<tspan x="375" dy="26">của đơn tương ứng</tspan></text>
+<text x="125" y="364">Theo dõi riêng<tspan x="125" dy="26">đơn A và đơn B</tspan></text>
+</svg></html>

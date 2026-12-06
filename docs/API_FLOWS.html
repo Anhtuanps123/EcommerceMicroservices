@@ -1,0 +1,53 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>MarketHub · Luồng API</title>
+<style>
+*{box-sizing:border-box}body{margin:32px;background:#eef2f4;color:#17354a;font:20px Arial,sans-serif}main{max-width:1040px;margin:auto}figure{margin:24px 0;background:white;padding:24px;border:1px solid #cbd6d9;border-radius:10px}h2{font-size:27px;margin:0 0 14px}table{width:100%;border-collapse:collapse;text-align:left}td{padding:9px 8px;border-top:1px solid #d3dedf}td:first-child{font-weight:bold;color:#16625d;white-space:nowrap}td:last-child{width:54%}code{font-size:.9em}p{margin:12px 0 0;padding:10px;background:#eaf3f1}b{color:#164e49}
+</style><main><h1>Luồng API MarketHub</h1>
+<figure id="catalog"><h2>Tra cứu sản phẩm</h2><table>
+<tr><td>Web → Gateway → Product</td><td><code>GET /products</code> · tìm, lọc theo danh mục</td></tr>
+<tr><td>Web → Gateway → Product</td><td><code>GET /products/:id</code> · mở chi tiết</td></tr>
+<tr><td>Product → Redis</td><td>Có bản lưu → trả kết quả ngay</td></tr>
+<tr><td>Product → PostgreSQL</td><td>Thiếu bản lưu → đọc dữ liệu gốc</td></tr>
+<tr><td>Product → Gateway → Web</td><td>Hiển thị ảnh, giá và biến thể để chọn mua</td></tr></table></figure>
+<figure id="cart"><h2>Chọn hàng theo shop</h2><table>
+<tr><td>Web → Gateway → Order</td><td><code>POST /cart/items</code> · thêm mặt hàng</td></tr>
+<tr><td>Order → Product</td><td><code>GET /products/:id</code> · kiểm tra biến thể, tồn kho</td></tr>
+<tr><td>Web → Gateway → Order</td><td><code>PATCH /cart/selection</code> · chọn các dòng cần mua</td></tr>
+<tr><td>Order → Product</td><td><code>POST /internal/products/lookup</code> · lấy theo lô</td></tr>
+<tr><td>Order → Gateway → Web</td><td>Trả giỏ đã cập nhật để Web nhóm theo shop</td></tr></table></figure>
+<figure id="checkout"><h2>Tạo đơn COD</h2><table>
+<tr><td>Web → Gateway → Order</td><td><code>POST /orders</code> kèm <code>Idempotency-Key</code></td></tr>
+<tr><td>Order → Auth</td><td><code>GET /auth/addresses/:id</code> · lấy địa chỉ</td></tr>
+<tr><td>Order → Product</td><td><code>POST /internal/products/reserve</code> · giữ kho</td></tr>
+<tr><td>Order → PostgreSQL</td><td>Ghi đơn theo shop, voucher và sự kiện cùng lúc</td></tr>
+<tr><td>Order → Product</td><td><code>POST /internal/products/confirm</code> · chốt giữ kho</td></tr>
+<tr><td>Order → Gateway → Web</td><td>Trả danh sách đơn đã tạo cho người mua</td></tr></table>
+<p><b>Nếu ghi đơn thất bại</b> → Order gọi <code>POST /internal/products/release-reservation</code> để hoàn kho.</p></figure>
+<figure id="fulfil"><h2>Xử lý đơn của shop</h2><table>
+<tr><td>Web người bán → Gateway → Order</td><td><code>GET /orders/seller</code> · xem đơn của shop</td></tr>
+<tr><td>Web người bán → Gateway → Order</td><td><code>PATCH /orders/:id/status</code> · gửi trạng thái mới</td></tr>
+<tr><td>Order → PostgreSQL</td><td>Kiểm tra quyền và bước chuyển, ghi lịch sử và sự kiện</td></tr>
+<tr><td>Outbox → RabbitMQ → Realtime</td><td>Chuyển sự kiện thay đổi trạng thái đơn</td></tr>
+<tr><td>Realtime → Web</td><td>Socket.IO báo thay đổi cho người dùng đang kết nối</td></tr></table>
+<p><b>Luồng giao thành công</b> · Chờ xác nhận → Đã xác nhận → Đang giao → Đã giao.</p></figure></main>
+<style>svg{display:block;width:100%;height:auto}figure table{display:none}</style>
+<script>
+const flows={
+catalog:[['Web','Gateway','Product','Redis / DB'],[[0,1,'GET /products hoặc GET /products/:id'],[1,2,'Chuyển yêu cầu đọc'],[2,3,'Đọc cache, nếu thiếu thì truy vấn DB'],[3,2,'Dữ liệu sản phẩm'],[2,1,'Danh sách hoặc chi tiết'],[1,0,'Hiển thị giá, ảnh và biến thể']]],
+cart:[['Web / Gateway','Order','Order DB','Product'],[[0,1,'POST /cart/items'],[1,3,'GET /products/:id · kiểm tra tồn'],[0,1,'PATCH /cart/selection'],[1,2,'Lưu các dòng được chọn'],[1,3,'POST /internal/products/lookup'],[1,0,'Trả giỏ để Web nhóm theo shop']]],
+checkout:[['Web / Gateway','Order','Auth','Product'],[[0,1,'POST /orders + Idempotency-Key'],[1,2,'GET /auth/addresses/:id'],[1,3,'POST /internal/products/reserve'],[1,1,'Ghi đơn theo shop + voucher + outbox'],[1,3,'POST /internal/products/confirm'],[1,0,'Trả các đơn đã tạo']]],
+fulfil:[['Web / Gateway','Order','RabbitMQ','Realtime'],[[0,1,'GET /orders/seller'],[0,1,'PATCH /orders/:id/status'],[1,1,'Ghi trạng thái, lịch sử và outbox'],[1,2,'Worker gửi sự kiện đổi trạng thái'],[2,3,'Chuyển sự kiện'],[3,0,'Socket.IO báo cho người dùng đang kết nối']]]};
+for(const [id,[actors,steps]] of Object.entries(flows)){
+ const fig=document.getElementById(id),ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ const height=62+steps.length*57;svg.setAttribute('viewBox','0 0 980 '+height);svg.setAttribute('role','img');svg.setAttribute('aria-label',fig.querySelector('h2').textContent);
+ fig.querySelector('table').after(svg);
+ function add(tag,attrs,txt){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(txt)n.textContent=txt;svg.append(n);return n}
+ const xx=i=>112+i*252;
+ actors.forEach((a,i)=>{const x=xx(i);add('line',{x1:x,x2:x,y1:38,y2:height-6,stroke:'#9db4bb','stroke-dasharray':'5 5'});add('rect',{x:x-100,y:2,width:200,height:38,rx:6,fill:'#164e49'});add('text',{x,y:29,'text-anchor':'middle',fill:'white','font-size':22},a)});
+ steps.forEach(([a,b,msg],i)=>{const y=88+i*57,x=xx(a),z=xx(b),self=a===b,dir=self?-1:Math.sign(z-x),labelX=self?x+16:(x+z)/2;
+ add('path',{d:self?'M '+x+' '+(y-5)+' h 90 v 12 h -90':'M '+x+' '+y+' H '+z,fill:'none',stroke:'#19726b','stroke-width':3});
+ const yy=y+(self?7:0);add('polygon',{points:z+','+yy+' '+(z-dir*11)+','+(yy-6)+' '+(z-dir*11)+','+(yy+6),fill:'#19726b'});
+ add('text',{x:labelX,y:y-12,'text-anchor':self?'start':'middle','font-size':21,fill:'#17354a',stroke:'white','stroke-width':6,'paint-order':'stroke'},msg)
+ })
+}
+</script>
+</html>

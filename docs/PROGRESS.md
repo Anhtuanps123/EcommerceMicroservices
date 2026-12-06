@@ -26,9 +26,9 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 9 | CI, load test, deploy, báo cáo | 🔄 (9.1, 9.2, 9.7–9.9, 9.11 xong; 9.10 đang test web; 9.3 deploy Azure: đã tạo VM 2026-12-05; 9.5c đổi secret khi deploy) |
 | 10 | Các luồng Figma mở rộng (sau bộ MVP Phase 7) | 🔄 (10.1–10.7, 10.15 xong) |
 
-**Đang làm:** 9.3 deploy Azure (VM `markethub-vm` East Asia, `52.175.126.50`, SSH OK, đang **Stopped (deallocated)** — Start trên Portal trước khi làm tiếp; người dùng tự cài Docker / deploy, Claude hỗ trợ); 9.13 đã sửa và kiểm thử trên Docker. 9.6 thanh toán còn chờ.
+**Đang làm:** 9.3 deploy Azure (VM `markethub-vm` East Asia, `52.175.126.50`, đã chạy tại **https://52-175-126-50.sslip.io**, API `https://api.52-175-126-50.sslip.io`; còn test tay 9.3j, Google login/SMTP, commit file deploy); 9.13 đã sửa và kiểm thử trên Docker. 9.6 thanh toán còn chờ.
 **Hoàn tất bổ sung:** 9.18 vẽ luồng checkout chi tiết, xử lý nhiều request và trường hợp Product cache miss (2026-11-29).
-**Task kế tiếp:** 9.3e SSH + cài Docker trên VM → 10.8 Wishlist + theo dõi shop → 1.18 Google login (compose) → 1.10 gửi email thật (chờ Gmail App Password) → 9.3 Deploy Cloud / VPS (kèm 9.5c đổi secret thật) → 9.4 Báo cáo hiệu năng
+**Task kế tiếp:** 9.3j test tay trên domain → 9.3a/d SMTP + Google login production → 10.8 Wishlist + theo dõi shop → 1.18 Google login (compose) → 1.10 gửi email thật (chờ Gmail App Password) → 9.3 Deploy Cloud / VPS (kèm 9.5c đổi secret thật) → 9.4 Báo cáo hiệu năng
 
 ### ▶ Phiên sau bắt đầu từ đây (ghi 2026-11-04)
 
@@ -224,6 +224,15 @@ Ghi chú chạy test:
 - ✅ 8.3 Web Next.js vào Docker (phát sinh 2026-11-25): `apps/web/Dockerfile` (output standalone), service `web` :3005 trong compose profile `app`, SSR gọi Gateway qua `API_INTERNAL_URL=http://api-gateway:3000`, trình duyệt gọi `NEXT_PUBLIC_API_URL` (build arg, mặc định localhost:3000); build xong, http://localhost:3005 trả 200
 
 ### Phase 9 – CI / Hiệu năng / Deploy 🔄
+
+- ✅ 9.4h Tài liệu báo cáo MarketHub (cập nhật 07/12/2026)
+  - [Báo cáo tiến độ 10 trang](https://docs.google.com/document/d/1498nIT89CWgnB0GpEquLv3Zv67JgLVxElCzqAoL0SaM/edit) là bản dùng để trình bày. [Báo cáo đồ án gốc](https://docs.google.com/document/d/18EAFRJT5A8EBBlbMWuSTi5iOE5sMA9eJ4RzqmUdvnmU/edit) dùng để tra cứu mô tả hệ thống và danh sách màn hình.
+  - **Kịch bản demo.** Khách chọn hàng từ hai cửa hàng và đặt COD một lần. MarketHub tạo hai đơn riêng, mỗi cửa hàng xử lý đơn của mình và khách theo dõi từng đơn. [Sơ đồ hoạt động](./DEMO_ACTIVITY.html)
+  - **Minh chứng trong báo cáo.** Bản 10 trang có 9 hình gồm sơ đồ hoạt động, sơ đồ kiến trúc, bốn luồng API (tra cứu sản phẩm, chọn hàng trong giỏ, đặt COD, xử lý đơn) và ba ảnh Figma (chi tiết sản phẩm, thanh toán COD, quản lý sản phẩm). [Kiến trúc dịch vụ](./SERVICE_FLOW.html) · [Bốn luồng API](./API_FLOWS.html)
+  - **Đã kiểm thử.** Trên Docker, bộ kiểm thử đơn hàng đạt 55/55 và cả 7 ca gửi lại yêu cầu đặt hàng đều đạt. Trên Azure, nhóm đã xác minh HTTPS, đăng nhập và kết nối Socket.IO ngày 05/12/2026.
+  - **Còn chờ nghiệm thu.** Trên tên miền demo, cần đặt một giỏ hàng của hai cửa hàng, đối chiếu hai mã đơn ở tài khoản khách và kiểm tra từng cửa hàng chỉ thấy đúng đơn của mình. Khi A cập nhật trạng thái, khách phải thấy đơn A thay đổi và đơn B giữ nguyên. Các việc còn mở gồm cấu hình email khôi phục mật khẩu, đăng nhập Google và tích hợp VNPay/MoMo trên sandbox.
+- ✅ 9.4g Viết lại tổng quan demo và bổ sung sơ đồ hoạt động đặt hàng đa cửa hàng vào báo cáo.
+- ✅ 9.4f Bổ sung luồng API, minh chứng và kết quả kiểm tra bố cục vào báo cáo tiến độ MarketHub.
 - ✅ 9.29 Gộp sơ đồ kiến trúc và 3 ERD Archify vào một HTML tương tác tự chứa tại `.archify/ecommerce-diagrams.html`, có điều hướng giữa 4 sơ đồ; Chrome headless xác nhận cả 4 tải PASS.
 - ✅ 9.28 Tạo 3 ERD Archify tương tác tại `.archify/erd-ecommerce-20261130-173000/` cho auth_db (3 bảng, 2 FK), product_db (6 bảng, 3 FK), order_db (13 bảng, 10 FK); đầy đủ cột vật lý, phân biệt FK thật với ID tham chiếu giữa service, kiểm tra nguồn/HTML/Chrome PASS.
 - ✅ 9.27 Dùng Archify phân tích repository và tạo sơ đồ kiến trúc HTML tương tác tại `.archify/architecture-ecommerce-20261130-171334/ecommerce-architecture.html` (frontend, backend, API, database, authentication, external services); nguồn tham chiếu được xác minh, kiểm tra HTML/Chrome PASS.
@@ -302,21 +311,25 @@ Ghi chú chạy test:
     - ✅ Tạo VM (2026-12-05, Portal qua Claude in Chrome): `markethub-vm` · RG `Markethub-rg` · **East Asia** (Southeast Asia: mọi size `NotAvailableForSubscription` với gói Student) · Ubuntu Server 24.04 LTS x64 · **Standard_B2als_v2** (2 vCPU, 4GB, ~$38.4/tháng; không có B2s) · SSH key `~/.ssh/id_ed25519.pub`, user `azureuser` · Inbound 22, 80, 443 · OS disk 64GB StandardSSD_LRS · xoá IP/NIC cùng VM · không bật auto-shutdown (demo cần chạy liên tục)
     - ✅ IP public **Static `52.175.126.50`**, DNS **`markethub-demo.eastasia.cloudapp.azure.com`** (đã resolve)
     - ✅ SSH `ssh azureuser@52.175.126.50` (key `id_ed25519` có passphrase → `ssh-add --apple-use-keychain ~/.ssh/id_ed25519` một lần); VM 2 vCPU, 3.8GB RAM, disk 61GB, chưa có Docker → tiếp: cài Docker, f–j
+    - ✅ Docker 29.10.1 + Compose v5.8.1, swap 4GB (`/etc/fstab`), user `azureuser` thuộc group docker
+    - ✅ Deploy key `~/.ssh/github_deploy` (read-only) trên VM, đã thêm vào GitHub repo Deploy keys
     - Chi phí: tính theo giờ chạy, B2s ~30–40 USD/tháng nếu 24/7. Không dùng → **Stop trên Portal** (Stopped (deallocated), chỉ còn phí disk ~5 USD/tháng); `shutdown` trong Ubuntu vẫn tính tiền
-  - ⬜ f. Domain: `api.<domain>` → VPS, `<domain>` → web
-  - ⬜ g. HTTPS: Caddy reverse proxy trước Gateway :3000 (tự cấp cert)
-  - ⬜ h. Image: build ở máy / GitHub Actions → push GHCR → VPS `pull` (VPS nhỏ build Prisma image quá nặng)
-  - ⬜ i. Lên server: `.env` production (a–c, 1.12), migrate, seed ADMIN + sản phẩm mẫu
-  - ⬜ j. Test end-to-end trên domain thật: đăng ký, Google login, quên mật khẩu, mua hàng, realtime
+  - ✅ f. Domain: `api.<domain>` → VPS, `<domain>` → web — tạm dùng **sslip.io** (`52-175-126-50.sslip.io`, `api.52-175-126-50.sslip.io`), sau đổi domain free Student Pack (chỉ sửa `.env` + Caddyfile + build lại web)
+  - ✅ g. HTTPS: Caddy reverse proxy trước Gateway :3000 (tự cấp cert) — `infrastructure/docker-compose.prod.yml` (override: đóng port DB/Redis/RabbitMQ, mật khẩu Postgres từ env, Gateway/web chỉ 127.0.0.1, thêm Caddy 80/443) + `infrastructure/Caddyfile` + `.env.prod.example`
+  - ✅ h. Image: **build trên VM** (Mac M1 ra arm64, `gh` token hỏng → chưa GHCR): `~/bin/build-all.sh` build lần lượt 9 image ~17 phút, RAM + swap đủ
+  - ✅ i. Lên server: (phát sinh: sửa `seed-demo.mjs` — FREESHIP30K dùng cho đơn tai nghe 890k đã miễn ship → 400, chuyển sang đơn chuột 249k ✅) `.env` production (a–c, 1.12), migrate, seed ADMIN + sản phẩm mẫu `.env` production (secret `openssl rand`, chmod 600, chỉ trên VM), `dc up -d` 10 container, seed demo bằng container `node:24-slim` trong mạng compose. Google/SMTP chưa điền (a, d)
+  - 🔄 j. Test end-to-end (smoke 2026-12-05 PASS: HTTPS Let's Encrypt, login, 5 đơn đủ trạng thái, 20 sp, socket.io 200, CORS 204, port 3000/5433/6379/5672/15672 đóng; còn test tay trên trình duyệt) trên domain thật: đăng ký, Google login, quên mật khẩu, mua hàng, realtime
 - ⬜ 9.4 Báo cáo đánh giá hiệu năng & khả năng mở rộng
   - ✅ a. Báo cáo tổng (Google Doc, Times New Roman): tính năng, kiến trúc, Figma (link + hình có tên), kiểm thử, phụ lục (phát sinh 2026-11-18) — [doc](https://docs.google.com/document/d/18EAFRJT5A8EBBlbMWuSTi5iOE5sMA9eJ4RzqmUdvnmU/edit); còn chèn tay Hình 5 (Checkout), Hình 7 (Login)
   - ✅ b. Sửa font Times New Roman (bị mất khi đặt namedStyleType) + mục lục có link tới heading, danh mục hình link Figma
-  - ⬜ c. Hoàn thiện doc (làm tiếp 2026-11-19, phần làm tay trên Google Docs):
-    - Chèn Hình 5 (Checkout, node 14-1475) + Hình 7 (Login, node 15-2100) vào ô `[CHÈN HÌNH X TẠI ĐÂY …]` (Figma Starter hết lượt MCP)
+  - ⬜ c. Hoàn thiện các mục còn cần thông tin hoặc thao tác tay:
+    - ✅ Chèn Hình 5 (Checkout, node 14-1475) + Hình 7 (Login, node 15-2100) từ Figma bằng plugin bridge (2026-12-06)
     - Điền Khoa + GVHD ở trang bìa
     - Đánh số trang: Insert → Page numbers → chân trang, More options → "Different first page" (bỏ số trang bìa), font số trang TNR
     - (Tuỳ chọn) Mục lục có số trang: xoá mục lục viết tay → Insert → Table of contents (kiểu có số) → ⟳ cập nhật
     - Rà lại nội dung, bổ sung kết quả deploy (9.3) / VNPay (9.6) khi làm xong
+  - ✅ d. Cập nhật Google Doc báo cáo tiến độ (2026-12-06): bổ sung mục 3.6 về tính năng đã có/chưa có, vấn đề và hướng xử lý; sửa các nhận định cũ về Azure, JWT, SMTP, Google OAuth; chèn ảnh Figma Checkout và Login. Phần VNPay chờ 9.6 hoàn tất.
+  - ✅ e. Tạo [Google Doc báo cáo tiến độ ngắn](https://docs.google.com/document/d/1498nIT89CWgnB0GpEquLv3Zv67JgLVxElCzqAoL0SaM/edit) (10 trang, 2026-12-06): chắt lọc tính năng và vấn đề từ PROGRESS; chạy/chụp 3 sơ đồ HTML `docs/SERVICE_FLOW.html`, chèn 3 ảnh Figma, xuất PDF kiểm tra số trang và đọc lại nội dung/ảnh.
 - ⬜ 9.6 Thanh toán online thử nghiệm qua **VNPay Sandbox + MoMo Test** (không thu tiền thật; giữ COD):
   - ⬜ a. Rà soát checkout, Order Service, Gateway và trạng thái thanh toán hiện có; chốt cách gắn một giao dịch với từng đơn/seller, xử lý tạo đơn nhiều seller và tránh tạo giao dịch trùng.
   - ⬜ b. Cấu hình riêng thông tin kết nối test qua env, không commit secret; đăng ký/lấy thông tin merchant sandbox VNPay và MoMo.
@@ -366,6 +379,26 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-12-07 (9.4h)
+
+- ✅ Đối chiếu hai Google Docs và thêm mục tra cứu tại Phase 9, kèm nguồn HTML của các sơ đồ, kết quả kiểm thử và tiêu chí nghiệm thu trên tên miền demo.
+
+### 2026-12-07 (9.4g)
+
+- ✅ Viết lại trang mở đầu báo cáo, nêu kết quả Docker, Azure và tiêu chí nghiệm thu hai đơn độc lập. Chạy `docs/DEMO_ACTIVITY.html`, chụp sơ đồ bốn làn bằng Playwright và chèn vào Google Doc. Kiểm tra trang đầu trên PDF xuất ra, báo cáo giữ 10 trang.
+
+### 2026-12-07 (9.4f)
+
+- ✅ Chỉnh trực tiếp báo cáo tiến độ MarketHub: thêm 4 sơ đồ trình tự API từ `docs/API_FLOWS.html`, chụp lại kiến trúc từ `docs/SERVICE_FLOW.html`, giữ 3 ảnh Figma. Đối chiếu checkout/outbox với mã nguồn và kết quả 9.22–9.24. Xuất PDF, kiểm tra 10 trang và 8 hình.
+
+
+### 2026-12-06 (9.4e)
+- ✅ Tạo báo cáo tiến độ Google Doc riêng: 10 trang, 10 mục, 6 hình (3 sơ đồ HTML chạy trên trình duyệt + 3 màn Figma). PDF xuất được 10 trang; Google Docs đọc lại có đủ 6 inline image, không còn placeholder. Không sửa code/commit/push.
+
+### 2026-12-06 (9.4d)
+- ✅ Rút ngắn chú thích và danh mục Hình 1–11; xoá đoạn chữ chú thích bị lặp và mục lục lỗi nằm giữa các ảnh, giữ đủ 11 ảnh Figma. Đọc lại Google Doc: mỗi ảnh có một tên ngắn, không còn đoạn lặp.
+- ✅ Đối chiếu PROGRESS, context, HTML luồng service và Figma; cập nhật Google Doc báo cáo, thêm ảnh Checkout/Login qua Figma MCP. Đã đọc lại nội dung và xác nhận hai inline image xuất hiện đúng vị trí. Mục 9.4c còn Khoa, GVHD, số trang và cập nhật VNPay khi tính năng hoàn tất.
 
 ### 2026-11-30 (9.13)
 - ✅ Tái hiện lỗi giỏ gọi Product theo từng item và xoá voucher đã dùng bằng unit test đỏ; sửa batch lookup, giới hạn giỏ, chặn trùng mã voucher, bảo toàn usage. Gia cố upload (role, magic bytes, 20 request/phút/IP), giữ ID biến thể khi đổi/hoán đổi SKU, kiểm lại session socket mỗi 30 giây. Mục i đã được sửa trước phiên này, `tsc --noEmit` PASS.
@@ -424,6 +457,8 @@ Ghi chú chạy test:
 
 ### 2026-12-05
 - ✅ 9.3e Tạo VM Azure trên Portal (Claude in Chrome): `markethub-vm`, East Asia, Standard_B2als_v2, Ubuntu 24.04, disk 64GB Standard SSD, cổng 22/80/443; IP Static `52.175.126.50`, DNS `markethub-demo.eastasia.cloudapp.azure.com`. Southeast Asia không cho gói Student tạo VM. SSH OK sau khi `ssh-add` key; cuối phiên Stop VM (deallocated)
+- ✅ 9.3e Start lại VM; cài Docker 29.10.1 + Compose v5.8.1, swap 4GB; deploy key GitHub, clone repo
+- ✅ 9.3f–i Deploy chạy tại https://52-175-126-50.sslip.io (sslip.io tạm, sau đổi domain Student Pack): thêm `infrastructure/docker-compose.prod.yml`, `Caddyfile`, `.env.prod.example`; build 9 image trên VM (~17 phút), `.env` secret ngẫu nhiên, seed demo; sửa `seed-demo.mjs` (FREESHIP30K trên đơn đã miễn ship → 400). Smoke test HTTPS PASS, port nội bộ đóng
 
 ### 2026-11-24
 - 🔄 9.3e Đăng ký GitHub Student Pack + **Azure for Students** ($100, không cần thẻ) thành công; ghi cấu hình VM cần tạo vào 9.3e, phiên sau tạo VM

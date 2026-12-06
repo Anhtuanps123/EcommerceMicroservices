@@ -233,7 +233,7 @@ postman            → auth 18/18, product 30/30, order 46/46 PASS (newman, qua 
 apps/web           :3005  → Next.js 16 + Tailwind 4, design token Figma, Header/Footer, API client (7.1), Auth + Tài khoản (7.2), sản phẩm (7.3), giỏ + đặt hàng + đơn của tôi (7.4), kênh người bán (7.5), thông báo realtime (7.6), responsive, Admin danh mục (7.7) ✅
 ```
 
-CI: `.github/workflows/ci.yml` (push main / PR → install, prisma generate, `pnpm build`, `pnpm lint` (oxlint 5 service), `pnpm -r test`). Load test: `loadtest/` (k6, mục LOAD TEST). Chưa có: deploy.
+CI: `.github/workflows/ci.yml` (push main / PR → install, prisma generate, `pnpm build`, `pnpm lint` (oxlint 5 service), `pnpm -r test`). Load test: `loadtest/` (k6, mục LOAD TEST). Deploy: Azure VM (mục DEPLOY).
 
 **Current target: Phase 9.3 deploy / 9.4 báo cáo.** Phase 0–8 xong.
 
@@ -1043,6 +1043,17 @@ docker exec -i infrastructure-postgres-1 psql -U postgres -d product_db < loadte
 
 → cache tăng throughput ~2x, giảm p95 ~40–50%; detail/search hưởng lợi nhiều nhất (p95 119 → 54ms, 109 → 50ms)
 
+# DEPLOY (Azure VM, 9.3)
+
+- VM `markethub-vm` (Azure for Students, East Asia, B2als_v2 2 vCPU / 4GB + swap 4GB, Ubuntu 24.04), IP static `52.175.126.50`, `ssh azureuser@52.175.126.50`
+- Web `https://52-175-126-50.sslip.io`, API `https://api.52-175-126-50.sslip.io` (sslip.io tạm; đổi domain = sửa `.env` + build lại web)
+- `infrastructure/docker-compose.prod.yml` ghi đè compose: Postgres/Redis/RabbitMQ không public, `POSTGRES_PASSWORD` từ env, Gateway/web chỉ `127.0.0.1`, **Caddy** (`infrastructure/Caddyfile`, `WEB_DOMAIN`/`API_DOMAIN`) mở 80/443 + Let's Encrypt tự động
+- Secret: `infrastructure/.env` trên VM (mẫu `.env.prod.example`, không commit); ADMIN `admin@test.com`, mật khẩu ngẫu nhiên trong `.env`
+- Trên VM: `~/bin/dc` = `docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app`; build trên VM bằng `~/bin/build-all.sh` (~17 phút, Mac M1 build ra arm64 nên không dùng)
+- Cập nhật code: `git pull` → `build-all.sh` (hoặc `dc build <service>`) → `dc up -d`
+- Seed: `docker run --rm --network infrastructure_default -v ~/EcommerceMicroservices/scripts:/scripts:ro -e API_URL=http://api-gateway:3000 -e ADMIN_EMAIL -e ADMIN_PASSWORD node:24-slim node /scripts/seed-demo.mjs` (sau `set -a; . ./.env`)
+- Không dùng → Stop VM trên Portal (deallocated, chỉ tính phí disk)
+
 # CODING RULES
 
 ## 19. Style chung
@@ -1263,7 +1274,7 @@ Còn treo:
 - Forgot password: code gửi email xong, chưa test SMTP thật (1.10)
 - Google login trên compose cần cấu hình OAuth/test thật (1.18); refresh token tuỳ chọn chưa có (1.11)
 - Lỗi review 9.13, thanh toán thử VNPay/MoMo 9.6, luồng Figma 10.8–10.14
-- Deploy 9.3: đổi `JWT_SECRET`, `INTERNAL_API_KEY` thật, domain/HTTPS, kiểm thử production; báo cáo 9.4
+- Deploy 9.3: đã chạy trên Azure (mục DEPLOY); còn Google login / SMTP production, domain thật, test tay; báo cáo 9.4
 
 Repo: https://github.com/Anhtuanps123/EcommerceMicroservices (branch `main`)
 
