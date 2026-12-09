@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Voucher } from '../generated/prisma/client.js';
-import { voucherDiscount, voucherError } from './voucher.service.js';
+import { VoucherService, voucherDiscount, voucherError } from './voucher.service.js';
 
 const day = 86_400_000;
 const make = (v: Partial<Record<keyof Voucher, unknown>>) =>
@@ -18,4 +18,14 @@ describe('voucherError', () => {
   it('hết lượt', () => expect(voucherError(make({ usedCount: 10 }), 'b', 100)).toMatch(/hết lượt/));
   it('chưa đủ đơn tối thiểu', () => expect(voucherError(make({ minOrder: 200000 }), 'b', 100000)).toMatch(/tối thiểu/));
   it('hợp lệ', () => expect(voucherError(make({ sellerId: 'b' }), 'b', 100)).toBeNull());
+});
+
+describe('VoucherService.remove', () => {
+  it('keeps a used voucher and its usage history', async () => {
+    const prisma = { voucher: { findUnique: vi.fn().mockResolvedValue({ id: 'voucher', sellerId: 'seller', usedCount: 1 }), delete: vi.fn(), deleteMany: vi.fn().mockResolvedValue({ count: 0 }) } };
+    const service = new VoucherService(prisma as never);
+    await expect(service.remove('voucher', { sub: 'seller', role: 'SELLER' } as never)).rejects.toMatchObject({ status: 400 });
+    expect(prisma.voucher.delete).not.toHaveBeenCalled();
+    expect(prisma.voucher.deleteMany).toHaveBeenCalledWith({ where: { id: 'voucher', usedCount: 0, usages: { none: {} } } });
+  });
 });

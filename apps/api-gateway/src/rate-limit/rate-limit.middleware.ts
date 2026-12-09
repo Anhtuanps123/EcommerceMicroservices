@@ -14,20 +14,23 @@ export class RateLimitMiddleware implements NestMiddleware, OnModuleDestroy {
   private readonly redis: Redis;
   private readonly limit: number;
   private readonly authLimit: number;
+  private readonly mediaLimit: number;
 
   constructor(config: ConfigService) {
     this.redis = new Redis(config.getOrThrow<string>('REDIS_URL'), { enableOfflineQueue: false, maxRetriesPerRequest: 1 });
     this.redis.on('error', (e) => this.logger.warn(`Redis error: ${e.message}`));
     this.limit = Number(config.get('RATE_LIMIT') ?? 300);
     this.authLimit = Number(config.get('AUTH_RATE_LIMIT') ?? 20);
+    this.mediaLimit = Number(config.get('MEDIA_UPLOAD_RATE_LIMIT') ?? 20);
   }
 
   async use(req: Request, res: Response, next: NextFunction) {
     const path = req.originalUrl.split('?')[0].toLowerCase().replace(/\/+$/, ''); // Express không phân biệt hoa/thường, / cuối
     const strict = STRICT_PATHS.includes(path);
-    const limit = strict ? this.authLimit : this.limit;
+    const media = path === '/media/images';
+    const limit = media ? this.mediaLimit : strict ? this.authLimit : this.limit;
     const window = Math.floor(Date.now() / 1000 / WINDOW);
-    const key = `ratelimit:${strict ? 'auth' : 'all'}:${req.ip}:${window}`;
+    const key = `ratelimit:${media ? 'media' : strict ? 'auth' : 'all'}:${req.ip}:${window}`;
 
     const result = await this.redis.multi().incr(key).expire(key, WINDOW).exec().catch(() => null);
     const count = result?.[0]?.[1] as number | undefined;

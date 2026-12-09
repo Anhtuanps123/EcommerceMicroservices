@@ -30,6 +30,14 @@ export class ReservationDto {
   reservationId!: string;
 }
 
+export class LookupProductsDto {
+  @IsArray()
+  @ArrayNotEmpty()
+  @ArrayMaxSize(100)
+  @IsUUID(undefined, { each: true })
+  ids!: string[];
+}
+
 export class ReleaseStockDto extends StockDto {
   @IsString()
   @MaxLength(100)

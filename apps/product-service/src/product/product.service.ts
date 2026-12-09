@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, NotFoundException, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { callService, type JwtPayload } from '@ecommerce/shared';
@@ -61,6 +62,14 @@ export class ProductService implements OnModuleInit, OnModuleDestroy {
     return product;
   }
 
+  // Order Service dùng khi hiển thị giỏ: một truy vấn cho nhiều product ID, tránh N HTTP request.
+  lookup(ids: string[]) {
+    return this.prisma.product.findMany({
+      where: { id: { in: ids } },
+      include: { category: { select: { id: true, name: true } }, images: { orderBy: { position: 'asc' } }, variants: true },
+    });
+  }
+
   async create(dto: CreateProductDto, user: JwtPayload) {
     const { images, variantGroups, variants, ...base } = dto;
     validateVariants(variantGroups, variants);
@@ -88,12 +97,19 @@ export class ProductService implements OnModuleInit, OnModuleDestroy {
         const skus = variants.map((v) => v.sku);
         const conflicting = await tx.productVariant.findFirst({ where: { sellerId: current.sellerId, sku: { in: skus }, productId: { not: id } } });
         if (conflicting) throw new ConflictException('SKU already exists in this shop');
-        await tx.productVariant.deleteMany({ where: { productId: id, sku: { notIn: skus } } });
-        for (const variant of variants) await tx.productVariant.upsert({
-          where: { sellerId_sku: { sellerId: current.sellerId, sku: variant.sku } },
-          update: { ...variant },
-          create: { ...variant, productId: id, sellerId: current.sellerId },
-        });
+        const combination = (value: { option1: string; option2?: string | null }) => JSON.stringify([value.option1, value.option2 ?? null]);
+        const existingByCombination = new Map(current.variants.map((variant) => [combination(variant), variant]));
+        const keptIds = variants.map((variant) => existingByCombination.get(combination(variant))?.id).filter((value): value is string => !!value);
+        await tx.productVariant.deleteMany({ where: { productId: id, id: { notIn: keptIds } } });
+        // Free the seller-wide unique SKUs before applying renames or swaps.
+        for (const existing of current.variants.filter((variant) => keptIds.includes(variant.id))) {
+          await tx.productVariant.update({ where: { id: existing.id }, data: { sku: `__tmp_${randomUUID()}` } });
+        }
+        for (const variant of variants) {
+          const existing = existingByCombination.get(combination(variant));
+          if (existing) await tx.productVariant.update({ where: { id: existing.id }, data: { ...variant } });
+          else await tx.productVariant.create({ data: { ...variant, productId: id, sellerId: current.sellerId } });
+        }
       }
       if (images) {
         await tx.productImage.deleteMany({ where: { productId: id } });

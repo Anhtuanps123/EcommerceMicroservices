@@ -152,6 +152,7 @@ services:
       REALTIME_SERVICE_URL: http://realtime-service:3004
       RATE_LIMIT: ${RATE_LIMIT:-300}
       AUTH_RATE_LIMIT: ${AUTH_RATE_LIMIT:-20}
+      MEDIA_UPLOAD_RATE_LIMIT: ${MEDIA_UPLOAD_RATE_LIMIT:-20}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3005}
     ports:
       - "3000:3000"

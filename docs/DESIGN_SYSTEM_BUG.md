@@ -2,7 +2,7 @@
 
 > Rà soát tĩnh ngày 2026-11-29 theo `architecture-patterns`. Tên file giữ theo yêu cầu; nội dung là lỗi và rủi ro **kiến trúc service**, không phải lỗi UI design system. Chưa kiểm thử bằng cách dừng tiến trình hoặc RabbitMQ giữa giao dịch.
 
-## Trạng thái triển khai (2026-11-29, task 9.22)
+## Trạng thái triển khai (cập nhật 2026-11-30, task 9.23)
 
 | Mục | Trạng thái | Nghiệm thu trên compose |
 | --- | --- | --- |
@@ -11,7 +11,7 @@
 | C. Outbox | ✅ | `OutboxEvent` ghi cùng transaction, worker 2s, backoff. Tắt RabbitMQ + restart Order → event phát sau khi RabbitMQ bật lại. Publish timeout 5s + backoff, worker 60s xoá bản ghi đã gửi > 7 ngày và log `pending/failing/oldestAge` (9.24). **Còn:** Realtime vẫn `noAck` + queue exclusive (thông báo tạm thời, web refetch khi reconnect) |
 | D. Deadline + 401/503 | ✅ | Timeout Gateway upstream 10s, Gateway/Realtime/Order → Auth 3s, Order → Product 5s. Auth treo → 503 sau ~3s, Auth chết → 503, token sai 401. `callService` (@ecommerce/shared): retry 1 lần khi lỗi kết nối / 5xx cho đọc + thao tác idempotent (không retry reserve, không retry khi timeout), log `dependency=`; Realtime trả "Service unavailable" khi Auth lỗi, web kết nối lại sau 5s (9.25). **Còn:** metrics/dashboard |
 | E. Worker tự duyệt trả hàng | ✅ | Worker 60s, batch 100, status + history + outbox 1 transaction; GET không ghi. 2 instance Order chạy cùng lúc → 1 history, 1 event |
-| F. Tách use case/port | ⬜ | Task 9.23, làm trước khi thêm VNPay/MoMo |
+| F. Tách use case/port | ✅ | `CheckoutUseCase` thuần TypeScript + port address/attempt/cart/inventory/orders; `OrderService` giữ các adapter HTTP/Prisma/Outbox. Test use case bằng adapter giả, Order unit 31/31, Postman Order 55 request qua Gateway exit 0 (9.23) |
 
 ## Đang làm đúng
 

@@ -27,6 +27,7 @@ export class RealtimeGateway implements OnGatewayInit, OnGatewayConnection {
       if (session === undefined && response?.status !== 404) return next(new Error('Service unavailable'));
       if (!session || session.sessionVersion !== payload.sessionVersion || session.role !== payload.role) return next(new Error('Unauthorized'));
       socket.data.user = payload;
+      socket.data.token = token;
       next();
     });
   }
@@ -35,6 +36,21 @@ export class RealtimeGateway implements OnGatewayInit, OnGatewayConnection {
     const user: JwtPayload = socket.data.user;
     void socket.join(`user:${user.sub}`);
     this.logger.log(`${user.email} connected`);
+    const timer = setInterval(() => void this.revalidate(socket), 30_000);
+    timer.unref();
+    socket.once('disconnect', () => clearInterval(timer));
+  }
+
+  private async revalidate(socket: Socket) {
+    if (!socket.connected) return;
+    const payload = await this.jwt.verifyAsync<JwtPayload>(socket.data.token).catch(() => null);
+    if (!payload) return void socket.disconnect(true);
+    const response = await callService(`${this.config.getOrThrow('AUTH_SERVICE_URL')}/auth/internal/session/${payload.sub}`, {
+      service: 'auth', timeoutMs: 3_000, retries: 1, logger: this.logger,
+      headers: { 'x-internal-key': this.config.getOrThrow('INTERNAL_API_KEY') },
+    }).catch(() => null);
+    const session = response?.ok ? await response.json().catch(() => null) as { sessionVersion: number; role: string } | null : null;
+    if (!session || session.sessionVersion !== payload.sessionVersion || session.role !== payload.role) socket.disconnect(true);
   }
 
   notify(userIds: string[], event: string, payload: object) {

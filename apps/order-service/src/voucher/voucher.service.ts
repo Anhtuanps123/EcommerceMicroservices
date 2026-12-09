@@ -58,7 +58,8 @@ export class VoucherService {
 
   async remove(id: string, user: JwtPayload) {
     await this.findOwned(id, user);
-    await this.prisma.voucher.delete({ where: { id } });
+    const { count } = await this.prisma.voucher.deleteMany({ where: { id, usedCount: 0, usages: { none: {} } } });
+    if (!count) throw new BadRequestException('Voucher đã được sử dụng, không thể xoá');
   }
 
   // Voucher shop + MarketHub đang chạy, kèm lý do không dùng được và số tiền giảm dự kiến

@@ -148,7 +148,7 @@ const cancelled = await order(buyerA, addrA.id, charger, 1);
 await status(buyerA, cancelled.id, { status: 'CANCELLED' });
 
 // Đã giao → đánh giá + seller phản hồi
-const reviewed = await order(buyerA, addrA.id, headphone, 1, 'FREESHIP30K');
+const reviewed = await order(buyerA, addrA.id, headphone, 1);
 await deliver(tech, reviewed.id, 'GHTK', 'GHTK-S1928374');
 const review = await call('POST', '/reviews', buyerA, {
   orderItemId: reviewed.items[0].id,
@@ -158,7 +158,7 @@ const review = await call('POST', '/reviews', buyerA, {
 });
 await call('POST', `/reviews/${review.id}/reply`, tech, { reply: 'Cảm ơn bạn đã ủng hộ shop, chúc bạn nghe nhạc vui vẻ!' });
 
-const mouseOrder = await order(buyerB, addrB.id, mouse, 1);
+const mouseOrder = await order(buyerB, addrB.id, mouse, 1, 'FREESHIP30K'); // < 500k mới tính phí ship
 await deliver(tech, mouseOrder.id, 'Viettel Post', 'VTP0099887766');
 await call('POST', '/reviews', buyerB, { orderItemId: mouseOrder.items[0].id, rating: 4, content: 'Chuột bấm êm, kết nối ổn định.', anonymous: true });
 

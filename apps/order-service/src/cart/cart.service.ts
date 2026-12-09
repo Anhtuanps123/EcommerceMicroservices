@@ -17,13 +17,13 @@ export class CartService {
       orderBy: { createdAt: 'asc' },
       select: { productId: true, variantId: true, quantity: true, selected: true },
     });
-    const products = await Promise.all(items.map((item) => this.products.findOne(item.productId)));
+    const products = new Map((await this.products.findMany([...new Set(items.map((item) => item.productId))])).map((product) => [product.id, product]));
     return {
-      items: items.map((item, i) => ({
+      items: items.map((item) => ({
         ...item,
         variantId: item.variantId || null,
-        product: products[i],
-        variant: item.variantId ? (products[i]?.variants?.find((v) => v.id === item.variantId) ?? null) : null,
+        product: products.get(item.productId) ?? null,
+        variant: item.variantId ? (products.get(item.productId)?.variants?.find((v) => v.id === item.variantId) ?? null) : null,
       })),
     };
   }
@@ -32,6 +32,7 @@ export class CartService {
     const cart = await this.prisma.cart.upsert({ where: { userId }, create: { userId }, update: {} });
     const key = { cartId_productId_variantId: { cartId: cart.id, productId, variantId } };
     const existing = await this.prisma.cartItem.findUnique({ where: key });
+    if (!existing && await this.prisma.cartItem.count({ where: { cartId: cart.id } }) >= 100) throw new BadRequestException('Cart can contain at most 100 items');
     await this.checkStock(productId, variantId, quantity + (existing?.quantity ?? 0));
 
     await this.prisma.cartItem.upsert({
