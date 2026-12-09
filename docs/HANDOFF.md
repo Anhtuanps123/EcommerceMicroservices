@@ -31,7 +31,7 @@
 - **10.8 Yêu thích + theo dõi shop: ✅ xong, CHƯA commit.**
   - Nhiều file đang sửa hoặc mới, xem `git status`.
   - File Prisma generated chỉ khác CRLF.
-- **Fix cuối của 10.8** ([like-button.tsx](../apps/web/src/components/like-button.tsx), [follow-button.tsx](../apps/web/src/components/follow-button.tsx)) test lại 2026-12-09 vẫn lỗi (♥ giả sau login) → sửa lần 2 bằng `useOptimistic`, chờ build web để test lại.
+- **Fix cuối của 10.8** ([like-button.tsx](../apps/web/src/components/like-button.tsx), [follow-button.tsx](../apps/web/src/components/follow-button.tsx)) test lại 2026-12-09 vẫn lỗi (♥ giả sau login) → sửa lần 2 bằng `useOptimistic`, chờ build web để test lại. Lần test 18:20: image web đã build (18:19) nhưng container vẫn tạo từ 17:24 → chưa chạy bản mới, cần `docker compose --profile app up -d web` rồi test lại.
   - Cần người dùng build lại web: `docker compose --profile app build web && docker compose --profile app up -d web`.
   - Kịch bản test: đăng xuất → bấm ♥ → login → quay lại trang thì ♥ phải **trống**.
 - **10.13 đang làm:** code a–d, f xong (người dùng chốt: mua lại cả đơn CANCELLED, tên "Hoá đơn" + ghi không phải GTGT). e: newman 61/61 + test tay mua lại / hoá đơn PASS. Còn: test hộp thoại in + fix ♥ (g) sau khi build lại web. Tài khoản test qa1013.* (mật khẩu ở scratchpad, không ghi vào repo). Sau đó → 10.11.
