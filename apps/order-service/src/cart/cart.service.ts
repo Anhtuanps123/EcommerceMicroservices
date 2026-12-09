@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { ProductClient } from '../product/product.client.js';
 import { AddCartItemDto, SelectCartItemsDto } from './dto/cart.dto.js';
@@ -41,6 +41,47 @@ export class CartService {
       update: { quantity: { increment: quantity }, selected: true },
     });
     return this.get(userId);
+  }
+
+  // Mua lại (10.13): đơn DELIVERED / CANCELLED của buyer → thêm item còn bán vào giỏ theo tồn kho hiện tại
+  async reorder(userId: string, orderId: string) {
+    const order = await this.prisma.order.findUnique({ where: { id: orderId }, include: { items: true } });
+    if (!order) throw new NotFoundException('Order not found');
+    if (order.buyerId !== userId) throw new ForbiddenException();
+    if (order.status !== 'DELIVERED' && order.status !== 'CANCELLED') throw new BadRequestException('Chỉ mua lại đơn đã giao hoặc đã huỷ');
+
+    const products = new Map((await this.products.findMany(order.items.map((item) => item.productId))).map((product) => [product.id, product]));
+    const cart = await this.prisma.cart.upsert({ where: { userId }, create: { userId }, update: {}, include: { items: true } });
+    const inCart = new Map(cart.items.map((item) => [`${item.productId}:${item.variantId}`, item.quantity]));
+    const added: { productId: string; name: string; quantity: number }[] = [];
+    const skipped: { productId: string; name: string; reason: string }[] = [];
+
+    for (const item of order.items) {
+      const variantId = item.variantId ?? '';
+      const key = `${item.productId}:${variantId}`;
+      const product = products.get(item.productId);
+      const variants = product?.variants ?? [];
+      const stock = !product ? undefined : variantId ? variants.find((v) => v.id === variantId)?.stock : variants.length ? undefined : product.stock;
+      const available = (stock ?? 0) - (inCart.get(key) ?? 0);
+      const reason = !product ? 'Sản phẩm đã ngừng bán'
+        : stock === undefined ? 'Phân loại không còn bán'
+        : available <= 0 ? 'Hết hàng'
+        : !inCart.has(key) && inCart.size >= 100 ? 'Giỏ hàng đã đầy'
+        : undefined;
+      if (reason) {
+        skipped.push({ productId: item.productId, name: item.name, reason });
+        continue;
+      }
+      const quantity = Math.min(item.quantity, available);
+      await this.prisma.cartItem.upsert({
+        where: { cartId_productId_variantId: { cartId: cart.id, productId: item.productId, variantId } },
+        create: { cartId: cart.id, productId: item.productId, variantId, quantity },
+        update: { quantity: { increment: quantity }, selected: true },
+      });
+      inCart.set(key, (inCart.get(key) ?? 0) + quantity);
+      added.push({ productId: item.productId, name: item.name, quantity });
+    }
+    return { added, skipped };
   }
 
   // Tick / bỏ tick item (items trống → cả giỏ)

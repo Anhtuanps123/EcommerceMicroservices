@@ -4,7 +4,7 @@ import { refresh } from 'next/cache';
 import { redirect, unstable_rethrow } from 'next/navigation';
 import { api, ApiError, errorMessage } from './api';
 import { authed } from './session';
-import type { Address, BuyNow, Order, OrderStatus } from './types';
+import type { Address, BuyNow, Order, OrderStatus, ReorderResult } from './types';
 
 // Lỗi đặt hàng theo status (Figma: Checkout — Lỗi)
 const PLACE_ERRORS: Record<number, { title: string; message: string }> = {
@@ -82,4 +82,16 @@ export async function changeOrderStatus(
   }
   refresh();
   return { error: undefined };
+}
+
+// Mua lại (10.13): thêm item còn bán vào giỏ → { added, skipped } để báo item bị bỏ qua
+export async function reorder(id: string, next: string) {
+  try {
+    const result = await authed(next, (token) => api<ReorderResult>(`/orders/${id}/reorder`, { method: 'POST', token }));
+    refresh();
+    return { result };
+  } catch (error) {
+    unstable_rethrow(error);
+    return { error: errorMessage(error) };
+  }
 }

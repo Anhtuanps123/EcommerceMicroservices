@@ -3,9 +3,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { PackageOpen, Store } from 'lucide-react';
-import { query } from '@/lib/api';
+import { api, query } from '@/lib/api';
 import { getCategories, getProducts, getSeller, idParam, pageParam, textParam } from '@/lib/catalog';
 import { shopName } from '@/lib/format';
+import { getCurrentUser, getToken } from '@/lib/session';
+import type { FollowStatus } from '@/lib/types';
+import { FollowButton } from '@/components/follow-button';
 import { Breadcrumb, EmptyState, Input, chipClass } from '@/components/ui';
 import { Pagination } from '@/components/pagination';
 import { ProductCard } from '@/components/product-card';
@@ -30,10 +33,15 @@ async function Shop({ params, searchParams }: PageProps<'/shop/[sellerId]'>) {
   const seller = await getSeller(sellerId);
   if (!seller) notFound();
 
-  const [categories, { items, total }] = await Promise.all([
+  const [categories, { items, total }, user, token] = await Promise.all([
     getCategories(),
     getProducts({ sellerId, search, categoryId, page, limit: LIMIT }),
+    getCurrentUser(),
+    getToken(),
   ]);
+  // Đã đăng nhập → trạng thái theo dõi; khách / lỗi → chỉ số người theo dõi
+  const guest: FollowStatus = { following: false, followers: seller.followers ?? 0 };
+  const follow = user && token ? await api<FollowStatus>(`/auth/follows/${sellerId}`, { token, cache: 'no-store' }).catch(() => guest) : guest;
   const name = shopName(seller, sellerId);
   const href = (next: { categoryId?: string; page?: number }) => `/shop/${sellerId}${query({ search, categoryId, ...next })}`;
 
@@ -49,6 +57,7 @@ async function Shop({ params, searchParams }: PageProps<'/shop/[sellerId]'>) {
           <h1 className="text-h2">{name}</h1>
           <p className="text-fg-secondary">{total} sản phẩm</p>
         </div>
+        {seller.role === 'SELLER' && user?.id !== sellerId && <FollowButton key={String(follow.following)} sellerId={sellerId} initial={follow} />}
         {/* GET form: tìm trong shop, giữ danh mục đang chọn */}
         <form className="w-full md:w-90">
           {categoryId && <input type="hidden" name="categoryId" value={categoryId} />}

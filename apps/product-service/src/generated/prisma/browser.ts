@@ -47,3 +47,8 @@ export type StockRelease = Prisma.StockReleaseModel
  * 
  */
 export type StockReservation = Prisma.StockReservationModel
+/**
+ * Model Wishlist
+ * 
+ */
+export type Wishlist = Prisma.WishlistModel

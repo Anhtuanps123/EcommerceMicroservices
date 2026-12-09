@@ -10,6 +10,7 @@ import type { Order } from '@/lib/types';
 import { RETURN_WINDOW_DAYS } from '@ecommerce/shared';
 import { OrderButtons } from '@/components/order-buttons';
 import { ReturnButton } from '@/components/return-form';
+import { ReorderButton } from '@/components/reorder-button';
 import { OrderInfo, OrderItems, OrderStatusCard, OrderTracking } from '@/components/order';
 import { Breadcrumb, Button, buttonClass } from '@/components/ui';
 
@@ -77,6 +78,10 @@ async function OrderDetail({ params }: Pick<PageProps<'/orders/[id]'>, 'params'>
               Trả hàng: {RETURN_STATUS[order.returnRequest.status].label}
             </Link>
           )}
+          {(order.status === 'DELIVERED' || order.status === 'CANCELLED') && <ReorderButton orderId={order.id} />}
+          <Link href={`/orders/${order.id}/invoice`} className={buttonClass('ghost', 'h-10 flex-1 border border-border bg-surface px-4 whitespace-nowrap md:flex-none')}>
+            Hoá đơn
+          </Link>
           <Link href="/orders" className={buttonClass('ghost', 'h-10 flex-1 border border-border bg-surface px-2 whitespace-nowrap md:flex-none md:px-4')}>
             Quay lại danh sách
           </Link>

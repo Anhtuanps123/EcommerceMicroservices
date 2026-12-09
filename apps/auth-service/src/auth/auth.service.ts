@@ -65,9 +65,10 @@ export class AuthService implements OnApplicationBootstrap {
 
   // Thông tin public (tên shop / người mua), không trả email
   async findUser(id: string) {
-    const user = await this.prisma.user.findUnique({ where: { id }, select: publicUser });
+    const user = await this.prisma.user.findUnique({ where: { id }, select: { ...publicUser, _count: { select: { followers: true } } } });
     if (!user) throw new NotFoundException('User not found');
-    return user;
+    const { _count, ...rest } = user;
+    return { ...rest, followers: _count.followers };
   }
 
   findUsers(ids: string[]) {

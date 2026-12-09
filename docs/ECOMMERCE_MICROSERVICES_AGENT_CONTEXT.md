@@ -241,7 +241,7 @@ CI: `.github/workflows/ci.yml` (push main / PR → install, prisma generate, `pn
 
 ```text
 Client → Gateway :3000 /auth/* → AUTH_SERVICE_URL (:3001) /auth/*
-Client → Gateway :3000 /products{/*path}, /categories{/*path} → PRODUCT_SERVICE_URL (:3002)
+Client → Gateway :3000 /products{/*path}, /categories{/*path}, /media, /uploads, /wishlist{/*path} → PRODUCT_SERVICE_URL (:3002)
 Client → Gateway :3000 /cart{/*path}, /orders{/*path}, /vouchers{/*path}, /reviews{/*path}, /returns{/*path} → ORDER_SERVICE_URL (:3003)
 Client → Gateway :3000 /socket.io (polling + WebSocket) → REALTIME_SERVICE_URL (:3004)
 ```
@@ -623,6 +623,17 @@ GET /auth/users?ids=a,b,c    public → [{ id, fullName, role }] (tối đa 100 
 
 Không trả email. `fullName` có thể null → UI fallback `#<6 ký tự id>`. Query dùng `ValidationPipe({ transform: true })` riêng (global không bật transform).
 
+### Theo dõi shop (JWT, `src/auth/follow.service.ts`, 10.8)
+
+```http
+GET    /auth/follows?page&limit        → { items: [{ id, fullName, role, followers, followedAt }], total, page, limit }
+GET    /auth/follows/:sellerId         → { following, followers }
+PUT    /auth/follows/:sellerId         → { following, followers } (idempotent; tự theo dõi → 400, không phải SELLER → 404)
+DELETE /auth/follows/:sellerId         → { following, followers }
+```
+
+Model `ShopFollow { followerId, sellerId, createdAt }` (@@id cặp, FK User cascade). `GET /auth/users/:id` trả thêm `followers`.
+
 ### Sổ địa chỉ (JWT, `src/auth/address.*`)
 
 ```http
@@ -749,6 +760,7 @@ model Product {
 model ProductImage { id, productId, url, position; unique(productId, position) }
 model ProductVariant { id, productId, sellerId, option1, option2?, sku, price Decimal(12,2), stock; unique(productId, option1, option2), unique(sellerId, sku) }
 model StockRelease { operationId String @id, createdAt }
+model Wishlist { userId, productId (FK cascade), createdAt; @@id([userId, productId]) }   // 10.8
 ```
 
 `.env`: `PORT=3002`, `DATABASE_URL=.../product_db`, `JWT_SECRET` (trùng auth-service để verify token), `REDIS_URL="redis://localhost:6379"`, `INTERNAL_API_KEY` (key cho API nội bộ, Order Service dùng cùng giá trị).
@@ -805,6 +817,17 @@ POST /internal/products/release-reservation   { reservationId } → 204 (tạo �
 - Release: transaction tạo `StockRelease(operationId unique)` rồi increment stock; operation đã tồn tại thì bỏ qua, nên retry không cộng stock hai lần.
 - Release: product đã xoá thì bỏ qua
 - Sai/thiếu key → 401 (`src/auth/internal.guard.ts`); cả 2 đều `cache.invalidate()`
+
+## Wishlist APIs (JWT, `src/wishlist/`, 10.8)
+
+```http
+GET    /wishlist?page&limit(≤100)   → { items: [Product + likedAt], total, page, limit } (mới thích trước)
+GET    /wishlist/ids                → [productId] (tối đa 1000, web tô ♥)
+PUT    /wishlist/:productId         → { liked: true } (idempotent), sp không có → 404
+DELETE /wishlist/:productId         → 204 (idempotent)
+```
+
+Xoá sản phẩm → dòng wishlist xoá theo (cascade).
 
 ## Redis cache (`src/cache/`, global `CacheService`)
 
@@ -870,6 +893,7 @@ PATCH /orders/:id/status   { status, carrier?, trackingCode?, estimatedDelivery?
 GET   /orders              ?page&limit(max 100)&status → đơn của buyer { items, total, page, limit }
 GET   /orders/seller       SELLER/ADMIN, cùng query → đơn có sellerId = mình
 GET   /orders/:id          buyer / seller của đơn / ADMIN, khác → 403
+POST  /orders/:id/reorder  buyer của đơn DELIVERED | CANCELLED → 200 { added: [{ productId, name, quantity }], skipped: [{ productId, name, reason }] } (10.13, `CartService.reorder`)
 ```
 
 ```text
@@ -998,6 +1022,8 @@ Next.js 16.4 (App Router, Turbopack, `cacheComponents: true`) + Tailwind 4 + `lu
 - Responsive (7.0a-v.9, spec `docs/FIGMA_UI.md` 4.11): mobile-first, `md:` ≥768 (tablet), `lg:` ≥1024 (desktop); Header mobile 2 hàng / md 1 hàng / tên user ≥ lg; Footer (client, `usePathname`) mobile gọn, ẩn mobile ở /cart, /checkout, /checkout/success; `components/sticky-bar.tsx` `StickyBar({ spacer })` = thanh dính đáy < md (Product Detail, Cart, Checkout); bảng giỏ/checkout chỉ ≥ lg, < lg card (`lg:contents`); bảng item chi tiết đơn ≥ md; `components/scroll-tabs.tsx` hàng tab cuộn ngang mobile (Status Tabs đơn hàng); `/seller` < lg Seller Nav ngang (lg sidebar)
 - Admin (7.7): `app/admin/` layout + sidebar (≥ lg), `session.requireAdmin(next)` (chưa đăng nhập → login, không phải ADMIN → `/`); `/admin` → `/admin/categories` (bảng + modal thêm/sửa/xoá, `category-dialogs.tsx`), Server Action `lib/category-actions.ts` (`saveCategory`, `deleteCategory`, 409 → "Tên danh mục đã tồn tại."); user-menu ADMIN có link
 - Địa chỉ giao (10.1): `/account/addresses` (`address-book.tsx`, lấy vị trí trình duyệt), Server Action `saveAddress` / `deleteAddress` trong `lib/order-actions.ts`; `/checkout` `place-order.tsx` chọn / thêm địa chỉ, `placeOrder` gửi `addressId`; chi tiết đơn buyer/seller hiện Người nhận + Địa chỉ
+- Yêu thích + theo dõi (10.8): `components/like-button.tsx` (♥ trên ProductCard / chi tiết, danh sách id tải 1 lần mỗi trang qua Server Action `likedIds`), `follow-button.tsx` (trang shop, `/account/following`), Server Action `lib/wishlist-actions.ts` (`setLiked`, `setFollowing`, chưa đăng nhập → login `?next=`); trang `/account/wishlist`, `/account/following`, link ở user-menu + `/account`
+- Mua lại + hoá đơn (10.13): `components/reorder-button.tsx` (đủ hàng → `/cart`, có item bỏ qua → báo lý do), Server Action `order-actions.reorder`; `/orders/[id]/invoice` hoá đơn A4 từ snapshot đơn (buyer / seller / ADMIN, link ở chi tiết đơn buyer + seller), in bằng `window.print()` + `@media print` trong `globals.css`, ghi rõ không phải hoá đơn GTGT
 - Tên shop = `fullName` của seller (`format.ts` `shopName`), null → `Người bán #<6 ký tự id>`; người mua `format.ts` `buyerName` → `Người mua #...`
 - `next.config.ts`: security headers (CSP…), `experimental.serverActions.bodySizeLimit: 46mb` (upload 9 ảnh × 5MB qua Server Action)
 - Cần `pnpm build:shared` trước khi build/dev lần đầu; không chạy `next build` song song `next dev` (dev server có thể hỏng worker → restart)

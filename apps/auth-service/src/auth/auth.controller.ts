@@ -4,6 +4,8 @@ import type { Response } from 'express';
 import { AddressService } from './address.service.js';
 import { AddressDto } from './dto/address.dto.js';
 import { AuthService } from './auth.service.js';
+import { FollowService } from './follow.service.js';
+import { PageQueryDto } from './dto/page.dto.js';
 import { LoginDto } from './dto/login.dto.js';
 import { ChangePasswordDto, ForgotPasswordDto, ResetPasswordDto } from './dto/password.dto.js';
 import { RegisterDto } from './dto/register.dto.js';
@@ -15,7 +17,7 @@ import { Roles } from './roles.guard.js';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService, private readonly addresses: AddressService, private readonly config: ConfigService) {}
+  constructor(private readonly authService: AuthService, private readonly addresses: AddressService, private readonly follows: FollowService, private readonly config: ConfigService) {}
 
   // Gateway / Realtime kiểm tra sessionVersion + role hiện tại (thu hồi JWT cũ)
   @Get('internal/session/:id')
@@ -47,6 +49,23 @@ export class AuthController {
   @Delete('addresses/:id')
   @UseGuards(JwtAuthGuard)
   deleteAddress(@Req() req: { user: JwtPayload }, @Param('id', ParseUUIDPipe) id: string) { return this.addresses.remove(req.user.sub, id); }
+
+  // Theo dõi shop (10.8)
+  @Get('follows')
+  @UseGuards(JwtAuthGuard)
+  listFollows(@Req() req: { user: JwtPayload }, @Query(new ValidationPipe({ transform: true })) { page, limit }: PageQueryDto) { return this.follows.list(req.user.sub, page, limit); }
+
+  @Get('follows/:sellerId')
+  @UseGuards(JwtAuthGuard)
+  followStatus(@Req() req: { user: JwtPayload }, @Param('sellerId', ParseUUIDPipe) sellerId: string) { return this.follows.status(req.user.sub, sellerId); }
+
+  @Put('follows/:sellerId')
+  @UseGuards(JwtAuthGuard)
+  follow(@Req() req: { user: JwtPayload }, @Param('sellerId', ParseUUIDPipe) sellerId: string) { return this.follows.follow(req.user.sub, sellerId); }
+
+  @Delete('follows/:sellerId')
+  @UseGuards(JwtAuthGuard)
+  unfollow(@Req() req: { user: JwtPayload }, @Param('sellerId', ParseUUIDPipe) sellerId: string) { return this.follows.unfollow(req.user.sub, sellerId); }
 
   @Post('register')
   register(@Body() dto: RegisterDto) {

@@ -8,6 +8,7 @@ import { ORDER_STATUS, shopName } from '@/lib/format';
 import { authed } from '@/lib/session';
 import type { Order, OrderStatus, Paged } from '@/lib/types';
 import { OrderButtons } from '@/components/order-buttons';
+import { ReorderButton } from '@/components/reorder-button';
 import { OrderCard } from '@/components/order';
 import { Pagination } from '@/components/pagination';
 import { ScrollTabs } from '@/components/scroll-tabs';
@@ -83,6 +84,7 @@ async function OrderList({ searchParams }: Pick<PageProps<'/orders'>, 'searchPar
                     Xem chi tiết
                   </Link>
                   <OrderButtons orderId={order.id} status={order.status} />
+                  {(order.status === 'DELIVERED' || order.status === 'CANCELLED') && <ReorderButton orderId={order.id} />}
                 </>
               }
             />
