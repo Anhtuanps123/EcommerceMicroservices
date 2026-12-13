@@ -53,6 +53,9 @@ async function OrderDetail({ params }: Pick<PageProps<'/seller/orders/[id]'>, 'p
             Trả hàng: {RETURN_STATUS[order.returnRequest.status].label}
           </Link>
         )}
+        <Link href={`/orders/${order.id}/invoice`} className={buttonClass('ghost', 'h-10 flex-1 border border-border bg-surface px-4 whitespace-nowrap md:flex-none')}>
+          Hoá đơn
+        </Link>
         <Link href="/seller/orders" className={buttonClass('ghost', 'h-10 flex-1 border border-border bg-surface px-2 whitespace-nowrap md:flex-none md:px-4')}>
           Quay lại danh sách
         </Link>

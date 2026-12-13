@@ -153,6 +153,17 @@ export interface PublicUser {
   id: string;
   fullName: string | null;
   role: Role;
+  followers?: number; // chỉ có ở GET /auth/users/:id
+}
+
+export interface FollowStatus {
+  following: boolean;
+  followers: number;
+}
+
+export interface FollowedShop extends PublicUser {
+  followers: number;
+  followedAt: string;
 }
 
 export type VoucherType = 'AMOUNT' | 'PERCENT' | 'FREESHIP';
@@ -207,4 +218,10 @@ export interface ReturnList {
   total: number;
   page: number;
   limit: number;
+}
+
+// POST /orders/:id/reorder (10.13)
+export interface ReorderResult {
+  added: { productId: string; name: string; quantity: number }[];
+  skipped: { productId: string; name: string; reason: string }[];
 }

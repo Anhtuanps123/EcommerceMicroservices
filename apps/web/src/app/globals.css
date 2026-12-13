@@ -69,3 +69,22 @@
 body {
   @apply bg-page text-body text-fg;
 }
+
+/* In hoá đơn (10.13): chỉ in nội dung trang, khổ A4 */
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+  body {
+    background: white;
+  }
+  body > header,
+  body > footer {
+    display: none !important;
+  }
+  body > main {
+    padding: 0;
+    max-width: none;
+  }
+}

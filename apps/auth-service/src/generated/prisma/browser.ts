@@ -32,3 +32,8 @@ export type Address = Prisma.AddressModel
  * 
  */
 export type PasswordResetToken = Prisma.PasswordResetTokenModel
+/**
+ * Model ShopFollow
+ * 
+ */
+export type ShopFollow = Prisma.ShopFollowModel

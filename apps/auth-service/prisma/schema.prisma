@@ -28,6 +28,8 @@ model User {
 
   resetTokens PasswordResetToken[]
   addresses   Address[]
+  following   ShopFollow[] @relation("follower")
+  followers   ShopFollow[] @relation("seller")
 }
 
 model Address {
@@ -54,4 +56,17 @@ model PasswordResetToken {
   createdAt DateTime @default(now())
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Theo dõi shop (10.8): follower → seller (User role SELLER)
+model ShopFollow {
+  followerId String
+  sellerId   String
+  createdAt  DateTime @default(now())
+  follower   User     @relation("follower", fields: [followerId], references: [id], onDelete: Cascade)
+  seller     User     @relation("seller", fields: [sellerId], references: [id], onDelete: Cascade)
+
+  @@id([followerId, sellerId])
+  @@index([followerId, createdAt])
+  @@index([sellerId])
 }

@@ -56,6 +56,10 @@
     {
       "key": "productId",
       "value": ""
+    },
+    {
+      "key": "sellerId",
+      "value": ""
     }
   ],
   "event": [
@@ -549,7 +553,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test('200 OK', () => pm.response.to.have.status(200));",
-              "pm.test('Has category', () => pm.expect(pm.response.json().category.id).to.eql(pm.collectionVariables.get('categoryId')));"
+              "pm.test('Has category', () => pm.expect(pm.response.json().category.id).to.eql(pm.collectionVariables.get('categoryId')));",
+              "pm.collectionVariables.set('sellerId', pm.response.json().sellerId);"
             ]
           }
         }
@@ -674,6 +679,341 @@
           "mode": "raw",
           "raw": "{\n  \"stock\": 1\n}"
         }
+      }
+    },
+    {
+      "name": "21a. Wishlist - Like (BUYER)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('liked', () => pm.expect(pm.response.json().liked).to.eql(true));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/wishlist/{{productId}}"
+      }
+    },
+    {
+      "name": "21b. Wishlist - Like again (idempotent)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/wishlist/{{productId}}"
+      }
+    },
+    {
+      "name": "21c. Wishlist - Ids",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('contains product', () => pm.expect(pm.response.json()).to.include(pm.collectionVariables.get('productId')));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/wishlist/ids"
+      }
+    },
+    {
+      "name": "21d. Wishlist - List",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('1 product', () => { pm.expect(body.total).to.eql(1); pm.expect(body.items[0].id).to.eql(pm.collectionVariables.get('productId')); pm.expect(body.items[0]).to.have.property('likedAt'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/wishlist?page=1&limit=10"
+      }
+    },
+    {
+      "name": "21e. Wishlist - Not found (404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('404 Not Found', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/wishlist/00000000-0000-4000-8000-000000000000"
+      }
+    },
+    {
+      "name": "21f. Wishlist - No token (401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/wishlist/ids"
+      }
+    },
+    {
+      "name": "21g. Follow shop (BUYER)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('following', () => { pm.expect(pm.response.json().following).to.eql(true); pm.expect(pm.response.json().followers).to.be.at.least(1); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/follows/{{sellerId}}"
+      }
+    },
+    {
+      "name": "21h. Follow status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('following', () => pm.expect(pm.response.json().following).to.eql(true));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/follows/{{sellerId}}"
+      }
+    },
+    {
+      "name": "21i. Followed shops",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('contains seller', () => pm.expect(pm.response.json().items.map((s) => s.id)).to.include(pm.collectionVariables.get('sellerId')));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/follows"
+      }
+    },
+    {
+      "name": "21j. Public seller has followers",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('followers', () => pm.expect(pm.response.json().followers).to.be.at.least(1));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/auth/users/{{sellerId}}"
+      }
+    },
+    {
+      "name": "21k. Follow - yourself (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400 Bad Request', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/follows/{{sellerId}}"
+      }
+    },
+    {
+      "name": "21l. Unfollow shop",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('not following', () => pm.expect(pm.response.json().following).to.eql(false));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/follows/{{sellerId}}"
+      }
+    },
+    {
+      "name": "21m. Wishlist - Unlike",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('204 No Content', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/wishlist/{{productId}}"
+      }
+    },
+    {
+      "name": "21n. Wishlist - Like again before delete",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/wishlist/{{productId}}"
       }
     },
     {
@@ -894,6 +1234,31 @@
         "method": "GET",
         "header": [],
         "url": "{{baseUrl}}/products/{{productId}}"
+      }
+    },
+    {
+      "name": "29a. Wishlist - Product deleted (cascade)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('removed', () => pm.expect(pm.response.json()).to.not.include(pm.collectionVariables.get('productId')));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/wishlist/ids"
       }
     },
     {

@@ -15,6 +15,7 @@ export class ProductController {
     'categories{/*path}',
     'media{/*path}',
     'uploads{/*path}',
+    'wishlist{/*path}',
   ])
   forward(@Req() req: Request, @Res() res: Response) {
     return this.proxy.forward(

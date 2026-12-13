@@ -53,7 +53,8 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   Address: 'Address',
-  PasswordResetToken: 'PasswordResetToken'
+  PasswordResetToken: 'PasswordResetToken',
+  ShopFollow: 'ShopFollow'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -113,6 +114,15 @@ export const PasswordResetTokenScalarFieldEnum = {
 } as const
 
 export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
+
+
+export const ShopFollowScalarFieldEnum = {
+  followerId: 'followerId',
+  sellerId: 'sellerId',
+  createdAt: 'createdAt'
+} as const
+
+export type ShopFollowScalarFieldEnum = (typeof ShopFollowScalarFieldEnum)[keyof typeof ShopFollowScalarFieldEnum]
 
 
 export const SortOrder = {

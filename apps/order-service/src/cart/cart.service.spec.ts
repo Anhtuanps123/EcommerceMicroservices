@@ -18,3 +18,43 @@ describe('Cart product lookup', () => {
     expect(result.items.map((item) => item.product?.id)).toEqual(['product-a', 'product-a', 'product-b']);
   });
 });
+
+describe('Reorder (10.13)', () => {
+  const order = (patch = {}) => ({
+    id: 'order', buyerId: 'buyer', status: 'DELIVERED',
+    items: [
+      { productId: 'gone', variantId: null, name: 'Đã xoá', quantity: 1 },
+      { productId: 'p1', variantId: null, name: 'Áo', quantity: 5 },
+      { productId: 'p2', variantId: 'v-old', name: 'Quần', quantity: 1 },
+      { productId: 'p3', variantId: null, name: 'Mũ', quantity: 2 },
+    ],
+    ...patch,
+  });
+  const setup = (o: unknown) => {
+    const prisma = {
+      order: { findUnique: vi.fn().mockResolvedValue(o) },
+      cart: { upsert: vi.fn().mockResolvedValue({ id: 'cart', items: [{ productId: 'p3', variantId: '', quantity: 4 }] }) },
+      cartItem: { upsert: vi.fn() },
+    };
+    const products = { findMany: vi.fn().mockResolvedValue([
+      { id: 'p1', name: 'Áo', stock: 3, variants: [] },
+      { id: 'p2', name: 'Quần', stock: 0, variants: [{ id: 'v-new', stock: 5 }] },
+      { id: 'p3', name: 'Mũ', stock: 4, variants: [] },
+    ]) };
+    return { prisma, cart: new CartService(prisma as never, products as never) };
+  };
+
+  it('adds available items with clamped quantity and reports skipped ones', async () => {
+    const { prisma, cart } = setup(order());
+    const result = await cart.reorder('buyer', 'order');
+    expect(result.added).toEqual([{ productId: 'p1', name: 'Áo', quantity: 3 }]);
+    expect(result.skipped.map((s) => s.reason)).toEqual(['Sản phẩm đã ngừng bán', 'Phân loại không còn bán', 'Hết hàng']);
+    expect(prisma.cartItem.upsert).toHaveBeenCalledTimes(1);
+  });
+
+  it('rejects other buyers and orders not delivered/cancelled', async () => {
+    await expect(setup(order()).cart.reorder('other', 'order')).rejects.toThrow('Forbidden');
+    await expect(setup(order({ status: 'SHIPPING' })).cart.reorder('buyer', 'order')).rejects.toThrow('Chỉ mua lại');
+    await expect(setup(null).cart.reorder('buyer', 'order')).rejects.toThrow('Order not found');
+  });
+});

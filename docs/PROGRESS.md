@@ -26,9 +26,9 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 9 | CI, load test, deploy, báo cáo | 🔄 (9.1, 9.2, 9.7–9.9, 9.11 xong; 9.10 đang test web; 9.3 deploy Azure: đã tạo VM 2026-12-05; 9.5c đổi secret khi deploy) |
 | 10 | Các luồng Figma mở rộng (sau bộ MVP Phase 7) | 🔄 (10.1–10.7, 10.15 xong) |
 
-**Đang làm:** 9.3 deploy Azure (VM `markethub-vm` East Asia, `52.175.126.50`, đã chạy tại **https://52-175-126-50.sslip.io**, API `https://api.52-175-126-50.sslip.io`; còn test tay 9.3j, Google login/SMTP, commit file deploy); 9.13 đã sửa và kiểm thử trên Docker. 9.6 thanh toán còn chờ.
+**Đang làm:** 10.13 Mua lại + hoá đơn (code + newman + test tay xong; còn test lại fix ♥ 10.8 sau `up -d web` và thử hộp thoại in, xem HANDOFF). 9.3 deploy (tạm hoãn): Azure (VM `markethub-vm` East Asia, `52.175.126.50`, đã chạy tại **https://52-175-126-50.sslip.io**, API `https://api.52-175-126-50.sslip.io`; còn test tay 9.3j, Google login/SMTP, commit file deploy); 9.13 đã sửa và kiểm thử trên Docker. 9.6 thanh toán còn chờ.
 **Hoàn tất bổ sung:** 9.18 vẽ luồng checkout chi tiết, xử lý nhiều request và trường hợp Product cache miss (2026-11-29).
-**Task kế tiếp:** 9.3j test tay trên domain → 9.3a/d SMTP + Google login production → 10.8 Wishlist + theo dõi shop → 1.18 Google login (compose) → 1.10 gửi email thật (chờ Gmail App Password) → 9.3 Deploy Cloud / VPS (kèm 9.5c đổi secret thật) → 9.4 Báo cáo hiệu năng
+**Task kế tiếp:** 9.3j test tay trên domain → 9.3a/d SMTP + Google login production → 10.13 Mua lại + hoá đơn (🔄) → 1.18 Google login (compose) → 1.10 gửi email thật (chờ Gmail App Password) → 9.3 Deploy Cloud / VPS (kèm 9.5c đổi secret thật) → 9.4 Báo cáo hiệu năng
 
 ### ▶ Phiên sau bắt đầu từ đây (ghi 2026-11-04)
 
@@ -330,6 +330,10 @@ Ghi chú chạy test:
     - Rà lại nội dung, bổ sung kết quả deploy (9.3) / VNPay (9.6) khi làm xong
   - ✅ d. Cập nhật Google Doc báo cáo tiến độ (2026-12-06): bổ sung mục 3.6 về tính năng đã có/chưa có, vấn đề và hướng xử lý; sửa các nhận định cũ về Azure, JWT, SMTP, Google OAuth; chèn ảnh Figma Checkout và Login. Phần VNPay chờ 9.6 hoàn tất.
   - ✅ e. Tạo [Google Doc báo cáo tiến độ ngắn](https://docs.google.com/document/d/1498nIT89CWgnB0GpEquLv3Zv67JgLVxElCzqAoL0SaM/edit) (10 trang, 2026-12-06): chắt lọc tính năng và vấn đề từ PROGRESS; chạy/chụp 3 sơ đồ HTML `docs/SERVICE_FLOW.html`, chèn 3 ảnh Figma, xuất PDF kiểm tra số trang và đọc lại nội dung/ảnh.
+  - ✅ i. Trình bày lại báo cáo tiến độ ngắn theo quy tắc báo cáo đồ án (phát sinh 2026-12-09): A4, lề 3/2/2/2 cm, TNR 13, giãn dòng 1,3, justify; bìa riêng + mục lục; `CHƯƠNG n.` (Heading 1, trang mới), mục `n.m` (Heading 2); hình đánh số theo chương; bỏ ký hiệu `·`; số trang chân trang (bìa không số). Còn tay: điền Khoa/GVHD ở bìa.
+  - ✅ j. Thêm chương Giới thiệu đề tài vào báo cáo tiến độ ngắn (phát sinh 2026-12-09): bối cảnh/mục tiêu, tính năng chủ chốt theo vai trò, điểm kỹ thuật trọng tâm, cấu trúc báo cáo; đánh số lại chương 2–11, mục, hình. Còn tay: điền Khoa/GVHD ở bìa.
+  - ✅ k. Soát lại báo cáo tiến độ ngắn trước khi nộp (phát sinh 2026-12-09): bỏ mã task nội bộ/đường dẫn API, giải thích thuật ngữ, gộp ý lặp (OAuth/SMTP, kịch bản nghiệm thu), viết lại chương 6, viết lại kết luận, thống nhất "cửa hàng"/"tên miền". Còn để người dùng quyết: ảnh Figma → ảnh chụp web thật, thêm mục con chương 7–10.
+  - ✅ l. Viết lại chương 11 báo cáo tiến độ ngắn (phát sinh 2026-12-09): bỏ "Ưu tiên 1–4", thay bằng 11.1 chức năng dự kiến phát triển, 11.2 việc cần hoàn thiện cho bản demo, 11.3 kết luận.
 - ⬜ 9.6 Thanh toán online thử nghiệm qua **VNPay Sandbox + MoMo Test** (không thu tiền thật; giữ COD):
   - ⬜ a. Rà soát checkout, Order Service, Gateway và trạng thái thanh toán hiện có; chốt cách gắn một giao dịch với từng đơn/seller, xử lý tạo đơn nhiều seller và tránh tạo giao dịch trùng.
   - ⬜ b. Cấu hình riêng thông tin kết nối test qua env, không commit secret; đăng ký/lấy thông tin merchant sandbox VNPay và MoMo.
@@ -349,12 +353,27 @@ Ghi chú chạy test:
 - ✅ 10.5 Voucher shop/MarketHub: seller CRUD voucher, thời gian/đơn tối thiểu/hạn lượt/mỗi buyer 1 lần/giảm tiền hoặc %, voucher phí ship; buyer chọn/bỏ voucher theo đơn seller, tính và lưu discount snapshot an toàn khi checkout đồng thời; hiển thị lỗi hết hạn/không đủ điều kiện. Figma `71:7766`, `71:7988`, `75:18626`, seller `71:9249`, `71:9466`.
 - ✅ 10.6 Đánh giá sản phẩm: `Review` model/API/UI; buyer đánh giá từng OrderItem đã giao tối đa 1 lần, sao/nội dung/tối đa 5 ảnh, ẩn tên tùy chọn; seller phản hồi, product detail hiển thị điểm trung bình, phân bố sao, lọc và phân trang. Đã tạo đánh giá và kiểm tra hiển thị trên Chrome (9.10). Figma `71:7254`, `71:8255`, `71:8352`, `75:17333`.
 - ✅ 10.7 Trả hàng/hoàn tiền: buyer gửi yêu cầu trong 7 ngày sau giao (item + số lượng, lý do, mô tả, tối đa 5 ảnh, tài khoản nhận hoàn); seller chấp nhận/từ chối có lý do trong 48 giờ, quá hạn tự chấp nhận; theo dõi gửi hàng về, nhận hàng, đánh dấu hoàn tiền, lưu lịch sử và thông báo. `ReturnRequest`/API/UI đã có, luồng buyer ↔ seller kiểm thử trên Chrome ở 9.10. Hoàn tiền hiện ghi nhận trạng thái COD; chưa tích hợp chuyển tiền thật. Figma `71:8628`, `71:8821`, `75:16267`–`75:17045`, `75:19698`, seller `71:9789`, `71:10062`.
-- ⬜ 10.8 Wishlist và theo dõi shop: thích/bỏ thích sản phẩm, danh sách rỗng, follow/unfollow shop, danh sách shop theo dõi; hiển thị trạng thái trên product/shop, hỗ trợ người dùng đã đăng nhập. Figma `71:11020`, `71:11502`, `71:11719`, `71:12092`, `75:17645`, `75:17878`. Chưa có model/API/UI.
+- ✅ 10.8 Wishlist và theo dõi shop: thích/bỏ thích sản phẩm, danh sách rỗng, follow/unfollow shop, danh sách shop theo dõi; hiển thị trạng thái trên product/shop, hỗ trợ người dùng đã đăng nhập. Figma `71:11020`, `71:11502`, `71:11719`, `71:12092`, `75:17645`, `75:17878`. Chưa có model/API/UI.
+  - ✅ a. product-service: model `Wishlist` + migration, API `GET /wishlist`, `GET /wishlist/ids`, `PUT|DELETE /wishlist/:productId`
+  - ✅ b. Gateway proxy `wishlist{/*path}` → product-service
+  - ✅ c. auth-service: model `ShopFollow` + migration, API `GET /auth/follows`, `GET /auth/follows/:sellerId` ({ following, followers }), `PUT|DELETE /auth/follows/:sellerId` (chỉ SELLER, không tự theo dõi; trả `{ following, followers }`), `GET /auth/users/:id` thêm `followers`
+  - ✅ d. Web: nút ♥ (product card, chi tiết), nút Theo dõi + số người theo dõi (`/shop/[sellerId]`), chưa đăng nhập → login `?next=`
+  - ✅ e. Web: `/account/wishlist`, `/account/following` (trạng thái rỗng), link user-menu, đối chiếu Figma
+  - ✅ f. Test: unit (product 8/8, auth 7/7, gateway 3/3), build 4 app, lint; newman product 41/45 qua compose (4 lỗi `/internal` :3002 đúng thiết kế, 10.8 15/15 PASS); test tay Chrome: ♥ thẻ/chi tiết, trang yêu thích + rỗng, Theo dõi + số follower, `/account/following`, user-menu
+  - ✅ h. 🐞 Fix (phát sinh khi test tay): bấm ♥ lúc chưa đăng nhập → sau login ♥ vẫn đỏ giả (state lạc quan không hoàn khi Server Action redirect) → `like-button` hoàn state + tải lại danh sách; `follow-button` không đọc `result` undefined khi redirect
+  - ✅ g. Cập nhật PROGRESS + AGENT_CONTEXT
 - ⬜ 10.9 Chat buyer ↔ seller: hội thoại gắn shop/sản phẩm, danh sách và tìm kiếm, tin nhắn chữ/ảnh, số chưa đọc, trạng thái gửi/lỗi/mất kết nối, cập nhật realtime; UI buyer + seller. Figma `71:12416`, `75:15560`, `75:15716`, `75:15877`, `75:18057`, `75:19122`, seller `71:12603`. Realtime hiện đẩy sự kiện đơn hàng và trả hàng, chưa lưu tin nhắn.
 - ⬜ 10.10 Khám phá sản phẩm: lưu 20 sản phẩm xem gần đây (khách chưa đăng nhập lưu tại trình duyệt, có xoá lịch sử); gợi ý “Dành cho bạn”/bán chạy/giảm giá/sản phẩm tương tự/mua kèm dựa dữ liệu có thật, định nghĩa quy tắc xếp hạng + fallback. Figma `71:10330`, `71:11020`, `71:12876`. Homepage hiện chỉ hiện sản phẩm mới và cùng danh mục.
 - ⬜ 10.11 Tìm kiếm/lọc/sắp xếp nâng cao: sort liên quan/bán chạy/đánh giá, lọc khoảng giá và số sao, URL giữ filter khi phân trang, trạng thái không có kết quả sau lọc; backend query/index phù hợp. Figma `71:11719`, `71:13208`, `75:14875`, `75:18230`. Sort áp dụng cả trang shop `/shop/[sellerId]` (frame “Seller Storefront — Follow · Chat · Sort”, G-n). Đã có Mới nhất/Giá tăng/Giá giảm trên `/search` và `GET /products` (7.13); chưa có các sort/filter nâng cao hoặc sort trang shop.
 - ⬜ 10.12 Giỏ khách chưa đăng nhập: lưu ở trình duyệt, cho thêm/sửa/xoá trước đăng nhập; sau login gộp vào giỏ tài khoản, xử lý item vượt tồn kho/đã xoá, báo kết quả và không làm mất dữ liệu. Figma `71:12876`, `71:13199`, `75:18900`. Code hiện buộc đăng nhập trước thao tác giỏ.
-- ⬜ 10.13 Mua lại và hoá đơn: từ đơn đã giao thêm lại item còn bán vào giỏ với giá/tồn kho hiện tại; trang hoá đơn A4 snapshot theo đơn, tải PDF/in, bao gồm seller/buyer, phân loại, phí ship, giảm giá và tổng. Figma `71:13851`, `71:13938`, `75:16047`, `75:16141`. Chưa có route/API/UI; cần xác định tính pháp lý của tên “hoá đơn” trước khi phát hành cho người dùng thật.
+- 🔄 10.13 Mua lại và hoá đơn: từ đơn đã giao thêm lại item còn bán vào giỏ với giá/tồn kho hiện tại; trang hoá đơn A4 snapshot theo đơn, tải PDF/in, bao gồm seller/buyer, phân loại, phí ship, giảm giá và tổng. Figma `71:13851`, `71:13938`, `75:16047`, `75:16141`. Chưa có route/API/UI; cần xác định tính pháp lý của tên “hoá đơn” trước khi phát hành cho người dùng thật.
+  - ✅ a. Order API `POST /orders/:id/reorder` (buyer, đơn DELIVERED/CANCELLED): giá + tồn kho hiện tại, bỏ qua sp xoá/hết, kẹp SL, thêm vào giỏ → `{ added, skipped }`
+  - ✅ b. Hoá đơn dùng `GET /orders/:id` (snapshot sẵn), không thêm API
+  - ✅ c. Web nút "Mua lại" (chi tiết đơn + OrderCard) → `/cart` + báo item bị bỏ qua, xử lý redirect login
+  - ✅ d. Web `/orders/[id]/invoice` A4 + `@media print`, nút In / Lưu PDF (`window.print()`), ghi "Không phải hoá đơn GTGT"; buyer/seller/ADMIN
+  - 🔄 e. Test: ✅ unit order 36/36 (thêm 2 test reorder), build order + web, lint không thêm warning, Postman order thêm 41a–41f; newman order 61/61 (86 assertion) PASS; test tay Chrome: mua lại DELIVERED (1 thêm, 1 "Hết hàng"), CANCELLED (→ `/cart`, cộng dồn SL), hoá đơn hiển thị đủ ✅; ⬜ hộp thoại in (người dùng thử), kiểm lại fix ♥ (g) sau build web
+  - ✅ f. Docs: PROGRESS, AGENT_CONTEXT, HANDOFF
+  - 🔄 g. Fix ♥ 10.8 lần 2 (phát sinh): test lại vẫn hiện "Đã thích" giả sau login (action redirect không trả về → không hoàn trạng thái, `loadedFor` không reset). `like-button.tsx` dùng `useOptimistic`, chỉ ghi danh sách chung khi API thành công, reset `loadedFor` lúc bấm; typecheck PASS; image web đã build nhưng container chưa tạo lại (vẫn bản 17:24) → `up -d web` rồi test lại kịch bản đăng xuất → ♥ → login → ♥ trống
 - ⬜ 10.14 Thiết kế/QA responsive các luồng 10.1–10.13: Figma mới chủ yếu desktop; bổ sung màn mobile 375/tablet 768, trạng thái rỗng/lỗi, buyer + seller, thiết kế thêm màn seller phản hồi đánh giá (10.6, Figma chưa có); duyệt thiết kế rồi kiểm tra luồng end-to-end ở 375/768/1440. Không đánh dấu Phase 7 responsive cũ là thiếu vì bộ màn MVP đã xong.
 - ✅ 10.15 Sắp xếp frame Figma theo chức năng (chỉ đổi vị trí, giữ frame không dùng ở cột riêng); ghi cách chia vào `FIGMA_UI.md` mục Bố cục Figma
 - ✅ 10.16 Sửa lỗi nút lấy vị trí ở sổ địa chỉ và checkout: cho phép `localhost:3005` dùng vị trí trong Chrome, phân biệt lỗi quyền/GPS/hết giờ/dịch vụ địa chỉ, đặt thời gian chờ 10 giây; build và recreate web Docker. Chrome thật GPS thành công, Nominatim HTTP 200 có địa chỉ; Playwright xác nhận thông báo lỗi dịch vụ. Chưa bấm nút sau đăng nhập trên Chrome thật vì Chrome hiện cảnh báo mật khẩu test.
@@ -379,6 +398,32 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-12-09 (10.13)
+
+- 🔄 10.13 Mua lại + hoá đơn: `POST /orders/:id/reorder` (logic `CartService.reorder`, buyer của đơn DELIVERED/CANCELLED; sp xoá / phân loại không còn / hết hàng → `skipped` kèm lý do, SL kẹp theo tồn kho trừ phần đã có trong giỏ, giỏ ≤ 100 dòng) → `{ added, skipped }`; web `ReorderButton` (chi tiết đơn + `/orders`), trang `/orders/[id]/invoice` A4 (`@media print`, `window.print()`, ghi "không phải hoá đơn GTGT"), link Hoá đơn ở chi tiết đơn buyer + seller. Không có migration. Sau build: newman order 61/61 PASS, test tay mua lại + hoá đơn PASS; phát hiện fix ♥ 10.8 chưa đúng → sửa lại `like-button.tsx` (`useOptimistic`), chờ build web.
+
+### 2026-12-09 (10.8)
+
+- ✅ 10.8 Yêu thích + theo dõi shop: product-service model `Wishlist` (migration `20261209090000_wishlist`) + `/wishlist` API, Gateway proxy `wishlist`; auth-service model `ShopFollow` (migration `20261209090000_shop_follow`) + `/auth/follows` API, `users/:id` có `followers`; web nút ♥ (ProductCard, chi tiết), nút Theo dõi (trang shop), trang `/account/wishlist`, `/account/following`. Unit test + build + lint PASS; chờ build Docker để chạy newman + test tay.
+
+- Test compose: `.env` thiếu `JWT_SECRET`/`INTERNAL_API_KEY` ≥ 32 ký tự → service crash (`assertProductionSecrets`), người dùng thêm secret; image migrate cũ 13 ngày → build lại `*-migrate`. Newman product 41/45 (4 `/internal`), test tay Chrome PASS; fix ♥ giả sau redirect login (cần build lại web).
+- ✅ Viết `docs/HANDOFF.md` (bàn giao cho AI khác: quy tắc, môi trường, bẫy đã gặp, nháp task con 10.13).
+
+### 2026-12-09 (9.4l)
+
+- Viết lại chương 11 báo cáo tiến độ ngắn: bỏ "Ưu tiên 1–4"; 11.1 Các chức năng dự kiến phát triển (7 gạch: yêu thích/theo dõi shop, chat, khám phá sản phẩm, tìm kiếm nâng cao, giỏ khách, mua lại + hoá đơn, VNPay/MoMo sandbox), 11.2 Việc cần hoàn thiện cho bản demo (3 gạch), 11.3 Kết luận. Tham chiếu ở 2.2, 2.3 đổi sang mục 11.2; mục lục cập nhật, PDF vẫn 18 trang.
+
+### 2026-12-09 (9.4k)
+
+- ✅ Báo cáo tiến độ ngắn: bỏ mã task (9.x), đường dẫn API, dòng "Căn cứ đối chiếu"; giải thích Idempotency-Key, outbox, 409, p95, smoke test, Caddy, kết quả Product 26/30 (API nội bộ); 2.2/2.3 trỏ sang 11.1 thay vì lặp; viết lại chương 6 (voucher, đánh giá, trả hàng, quản trị viên) và 6.1 (chat chưa làm); kết luận 11.2 thành 2 đoạn (đã đạt / còn lại); "shop" → "cửa hàng", "domain" → "tên miền"; đổi tên file sang (09-12-2026); cập nhật mục lục, PDF 18 trang.
+
+### 2026-12-09 (9.4j)
+- ✅ Báo cáo tiến độ ngắn (Google Docs): thêm `CHƯƠNG 1. GIỚI THIỆU ĐỀ TÀI` gồm 1.1 Bối cảnh và mục tiêu, 1.2 Tính năng chủ chốt (người mua / người bán / quản trị viên), 1.3 Điểm kỹ thuật trọng tâm (Gateway + 4 service, Redis ~2x, giữ kho, idempotency, outbox RabbitMQ, Socket.IO, Docker/CI/Azure), 1.4 Cấu trúc báo cáo. Đánh số lại chương 2–11, mục, Hình 2.1–9.1; style Normal text cập nhật theo đoạn văn (TNR 13, 1,3, justify); cập nhật mục lục. PDF 18 trang. Viết lại 1.4 Cấu trúc báo cáo thành danh sách 4 phần (Mở đầu 1–2, Chức năng người dùng 3–6, Xử lý hệ thống 7–9, Kết quả và đánh giá 10–11) cho đỡ lặp. Tách nhóm Quản trị viên ở 1.2 thành 3 ý (danh mục, phân quyền, voucher MarketHub); mục lục cập nhật, PDF vẫn 18 trang.
+
+### 2026-12-09 (9.4i)
+
+- ✅ Sửa trực tiếp trên Chrome báo cáo tiến độ ngắn theo quy tắc trình bày đồ án: lề A4 3/2/2/2 cm, TNR 13, giãn 1,3, After 6pt, justify; bìa (ngày 09/12/2026, dòng Khoa/GVHD để trống) + trang MỤC LỤC tự động; phần mở đầu thành Chương 1, 9 mục cũ thành Chương 2–10 (Heading 1 IN HOA, căn giữa, sang trang mới), 15 mục con Heading 2 `n.m`; 9 hình đánh số theo chương (thêm Hình 1.1), ảnh + chú thích căn giữa, giữ ảnh liền chú thích, mỗi hình có câu dẫn; bỏ `·`; số trang giữa chân trang, bìa không số. PDF 15 trang.
 
 ### 2026-12-07 (9.4h)
 

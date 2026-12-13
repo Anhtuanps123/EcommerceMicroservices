@@ -34,6 +34,7 @@ model Product {
   category Category? @relation(fields: [categoryId], references: [id])
   images ProductImage[]
   variants ProductVariant[]
+  wishlists Wishlist[]
 
   @@index([sellerId])
   @@index([categoryId])
@@ -82,4 +83,15 @@ model StockReservation {
   updatedAt DateTime @updatedAt
 
   @@index([status, expiresAt])
+}
+
+// Sản phẩm yêu thích (10.8): userId = User.id bên auth-service
+model Wishlist {
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([userId, productId])
+  @@index([userId, createdAt])
 }

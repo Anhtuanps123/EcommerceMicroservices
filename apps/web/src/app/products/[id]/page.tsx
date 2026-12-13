@@ -7,6 +7,7 @@ import { getProduct, getProducts, getSeller } from '@/lib/catalog';
 import { shopName } from '@/lib/format';
 import type { Product } from '@/lib/types';
 import { Breadcrumb } from '@/components/ui';
+import { LikeButton } from '@/components/like-button';
 import { ProductCard } from '@/components/product-card';
 import { AddToCart } from './add-to-cart';
 import { Gallery } from './gallery';
@@ -43,7 +44,10 @@ async function ProductDetail({ params }: Pick<PageProps<'/products/[id]'>, 'para
       <section className="flex flex-col gap-5 rounded-md bg-surface p-4 md:flex-row md:gap-6 md:p-6 lg:gap-8">
         <Gallery product={product} />
         <div className="flex min-w-0 flex-1 flex-col gap-4 lg:gap-5">
-          <h1 className="text-h1">{product.name}</h1>
+          <div className="flex items-start justify-between gap-4">
+            <h1 className="text-h1">{product.name}</h1>
+            <LikeButton productId={product.id} label className="shrink-0 pt-1" />
+          </div>
           <p className="flex gap-4 text-fg-secondary">
             Danh mục:
             {product.category ? (

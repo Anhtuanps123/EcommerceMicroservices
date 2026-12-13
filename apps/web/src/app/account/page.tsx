@@ -64,6 +64,12 @@ async function Profile() {
         <Link href="/account/addresses" className={buttonClass('secondary', 'h-10')}>
           Sổ địa chỉ
         </Link>
+        <Link href="/account/wishlist" className={buttonClass('secondary', 'h-10')}>
+          Sản phẩm yêu thích
+        </Link>
+        <Link href="/account/following" className={buttonClass('secondary', 'h-10')}>
+          Shop đang theo dõi
+        </Link>
         <form action={logout}>
           <button className={buttonClass('ghost', 'h-10 w-full border border-border')}>Đăng xuất</button>
         </form>

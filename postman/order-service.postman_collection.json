@@ -1614,6 +1614,150 @@
       }
     },
     {
+      "name": "41a. Reorder - SELLER không phải buyer (403)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/orders/{{sellerOrderId}}/reorder"
+      }
+    },
+    {
+      "name": "41b. Reorder - No token (401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{baseUrl}}/orders/{{sellerOrderId}}/reorder"
+      }
+    },
+    {
+      "name": "41c. Reorder - Not found (404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/orders/00000000-0000-4000-8000-000000000000/reorder"
+      }
+    },
+    {
+      "name": "41d. Reorder DELIVERED (BUYER)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('Thêm 2 sp (A kẹp theo tồn kho), không bỏ qua', () => { pm.expect(body.added).to.have.length(2); pm.expect(body.skipped).to.have.length(0); });",
+              "pm.test('A kẹp = 2 (tồn kho hiện tại)', () => pm.expect(body.added.find((i) => i.productId === pm.collectionVariables.get('productA')).quantity).to.eql(2));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/orders/{{sellerOrderId}}/reorder"
+      }
+    },
+    {
+      "name": "41e. Reorder lần 2 - A hết chỗ trong giỏ (skipped)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('A bị bỏ qua: Hết hàng', () => pm.expect(pm.response.json().skipped.map((i) => i.reason)).to.include('Hết hàng'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/orders/{{sellerOrderId}}/reorder"
+      }
+    },
+    {
+      "name": "41f. Reorder CANCELLED (BUYER)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('Thêm C', () => pm.expect(pm.response.json().added.map((i) => i.productId)).to.include(pm.collectionVariables.get('productC')));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/orders/{{adminOrderId}}/reorder"
+      }
+    },
+    {
       "name": "42. Cleanup - Delete productA",
       "event": [
         {

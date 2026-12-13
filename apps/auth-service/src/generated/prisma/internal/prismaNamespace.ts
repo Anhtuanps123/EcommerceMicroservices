@@ -399,7 +399,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   User: 'User',
   Address: 'Address',
-  PasswordResetToken: 'PasswordResetToken'
+  PasswordResetToken: 'PasswordResetToken',
+  ShopFollow: 'ShopFollow'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -415,7 +416,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "address" | "passwordResetToken"
+    modelProps: "user" | "address" | "passwordResetToken" | "shopFollow"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -641,6 +642,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ShopFollow: {
+      payload: Prisma.$ShopFollowPayload<ExtArgs>
+      fields: Prisma.ShopFollowFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ShopFollowFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopFollowPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ShopFollowFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopFollowPayload>
+        }
+        findFirst: {
+          args: Prisma.ShopFollowFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopFollowPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ShopFollowFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopFollowPayload>
+        }
+        findMany: {
+          args: Prisma.ShopFollowFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopFollowPayload>[]
+        }
+        create: {
+          args: Prisma.ShopFollowCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopFollowPayload>
+        }
+        createMany: {
+          args: Prisma.ShopFollowCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ShopFollowCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopFollowPayload>[]
+        }
+        delete: {
+          args: Prisma.ShopFollowDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopFollowPayload>
+        }
+        update: {
+          args: Prisma.ShopFollowUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopFollowPayload>
+        }
+        deleteMany: {
+          args: Prisma.ShopFollowDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ShopFollowUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ShopFollowUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopFollowPayload>[]
+        }
+        upsert: {
+          args: Prisma.ShopFollowUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ShopFollowPayload>
+        }
+        aggregate: {
+          args: Prisma.ShopFollowAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateShopFollow>
+        }
+        groupBy: {
+          args: Prisma.ShopFollowGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShopFollowGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ShopFollowCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ShopFollowCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -721,6 +796,15 @@ export const PasswordResetTokenScalarFieldEnum = {
 } as const
 
 export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
+
+
+export const ShopFollowScalarFieldEnum = {
+  followerId: 'followerId',
+  sellerId: 'sellerId',
+  createdAt: 'createdAt'
+} as const
+
+export type ShopFollowScalarFieldEnum = (typeof ShopFollowScalarFieldEnum)[keyof typeof ShopFollowScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -983,6 +1067,7 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   address?: Prisma.AddressOmit
   passwordResetToken?: Prisma.PasswordResetTokenOmit
+  shopFollow?: Prisma.ShopFollowOmit
 }
 
 /* Types for Logging */

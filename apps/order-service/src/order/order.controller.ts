@@ -1,13 +1,17 @@
-import { Body, Controller, Get, Headers, Param, ParseUUIDPipe, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Headers, HttpCode, Param, ParseUUIDPipe, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
 import type { JwtPayload } from '@ecommerce/shared';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import { Roles } from '../auth/roles.guard.js';
 import { CreateOrderDto, ListOrdersQuery, UpdateOrderStatusDto } from './dto/order.dto.js';
 import { OrderService } from './order.service.js';
+import { CartService } from '../cart/cart.service.js';
 
 @Controller('orders')
 export class OrderController {
-  constructor(private readonly orderService: OrderService) {}
+  constructor(
+    private readonly orderService: OrderService,
+    private readonly cartService: CartService,
+  ) {}
 
   @Post()
   @UseGuards(JwtAuthGuard)
@@ -31,6 +35,14 @@ export class OrderController {
   @UseGuards(JwtAuthGuard)
   findOne(@Param('id', ParseUUIDPipe) id: string, @Req() req: { user: JwtPayload }) {
     return this.orderService.findOne(id, req.user);
+  }
+
+  // Mua lại: thêm item còn bán vào giỏ → { added, skipped }
+  @Post(':id/reorder')
+  @HttpCode(200)
+  @UseGuards(JwtAuthGuard)
+  reorder(@Param('id', ParseUUIDPipe) id: string, @Req() req: { user: JwtPayload }) {
+    return this.cartService.reorder(req.user.sub, id);
   }
 
   @Patch(':id/status')
