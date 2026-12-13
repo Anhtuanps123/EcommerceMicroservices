@@ -1,6 +1,6 @@
 import { OmitType, PartialType } from '@nestjs/mapped-types';
-import { Type } from 'class-transformer';
-import { ArrayMaxSize, ArrayMinSize, IsArray, IsIn, IsInt, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, IsUrl, IsUUID, Max, MaxLength, Min, ValidateIf, ValidateNested } from 'class-validator';
+import { Transform, Type } from 'class-transformer';
+import { ArrayMaxSize, ArrayMinSize, IsArray, IsBoolean, IsIn, IsInt, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, IsUrl, IsUUID, Max, MaxLength, Min, ValidateIf, ValidateNested } from 'class-validator';
 
 // Giới hạn theo Decimal(12,2) và PostgreSQL Int
 const MAX_PRICE = 9_999_999_999.99;
@@ -27,6 +27,10 @@ export class ProductVariantDto {
   @IsNumber({ maxDecimalPlaces: 2 }) @IsPositive() @Max(MAX_PRICE)
   price!: number;
 
+  // 10.20: giá gốc > price, null / bỏ trống = không giảm
+  @IsOptional() @IsNumber({ maxDecimalPlaces: 2 }) @IsPositive() @Max(MAX_PRICE)
+  originalPrice?: number | null;
+
   @IsInt() @Min(0) @Max(MAX_STOCK)
   stock!: number;
 }
@@ -45,6 +49,10 @@ export class CreateProductDto {
   @IsPositive()
   @Max(MAX_PRICE)
   price!: number;
+
+  // 10.20: giá gốc > price, null = bỏ giá gốc
+  @IsOptional() @IsNumber({ maxDecimalPlaces: 2 }) @IsPositive() @Max(MAX_PRICE)
+  originalPrice?: number | null;
 
   @ValidateIf((_, value) => value !== undefined)
   @IsInt()
@@ -92,7 +100,21 @@ export class UpdateProductDto extends PartialType(OmitType(CreateProductDto, ['n
   stock?: number;
 }
 
+export const PRODUCT_SORTS = ['relevance', 'newest', 'best_selling', 'rating', 'price_asc', 'price_desc', 'discount'] as const;
+export type ProductSort = (typeof PRODUCT_SORTS)[number];
+
+
+const splitIds = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.split(',').filter(Boolean) : value);
+
 export class ListProductsQuery {
+  // 10.10: lấy nhiều sp theo id (xem gần đây của khách, mua kèm), "a,b,c"
+  @IsOptional()
+  @Transform(splitIds)
+  @IsArray()
+  @ArrayMaxSize(100)
+  @IsUUID('all', { each: true })
+  ids?: string[];
+
   @IsOptional()
   @Type(() => Number)
   @IsInt()
@@ -119,7 +141,50 @@ export class ListProductsQuery {
   @MaxLength(100)
   search?: string;
 
+  // 10.20: chỉ sp đang giảm giá
   @IsOptional()
-  @IsIn(['newest', 'price_asc', 'price_desc'])
-  sort?: 'newest' | 'price_asc' | 'price_desc';
+  @Transform(({ value }) => value === 'true' || value === true)
+  @IsBoolean()
+  onSale?: boolean;
+
+  // Mặc định: có search → relevance, không → newest
+  @IsOptional()
+  @IsIn(PRODUCT_SORTS)
+  sort?: ProductSort;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  minPrice?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  maxPrice?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(5)
+  minRating?: number;
+}
+
+// Gợi ý (10.10): ids = sp gốc (đã xem / đang xem / trong giỏ), trống → chỉ bán chạy
+export class RecommendQuery {
+  @IsOptional()
+  @Transform(splitIds)
+  @IsArray()
+  @ArrayMaxSize(20)
+  @IsUUID('all', { each: true })
+  ids: string[] = [];
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(50)
+  limit = 12;
 }

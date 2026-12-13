@@ -1,0 +1,49 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// 1 hội thoại / cặp buyer-seller; id user bên auth-service, không FK chéo DB
+model Conversation {
+  id            String    @id @default(uuid())
+  buyerId       String
+  sellerId      String
+  buyerName     String?   // snapshot tên từ Auth, cập nhật mỗi lần mở → tìm kiếm
+  sellerName    String?
+  productId     String?   // sản phẩm gắn gần nhất
+  lastMessage   String?   // preview
+  lastSenderId  String?
+  lastMessageAt DateTime  @default(now())
+  buyerUnread   Int       @default(0)
+  sellerUnread  Int       @default(0)
+  buyerReadAt   DateTime?
+  sellerReadAt  DateTime?
+  createdAt     DateTime  @default(now())
+
+  messages Message[]
+
+  @@unique([buyerId, sellerId])
+  @@index([buyerId, lastMessageAt])
+  @@index([sellerId, lastMessageAt])
+}
+
+model Message {
+  id             String       @id @default(uuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId       String
+  text           String?
+  imageUrl       String?
+  productId      String?      // tin nhắn kèm thẻ sản phẩm
+  clientId       String?      // client tự sinh → gửi lại không tạo trùng
+  createdAt      DateTime     @default(now())
+
+  @@unique([senderId, clientId])
+  @@index([conversationId, createdAt])
+}

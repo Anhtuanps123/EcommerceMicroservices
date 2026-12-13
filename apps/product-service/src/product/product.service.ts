@@ -5,8 +5,19 @@ import { callService, type JwtPayload } from '@ecommerce/shared';
 import { CacheService } from '../cache/cache.service.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { CreateProductDto, ListProductsQuery, UpdateProductDto, VariantGroupDto, ProductVariantDto } from './dto/product.dto.js';
+import { CreateProductDto, ListProductsQuery, type ProductSort, UpdateProductDto, VariantGroupDto, ProductVariantDto } from './dto/product.dto.js';
 import { ReleaseStockDto, StockDto } from './dto/stock.dto.js';
+
+// Liên quan (10.11) = trong các sp khớp tên, ưu tiên bán chạy rồi đánh giá cao, mới hơn
+const PRODUCT_ORDER: Record<ProductSort, Prisma.ProductOrderByWithRelationInput[]> = {
+  relevance: [{ soldCount: 'desc' }, { ratingAvg: 'desc' }, { createdAt: 'desc' }],
+  newest: [{ createdAt: 'desc' }],
+  best_selling: [{ soldCount: 'desc' }, { createdAt: 'desc' }],
+  rating: [{ ratingAvg: 'desc' }, { ratingCount: 'desc' }, { createdAt: 'desc' }],
+  price_asc: [{ price: 'asc' }],
+  price_desc: [{ price: 'desc' }],
+  discount: [{ discountPercent: 'desc' }, { soldCount: 'desc' }, { createdAt: 'desc' }],
+};
 
 @Injectable()
 export class ProductService implements OnModuleInit, OnModuleDestroy {
@@ -29,19 +40,24 @@ export class ProductService implements OnModuleInit, OnModuleDestroy {
     if (this.timer) clearInterval(this.timer);
   }
 
-  findAll({ page, limit, categoryId, sellerId, search, sort = 'newest' }: ListProductsQuery) {
-    const key = `list:${JSON.stringify({ page, limit, categoryId, sellerId, search, sort })}`;
+  findAll({ page, limit, ids, categoryId, sellerId, search, sort = search ? 'relevance' : 'newest', minPrice, maxPrice, minRating, onSale }: ListProductsQuery) {
+    if (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice) throw new BadRequestException('minPrice must be <= maxPrice');
+    const key = `list:${JSON.stringify({ page, limit, ids, categoryId, sellerId, search, sort, minPrice, maxPrice, minRating, onSale })}`;
     return this.cache.wrap(key, async () => {
       const where: Prisma.ProductWhereInput = {
+        id: ids ? { in: ids } : undefined,
         categoryId,
         sellerId,
         name: search ? { contains: search, mode: 'insensitive' } : undefined,
+        price: minPrice !== undefined || maxPrice !== undefined ? { gte: minPrice, lte: maxPrice } : undefined,
+        ratingAvg: minRating ? { gte: minRating } : undefined,
+        discountPercent: onSale ? { gt: 0 } : undefined,
       };
       const [items, total] = await this.prisma.$transaction([
         this.prisma.product.findMany({
           where,
           include: { category: { select: { id: true, name: true } }, images: { orderBy: { position: 'asc' } } },
-          orderBy: sort === 'newest' ? [{ createdAt: 'desc' }, { id: 'desc' }] : [{ price: sort === 'price_asc' ? 'asc' : 'desc' }, { id: 'asc' }],
+          orderBy: [...PRODUCT_ORDER[sort], { id: 'desc' }],
           skip: (page - 1) * limit,
           take: limit,
         }),
@@ -62,6 +78,26 @@ export class ProductService implements OnModuleInit, OnModuleDestroy {
     return product;
   }
 
+  // Gợi ý (10.10): sp còn hàng cùng danh mục với sp gốc (bán chạy → đánh giá cao → mới),
+  // thiếu → bù bán chạy toàn sàn; luôn bỏ chính sp gốc
+  recommend(ids: string[], limit: number) {
+    return this.cache.wrap(`rec:${[...ids].sort().join(',')}:${limit}`, async () => {
+      const include = { category: { select: { id: true, name: true } }, images: { orderBy: { position: 'asc' as const } } };
+      const seeds = ids.length ? await this.prisma.product.findMany({ where: { id: { in: ids } }, select: { categoryId: true } }) : [];
+      const categoryIds = [...new Set(seeds.map((p) => p.categoryId).filter((id): id is string => !!id))];
+      const items = categoryIds.length
+        ? await this.prisma.product.findMany({ where: { categoryId: { in: categoryIds }, id: { notIn: ids }, stock: { gt: 0 } }, include, orderBy: [...PRODUCT_ORDER.relevance, { id: 'desc' }], take: limit })
+        : [];
+      if (items.length < limit) {
+        items.push(...(await this.prisma.product.findMany({
+          where: { id: { notIn: [...ids, ...items.map((p) => p.id)] }, stock: { gt: 0 } },
+          include, orderBy: [...PRODUCT_ORDER.best_selling, { id: 'desc' }], take: limit - items.length,
+        })));
+      }
+      return items;
+    });
+  }
+
   // Order Service dùng khi hiển thị giỏ: một truy vấn cho nhiều product ID, tránh N HTTP request.
   lookup(ids: string[]) {
     return this.prisma.product.findMany({
@@ -74,10 +110,9 @@ export class ProductService implements OnModuleInit, OnModuleDestroy {
     const { images, variantGroups, variants, ...base } = dto;
     validateVariants(variantGroups, variants);
     validateImages(images);
-    const price = variants?.length ? Math.min(...variants.map((v) => v.price)) : base.price;
     const stock = variants?.length ? variants.reduce((n, v) => n + v.stock, 0) : base.stock;
     const product = await this.prisma.product.create({ data: {
-      ...base, price, stock, sellerId: user.sub, imageUrl: images?.[0] ?? base.imageUrl,
+      ...base, ...pricing(variants?.length ? cheapest(variants) : base), stock, sellerId: user.sub, imageUrl: images?.[0] ?? base.imageUrl,
       variantGroups: variantGroups as unknown as Prisma.InputJsonValue | undefined,
       images: images?.length ? { create: images.map((url, position) => ({ url, position })) } : undefined,
       variants: variants?.length ? { create: variants.map((v) => ({ ...v, sellerId: user.sub })) } : undefined,
@@ -107,7 +142,7 @@ export class ProductService implements OnModuleInit, OnModuleDestroy {
         }
         for (const variant of variants) {
           const existing = existingByCombination.get(combination(variant));
-          if (existing) await tx.productVariant.update({ where: { id: existing.id }, data: { ...variant } });
+          if (existing) await tx.productVariant.update({ where: { id: existing.id }, data: { ...variant, originalPrice: variant.originalPrice ?? null } });
           else await tx.productVariant.create({ data: { ...variant, productId: id, sellerId: current.sellerId } });
         }
       }
@@ -115,13 +150,18 @@ export class ProductService implements OnModuleInit, OnModuleDestroy {
         await tx.productImage.deleteMany({ where: { productId: id } });
         await tx.productImage.createMany({ data: images.map((url, position) => ({ productId: id, url, position })) });
       }
+      // Giá: có phân loại mới → phân loại rẻ nhất; phân loại cũ giữ nguyên → giá hiện tại; không → base, thiếu trường lấy hiện tại
+      const price = variants?.length ? cheapest(variants)
+        : current.variants.length && !variants ? { price: current.price, originalPrice: current.originalPrice }
+        : { price: base.price ?? current.price, originalPrice: base.originalPrice !== undefined ? base.originalPrice : current.originalPrice };
       return tx.product.update({ where: { id }, data: {
         ...base,
-        ...(current.variants.length && !variants ? { price: current.price, stock: current.stock } : {}),
+        ...pricing(price),
+        ...(current.variants.length && !variants ? { stock: current.stock } : {}),
         ...(images ? { imageUrl: images[0] ?? null } : {}),
         // Bỏ hết phân loại (variants = []) → xoá variantGroups, giá/tồn kho lấy từ base
         ...(variantGroups !== undefined || variants ? { variantGroups: variantGroups?.length ? (variantGroups as unknown as Prisma.InputJsonValue) : Prisma.DbNull } : {}),
-        ...(variants?.length ? { price: Math.min(...variants.map((v) => v.price)), stock: variants.reduce((n, v) => n + v.stock, 0) } : {}),
+        ...(variants?.length ? { stock: variants.reduce((n, v) => n + v.stock, 0) } : {}),
       }, include: { images: { orderBy: { position: 'asc' } }, variants: true } });
     }).catch(handleError);
     await this.cache.invalidate();
@@ -265,6 +305,19 @@ function handleError(e: unknown): never {
   throw e;
 }
 
+type Price = number | Prisma.Decimal;
+
+// 10.20: giá gốc phải > giá bán; % giảm lưu sẵn để lọc / sort (tối thiểu 1%)
+export function pricing({ price, originalPrice }: { price: Price; originalPrice?: Price | null }) {
+  if (originalPrice == null) return { price, originalPrice: null, discountPercent: 0 };
+  if (Number(originalPrice) <= Number(price)) throw new BadRequestException('originalPrice must be greater than price');
+  return { price, originalPrice, discountPercent: Math.max(1, Math.round((1 - Number(price) / Number(originalPrice)) * 100)) };
+}
+
+function cheapest(variants: ProductVariantDto[]) {
+  return variants.reduce((min, v) => (v.price < min.price ? v : min));
+}
+
 function validateImages(images?: string[]) {
   if (!images) return;
   if (new Set(images).size !== images.length || images.some((url) => !/^https?:\/\//.test(url) && !/^\/products\/media\/[a-f0-9-]+$/.test(url)))
@@ -281,4 +334,5 @@ function validateVariants(groups?: VariantGroupDto[], variants?: ProductVariantD
   if (supplied.length !== combinations.length || new Set(supplied).size !== supplied.length || combinations.some((key) => !supplied.includes(key)))
     throw new BadRequestException('Each variant combination needs exactly one SKU');
   if (new Set(variants.map((v) => v.sku)).size !== variants.length) throw new BadRequestException('SKU must be unique');
+  if (variants.some((v) => v.originalPrice != null && v.originalPrice <= v.price)) throw new BadRequestException('originalPrice must be greater than price');
 }

@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { api, ApiError } from '@/lib/api';
 import { getSeller } from '@/lib/catalog';
-import { formatDateTime, orderCode, RETURN_STATUS, shopName } from '@/lib/format';
+import { awaitingPayment, formatDateTime, orderCode, RETURN_STATUS, shopName } from '@/lib/format';
+import { PayButton } from '@/components/pay-button';
 import { authed } from '@/lib/session';
 import type { Order } from '@/lib/types';
 import { RETURN_WINDOW_DAYS } from '@ecommerce/shared';
@@ -72,6 +73,7 @@ async function OrderDetail({ params }: Pick<PageProps<'/orders/[id]'>, 'params'>
             </Button>
           )}
           <OrderButtons orderId={order.id} status={order.status} />
+          {awaitingPayment(order) && order.paymentMethod !== 'COD' && <PayButton orderIds={[order.id]} method={order.paymentMethod} className="flex-1 md:flex-none" />}
           {canReturn && <ReturnButton order={order} />}
           {order.returnRequest && (
             <Link href={`/returns/${order.returnRequest.id}`} className={buttonClass('secondary', 'h-10 flex-1 px-4 whitespace-nowrap md:flex-none')}>

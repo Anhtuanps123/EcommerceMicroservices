@@ -10,7 +10,7 @@ export class OrderController {
     private readonly config: ConfigService,
   ) {}
 
-  @All(['cart{/*path}', 'orders{/*path}', 'vouchers{/*path}', 'reviews{/*path}', 'returns{/*path}'])
+  @All(['cart{/*path}', 'orders{/*path}', 'vouchers{/*path}', 'reviews{/*path}', 'returns{/*path}', 'recommendations{/*path}', 'payments{/*path}'])
   forward(@Req() req: Request, @Res() res: Response) {
     return this.proxy.forward(this.config.getOrThrow('ORDER_SERVICE_URL'), req, res);
   }

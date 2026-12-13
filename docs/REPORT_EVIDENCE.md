@@ -1,0 +1,49 @@
+# Ma trận bằng chứng báo cáo MarketHub — 13/12/2026
+
+Quy ước: ảnh Figma chứng minh thiết kế; mã nguồn chứng minh đã triển khai; kết quả trong PROGRESS chứng minh một lần kiểm thử cụ thể. Mốc đối chiếu là 13/12/2026. Chưa chạy lại toàn bộ phép đo trong lượt viết báo cáo.
+
+| Luồng | Thiết kế Figma | Triển khai | Kiểm thử và kết luận |
+|---|---|---|---|
+| Đăng ký và đăng nhập | [Biểu mẫu Đăng ký](./report-assets/figma-register-card.png), node 18:2104 trong frame 18:2077; [Biểu mẫu Đăng nhập](./report-assets/figma-login-card.png), node 15:2127 trong frame 15:2100. Hình 2.1 | Auth Service, web /register và /login | PROGRESS 9.12: Newman Auth 17/17; Google production còn mở |
+| Sổ địa chỉ | [Ảnh Sổ địa chỉ](./report-assets/figma-address-book.png), [Address Book — Desktop 1440](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=69-5600), Hình 2.2 | Auth Service, web /account/addresses | PROGRESS 10.1: CRUD nhiều địa chỉ, thiết lập mặc định và lưu địa chỉ giao hàng cùng đơn |
+| Giỏ và checkout nhiều shop | [Cart](./report-assets/figma-cart.png) 71:7030; [Checkout](./report-assets/figma-checkout.png) 14:1475, page 01 | web cart/checkout; Order checkout use case | PROGRESS 9.12: Order 55/55; 9.13: hai shop → hai đơn COD; đã thử local |
+| Wishlist và theo dõi | page 01, nodes 71:11020, 71:11502 | web account/wishlist; Product/Auth API | PROGRESS 10.8, 10.19: Newman 15/15; tim giữ trạng thái khi tải lại |
+| Chat buyer/seller | [Seller Chat](./report-assets/figma-seller-chat.png), 71:12603, page 02 | web chat và seller/chat; Realtime Service có chat DB | PROGRESS 10.9a–d: đã code; chưa có E2E domain |
+| Tìm kiếm/lọc | page 01, nodes 71:11719, 71:13208 | web search; Product Service | PROGRESS 10.11: thử lọc/sort, mobile 390; Newman 46/50 với 4 endpoint internal không public |
+| Giỏ khách | page 01, node 71:12876 | web cart; Order cart/merge | PROGRESS 10.12: Newman 64/64; Chrome gộp giỏ sau login |
+| Hoá đơn/in | page 01, nodes 71:13851, 71:13938 | web orders/[id]/invoice | PROGRESS 10.13: nội dung hiển thị; hộp thoại in/PDF chưa xác nhận; không phải hoá đơn GTGT |
+| Thanh toán sandbox | Figma checkout cũ ghi VNPay “Sắp có” | Order Payment; web payment-result | PROGRESS 9.6: unit 46/46, Newman 76/76, MoMo tạo payUrl; VNPay key, thẻ test, IPN thật còn mở |
+| Seller đơn/vận chuyển | [Seller Order](./report-assets/figma-seller-order.png), 71:6517, page 02 | web seller/orders; Order Service | PROGRESS 9.13: buyer/seller xử lý đơn và trả hàng local |
+| Responsive mở rộng | page 01/02 có frame 375/768; bộ màn mới chủ yếu desktop | web responsive nhiều route | PROGRESS 10.14 c–e tạm dừng; chưa nghiệm thu toàn bộ |
+| Admin danh mục | page 02, node 23:3516 | web admin/categories | PROGRESS 7.7 hoàn tất; chưa thử lại trong lượt báo cáo |
+
+## Thực nghiệm và giới hạn
+
+### Ví dụ luồng COD hai cửa hàng
+
+Nhật ký PROGRESS mục 9.10 ghi Buyer An đặt giỏ hai cửa hàng thành hai đơn COD 329.000₫ và 528.000₫. [Sơ đồ luồng COD](./report-assets/flows/chuong-04.svg) đối chiếu với `apps/web/src/lib/order-actions.ts`, `apps/order-service/src/order/checkout.use-case.ts` và `apps/order-service/src/order/order.service.ts`: Web → Gateway → Order → Auth (địa chỉ) → Product (giữ kho) → Order (tách seller, ghi đơn và outbox) → Product (xác nhận giữ kho) → Gateway/Web. Nhánh gửi lại cùng khóa và lỗi giữ kho được mô tả tại mục 4.3 của báo cáo Google Doc gốc.
+
+- [Kịch bản k6](../loadtest/products.js): 50 virtual users, 30 giây, 50% list / 30% detail / 20% search qua Gateway; seed 10.000 sản phẩm.
+- [PROGRESS mục 9.2](./PROGRESS.md): không cache khoảng 770 req/s, p95 105 ms; có cache khoảng 1.550 req/s, p95 51–63 ms; lỗi HTTP 0% trong lượt thử. Log k6 gốc không được lưu trong repo. Số liệu chưa độc lập tái lập.
+- Phép đo ngắn trên máy phát triển không chứng minh hiệu năng production hoặc khả năng mở rộng khi tăng instance.
+- Product 26/30 (các đợt sau 46/50, 92/97) gồm bốn endpoint /internal cố ý không public qua Gateway; không tính chúng là lỗi nghiệp vụ.
+- Smoke Azure HTTPS được ghi trong PROGRESS; E2E buyer–seller trên domain, Google/SMTP production, IPN thật và hộp thoại in chưa có chứng cứ hoàn thành.
+
+## Nguồn hình
+
+Ảnh PNG trong report-assets được export trực tiếp qua Figma UI MCP ngày 13/12/2026, scale 0,35, từ file đang mở “Untitled”. Node ID ở bảng trên. Chúng là minh họa thiết kế.
+
+
+## Nguồn sơ đồ theo chương
+
+| Hình | Nguồn kiểm tra |
+|---|---|
+| [1.1 – Tổng thể](./report-assets/flows/tong-the.svg) | `infrastructure/docker-compose.yml`, `apps/api-gateway/src/main.ts` và các bộ định tuyến của cổng API |
+| [2.3 – Tài khoản](./report-assets/flows/chuong-02.svg) | `apps/auth-service/src/auth/auth.controller.ts` |
+| [3.1 – Tra cứu](./report-assets/flows/chuong-03.svg) | `apps/product-service/src/product/product.service.ts` |
+| [4.3 – Giỏ và COD](./report-assets/flows/chuong-04.svg) | `apps/order-service/src/cart/cart.controller.ts`, `apps/order-service/src/order/checkout.use-case.ts` |
+| [5.2 – Trạng thái đơn](./report-assets/flows/chuong-05.svg) | `apps/order-service/src/order/order.service.ts`, `apps/realtime-service/src/realtime/realtime.gateway.ts` |
+| [6.1 – Sau mua](./report-assets/flows/chuong-06.svg) | `apps/order-service/src/review`, `apps/order-service/src/return`, chức năng đặt lại trong Order |
+| [7.2 – Tương tác](./report-assets/flows/chuong-07.svg) | `apps/product-service/src/wishlist`, `apps/product-service/src/product/product.service.ts`, `apps/realtime-service/src/chat` |
+| [8.1 – Cửa hàng](./report-assets/flows/chuong-08.svg) | `apps/product-service/src/product/product.controller.ts`, `apps/order-service/src/voucher` |
+| [9.1 – Quản trị](./report-assets/flows/chuong-09.svg) | `apps/product-service/src/category`, `apps/auth-service/src/auth/auth.service.ts` |

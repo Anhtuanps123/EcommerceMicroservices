@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ReviewService } from './review.service.js';
 
 const item = (status: string, buyerId = 'buyer') => ({ id: 'item', orderId: 'order', productId: 'p', variantLabel: null, order: { buyerId, sellerId: 'seller', status } });
-const setup = (prisma: Record<string, unknown>) => new ReviewService(prisma as never);
+const setup = (prisma: Record<string, unknown>, events = { enqueue: vi.fn() }) => new ReviewService(prisma as never, events as never);
 
 describe('ReviewService.create', () => {
   it('đơn chưa giao → 400', async () => {
@@ -13,6 +13,15 @@ describe('ReviewService.create', () => {
   it('không phải buyer của đơn → 403', async () => {
     const service = setup({ orderItem: { findUnique: vi.fn().mockResolvedValue(item('DELIVERED', 'other')) } });
     await expect(service.create({ orderItemId: 'item', rating: 5 }, 'buyer')).rejects.toThrow(/Forbidden/);
+  });
+
+  it('tạo review + outbox review.created cùng transaction', async () => {
+    const review = { id: 'r', productId: 'p', rating: 4 };
+    const tx = { review: { create: vi.fn().mockResolvedValue(review) } };
+    const events = { enqueue: vi.fn() };
+    const service = setup({ orderItem: { findUnique: vi.fn().mockResolvedValue(item('DELIVERED')) }, $transaction: (fn: (t: typeof tx) => unknown) => fn(tx) }, events);
+    await expect(service.create({ orderItemId: 'item', rating: 4 }, 'buyer')).resolves.toBe(review);
+    expect(events.enqueue).toHaveBeenCalledWith(tx, 'review.created', { reviewId: 'r', productId: 'p', rating: 4 });
   });
 });
 

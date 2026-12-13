@@ -1,3 +1,4 @@
+import { PAYMENT_TIMEOUT_MINUTES } from '@ecommerce/shared';
 const vnd = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 });
 
 // "1290000.00" → "1.290.000 ₫"
@@ -48,3 +49,10 @@ export function voucherText(voucher: { type: string; value: string | number; max
   if (voucher.type === 'PERCENT') return `Giảm ${Number(voucher.value)}%${voucher.maxDiscount ? ` (tối đa ${formatPrice(voucher.maxDiscount)})` : ''}`;
   return `Giảm ${formatPrice(voucher.value)}`;
 }
+
+// Thanh toán (9.6): đơn online chưa trả → hạn PAYMENT_TIMEOUT_MINUTES kể từ lúc đặt, quá hạn hệ thống tự huỷ
+export const PAYMENT_METHOD = { COD: 'Thanh toán khi nhận hàng (COD)', VNPAY: 'VNPay', MOMO: 'Ví MoMo' } as const;
+export const PAYMENT_STATUS = { UNPAID: 'Chưa thanh toán', PAID: 'Đã thanh toán', CANCELLED: 'Đã huỷ', REFUNDED: 'Đã hoàn tiền' } as const;
+export const awaitingPayment = (order: { status: string; paymentMethod: string; paymentStatus: string }) =>
+  order.status === 'PENDING' && order.paymentMethod !== 'COD' && order.paymentStatus === 'UNPAID';
+export const paymentDeadline = (order: { createdAt: string }) => new Date(new Date(order.createdAt).getTime() + PAYMENT_TIMEOUT_MINUTES * 60_000);

@@ -1,9 +1,13 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { ChevronRight } from 'lucide-react';
-import { getCategories, getProducts } from '@/lib/catalog';
+import { getCategories, getProducts, getRecommendations } from '@/lib/catalog';
+import { getRecent } from '@/lib/recent';
+import { clearRecent } from '@/lib/recent-actions';
 import { buttonClass, chipClass } from '@/components/ui';
+import { ProductGrid } from '@/components/product-card';
 import { LoadMore } from './load-more';
+import { RecTabs } from './rec-tabs';
 
 const HOME_LIMIT = 18;
 
@@ -41,6 +45,15 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 10.10: mỗi khối tải riêng, lỗi → ẩn khối, không hỏng trang */}
+      <Suspense>
+        <RecentlyViewed />
+      </Suspense>
+
+      <Suspense fallback={<p className="rounded-md bg-surface py-12 text-center text-fg-muted">Đang tải gợi ý...</p>}>
+        <ForYou />
+      </Suspense>
+
       <section>
         <SectionHeader title="SẢN PHẨM MỚI" action={{ label: 'Xem tất cả', href: '/search' }} className="rounded-t-md bg-surface" />
         <Suspense fallback={<p className="py-12 text-center text-fg-muted">Đang tải sản phẩm...</p>}>
@@ -51,10 +64,12 @@ export default function Home() {
   );
 }
 
-function SectionHeader({ title, action, className }: { title: string; action?: { label: string; href: string }; className?: string }) {
+function SectionHeader({ title, action, className, children }: { title: string; action?: { label: string; href: string }; className?: string; children?: React.ReactNode }) {
   return (
-    <div className={`flex items-center justify-between border-b border-border px-4 py-3 md:px-6 md:py-4 ${className ?? ''}`}>
+    <div className={`flex items-center justify-between gap-4 border-b border-border px-4 py-3 md:px-6 md:py-4 ${className ?? ''}`}>
       <h2 className="text-h3 text-fg-secondary">{title}</h2>
+      <span className="flex-1" />
+      {children}
       {action && (
         <Link href={action.href} className="flex items-center gap-1 font-medium text-brand hover:underline">
           {action.label}
@@ -85,4 +100,42 @@ async function NewProducts() {
   const { items, total } = await getProducts({ limit: HOME_LIMIT });
   if (!items.length) return <p className="rounded-b-md bg-surface py-12 text-center text-fg-secondary">Chưa có sản phẩm nào.</p>;
   return <LoadMore initial={items} total={total} limit={HOME_LIMIT} />;
+}
+
+// Đã xem gần đây: 1 hàng, rỗng / lỗi → ẩn
+async function RecentlyViewed() {
+  const products = await getRecent().catch(() => []);
+  if (!products.length) return null;
+  return (
+    <section className="rounded-md bg-surface">
+      <SectionHeader title="ĐÃ XEM GẦN ĐÂY" action={{ label: 'Xem tất cả', href: '/recent' }}>
+        <form action={clearRecent}>
+          <button className="text-fg-secondary hover:text-brand">Xoá lịch sử</button>
+        </form>
+      </SectionHeader>
+      <ProductGrid products={products.slice(0, 6)} row className="p-4 md:p-6" />
+    </section>
+  );
+}
+
+// Gợi ý cho bạn: Dành cho bạn (theo danh mục sp đã xem, chưa xem → bán chạy) / Bán chạy / Giảm giá (% giảm ↓, 10.20)
+async function ForYou() {
+  const recent = await getRecent().catch(() => []);
+  const [forYou, bestSelling, onSale] = await Promise.all([
+    getRecommendations(recent.map((p) => p.id), 12).catch(() => []),
+    getProducts({ sort: 'best_selling', limit: 12 }).then((page) => page.items).catch(() => []),
+    getProducts({ onSale: true, sort: 'discount', limit: 12 }).then((page) => page.items).catch(() => []),
+  ]);
+  const tabs = [
+    { label: 'Dành cho bạn', products: forYou },
+    { label: 'Bán chạy', products: bestSelling },
+    { label: 'Giảm giá', products: onSale },
+  ].filter((tab) => tab.products.length);
+  if (!tabs.length) return null;
+  return (
+    <section className="rounded-md bg-surface">
+      <SectionHeader title="GỢI Ý CHO BẠN" />
+      <RecTabs tabs={tabs.map(({ label, products }) => ({ label, content: <ProductGrid products={products} className="p-4 md:p-6" /> }))} />
+    </section>
+  );
 }

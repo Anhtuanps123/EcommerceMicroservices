@@ -57,7 +57,9 @@ export const ModelName = {
   ProductVariant: 'ProductVariant',
   StockRelease: 'StockRelease',
   StockReservation: 'StockReservation',
-  Wishlist: 'Wishlist'
+  Wishlist: 'Wishlist',
+  ProcessedEvent: 'ProcessedEvent',
+  RecentView: 'RecentView'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -91,11 +93,17 @@ export const ProductScalarFieldEnum = {
   name: 'name',
   description: 'description',
   price: 'price',
+  originalPrice: 'originalPrice',
+  discountPercent: 'discountPercent',
   stock: 'stock',
   imageUrl: 'imageUrl',
   variantGroups: 'variantGroups',
   sellerId: 'sellerId',
   categoryId: 'categoryId',
+  soldCount: 'soldCount',
+  ratingSum: 'ratingSum',
+  ratingCount: 'ratingCount',
+  ratingAvg: 'ratingAvg',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -121,6 +129,7 @@ export const ProductVariantScalarFieldEnum = {
   option2: 'option2',
   sku: 'sku',
   price: 'price',
+  originalPrice: 'originalPrice',
   stock: 'stock'
 } as const
 
@@ -155,6 +164,23 @@ export const WishlistScalarFieldEnum = {
 } as const
 
 export type WishlistScalarFieldEnum = (typeof WishlistScalarFieldEnum)[keyof typeof WishlistScalarFieldEnum]
+
+
+export const ProcessedEventScalarFieldEnum = {
+  eventId: 'eventId',
+  createdAt: 'createdAt'
+} as const
+
+export type ProcessedEventScalarFieldEnum = (typeof ProcessedEventScalarFieldEnum)[keyof typeof ProcessedEventScalarFieldEnum]
+
+
+export const RecentViewScalarFieldEnum = {
+  userId: 'userId',
+  productId: 'productId',
+  viewedAt: 'viewedAt'
+} as const
+
+export type RecentViewScalarFieldEnum = (typeof RecentViewScalarFieldEnum)[keyof typeof RecentViewScalarFieldEnum]
 
 
 export const SortOrder = {

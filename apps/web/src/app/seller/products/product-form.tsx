@@ -17,6 +17,7 @@ export function ProductForm({ product, categories }: { product?: Product; catego
     name: product?.name,
     description: product?.description ?? '',
     price: product ? String(Number(product.price)) : '',
+    originalPrice: product?.originalPrice ? String(Number(product.originalPrice)) : '',
     stock: String(product?.stock ?? 0),
     categoryId: product?.categoryId ?? '',
     images: product?.images?.length ? product.images.map((i) => i.url).join('\n') : (product?.imageUrl ?? ''),
@@ -32,11 +33,12 @@ export function ProductForm({ product, categories }: { product?: Product; catego
         <span className="font-medium">Mô tả</span>
         <textarea name="description" rows={5} defaultValue={values.description} className={cx(box, 'border-border py-2')} />
       </label>
-      {/* < md dọc, md: Giá / Tồn kho / Danh mục 1 hàng, lg: Danh mục xuống dòng */}
-      <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-2">
+      {/* < md dọc, md: Giá / Giá gốc / Tồn kho 1 hàng, Danh mục xuống dòng */}
+      <div className="grid gap-4 md:grid-cols-3">
         <Field label="Giá (₫) *" name="price" inputMode="decimal" defaultValue={values.price} error={errors.price} />
+        <Field label="Giá gốc (₫)" name="originalPrice" inputMode="decimal" defaultValue={values.originalPrice} error={errors.originalPrice} hint="Bỏ trống nếu không giảm giá" />
         <Field label="Tồn kho" name="stock" inputMode="numeric" defaultValue={values.stock} error={errors.stock} />
-        <label className="flex flex-col gap-1.5 lg:col-span-2">
+        <label className="flex flex-col gap-1.5 md:col-span-3">
           <span className="font-medium">Danh mục</span>
           <select name="categoryId" defaultValue={values.categoryId} className={cx(box, 'h-10', errors.categoryId ? 'border-error' : 'border-border')}>
             <option value="">Chưa phân loại</option>

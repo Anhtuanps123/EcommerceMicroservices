@@ -5,11 +5,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
-import { Bell, X } from 'lucide-react';
-import { ORDER_CREATED, ORDER_STATUS_CHANGED, RETURN_CREATED, RETURN_STATUS_CHANGED, type OrderStatusChangedEvent, type ReturnStatusChangedEvent } from '@ecommerce/shared';
-import { API_URL } from '@/lib/api';
-import { formatPrice, ORDER_STATUS, orderCode, RETURN_STATUS } from '@/lib/format';
-import type { Order } from '@/lib/types';
+import { Bell, MessageCircle, X } from 'lucide-react';
+import { CHAT_MESSAGE, CHAT_READ, ORDER_CREATED, ORDER_PAID, ORDER_STATUS_CHANGED, type OrderPaidEvent, RETURN_CREATED, RETURN_STATUS_CHANGED, type OrderStatusChangedEvent, type ReturnStatusChangedEvent } from '@ecommerce/shared';
+import { api, API_URL } from '@/lib/api';
+import { formatPrice, ORDER_STATUS, orderCode, PAYMENT_METHOD, RETURN_STATUS } from '@/lib/format';
+import type { ChatUnread, Order } from '@/lib/types';
 
 interface Toast {
   id: number;
@@ -18,10 +18,11 @@ interface Toast {
   href: string;
 }
 
-export function Realtime({ token, userId }: { token: string; userId: string }) {
+export function Realtime({ token, userId, chatUnread }: { token: string; userId: string; chatUnread: ChatUnread }) {
   const router = useRouter();
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [unread, setUnread] = useState(0);
+  const [chat, setChat] = useState(chatUnread);
 
   useEffect(() => {
     const socket = io(API_URL, { auth: { token } });
@@ -66,6 +67,13 @@ export function Realtime({ token, userId }: { token: string; userId: string }) {
       router.refresh();
     });
 
+    // Thanh toán online (9.6): báo seller đơn đã trả để xác nhận
+    socket.on(ORDER_PAID, (event: OrderPaidEvent) => {
+      if (event.sellerId === userId)
+        push({ title: `Đơn ${orderCode(event.orderId)} đã thanh toán`, body: `Người mua đã trả qua ${PAYMENT_METHOD[event.method]}, có thể xác nhận đơn`, href: `/seller/orders/${event.orderId}` });
+      router.refresh();
+    });
+
     // Trả hàng (10.7): báo bên còn lại (SYSTEM tự chấp nhận → báo cả 2)
     const onReturn = (event: ReturnStatusChangedEvent) => {
       if (event.changedBy !== userId)
@@ -76,6 +84,13 @@ export function Realtime({ token, userId }: { token: string; userId: string }) {
         });
       router.refresh();
     };
+    // Chat (10.9): tin mới / đã đọc → lấy lại tổng số chưa đọc (buyer + seller)
+    const onChat = () => void api<ChatUnread>('/chat/unread', { token }).then((count) => {
+      setChat(count);
+      window.dispatchEvent(new CustomEvent('chat:unread', { detail: count })); // widget chat nổi (10.9d)
+    }, () => undefined);
+    socket.on(CHAT_MESSAGE, onChat);
+    socket.on(CHAT_READ, onChat);
     socket.on(RETURN_CREATED, onReturn);
     socket.on(RETURN_STATUS_CHANGED, onReturn);
 
@@ -89,6 +104,14 @@ export function Realtime({ token, userId }: { token: string; userId: string }) {
 
   return (
     <>
+      <Link href={chat.seller > 0 && !chat.buyer ? '/seller/chat' : '/chat'} className="relative flex size-8 items-center justify-center" aria-label="Tin nhắn">
+        <MessageCircle className="size-6" />
+        {chat.total > 0 && (
+          <span className="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full border border-brand bg-surface px-1 text-[11px] font-semibold text-brand">
+            {chat.total > 9 ? '9+' : chat.total}
+          </span>
+        )}
+      </Link>
       <button type="button" onClick={() => setUnread(0)} className="relative flex size-8 items-center justify-center" aria-label="Thông báo">
         <Bell className="size-6" />
         {unread > 0 && (

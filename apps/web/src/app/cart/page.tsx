@@ -4,9 +4,13 @@ import { Suspense } from 'react';
 import { ShoppingCart, Store } from 'lucide-react';
 import { clearCart } from '@/lib/cart-actions';
 import { CART_GRID, getCart, itemKey, splitCart } from '@/lib/cart';
-import { getUsers } from '@/lib/catalog';
+import { getBoughtTogether, getUsers } from '@/lib/catalog';
+import { readMergeResult } from '@/lib/guest-cart';
+import { getToken } from '@/lib/session';
+import { MergeNotice } from '@/components/merge-notice';
 import { formatPrice, shopName } from '@/lib/format';
 import { StickyBar } from '@/components/sticky-bar';
+import { ProductGrid } from '@/components/product-card';
 import { EmptyState, buttonClass, cx } from '@/components/ui';
 import { CartRow } from './cart-row';
 import { SelectBox } from './select-box';
@@ -22,7 +26,7 @@ export default function CartPage() {
 }
 
 async function CartView() {
-  const { items } = await getCart('/cart');
+  const [{ items }, guest, merged] = await Promise.all([getCart('/cart'), getToken().then((token) => !token), readMergeResult()]);
   const { groups, unavailable, total } = splitCart(items);
   const sellers = await getUsers(groups.map((group) => group.sellerId));
   const title = (
@@ -46,7 +50,7 @@ async function CartView() {
     unavailable.length || !selectedItems.length ? (
       <span className={buttonClass('primary', cx('pointer-events-none opacity-50', className))}>Đặt hàng</span>
     ) : (
-      <Link href="/checkout" className={buttonClass('primary', className)}>
+      <Link href={guest ? '/login?next=/checkout' : '/checkout'} className={buttonClass('primary', className)}>
         Đặt hàng
       </Link>
     );
@@ -61,6 +65,7 @@ async function CartView() {
     return (
       <div className="flex flex-col gap-4">
         {title}
+        <MergeNotice result={merged} />
         <div className="rounded-md bg-surface">
           <EmptyState icon={ShoppingCart} title="Giỏ hàng của bạn đang trống" description="Hãy thêm sản phẩm vào giỏ để đặt hàng.">
             <Link href="/" className={buttonClass('primary', 'mt-4 w-50')}>
@@ -78,6 +83,13 @@ async function CartView() {
         {title}
         {clearButton('lg:hidden')}
       </div>
+      <MergeNotice result={merged} />
+      {guest && (
+        <p className="rounded-md bg-surface px-4 py-3 text-fg-secondary md:px-6">
+          Bạn chưa đăng nhập — giỏ hàng đang lưu trên trình duyệt này.{' '}
+          <Link href="/login?next=/cart" className="text-brand hover:underline">Đăng nhập</Link> để đặt hàng, sản phẩm sẽ được chuyển vào giỏ của tài khoản.
+        </p>
+      )}
       <div className={cx(CART_GRID, 'hidden rounded-md bg-surface px-6 py-4 text-center text-fg-secondary')}>
         <span className="col-span-2 flex items-center gap-3 text-left">
           <SelectBox checked={!!available.length && selectedItems.length === available.length} items={available} label="Sản phẩm" />
@@ -124,6 +136,10 @@ async function CartView() {
         </>
       )}
 
+      <Suspense>
+        <BoughtTogether productIds={items.map((item) => item.productId)} />
+      </Suspense>
+
       {/* Checkout Bar: tablet/desktop card, mobile dính đáy */}
       <section className="hidden items-center justify-end gap-6 rounded-md bg-surface px-6 py-5 md:flex">
         {selectAll()}
@@ -150,5 +166,17 @@ async function CartView() {
         {note}
       </StickyBar>
     </div>
+  );
+}
+
+// 10.10: người mua các sp trong giỏ cũng mua, bỏ sp đã có trong giỏ; lỗi → ẩn
+async function BoughtTogether({ productIds }: { productIds: string[] }) {
+  const products = await getBoughtTogether([...new Set(productIds)].slice(0, 30), 6).catch(() => []);
+  if (!products.length) return null;
+  return (
+    <section className="flex flex-col gap-3 rounded-md bg-surface p-4 md:p-6">
+      <h2 className="text-h3 text-fg-secondary">THƯỜNG ĐƯỢC MUA KÈM</h2>
+      <ProductGrid products={products} row />
+    </section>
   );
 }

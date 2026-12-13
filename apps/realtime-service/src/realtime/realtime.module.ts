@@ -4,5 +4,6 @@ import { RealtimeGateway } from './realtime.gateway.js';
 
 @Module({
   providers: [RealtimeGateway, OrderEventsConsumer],
+  exports: [RealtimeGateway],
 })
 export class RealtimeModule {}

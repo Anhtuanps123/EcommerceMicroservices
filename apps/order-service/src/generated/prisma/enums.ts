@@ -21,7 +21,9 @@ export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
 
 
 export const PaymentMethod = {
-  COD: 'COD'
+  COD: 'COD',
+  VNPAY: 'VNPAY',
+  MOMO: 'MOMO'
 } as const
 
 export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]

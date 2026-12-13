@@ -1,6 +1,7 @@
 import { FREE_SHIPPING_MIN, shippingFee } from '@ecommerce/shared';
 import { api } from './api';
-import { authed } from './session';
+import { guestCartView } from './guest-cart';
+import { authed, getToken } from './session';
 import type { Cart, CartItem, Product } from './types';
 
 export type AvailableItem = CartItem & { product: Product };
@@ -9,7 +10,8 @@ export type AvailableItem = CartItem & { product: Product };
 // Bảng chỉ ở desktop (≥ lg): thumb · sản phẩm · đơn giá · số lượng · thành tiền · thao tác; < lg dạng card
 export const CART_GRID = 'lg:grid lg:grid-cols-[110px_1fr_150px_150px_160px_80px] lg:items-center lg:gap-4';
 
-export const getCart = (next: string) => authed(next, (token) => api<Cart>('/cart', { token }));
+// Chưa đăng nhập → giỏ khách (cookie, 10.12)
+export const getCart = async (next: string) => ((await getToken()) ? authed(next, (token) => api<Cart>('/cart', { token })) : guestCartView());
 
 // Giá / tồn kho / khoá theo biến thể (nếu có)
 export const itemPrice = (item: AvailableItem) => item.variant?.price ?? item.product.price;

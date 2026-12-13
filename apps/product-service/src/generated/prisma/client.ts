@@ -76,3 +76,13 @@ export type StockReservation = Prisma.StockReservationModel
  * 
  */
 export type Wishlist = Prisma.WishlistModel
+/**
+ * Model ProcessedEvent
+ * 
+ */
+export type ProcessedEvent = Prisma.ProcessedEventModel
+/**
+ * Model RecentView
+ * 
+ */
+export type RecentView = Prisma.RecentViewModel

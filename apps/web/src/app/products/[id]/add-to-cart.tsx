@@ -44,7 +44,18 @@ export function AddToCart({ product, children }: { product: Product; children: R
     });
   };
 
-  const priceBox = <p className="rounded-sm bg-page px-5 py-4 text-price-lg text-brand">{price}</p>;
+  // 10.20: giá gốc theo phân loại đang chọn (chưa chọn → giá gốc của sp = phân loại rẻ nhất)
+  const originalPrice = variant ? variant.originalPrice : product.originalPrice;
+  const percent = variant
+    ? originalPrice && Math.max(1, Math.round((1 - Number(variant.price) / Number(originalPrice)) * 100))
+    : product.discountPercent;
+  const priceBox = (
+    <p className="flex flex-wrap items-baseline gap-x-3 rounded-sm bg-page px-5 py-4">
+      {originalPrice && <s className="text-fg-muted">{formatPrice(originalPrice)}</s>}
+      <span className="text-price-lg text-brand">{price}</span>
+      {!!percent && <span className="rounded-sm bg-brand px-1.5 py-0.5 text-caption font-medium text-on-brand">-{percent}%</span>}
+    </p>
+  );
 
   if (product.stock < 1)
     return (

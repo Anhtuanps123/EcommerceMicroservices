@@ -43,7 +43,7 @@ API Gateway :3000
  Auth Service       Product Service   Order Service   Realtime Service
     :3001               :3002            :3003            :3004
         |                |                |                |
-     auth_db         product_db        order_db         WebSocket
+     auth_db         product_db        order_db     WebSocket + chat_db
 
 Infrastructure:
 PostgreSQL + Redis + RabbitMQ
@@ -119,7 +119,7 @@ Port dự kiến: `3004`
 - WebSocket / Socket.IO
 - Realtime notification
 - Order status realtime
-- Chat để sau nếu cần
+- Chat buyer ↔ seller (10.9, lưu `chat_db`)
 
 ---
 
@@ -241,8 +241,9 @@ CI: `.github/workflows/ci.yml` (push main / PR → install, prisma generate, `pn
 
 ```text
 Client → Gateway :3000 /auth/* → AUTH_SERVICE_URL (:3001) /auth/*
-Client → Gateway :3000 /products{/*path}, /categories{/*path}, /media, /uploads, /wishlist{/*path} → PRODUCT_SERVICE_URL (:3002)
-Client → Gateway :3000 /cart{/*path}, /orders{/*path}, /vouchers{/*path}, /reviews{/*path}, /returns{/*path} → ORDER_SERVICE_URL (:3003)
+Client → Gateway :3000 /products{/*path}, /categories{/*path}, /media, /uploads, /wishlist{/*path}, /recent{/*path} → PRODUCT_SERVICE_URL (:3002)
+Client → Gateway :3000 /cart{/*path}, /orders{/*path}, /vouchers{/*path}, /reviews{/*path}, /returns{/*path}, /recommendations{/*path}, /payments{/*path} → ORDER_SERVICE_URL (:3003)
+Client → Gateway :3000 /chat{/*path} → REALTIME_SERVICE_URL (:3004)
 Client → Gateway :3000 /socket.io (polling + WebSocket) → REALTIME_SERVICE_URL (:3004)
 ```
 
@@ -317,7 +318,7 @@ Stack thực tế: pnpm 12, NestJS 12 (Express 5), TypeScript 6, ESM (import có
 ### packages/shared (`@ecommerce/shared`)
 
 - `callService(url, { service, timeoutMs, retries?, logger })`: gọi service khác có deadline, retry khi lỗi kết nối / 5xx (không retry timeout), log `dependency=<service> <method> <path> <status|timeout|error> <ms> attempt=n` khi lỗi hoặc > 1s. Dùng ở Gateway / Realtime (kiểm phiên, retry 1), Order (địa chỉ, ProductClient: đọc / confirm / release retry 1, reserve 0), Product worker đối soát
-- Type + hằng số (+ `assertProductionSecrets`): `Role`, `JwtPayload` (có `sessionVersion`), `ORDER_EXCHANGE`, `ORDER_CREATED`, `ORDER_STATUS_CHANGED`, `OrderStatus`, `OrderEvent`, `OrderStatusChangedEvent` (có `items`, `shipping?`), `PaymentMethod`, `PaymentStatus`, `SHIPPING_FEE`, `FREE_SHIPPING_MIN`, `shippingFee`, `ShippingInfo`, `RETURN_WINDOW_DAYS`, `RETURN_RESPONSE_HOURS`, `RETURN_CREATED`, `RETURN_STATUS_CHANGED`, `ReturnStatus`, `ReturnStatusChangedEvent`. Không có export `Carrier` hoặc `OrderPricing`.
+- Type + hằng số (+ `assertProductionSecrets`): `Role`, `JwtPayload` (có `sessionVersion`), `ORDER_EXCHANGE`, `ORDER_CREATED`, `ORDER_STATUS_CHANGED`, `OrderStatus`, `OrderEvent`, `OrderStatusChangedEvent` (có `items`, `shipping?`), `PaymentMethod` (COD | VNPAY | MOMO), `PaymentStatus`, `PAYMENT_TIMEOUT_MINUTES`, `ORDER_PAID`, `OrderPaidEvent`, `SHIPPING_FEE`, `FREE_SHIPPING_MIN`, `shippingFee`, `ShippingInfo`, `RETURN_WINDOW_DAYS`, `RETURN_RESPONSE_HOURS`, `RETURN_CREATED`, `RETURN_STATUS_CHANGED`, `ReturnStatus`, `ReturnStatusChangedEvent`, `REVIEW_CREATED`, `ReviewCreatedEvent`, `CHAT_EXCHANGE`, `CHAT_MESSAGE`, `CHAT_READ`, `ChatEvent`. Không có export `Carrier` hoặc `OrderPricing`.
 - Hợp đồng API giai đoạn 7.11: `docs/API_CONTRACT.md`; phần 10.1–10.7 đã triển khai, cần đối chiếu code khi dùng lại tài liệu này
 - Service khai báo `"@ecommerce/shared": "workspace:*"`, import `from '@ecommerce/shared'`
 - Build tsc → `dist/` (gitignore): clone mới hoặc sửa shared → `pnpm build:shared`; `pnpm build` ở root = `pnpm -r build` (shared build trước)
@@ -363,7 +364,7 @@ volumes:
   postgres_data:
 ```
 
-`postgres-init.sql` tạo sẵn `auth_db`, `product_db`, `order_db`.
+`postgres-init.sql` tạo sẵn `auth_db`, `product_db`, `order_db`, `chat_db` (volume cũ: `CREATE DATABASE chat_db;` bằng tay 1 lần, kể cả VM).
 
 Run:
 
@@ -388,7 +389,8 @@ Mỗi service sở hữu database riêng:
 PostgreSQL
 ├── auth_db
 ├── product_db
-└── order_db
+├── order_db
+└── chat_db      (realtime-service)
 ```
 
 Rules:
@@ -730,10 +732,10 @@ Không hard-code secret. `JWT_SECRET` hiện vẫn là giá trị mẫu → đ�
 auth-service: @nestjs/config @nestjs/jwt @prisma/client @prisma/adapter-pg
               bcrypt class-validator class-transformer dotenv nodemailer
               dev: prisma @types/bcrypt
-product-service: như auth-service (trừ bcrypt) + @nestjs/mapped-types ioredis
+product-service: như auth-service (trừ bcrypt) + @nestjs/mapped-types ioredis amqplib amqp-connection-manager
 order-service: như product-service (trừ ioredis, mapped-types) + amqplib amqp-connection-manager
 realtime-service: @nestjs/config @nestjs/jwt @nestjs/websockets @nestjs/platform-socket.io socket.io
-                  amqplib amqp-connection-manager   dev: socket.io-client (test:flow)
+                  amqplib amqp-connection-manager @prisma/client @prisma/adapter-pg class-validator class-transformer dotenv (dev: prisma)   dev: socket.io-client (test:flow)
 api-gateway:  @nestjs/config @nestjs/jwt http-proxy-middleware ioredis
 ```
 
@@ -750,17 +752,20 @@ model Category {
 }
 
 model Product {
-  id, name, description?, price Decimal(12,2), stock Int @default(0), imageUrl?, variantGroups Json?
+  id, name, description?, price Decimal(12,2), originalPrice Decimal?, discountPercent Int (10.20), stock Int @default(0), imageUrl?, variantGroups Json?
   sellerId String   // User.id bên auth-service, không FK chéo DB
   categoryId String? // xoá Category → SET NULL
+  soldCount, ratingSum, ratingCount Int, ratingAvg Float   // 10.11, cập nhật từ event Order
   images ProductImage[]; variants ProductVariant[]
-  index: sellerId, categoryId, name
+  index: sellerId, categoryId, name, price, soldCount, ratingAvg, discountPercent
 }
 
 model ProductImage { id, productId, url, position; unique(productId, position) }
-model ProductVariant { id, productId, sellerId, option1, option2?, sku, price Decimal(12,2), stock; unique(productId, option1, option2), unique(sellerId, sku) }
+model ProductVariant { id, productId, sellerId, option1, option2?, sku, price Decimal(12,2), originalPrice Decimal?, stock; unique(productId, option1, option2), unique(sellerId, sku) }
 model StockRelease { operationId String @id, createdAt }
 model Wishlist { userId, productId (FK cascade), createdAt; @@id([userId, productId]) }   // 10.8
+model ProcessedEvent { eventId @id, createdAt }   // 10.11: event RabbitMQ đã xử lý
+model RecentView { userId, productId (FK cascade), viewedAt; @@id([userId, productId]) }   // 10.10: xem gần đây, ≤ 20 / user
 ```
 
 `.env`: `PORT=3002`, `DATABASE_URL=.../product_db`, `JWT_SECRET` (trùng auth-service để verify token), `REDIS_URL="redis://localhost:6379"`, `INTERNAL_API_KEY` (key cho API nội bộ, Order Service dùng cùng giá trị).
@@ -783,16 +788,21 @@ Tên trùng → 409 (P2002), id không tồn tại → 404 (P2025), id không ph
 ## Product APIs
 
 ```http
-GET    /products        public  ?page=1&limit=20(max 100)&categoryId&sellerId&search&sort=newest|price_asc|price_desc
-                        → { items (kèm category {id,name}), total, page, limit }; sort trước phân trang
+GET    /products        public  ?page=1&limit=20(max 100)&categoryId&sellerId&search
+                        &sort=relevance|newest|best_selling|rating|price_asc|price_desc|discount (mặc định: có search → relevance, không → newest)
+                        &minPrice&maxPrice (min > max → 400)&minRating(1–5, ratingAvg ≥)&ids(≤100 uuid, phẩy, 10.10)&onSale=true (discountPercent > 0, 10.20)
+                        → { items (kèm category {id,name}, soldCount, ratingAvg, ratingCount), total, page, limit }; sort trước phân trang
+GET    /products/recommendations  public ?ids(≤20, phẩy)&limit(≤50, 12) → [Product] (10.10: cùng danh mục sp gốc, còn hàng, bán chạy → đánh giá → mới; thiếu bù bán chạy toàn sàn; bỏ sp gốc; cache 60s)
 GET    /products/:id    public  → product kèm category, images, variants; không có → 404
-POST   /products        SELLER/ADMIN  { name, price, description?, stock?, imageUrl?, images?, variantGroups?, variants?, categoryId? }
+POST   /products        SELLER/ADMIN  { name, price, originalPrice?, description?, stock?, imageUrl?, images?, variantGroups?, variants? (kèm originalPrice?), categoryId? }
 PATCH  /products/:id    SELLER (chủ sp) / ADMIN, các trường trên đều optional
 DELETE /products/:id    SELLER (chủ sp) / ADMIN → 204
-POST   /media/images    JWT, multipart `files` (1–9 JPG/PNG/WebP ≤ 5MB mỗi file) → { urls }; GET /uploads/:filename public
+POST   /media/images    JWT (mọi role, 10.9b), multipart `files` (1–9 JPG/PNG/WebP ≤ 5MB mỗi file) → { urls }; GET /uploads/:filename public
 ```
 
 - `sellerId` lấy từ JWT (`sub`), client không được gửi
+- Chat (10.9b): `/chat` (`components/chat-inbox.tsx` server tải danh sách `?q`, hội thoại `?c`, tin, sp đang hỏi → `components/chat-app.tsx` client dùng chung buyer/seller theo `role`): gọi Gateway trực tiếp bằng token (như realtime), socket riêng nghe `chat.message` / `chat.read`, tin tạm theo `clientId` (Đang gửi… / Không gửi được · Thử lại, ảnh upload `/media/images` trước), banner mất kết nối + tải lại khi kết nối lại, "Đã xem" theo `readAt` bên kia; nút `components/chat-button.tsx` (Server Action `lib/chat-actions.openChat` → `/chat?c=`, shop của mình → `/seller/chat`) ở chi tiết sp + trang shop; Header icon tin nhắn + tổng chưa đọc (`/chat/unread`, `realtime.tsx` lấy lại khi có event chat; chỉ có tin chưa đọc phía shop → link `/seller/chat`); seller `/seller/chat` (10.9c, cùng component, role seller, mục Tin nhắn ở Seller Nav); widget nổi chi tiết sp `components/chat-widget.tsx` (10.9d, đã đăng nhập + không phải shop mình, dùng `useConversation` + `ChatBody` của `chat-app.tsx`, nút nổi "Chat (N)" nghe event window `chat:unread` từ `realtime.tsx`)
+- Giá gốc (10.20): `originalPrice` > `price` (sai → 400), `null` = bỏ; có phân loại → `price`/`originalPrice` của sp = phân loại rẻ nhất; `discountPercent` = round((1 − price / originalPrice) × 100), tối thiểu 1, tính khi tạo/sửa
 - Không phải chủ → 403, không có → 404, `categoryId` không tồn tại → 400 (P2003), `categoryId: null` → bỏ category
 - `price` trả về dạng string (Decimal), vd `"999.99"`
 - `UpdateProductDto` dùng `PartialType(OmitType(CreateProductDto, ['name', 'price', 'stock']))` và khai báo lại 3 trường này để bỏ qua được nhưng không nhận `null`
@@ -818,6 +828,20 @@ POST /internal/products/release-reservation   { reservationId } → 204 (tạo �
 - Release: product đã xoá thì bỏ qua
 - Sai/thiếu key → 401 (`src/auth/internal.guard.ts`); cả 2 đều `cache.invalidate()`
 
+## Thống kê bán / đánh giá (`src/stats/`, 10.11)
+
+```text
+Order outbox → exchange orders → queue durable `product.stats` (bind order.status_changed, review.created; prefetch 10, ack thủ công)
+→ StatsService.apply: transaction ProcessedEvent(eventId) + DELIVERED → soldCount += quantity / review → ratingSum, ratingCount, ratingAvg (SQL nguyên tử)
+POST /internal/products/stats/resync   x-internal-key → gọi Order GET /internal/product-stats, ghi đè toàn bộ → { products }
+```
+
+- Event lặp (eventId đã có) bỏ qua; JSON lỗi → drop; DB lỗi → nack requeue sau 5s
+- Không invalidate cache khi cập nhật thống kê (list/detail cập nhật sau TTL 60s); resync có invalidate
+- "Liên quan" = trong các sp khớp tên: soldCount ↓, ratingAvg ↓, mới hơn (chưa có full-text ranking)
+- Đã bán chỉ tính đơn DELIVERED, không trừ khi trả hàng
+- Resync dùng cho dữ liệu có trước 10.11; chạy lúc ít đơn mới (event đang xử lý có thể bị cộng thêm sau ghi đè)
+
 ## Wishlist APIs (JWT, `src/wishlist/`, 10.8)
 
 ```http
@@ -828,6 +852,15 @@ DELETE /wishlist/:productId         → 204 (idempotent)
 ```
 
 Xoá sản phẩm → dòng wishlist xoá theo (cascade).
+
+## Xem gần đây (JWT, `src/recent/`, 10.10)
+
+```http
+GET    /recent?limit(≤20)              → [Product + viewedAt] (mới xem trước)
+PUT    /recent/:productId              → { viewed: true } (upsert viewedAt, cắt còn 20), sp không có → 404
+POST   /recent/merge  { productIds (1–20, mới nhất trước) } → 200 { merged } (gộp lịch sử khách khi đăng nhập, sp không có bỏ qua)
+DELETE /recent                         → 204
+```
 
 ## Redis cache (`src/cache/`, global `CacheService`)
 
@@ -878,6 +911,7 @@ POST   /cart/items                 { productId, quantity(1..1000) } → cộng d
 PATCH  /cart/items/:productId      { quantity } → trả giỏ
 DELETE /cart/items/:productId      → 204
 DELETE /cart                       → 204
+POST   /cart/merge                 { items: [{ productId, variantId?, quantity }] (1–30) } → 200 { added, skipped } (10.12, gộp giỏ khách, cùng quy tắc mua lại)
 ```
 
 - Giỏ tạo tự động khi thêm item đầu tiên (upsert theo userId)
@@ -889,6 +923,7 @@ DELETE /cart                       → 204
 ```http
 POST  /orders              header Idempotency-Key? (uuid)  { addressId, buyNow?, vouchers? } → 201 [Order kèm items]   (1 Order / seller, chi tiết ở Phase 10)
 POST  /internal/checkout-attempts/:id/reconcile   x-internal-key → { status }   (Product worker gọi, Gateway không proxy /internal)
+GET   /internal/product-stats                     x-internal-key → [{ productId, soldCount, ratingSum, ratingCount }] (10.11, Product resync)
 PATCH /orders/:id/status   { status, carrier?, trackingCode?, estimatedDelivery? } → Order kèm items + history
 GET   /orders              ?page&limit(max 100)&status → đơn của buyer { items, total, page, limit }
 GET   /orders/seller       SELLER/ADMIN, cùng query → đơn có sellerId = mình
@@ -943,23 +978,70 @@ GET   /vouchers/mine | POST /vouchers | PATCH /vouchers/:id (gửi đủ trườ
 - Trả hàng (10.7): `ReturnRequest` (orderId unique = 1 yêu cầu / đơn, `ReturnItem`, `ReturnHistory`), chỉ đơn DELIVERED trong `RETURN_WINDOW_DAYS` 7 ngày (mốc history DELIVERED), số lượng ≤ đã mua, `refundAmount` = Σ giá × SL × (1 − discount / subtotal), trần `order.total` (trừ phần voucher đã giảm); luồng `REQUESTED → APPROVED | REJECTED (lý do)`, `APPROVED → SHIPPED_BACK (buyer, carrier + mã) → RECEIVED → REFUNDED` (seller/ADMIN), `REFUNDED` → Order `paymentStatus REFUNDED`; hoàn tiền chỉ ghi nhận (COD, seller tự chuyển khoản), không cộng lại tồn kho; seller quá `RETURN_RESPONSE_HOURS` 48h → tự APPROVED (`changedBy SYSTEM`, worker 60s trong Order Service, batch 100, status + history + outbox 1 transaction, nhiều instance không ghi lặp); event `return.created`, `return.status_changed` (realtime bind thêm `return.*`); `GET /orders/:id` kèm `returnRequest { id, status }`; web `/returns`, `/returns/[id]`, `/seller/returns`, nút "Trả hàng / Hoàn tiền" ở chi tiết đơn
 - Địa chỉ (10.1): order gọi `AUTH_SERVICE_URL/auth/addresses/:id` (forward JWT), snapshot `recipient/phone/address`
 
+## Thanh toán online (9.6, `src/payment/`, VNPay Sandbox + MoMo Test)
+
+```prisma
+enum PaymentMethod { COD VNPAY MOMO }
+model Payment { id, buyerId, method, orderIds String[], amount Decimal, status PENDING|PAID|FAILED|REFUND_REQUIRED, txnRef @unique (gửi cổng), payUrl?, providerTxn?, result Json?, paidAt? }
+```
+
+```http
+POST /orders                 { ..., paymentMethod?: COD | VNPAY | MOMO }  → đơn online PENDING + UNPAID
+POST /payments               JWT { orderIds (1–50, đơn của mình, PENDING + UNPAID + online, chưa quá hạn), method } → 201 { id, method, amount, status, payUrl } (mỗi lần = 1 Payment, txnRef mới; dùng cho thanh toán lại / đổi cổng)
+GET  /payments/:id           JWT buyer → { id, method, status, amount, orderIds, paidAt } (PENDING → hỏi cổng: MoMo query / VNPay querydr)
+POST /payments/return/:gateway  public, body = query Return URL (vnpay | momo) → kiểm chữ ký → ghi nhận → view (sai chữ ký / số tiền → 400)
+GET  /payments/vnpay/ipn     public → { RspCode 00|01|02|04|97 }      POST /payments/momo/ipn  public → 204
+```
+
+- 1 Payment gom mọi đơn của 1 lần checkout (nhiều shop), amount = Σ `total`; ký VNPay HMAC-SHA512 (v2.1.0, giờ GMT+7), MoMo HMAC-SHA256 (`payWithMethod`) trong `gateways.ts`
+- `apply` idempotent: chỉ PENDING/FAILED → PAID; đơn `PENDING + UNPAID + !stockReleasePending` → `paymentStatus PAID` + outbox `order.paid` mỗi đơn (realtime forward `order.*`, web toast seller); có đơn đã huỷ trước khi tiền về → Payment `REFUND_REQUIRED` (log)
+- Seller không CONFIRMED được đơn online chưa trả (400); huỷ đơn đã trả online → `paymentStatus REFUNDED` (ghi nhận, không hoàn thật)
+- Worker 60s: hỏi cổng các Payment PENDING > 2 phút (quá 30 phút vẫn chưa có kết quả → FAILED), rồi huỷ đơn online UNPAID quá `PAYMENT_TIMEOUT_MINUTES` 15 phút (`changedBy SYSTEM`, hoàn kho như huỷ thường)
+- Env: `FRONTEND_URL` (Return URL `/checkout/payment-result/{vnpay|momo}`), `PUBLIC_API_URL` (MoMo ipnUrl), `VNPAY_TMN_CODE`, `VNPAY_HASH_SECRET` (đăng ký sandbox.vnpayment.vn; IPN URL khai trên portal VNPay = `<API>/payments/vnpay/ipn`), `MOMO_PARTNER_CODE/ACCESS_KEY/SECRET_KEY` (key test công khai của MoMo), tuỳ chọn `VNPAY_URL`, `VNPAY_API_URL`, `MOMO_ENDPOINT`; thiếu key → 400 "… chưa được cấu hình"
+- Local không nhận được IPN (cần HTTPS public): Return URL + query trạng thái đủ để cập nhật
+
 ## RabbitMQ events (`src/events/`, global `EventsService`)
 
 ```text
 exchange: orders (topic, durable), message JSON persistent
 order.created          payload = Order kèm items (1 event / đơn), sau transaction tạo đơn
 order.status_changed   { orderId, buyerId, sellerId, from, to, changedBy, items: [{ productId, quantity }], shipping? (khi SHIPPING) }, sau đổi trạng thái
+review.created         { reviewId, productId, rating } (10.11), cùng transaction tạo review → Product cộng điểm
 ```
 
 - Transactional outbox (9.22): `EventsService.enqueue(tx, key, payload)` ghi `OutboxEvent` cùng transaction Order/Return; worker 2s lấy 50 dòng chưa gửi → publish (kèm `eventId`, `messageId`) → `publishedAt`; lỗi → `attempts` + backoff tới 60s. RabbitMQ chết / Order restart không mất event; publish timeout 5s; worker 60s xoá đã gửi > 7 ngày + log `Outbox pending= failing= oldestAge=`
 - `amqp-connection-manager`: tự reconnect
-- Consumer (Realtime) tự tạo queue và bind routing key (`order.*`)
+- Mua kèm (10.10, `src/recommendation/`): `GET /recommendations/bought-together?productIds(1–30)&limit(≤50)` public → [productId]: sp khác mà người mua các sp gốc cũng đã mua (đơn không huỷ, mọi shop), xếp số người mua chung ↓ → tổng SL ↓ (SQL `$queryRaw`)
+- Consumer Realtime: queue exclusive bind `order.*`, `return.*` (exchange `orders`) + `chat.*` (exchange `chat`); Product: queue durable `product.stats` (mục Thống kê)
 
 ---
 
 # REALTIME SERVICE
 
-Port `3004`, không DB. `.env`: `PORT=3004`, `JWT_SECRET` (trùng auth), `RABBITMQ_URL`.
+Port `3004`, DB `chat_db` (10.9). `.env`: `PORT=3004`, `JWT_SECRET` (trùng auth), `RABBITMQ_URL`, `AUTH_SERVICE_URL`, `INTERNAL_API_KEY`, `DATABASE_URL=.../chat_db`.
+
+## Chat (10.9, `src/chat/`, JWT)
+
+```prisma
+model Conversation { id, buyerId, sellerId (@@unique cặp), buyerName?, sellerName? (snapshot Auth, cập nhật khi mở), productId? (sp gắn gần nhất),
+                     lastMessage?, lastSenderId?, lastMessageAt, buyerUnread, sellerUnread, buyerReadAt?, sellerReadAt? }
+model Message { id, conversationId (FK cascade), senderId, text? (≤1000), imageUrl?, productId?, clientId? (@@unique senderId+clientId), createdAt }
+```
+
+```http
+POST /chat/conversations             { sellerId, productId? } → 200 Conversation (mở/tạo; tự chat → 400, không phải SELLER → 404, Auth lỗi → 503)
+GET  /chat/conversations             ?as=buyer|seller(mặc định buyer)&search&page&limit(≤100) → { items, total, page, limit } (lastMessageAt ↓; seller chỉ thấy hội thoại đã có tin; search theo tên bên kia / tin cuối)
+GET  /chat/conversations/:id         → Conversation (không phải thành viên → 403)
+GET  /chat/conversations/:id/messages ?before(ISO)&limit(≤100, 30) → { items (cũ → mới), hasMore }
+POST /chat/conversations/:id/messages { text?, imageUrl? (http/https, upload qua /media/images), productId?, clientId? (uuid) } → 201 Message (rỗng → 400; cùng clientId → trả tin cũ)
+POST /chat/conversations/:id/read    → 200 Conversation (unread phía mình = 0, readAt)
+GET  /chat/unread                    → { buyer, seller, total }
+```
+
+- Gửi: transaction tạo Message + cập nhật Conversation (tin cuối, tăng unread bên kia) → publish exchange `chat` (topic) `chat.message` { conversationId, buyerId, sellerId, message, conversation }; đọc → `chat.read` { ..., readerId, readAt }
+- Mỗi instance queue exclusive bind `chat.*` → socket emit cùng tên tới `user:{buyerId}`, `user:{sellerId}`; publish không outbox: RabbitMQ lỗi thì tin vẫn lưu, client tải lại khi reconnect
+- Global `ValidationPipe` (whitelist, transform); compose `realtime-migrate` (chat_db) chạy trước realtime-service
+- Postman: `postman/chat.postman_collection.json` (dùng tài khoản seed)
 
 ```text
 Order Service → RabbitMQ exchange `orders` → queue exclusive (bind order.*) → RealtimeGateway → room user:{buyerId}, user:{sellerId}
@@ -995,7 +1077,7 @@ docker compose up -d                              # chỉ Postgres / Redis / Rab
 docker compose --profile app up -d --build        # + migrate + 5 service
 ```
 
-- Profile `app`: `auth|product|order-migrate` (target `migrate`, chạy xong thoát) → service tương ứng (`depends_on: service_completed_successfully`), Postgres có healthcheck
+- Profile `app`: `auth|product|order|realtime-migrate` (target `migrate`, chạy xong thoát) → service tương ứng (`depends_on: service_completed_successfully`), Postgres có healthcheck
 - Chỉ Gateway `:3000` + web `:3005` public; service gọi nhau bằng tên (`http://product-service:3002`, `redis`, `rabbitmq`, `postgres:5432`)
 - Web (`apps/web/Dockerfile`, build context root, `output: standalone`): `NEXT_PUBLIC_API_URL` = build arg `PUBLIC_API_URL` (URL Gateway trình duyệt gọi, mặc định `http://localhost:3000`); server (SSR / Server Action) dùng `API_INTERNAL_URL=http://api-gateway:3000`
 - Secret qua biến môi trường / `infrastructure/.env` (gitignore): `JWT_SECRET`, `INTERNAL_API_KEY`, `GOOGLE_CLIENT_*`, `SMTP_*`/`MAIL_FROM` (trống → log link reset), `ADMIN_EMAIL`/`ADMIN_PASSWORD` (trống → không seed), `OBSERVE_APP_KEY`/`OBSERVE_APP_SECRET` (trống → tắt), `RATE_LIMIT`, `AUTH_RATE_LIMIT` (mặc định 20, chạy newman đặt 100), `CORS_ORIGINS`; mặc định giá trị dev
@@ -1015,6 +1097,7 @@ Next.js 16.4 (App Router, Turbopack, `cacheComponents: true`) + Tailwind 4 + `lu
 - `src/components/ui.tsx`: Button + `buttonClass()` (dùng cho Link dạng nút), Input (`type="password"` → `password-input.tsx` có nút ẩn/hiện), Field (label + hint/error), Banner, Badge (tone), Chip; `header.tsx` (Guest / Logged in), `user-menu.tsx`, `footer.tsx`
 - Auth: JWT lưu cookie httpOnly `token` (1 ngày), đặt/xoá trong Server Action `src/lib/auth-actions.ts` (login, register → tự login, forgotPassword, resetPassword, googleSession, logout); `src/lib/session.ts` `getToken()`, `getCurrentUser()` (`/auth/me`, React `cache`) → đọc cookie nên component phải nằm trong `<Suspense>`
 - Trang: `(auth)/login` (`?next=` chỉ path nội bộ, `?error=google`), `register`, `forgot-password`, `reset-password?token=`; `auth/callback` (đọc `#token` → `googleSession`); `account` (chưa đăng nhập → `/login?next=/account`), `account/password` (đổi mật khẩu / đặt mật khẩu nếu `hasPassword` false, Server Action `changePassword`)
+- Tìm kiếm nâng cao (10.11): `/search` sort Liên quan (khi có từ khoá) / Mới nhất / Bán chạy / Đánh giá cao / Giá, lọc khoảng giá (form GET) + số sao (`search-filters.tsx`, lg trong sidebar, < lg `<details>`), URL giữ filter khi phân trang, empty state "Không có sản phẩm phù hợp bộ lọc"; `/shop/[sellerId]` có sort; `components/sort-select.tsx` dùng chung; `catalog.ts` `SORT_OPTIONS`, `sortParam`, `filterParams`; ProductCard hiện ★ + Đã bán
 - Sản phẩm (7.3): `src/lib/catalog.ts` (`getProducts/getProduct/getCategories/getSeller`, `pageParam/textParam/idParam` — categoryId không phải UUID bị bỏ qua), `api.ts` thêm `query()` + `errorMessage()`; trang `/` (LoadMore client), `/search?search&categoryId&page` (20/trang), `/products/[id]`, `/shop/[sellerId]` (12/trang); `components/product-card.tsx`, `pagination.tsx`, `search-box.tsx`; ui thêm `chipClass`, EmptyState, Breadcrumb, QuantityStepper; `lib/cart-actions.ts` `addToCart` (Server Action, chưa đăng nhập → login `?next`)
 - Giỏ + đơn (7.4): `lib/session.ts` `authed(next, token => ...)` (chưa đăng nhập / API 401 → `/login?next=`); `lib/cart.ts` `getCart`, `splitCart` (nhóm theo seller, tách item `product = null`); Server Action `lib/cart-actions.ts` (add/update/remove/clear), `lib/order-actions.ts` (`placeOrder` → `/checkout/success?ids=`, `cancelOrder`) gọi `refresh()` để cập nhật trang + số giỏ Header; trang `/cart`, `/checkout`, `/checkout/success`, `/orders?status&page` (10/trang), `/orders/[id]`; `components/order.tsx` (OrderCard, StatusBadge, StatusSteps, ItemThumb, OrderStatusCard, OrderInfo, OrderItems) + `order-buttons.tsx` (nút đổi trạng thái theo luồng, `seller` prop) → `order-actions.changeOrderStatus`; `catalog.ts` `getUsers(ids)`; `format.ts` `orderCode`, `formatDateTime`, `ORDER_STATUS` (nhãn + tone Badge)
 - Kênh người bán (7.5): `app/seller/` layout + sidebar, `session.requireSeller(next)` (chưa đăng nhập → login, BUYER → `/account`); `/seller/products?search&categoryId&page` (10/trang, `sellerId` = mình), `/seller/products/new`, `/seller/products/[id]/edit` (`product-form.tsx` + `lib/product-actions.ts` `saveProduct`/`deleteProduct`, sp người khác → 404), `/seller/orders?status&page` (`GET /orders/seller`), `/seller/orders/[id]`; `/account` có nút Trở thành người bán (`auth-actions.becomeSeller` → thay cookie token mới)
@@ -1023,6 +1106,10 @@ Next.js 16.4 (App Router, Turbopack, `cacheComponents: true`) + Tailwind 4 + `lu
 - Admin (7.7): `app/admin/` layout + sidebar (≥ lg), `session.requireAdmin(next)` (chưa đăng nhập → login, không phải ADMIN → `/`); `/admin` → `/admin/categories` (bảng + modal thêm/sửa/xoá, `category-dialogs.tsx`), Server Action `lib/category-actions.ts` (`saveCategory`, `deleteCategory`, 409 → "Tên danh mục đã tồn tại."); user-menu ADMIN có link
 - Địa chỉ giao (10.1): `/account/addresses` (`address-book.tsx`, lấy vị trí trình duyệt), Server Action `saveAddress` / `deleteAddress` trong `lib/order-actions.ts`; `/checkout` `place-order.tsx` chọn / thêm địa chỉ, `placeOrder` gửi `addressId`; chi tiết đơn buyer/seller hiện Người nhận + Địa chỉ
 - Yêu thích + theo dõi (10.8): `components/like-button.tsx` (♥ trên ProductCard / chi tiết, danh sách id tải 1 lần mỗi trang qua Server Action `likedIds`), `follow-button.tsx` (trang shop, `/account/following`), Server Action `lib/wishlist-actions.ts` (`setLiked`, `setFollowing`, chưa đăng nhập → login `?next=`); trang `/account/wishlist`, `/account/following`, link ở user-menu + `/account`
+- Giỏ khách (10.12): chưa đăng nhập → `lib/guest-cart.ts` cookie httpOnly `guest_cart` (≤ 30 dòng, `productId.variantId.qty.tick~...`), `getCart` / cart actions / Header dùng giỏ khách; `/cart` Đặt hàng → `/login?next=/checkout`; `saveToken` (login, register, Google) gọi `mergeGuestCart` → `POST /cart/merge`, thành công xoá cookie + cookie `cart_merge` 10 phút → `components/merge-notice.tsx` ở `/cart`, `/checkout`; lỗi giữ cookie
+- Xem gần đây + gợi ý (10.10): `components/track-view.tsx` ở chi tiết sp → Server Action `lib/recent-actions.ts` `recordView` (đăng nhập → `PUT /recent/:id`, khách → cookie httpOnly `recent` ≤ 20 id `a~b~...`), `clearRecent`; `lib/recent.ts` `getRecent` (React cache), `mergeRecent` trong `saveToken` cùng gộp giỏ; trang chủ "Đã xem gần đây" (1 hàng, Xoá lịch sử, rỗng ẩn) + "Gợi ý cho bạn" (`app/rec-tabs.tsx` chip tab Dành cho bạn = `getRecommendations(id đã xem)` / Bán chạy), trang `/recent` (khách dùng được, link ở user-menu), chi tiết sp "Có thể bạn cũng thích" (`getRecommendations([id])`), `/cart` "Thường được mua kèm" (`getBoughtTogether`, thiếu bù gợi ý); `ProductGrid` (`product-card.tsx`); mỗi khối lỗi → ẩn. tab Giảm giá (10.20) = `getProducts({ onSale: true, sort: 'discount' })`
+- Giá gốc (10.20): form seller ô Giá gốc + cột ở bảng phân loại; ProductCard nhãn `-X%` + giá gạch; chi tiết sp giá gạch + % theo phân loại đang chọn (`add-to-cart.tsx`); sort "Giảm nhiều" (`discount`) ở `/search`, `/shop`
+- Thanh toán online (9.6): checkout chọn COD / VNPay / MoMo (`place-order.tsx`), `order-actions.placeOrder` online → `POST /payments` → `redirect(payUrl)`; `payOrders` + `components/pay-button.tsx` (thanh toán lại / đổi cổng) ở `/checkout/success`, chi tiết đơn buyer, trang kết quả; `/checkout/payment-result/[gateway]` gửi query cho `POST /payments/return/:gateway` → Thành công / Chưa thành công / Đang chờ / Cần hoàn tiền; `format.ts` `PAYMENT_METHOD`, `PAYMENT_STATUS`, `awaitingPayment`, `paymentDeadline`; seller `OrderButtons unpaid` ẩn Xác nhận; `realtime.tsx` toast `order.paid` cho seller
 - Mua lại + hoá đơn (10.13): `components/reorder-button.tsx` (đủ hàng → `/cart`, có item bỏ qua → báo lý do), Server Action `order-actions.reorder`; `/orders/[id]/invoice` hoá đơn A4 từ snapshot đơn (buyer / seller / ADMIN, link ở chi tiết đơn buyer + seller), in bằng `window.print()` + `@media print` trong `globals.css`, ghi rõ không phải hoá đơn GTGT
 - Tên shop = `fullName` của seller (`format.ts` `shopName`), null → `Người bán #<6 ký tự id>`; người mua `format.ts` `buyerName` → `Người mua #...`
 - `next.config.ts`: security headers (CSP…), `experimental.serverActions.bodySizeLimit: 46mb` (upload 9 ảnh × 5MB qua Server Action)

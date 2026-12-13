@@ -1,7 +1,7 @@
 // Hiển thị đơn hàng dùng chung buyer / seller (Figma: Order Card, Status Step)
 import { Fragment, type ReactNode } from 'react';
 import { Check, Image as ImageIcon, Store, X } from 'lucide-react';
-import { ORDER_STATUS, formatDateTime, formatPrice, orderCode } from '@/lib/format';
+import { ORDER_STATUS, PAYMENT_METHOD, PAYMENT_STATUS, awaitingPayment, formatDateTime, formatPrice, orderCode, paymentDeadline } from '@/lib/format';
 import type { Order, OrderStatus } from '@/lib/types';
 import { ReviewButton } from './review-form';
 import { Stars } from './stars';
@@ -99,9 +99,7 @@ export function OrderItems({ order, totalLabel, reviewable }: { order: Order; to
   );
 }
 
-const PAYMENT_STATUS = { UNPAID: 'Chưa thanh toán', PAID: 'Đã thanh toán', CANCELLED: 'Đã huỷ', REFUNDED: 'Đã hoàn tiền' } as const;
-
-// Figma 71:6517 / 71:6693: thanh toán COD + vận đơn + lịch sử trạng thái
+// Figma 71:6517 / 71:6693: thanh toán (COD / VNPay / MoMo) + vận đơn + lịch sử trạng thái
 export function OrderTracking({ order }: { order: Order }) {
   return (
     <section className="flex flex-col gap-4 rounded-md bg-surface p-4 md:p-6">
@@ -110,8 +108,9 @@ export function OrderTracking({ order }: { order: Order }) {
         <p className="flex flex-col">
           <span className="text-fg-secondary">Thanh toán</span>
           <span>
-            Thanh toán khi nhận hàng (COD) · <span className={order.paymentStatus === 'PAID' ? 'text-success' : undefined}>{PAYMENT_STATUS[order.paymentStatus]}</span>
+            {PAYMENT_METHOD[order.paymentMethod]} · <span className={order.paymentStatus === 'PAID' ? 'text-success' : undefined}>{PAYMENT_STATUS[order.paymentStatus]}</span>
           </span>
+          {awaitingPayment(order) && <span className="text-caption text-warning">Thanh toán trước {formatDateTime(paymentDeadline(order).toISOString())}, quá hạn đơn tự huỷ</span>}
         </p>
         <p className="flex flex-col">
           <span className="text-fg-secondary">Vận đơn</span>

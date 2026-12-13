@@ -60,6 +60,14 @@
     {
       "key": "addressId",
       "value": ""
+    },
+    {
+      "key": "momoOrderId",
+      "value": ""
+    },
+    {
+      "key": "paymentId",
+      "value": ""
     }
   ],
   "event": [
@@ -1755,6 +1763,447 @@
           }
         ],
         "url": "{{baseUrl}}/orders/{{adminOrderId}}/reorder"
+      }
+    },
+    {
+      "name": "41g. Merge giỏ khách (BUYER)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const r = pm.response.json();",
+              "pm.test('2 dòng được xử lý', () => pm.expect(r.added.length + r.skipped.length).to.eql(2));",
+              "pm.test('Sp không tồn tại bị bỏ qua', () => pm.expect(r.skipped.map((i) => i.reason)).to.include('Sản phẩm đã ngừng bán'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"items\": [{ \"productId\": \"{{productB}}\", \"quantity\": 1 }, { \"productId\": \"00000000-0000-4000-8000-000000000000\", \"quantity\": 1 }] }"
+        },
+        "url": "{{baseUrl}}/cart/merge"
+      }
+    },
+    {
+      "name": "41h. Merge - items rỗng (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400 Bad Request', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"items\": [] }"
+        },
+        "url": "{{baseUrl}}/cart/merge"
+      }
+    },
+    {
+      "name": "41i. Merge - No token (401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"items\": [{ \"productId\": \"{{productB}}\", \"quantity\": 1 }] }"
+        },
+        "url": "{{baseUrl}}/cart/merge"
+      }
+    },
+    {
+      "name": "41j. Mua kèm - A → B (bỏ C đã huỷ)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "const ids = pm.response.json();",
+              "pm.test('B bought together', () => pm.expect(ids).to.include(pm.collectionVariables.get('productB')));",
+              "pm.test('excludes seed + cancelled', () => { pm.expect(ids).to.not.include(pm.collectionVariables.get('productA')); pm.expect(ids).to.not.include(pm.collectionVariables.get('productC')); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/recommendations/bought-together?productIds={{productA}}"
+      }
+    },
+    {
+      "name": "41k. Mua kèm - Thiếu productIds (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/recommendations/bought-together"
+      }
+    },
+    {
+      "name": "41l. Order MOMO - Mua ngay B (BUYER)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "const [order] = pm.response.json();",
+              "pm.test('MOMO + UNPAID', () => { pm.expect(order.paymentMethod).to.eql('MOMO'); pm.expect(order.paymentStatus).to.eql('UNPAID'); });",
+              "pm.collectionVariables.set('momoOrderId', order.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"addressId\": \"{{addressId}}\",\n  \"buyNow\": {\n    \"productId\": \"{{productB}}\",\n    \"quantity\": 1\n  },\n  \"paymentMethod\": \"MOMO\"\n}"
+        }
+      }
+    },
+    {
+      "name": "41m. Payment - Tạo giao dịch MoMo sandbox",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.test('payUrl MoMo test', () => pm.expect(body.payUrl).to.include('test-payment.momo.vn'));",
+              "pm.test('PENDING', () => pm.expect(body.status).to.eql('PENDING'));",
+              "pm.collectionVariables.set('paymentId', body.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/payments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderIds\": [\n    \"{{momoOrderId}}\"\n  ],\n  \"method\": \"MOMO\"\n}"
+        }
+      }
+    },
+    {
+      "name": "41n. Payment - Đơn COD (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/payments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderIds\": [\n    \"{{sellerOrderId}}\"\n  ],\n  \"method\": \"MOMO\"\n}"
+        }
+      }
+    },
+    {
+      "name": "41o. Payment - Xem (BUYER)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('Gom đúng đơn', () => pm.expect(pm.response.json().orderIds).to.eql([pm.collectionVariables.get('momoOrderId')]));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/payments/{{paymentId}}"
+      }
+    },
+    {
+      "name": "41p. Payment - Người khác xem (403)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/payments/{{paymentId}}"
+      }
+    },
+    {
+      "name": "41q. Status - Seller xác nhận đơn chưa trả (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/orders/{{momoOrderId}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"CONFIRMED\"\n}"
+        }
+      }
+    },
+    {
+      "name": "41r. Return URL - Sai chữ ký (400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/payments/return/momo",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"partnerCode\": \"MOMO\",\n  \"orderId\": \"x\",\n  \"requestId\": \"x\",\n  \"amount\": 1000,\n  \"orderInfo\": \"x\",\n  \"orderType\": \"momo_wallet\",\n  \"transId\": 1,\n  \"resultCode\": 0,\n  \"message\": \"ok\",\n  \"payType\": \"qr\",\n  \"responseTime\": 1,\n  \"extraData\": \"\",\n  \"signature\": \"bad\"\n}"
+        }
+      }
+    },
+    {
+      "name": "41s. IPN MoMo - Sai chữ ký vẫn 204, không đổi trạng thái",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/payments/momo/ipn",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"partnerCode\": \"MOMO\",\n  \"orderId\": \"x\",\n  \"requestId\": \"x\",\n  \"amount\": 1000,\n  \"orderInfo\": \"x\",\n  \"orderType\": \"momo_wallet\",\n  \"transId\": 1,\n  \"resultCode\": 0,\n  \"message\": \"ok\",\n  \"payType\": \"qr\",\n  \"responseTime\": 1,\n  \"extraData\": \"\",\n  \"signature\": \"bad\"\n}"
+        }
+      }
+    },
+    {
+      "name": "41t. IPN VNPay - Sai chữ ký",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('VNPay chưa cấu hình → 400, có cấu hình → RspCode 97', () => pm.response.code === 400 || pm.expect(pm.response.json().RspCode).to.eql('97'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/payments/vnpay/ipn?vnp_TxnRef=x&vnp_Amount=100&vnp_SecureHash=bad"
+      }
+    },
+    {
+      "name": "41u. Status - BUYER huỷ đơn MOMO chưa trả",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "pm.test('CANCELLED', () => { pm.expect(pm.response.json().status).to.eql('CANCELLED'); pm.expect(pm.response.json().paymentStatus).to.eql('CANCELLED'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/orders/{{momoOrderId}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"CANCELLED\"\n}"
+        }
       }
     },
     {

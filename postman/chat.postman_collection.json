@@ -1,0 +1,757 @@
+{
+  "info": {
+    "name": "Chat (Realtime Service)",
+    "description": "10.9 Chat buyer ↔ seller. Chạy qua Gateway (baseUrl).\nCần đủ service + dữ liệu seed (pnpm seed:demo).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Login buyer",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('buyerToken', pm.response.json().accessToken);",
+              "pm.collectionVariables.set('buyerId', JSON.parse(atob(pm.response.json().accessToken.split('.')[1])).sub);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{buyerEmail}}\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Login seller",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('sellerToken', pm.response.json().accessToken);",
+              "pm.collectionVariables.set('sellerId', JSON.parse(atob(pm.response.json().accessToken.split('.')[1])).sub);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{sellerEmail}}\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Login buyer khác",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('otherToken', pm.response.json().accessToken);",
+              "pm.collectionVariables.set('otherId', JSON.parse(atob(pm.response.json().accessToken.split('.')[1])).sub);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{otherEmail}}\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "4. Mở hội thoại không token → 401",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('401', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sellerId\": \"{{sellerId}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Seller tự chat với mình → 400",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sellerId\": \"{{sellerId}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "6. Chat với người không phải seller → 404",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sellerId\": \"{{otherId}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "7. Buyer mở hội thoại với shop",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "const c = pm.response.json();",
+              "pm.collectionVariables.set('conversationId', c.id);",
+              "pm.test('đúng buyer/seller', () => { pm.expect(c.buyerId).to.eql(pm.collectionVariables.get('buyerId')); pm.expect(c.sellerId).to.eql(pm.collectionVariables.get('sellerId')); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sellerId\": \"{{sellerId}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "8. Mở lại → cùng hội thoại",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "pm.test('cùng id', () => pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get('conversationId')));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sellerId\": \"{{sellerId}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "9. Tin rỗng → 400",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations/{{conversationId}}/messages",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"   \"\n}"
+        }
+      }
+    },
+    {
+      "name": "10. Buyer gửi tin chữ",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('clientId', pm.variables.replaceIn('{{$guid}}'));",
+              "pm.collectionVariables.set('runId', Date.now().toString());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('messageId', pm.response.json().id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations/{{conversationId}}/messages",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Postman hỏi còn hàng không? {{runId}}\",\n  \"clientId\": \"{{clientId}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "11. Gửi lại cùng clientId → không trùng",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201', () => pm.response.to.have.status(201));",
+              "pm.test('cùng id', () => pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get('messageId')));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations/{{conversationId}}/messages",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Postman hỏi còn hàng không? {{runId}}\",\n  \"clientId\": \"{{clientId}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "12. Seller có tin chưa đọc",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "pm.test('seller ≥ 1', () => pm.expect(pm.response.json().seller).to.be.at.least(1));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/unread"
+      }
+    },
+    {
+      "name": "13. Seller tìm hội thoại theo nội dung",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "const r = pm.response.json();",
+              "pm.test('tìm thấy', () => pm.expect(r.items.map(c => c.id)).to.include(pm.collectionVariables.get('conversationId')));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations?as=seller&search={{runId}}"
+      }
+    },
+    {
+      "name": "14. Seller đánh dấu đã đọc",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "pm.test('sellerUnread 0', () => { pm.expect(pm.response.json().sellerUnread).to.eql(0); pm.expect(pm.response.json().sellerReadAt).to.be.a('string'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations/{{conversationId}}/read"
+      }
+    },
+    {
+      "name": "15. Seller gửi ảnh",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201', () => pm.response.to.have.status(201));",
+              "pm.test('senderId seller', () => pm.expect(pm.response.json().senderId).to.eql(pm.collectionVariables.get('sellerId')));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations/{{conversationId}}/messages",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"imageUrl\": \"http://localhost:3000/uploads/demo.jpg\"\n}"
+        }
+      }
+    },
+    {
+      "name": "16. Ảnh URL sai → 400",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{sellerToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations/{{conversationId}}/messages",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"imageUrl\": \"javascript:alert(1)\"\n}"
+        }
+      }
+    },
+    {
+      "name": "17. Buyer xem tin (limit 1)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "const r = pm.response.json();",
+              "pm.test('tin mới nhất là ảnh, còn tin cũ', () => { pm.expect(r.items).to.have.length(1); pm.expect(r.items[0].imageUrl).to.include('/uploads/'); pm.expect(r.hasMore).to.eql(true); });",
+              "pm.collectionVariables.set('before', r.items[0].createdAt);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations/{{conversationId}}/messages?limit=1"
+      }
+    },
+    {
+      "name": "18. Buyer tải tin cũ hơn",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "pm.test('tin chữ', () => pm.expect(pm.response.json().items[0].id).to.eql(pm.collectionVariables.get('messageId')));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations/{{conversationId}}/messages?limit=1&before={{before}}"
+      }
+    },
+    {
+      "name": "19. Buyer danh sách hội thoại",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "const c = pm.response.json().items.find(c => c.id === pm.collectionVariables.get('conversationId'));",
+              "pm.test('buyerUnread ≥ 1, tin cuối là ảnh', () => { pm.expect(c.buyerUnread).to.be.at.least(1); pm.expect(c.lastMessage).to.eql('[Hình ảnh]'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations"
+      }
+    },
+    {
+      "name": "20. Buyer đánh dấu đã đọc",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "pm.test('buyerUnread 0', () => pm.expect(pm.response.json().buyerUnread).to.eql(0));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations/{{conversationId}}/read"
+      }
+    },
+    {
+      "name": "21. Người ngoài xem hội thoại → 403",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{otherToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations/{{conversationId}}"
+      }
+    },
+    {
+      "name": "22. Người ngoài gửi tin → 403",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{otherToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations/{{conversationId}}/messages",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"hi\"\n}"
+        }
+      }
+    },
+    {
+      "name": "23. id sai định dạng → 400",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{buyerToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/chat/conversations/abc/messages"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "password",
+      "value": "123456"
+    },
+    {
+      "key": "buyerEmail",
+      "value": "buyer.an@markethub.vn"
+    },
+    {
+      "key": "sellerEmail",
+      "value": "shop.congnghe@markethub.vn"
+    },
+    {
+      "key": "otherEmail",
+      "value": "buyer.binh@markethub.vn"
+    },
+    {
+      "key": "buyerToken",
+      "value": ""
+    },
+    {
+      "key": "sellerToken",
+      "value": ""
+    },
+    {
+      "key": "otherToken",
+      "value": ""
+    },
+    {
+      "key": "buyerId",
+      "value": ""
+    },
+    {
+      "key": "sellerId",
+      "value": ""
+    },
+    {
+      "key": "otherId",
+      "value": ""
+    },
+    {
+      "key": "conversationId",
+      "value": ""
+    },
+    {
+      "key": "clientId",
+      "value": ""
+    },
+    {
+      "key": "runId",
+      "value": ""
+    },
+    {
+      "key": "messageId",
+      "value": ""
+    },
+    {
+      "key": "before",
+      "value": ""
+    }
+  ]
+}

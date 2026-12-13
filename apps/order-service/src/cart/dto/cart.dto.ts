@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer';
-import { ArrayMaxSize, IsArray, IsBoolean, IsInt, IsOptional, IsUUID, Max, Min, ValidateNested } from 'class-validator';
+import { ArrayMaxSize, ArrayMinSize, IsArray, IsBoolean, IsInt, IsOptional, IsUUID, Max, Min, ValidateNested } from 'class-validator';
 
 export class UpdateCartItemDto {
   @IsInt()
@@ -31,4 +31,10 @@ export class SelectCartItemsDto {
 
   @IsOptional() @IsArray() @ArrayMaxSize(200) @ValidateNested({ each: true }) @Type(() => CartItemKeyDto)
   items?: CartItemKeyDto[];
+}
+
+// Giỏ khách (10.12): tối đa 30 dòng
+export class MergeCartDto {
+  @IsArray() @ArrayMinSize(1) @ArrayMaxSize(30) @ValidateNested({ each: true }) @Type(() => AddCartItemDto)
+  items: AddCartItemDto[];
 }

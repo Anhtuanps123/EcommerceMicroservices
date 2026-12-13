@@ -69,25 +69,25 @@ const variants = (groups, price, stock, skuPrefix) => ({
 const fashionProducts = [
   { name: 'Áo thun cotton basic unisex', price: 159_000, category: 'Thời trang nam', ...variants([{ name: 'Màu', options: ['Trắng', 'Đen'] }, { name: 'Size', options: ['M', 'L', 'XL'] }], 159_000, 30, 'AT') },
   { name: 'Quần jean slim fit', price: 389_000, category: 'Thời trang nam', ...variants([{ name: 'Size', options: ['29', '30', '31', '32'] }], 389_000, 15, 'QJ') },
-  { name: 'Áo sơ mi linen tay dài', price: 299_000, stock: 40, category: 'Thời trang nam' },
+  { name: 'Áo sơ mi linen tay dài', price: 299_000, originalPrice: 399_000, stock: 40, category: 'Thời trang nam' },
   { name: 'Váy hoa nhí dáng xoè', price: 349_000, category: 'Thời trang nữ', ...variants([{ name: 'Size', options: ['S', 'M', 'L'] }], 349_000, 20, 'VH') },
   { name: 'Áo khoác gió chống nắng', price: 259_000, stock: 50, category: 'Thời trang nữ' },
   { name: 'Chân váy chữ A công sở', price: 219_000, stock: 35, category: 'Thời trang nữ' },
   { name: 'Giày sneaker trắng cổ thấp', price: 529_000, category: 'Giày dép', ...variants([{ name: 'Size', options: ['39', '40', '41', '42'] }], 529_000, 12, 'GS') },
-  { name: 'Dép quai ngang êm chân', price: 129_000, stock: 80, category: 'Giày dép' },
+  { name: 'Dép quai ngang êm chân', price: 129_000, originalPrice: 159_000, stock: 80, category: 'Giày dép' },
   { name: 'Túi tote canvas in chữ', price: 149_000, stock: 60, category: 'Phụ kiện' },
   { name: 'Mũ lưỡi trai thêu logo', price: 99_000, stock: 70, category: 'Phụ kiện' },
 ];
 const techProducts = [
   { name: 'Tai nghe Bluetooth chống ồn', price: 890_000, category: 'Điện thoại & Phụ kiện', ...variants([{ name: 'Màu', options: ['Đen', 'Trắng'] }], 890_000, 25, 'TN') },
-  { name: 'Sạc nhanh USB-C 20W', price: 190_000, stock: 100, category: 'Điện thoại & Phụ kiện' },
+  { name: 'Sạc nhanh USB-C 20W', price: 190_000, originalPrice: 290_000, stock: 100, category: 'Điện thoại & Phụ kiện' },
   { name: 'Cáp USB-C to C 1m bọc dù', price: 79_000, stock: 150, category: 'Điện thoại & Phụ kiện' },
   { name: 'Ốp lưng silicon chống sốc', price: 69_000, stock: 120, category: 'Điện thoại & Phụ kiện' },
   { name: 'Bàn phím cơ 87 phím', price: 1_090_000, category: 'Máy tính & Laptop', ...variants([{ name: 'Switch', options: ['Red', 'Blue', 'Brown'] }], 1_090_000, 10, 'BP') },
   { name: 'Chuột không dây silent', price: 249_000, stock: 60, category: 'Máy tính & Laptop' },
-  { name: 'Ổ cứng SSD NVMe 512GB', price: 1_290_000, stock: 20, category: 'Máy tính & Laptop' },
+  { name: 'Ổ cứng SSD NVMe 512GB', price: 1_290_000, originalPrice: 1_590_000, stock: 20, category: 'Máy tính & Laptop' },
   { name: 'Đế tản nhiệt laptop 2 quạt', price: 320_000, stock: 30, category: 'Máy tính & Laptop' },
-  { name: 'Loa Bluetooth mini chống nước', price: 459_000, stock: 40, category: 'Nhà cửa & Đời sống' },
+  { name: 'Loa Bluetooth mini chống nước', price: 459_000, originalPrice: 690_000, stock: 40, category: 'Nhà cửa & Đời sống' },
   { name: 'Đèn bàn LED chống cận', price: 359_000, stock: 25, category: 'Nhà cửa & Đời sống' },
 ];
 

@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { api, ApiError } from '@/lib/api';
 import { getSeller } from '@/lib/catalog';
-import { buyerName, formatDateTime, orderCode, RETURN_STATUS } from '@/lib/format';
+import { buyerName, formatDateTime, orderCode, RETURN_STATUS, awaitingPayment } from '@/lib/format';
 import { authed, requireSeller } from '@/lib/session';
 import type { Order } from '@/lib/types';
 import { OrderButtons } from '@/components/order-buttons';
@@ -47,7 +47,7 @@ async function OrderDetail({ params }: Pick<PageProps<'/seller/orders/[id]'>, 'p
       <OrderTracking order={order} />
       <OrderItems order={order} totalLabel="Doanh thu đơn" />
       <div className="flex flex-wrap items-center gap-3 md:justify-end">
-        <OrderButtons orderId={order.id} status={order.status} seller />
+        <OrderButtons orderId={order.id} status={order.status} seller unpaid={awaitingPayment(order)} />
         {order.returnRequest && (
           <Link href={`/seller/returns/${order.returnRequest.id}`} className={buttonClass('secondary', 'h-10 flex-1 px-4 whitespace-nowrap md:flex-none')}>
             Trả hàng: {RETURN_STATUS[order.returnRequest.status].label}

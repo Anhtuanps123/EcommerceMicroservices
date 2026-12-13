@@ -21,12 +21,17 @@ export interface Product {
   name: string;
   description: string | null;
   price: string;
+  originalPrice?: string | null; // 10.20: giá gốc, null = không giảm
+  discountPercent?: number;
   stock: number;
   imageUrl: string | null;
   sellerId: string;
   categoryId: string | null;
   category: Category | null;
   createdAt: string;
+  soldCount?: number; // 10.11: đã bán (đơn đã giao), điểm đánh giá
+  ratingAvg?: number;
+  ratingCount?: number;
   images?: { id: string; url: string; position: number }[];
   variantGroups?: VariantGroup[] | null;
   variants?: ProductVariant[]; // chỉ có ở chi tiết
@@ -43,6 +48,7 @@ export interface ProductVariant {
   option2: string | null;
   sku: string;
   price: string;
+  originalPrice?: string | null;
   stock: number;
 }
 
@@ -224,4 +230,49 @@ export interface ReturnList {
 export interface ReorderResult {
   added: { productId: string; name: string; quantity: number }[];
   skipped: { productId: string; name: string; reason: string }[];
+}
+
+// Chat (10.9): 1 hội thoại / cặp buyer-seller, tên là snapshot từ Auth
+export interface Conversation {
+  id: string;
+  buyerId: string;
+  sellerId: string;
+  buyerName: string | null;
+  sellerName: string | null;
+  productId: string | null;
+  lastMessage: string | null;
+  lastSenderId: string | null;
+  lastMessageAt: string;
+  buyerUnread: number;
+  sellerUnread: number;
+  buyerReadAt: string | null;
+  sellerReadAt: string | null;
+}
+
+export interface ChatMessage {
+  id: string;
+  conversationId: string;
+  senderId: string;
+  text: string | null;
+  imageUrl: string | null;
+  productId: string | null;
+  clientId: string | null;
+  createdAt: string;
+}
+
+export interface ChatUnread {
+  buyer: number;
+  seller: number;
+  total: number;
+}
+
+// Thanh toán online (9.6): GET /payments/:id, POST /payments/return/:gateway
+export interface Payment {
+  id: string;
+  method: PaymentMethod;
+  status: 'PENDING' | 'PAID' | 'FAILED' | 'REFUND_REQUIRED';
+  amount: string;
+  orderIds: string[];
+  paidAt: string | null;
+  createdAt: string;
 }

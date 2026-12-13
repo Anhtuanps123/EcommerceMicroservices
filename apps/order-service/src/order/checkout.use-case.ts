@@ -5,6 +5,7 @@ export interface CheckoutInput {
   idempotencyKey?: string;
   buyNow?: { productId: string; variantId?: string; quantity: number };
   vouchers: { sellerId: string; code: string }[];
+  paymentMethod?: 'COD' | 'VNPAY' | 'MOMO';
 }
 
 export interface CheckoutItem {

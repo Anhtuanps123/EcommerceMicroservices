@@ -3,7 +3,9 @@
 import Link from 'next/link';
 import { type ReactNode, useRef, useState, useTransition } from 'react';
 import { placeOrder, saveAddress, deleteAddress } from '@/lib/order-actions';
-import type { Address, BuyNow } from '@/lib/types';
+import type { Address, BuyNow, PaymentMethod } from '@/lib/types';
+import { PAYMENT_METHOD } from '@/lib/format';
+import { PAYMENT_TIMEOUT_MINUTES } from '@ecommerce/shared';
 import { StickyBar } from '@/components/sticky-bar';
 import { Button, Field, buttonClass, cx } from '@/components/ui';
 import { getCurrentAddress } from '@/lib/current-location';
@@ -18,15 +20,16 @@ export function PlaceOrder({ total, summary, breakdown, addresses, buyNow, vouch
   const [formError, setFormError] = useState('');
   const [locating, setLocating] = useState(false);
   const [location, setLocation] = useState<Partial<Address>>({});
+  const [method, setMethod] = useState<PaymentMethod>('COD');
   const [pending, startTransition] = useTransition();
   const intent = useRef<{ fingerprint: string; key: string } | null>(null);
 
   const submit = () => {
-    const fingerprint = JSON.stringify({ selected, buyNow, vouchers });
+    const fingerprint = JSON.stringify({ selected, buyNow, vouchers, method });
     if (intent.current?.fingerprint !== fingerprint) intent.current = { fingerprint, key: crypto.randomUUID() };
     const key = intent.current.key;
     startTransition(async () => {
-      const result = await placeOrder(selected, buyNow, vouchers, key);
+      const result = await placeOrder(selected, buyNow, vouchers, key, method);
       if (result && !('retrySameKey' in result && result.retrySameKey)) intent.current = null;
       setError(result);
     });
@@ -36,7 +39,7 @@ export function PlaceOrder({ total, summary, breakdown, addresses, buyNow, vouch
     <p className="text-caption text-fg-muted">
       {breakdown}
       <br />
-      Thanh toán khi nhận hàng (COD) · Đơn được tạo ở trạng thái Chờ xác nhận, mỗi người bán 1 đơn.
+      {method === 'COD' ? 'Thanh toán khi nhận hàng (COD)' : `Thanh toán qua ${PAYMENT_METHOD[method]} (môi trường thử)`} · Mỗi người bán 1 đơn.
     </p>
   );
   const buttons = (className: string) => (
@@ -45,7 +48,7 @@ export function PlaceOrder({ total, summary, breakdown, addresses, buyNow, vouch
         {buyNow ? 'Huỷ' : 'Quay lại giỏ hàng'}
       </Link>
       <Button className={cx('h-12', className)} disabled={pending || !selected} onClick={submit}>
-        {pending ? 'Đang đặt hàng...' : 'Xác nhận đặt hàng'}
+        {pending ? 'Đang đặt hàng...' : method === 'COD' ? 'Xác nhận đặt hàng' : 'Đặt hàng & thanh toán'}
       </Button>
     </>
   );
@@ -84,7 +87,7 @@ export function PlaceOrder({ total, summary, breakdown, addresses, buyNow, vouch
       {editing && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setEditing(null); }}>
         <form key={editing === 'new' ? 'new' : editing.id} className="max-h-[90vh] w-full max-w-2xl overflow-auto rounded-md bg-surface p-6" onSubmit={(event) => { event.preventDefault(); const data = new FormData(event.currentTarget); const value = Object.fromEntries(['recipient', 'phone', 'province', 'district', 'ward', 'street'].map((key) => [key, String(data.get(key) ?? '').trim()])); startTransition(async () => { const result = await saveAddress({ ...value, isDefault: data.get('isDefault') === 'on' } as Omit<Address, 'id'>, editing === 'new' ? undefined : editing.id); if (result.error) setFormError(result.error); else if (result.address) { setList((current) => { const updated = current.filter((a) => a.id !== result.address.id).map((a) => ({ ...a, isDefault: result.address.isDefault ? false : a.isDefault })); return [result.address, ...updated]; }); setSelected(result.address.id); setFormError(''); setEditing(null); } }); }}>
           <h2 className="text-h3">{editing === 'new' ? 'Thêm địa chỉ' : 'Sửa địa chỉ'}</h2>
-          <button type="button" className="mt-4 text-brand" disabled={locating} onClick={async () => { setLocating(true); try { setLocation(await getCurrentAddress()); setFormError('Kiểm tra lại địa chỉ tự điền trước khi lưu.'); } catch (cause) { setFormError(cause instanceof Error ? cause.message : 'Không lấy được địa chỉ. Hãy nhập địa chỉ thủ công.'); } finally { setLocating(false); } }}>📍 {locating ? 'Đang lấy vị trí...' : 'Dùng vị trí của tôi'}</button>
+          <button type="button" className="mt-4 text-brand" disabled={locating} onClick={async () => { setLocating(true); try { const result = await getCurrentAddress(); setLocation(result.address); setFormError(result.approximate ? 'Đã điền vị trí gần đúng. Hãy bổ sung các ô còn trống và kiểm tra địa chỉ trước khi lưu.' : 'Kiểm tra lại địa chỉ tự điền trước khi lưu.'); } catch (cause) { setFormError(cause instanceof Error ? cause.message : 'Không lấy được địa chỉ. Hãy nhập địa chỉ thủ công.'); } finally { setLocating(false); } }}>📍 {locating ? 'Đang lấy vị trí...' : 'Dùng vị trí của tôi'}</button>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">{([['recipient', 'Họ và tên'], ['phone', 'Số điện thoại'], ['province', 'Tỉnh/Thành phố'], ['district', 'Quận/Huyện'], ['ward', 'Phường/Xã'], ['street', 'Địa chỉ cụ thể']] as const).map(([name, label]) => <Field key={`${name}-${location[name] ?? ''}`} name={name} label={label} required defaultValue={location[name] ?? (editing === 'new' ? '' : editing[name])} />)}</div>
           <label className="mt-4 flex gap-2"><input type="checkbox" name="isDefault" defaultChecked={editing !== 'new' && editing.isDefault} /> Đặt làm địa chỉ mặc định</label>
           {formError && <p role="alert" className="mt-3 text-error">{formError}</p>}
@@ -92,6 +95,18 @@ export function PlaceOrder({ total, summary, breakdown, addresses, buyNow, vouch
         </form>
       </div>}
       {children}
+      <section className="flex flex-col gap-2 rounded-md bg-surface px-4 py-4 md:px-6">
+        <p className="font-medium">Phương thức thanh toán</p>
+        <div className="flex flex-wrap gap-2">
+          {(['COD', 'VNPAY', 'MOMO'] as const).map((value) => (
+            <label key={value} className={cx('flex cursor-pointer items-center gap-2 rounded-sm border px-4 py-2 has-focus-visible:ring-2 has-focus-visible:ring-brand', method === value ? 'border-brand bg-brand-subtle text-brand' : 'border-border')}>
+              <input type="radio" name="payment-method" className="sr-only" checked={method === value} onChange={() => setMethod(value)} />
+              <span>{PAYMENT_METHOD[value]}</span>
+            </label>
+          ))}
+        </div>
+        {method !== 'COD' && <p className="text-caption text-fg-muted">Bạn sẽ được chuyển sang cổng {PAYMENT_METHOD[method]} (sandbox, không trừ tiền thật). Tất cả đơn trong lần đặt này thanh toán một lần; chưa thanh toán sau {PAYMENT_TIMEOUT_MINUTES} phút đơn sẽ tự huỷ.</p>}
+      </section>
       {/* Summary Bar: tablet dọc (nút căn phải), desktop ngang, mobile dính đáy */}
       <section className="hidden flex-col gap-4 rounded-md bg-surface px-6 py-5 md:flex lg:flex-row lg:items-center">
         <div className="flex flex-1 flex-col gap-1">

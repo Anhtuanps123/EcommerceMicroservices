@@ -12,6 +12,8 @@ import { PlaceOrder } from './place-order';
 import { authed } from '@/lib/session';
 import type { Address, AvailableVoucher, CartItem } from '@/lib/types';
 import { VoucherPicker } from './voucher-picker';
+import { readMergeResult } from '@/lib/guest-cart';
+import { MergeNotice } from '@/components/merge-notice';
 
 export const metadata: Metadata = { title: 'Xác nhận đặt hàng — MarketHub' };
 
@@ -20,11 +22,19 @@ export default function CheckoutPage({ searchParams }: PageProps<'/checkout'>) {
     <div className="flex flex-col gap-4">
       <Breadcrumb items={[{ label: 'Giỏ hàng', href: '/cart' }, { label: 'Xác nhận đặt hàng' }]} />
       <h1 className="text-h1">Xác nhận đặt hàng</h1>
+      <Suspense>
+        <Merged />
+      </Suspense>
       <Suspense fallback={<p className="py-12 text-center text-fg-muted">Đang tải...</p>}>
         <Summary searchParams={searchParams} />
       </Suspense>
     </div>
   );
+}
+
+// Kết quả gộp giỏ khách sau đăng nhập (10.12)
+async function Merged() {
+  return <MergeNotice result={await readMergeResult()} />;
 }
 
 // Mua ngay (?buy=&variant=&qty=): 1 sp giá/kho hiện tại, giỏ giữ nguyên; sp/phân loại không hợp lệ → về trang sp
@@ -134,10 +144,6 @@ async function Summary({ searchParams }: Pick<PageProps<'/checkout'>, 'searchPar
           </div>
         </section>
       ))}
-      <section className="flex flex-col gap-2 rounded-md bg-surface px-4 py-4 md:px-6">
-        <p className="font-medium">Phương thức thanh toán</p>
-        <p className="w-fit rounded-sm border border-brand bg-brand-subtle px-4 py-2 text-brand">Thanh toán khi nhận hàng (COD)</p>
-      </section>
     </PlaceOrder>
   );
 }

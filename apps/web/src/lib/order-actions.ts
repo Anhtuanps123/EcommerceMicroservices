@@ -4,7 +4,7 @@ import { refresh } from 'next/cache';
 import { redirect, unstable_rethrow } from 'next/navigation';
 import { api, ApiError, errorMessage } from './api';
 import { authed } from './session';
-import type { Address, BuyNow, Order, OrderStatus, ReorderResult } from './types';
+import type { Address, BuyNow, Order, OrderStatus, PaymentMethod, ReorderResult } from './types';
 
 // Lỗi đặt hàng theo status (Figma: Checkout — Lỗi)
 const PLACE_ERRORS: Record<number, { title: string; message: string }> = {
@@ -17,11 +17,12 @@ const PLACE_ERRORS: Record<number, { title: string; message: string }> = {
 };
 
 // POST /orders: item đã tick trong giỏ (hoặc buyNow 1 sp) → 1 đơn / seller → màn thành công
-export async function placeOrder(addressId: string, buyNow?: BuyNow, vouchers: { sellerId: string; code: string }[] = [], idempotencyKey?: string) {
+// Online (VNPay / MoMo): tạo đơn xong tạo giao dịch → chuyển sang cổng; tạo giao dịch lỗi → màn thành công kèm nút Thanh toán
+export async function placeOrder(addressId: string, buyNow?: BuyNow, vouchers: { sellerId: string; code: string }[] = [], idempotencyKey?: string, paymentMethod: PaymentMethod = 'COD') {
   let orders: Order[];
   try {
     orders = await authed('/checkout', (token) =>
-      api<Order[]>('/orders', { method: 'POST', token, headers: idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : undefined, body: JSON.stringify({ addressId, buyNow, vouchers }) }),
+      api<Order[]>('/orders', { method: 'POST', token, headers: idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : undefined, body: JSON.stringify({ addressId, buyNow, vouchers, paymentMethod }) }),
     );
   } catch (error) {
     unstable_rethrow(error);
@@ -36,7 +37,31 @@ export async function placeOrder(addressId: string, buyNow?: BuyNow, vouchers: {
   }
   // Giỏ đổi → làm mới số giỏ trên Header
   refresh();
-  redirect(`/checkout/success?ids=${orders.map((order) => order.id).join(',')}`);
+  const ids = orders.map((order) => order.id);
+  if (paymentMethod !== 'COD' && orders.every((order) => order.status === 'PENDING' && order.paymentStatus === 'UNPAID')) {
+    const payment = await createPayment(ids, paymentMethod);
+    if ('payUrl' in payment) redirect(payment.payUrl);
+  }
+  redirect(`/checkout/success?ids=${ids.join(',')}`);
+}
+
+async function createPayment(orderIds: string[], method: PaymentMethod) {
+  try {
+    return await authed('/orders', (token) => api<{ id: string; payUrl: string }>('/payments', { method: 'POST', token, body: JSON.stringify({ orderIds, method }) }));
+  } catch (error) {
+    unstable_rethrow(error);
+    return { error: errorMessage(error) };
+  }
+}
+
+// Thanh toán / thanh toán lại các đơn online chưa trả (chi tiết đơn, màn kết quả)
+export async function payOrders(orderIds: string[], method: PaymentMethod) {
+  const payment = await createPayment(orderIds, method);
+  if ('error' in payment) {
+    refresh();
+    return payment;
+  }
+  redirect(payment.payUrl);
 }
 
 export async function saveAddress(value: Omit<Address, 'id'>, id?: string) {

@@ -3,14 +3,13 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { api, ApiError } from '@/lib/api';
 import { getUsers } from '@/lib/catalog';
-import { buyerName, formatDateTime, formatPrice, ORDER_STATUS, orderCode, shopName } from '@/lib/format';
+import { buyerName, formatDateTime, formatPrice, ORDER_STATUS, orderCode, PAYMENT_METHOD, PAYMENT_STATUS, shopName } from '@/lib/format';
 import { authed } from '@/lib/session';
 import type { Order } from '@/lib/types';
 import { InvoiceToolbar } from '@/components/print-button';
 
 export const metadata: Metadata = { title: 'Hoá đơn — MarketHub' };
 
-const PAYMENT_STATUS = { UNPAID: 'Chưa thanh toán', PAID: 'Đã thanh toán', CANCELLED: 'Đã huỷ', REFUNDED: 'Đã hoàn tiền' } as const;
 
 export default function InvoicePage({ params }: PageProps<'/orders/[id]/invoice'>) {
   return (
@@ -100,7 +99,7 @@ async function Invoice({ params }: Pick<PageProps<'/orders/[id]/invoice'>, 'para
             <dt>Tổng thanh toán</dt>
             <dd className="text-brand">{formatPrice(order.total)}</dd>
           </div>
-          <Row label="Thanh toán" value={`COD · ${PAYMENT_STATUS[order.paymentStatus]}`} />
+          <Row label="Thanh toán" value={`${order.paymentMethod === 'COD' ? 'COD' : PAYMENT_METHOD[order.paymentMethod]} · ${PAYMENT_STATUS[order.paymentStatus]}`} />
         </dl>
 
         <footer className="border-t border-border pt-4 text-caption text-fg-muted">

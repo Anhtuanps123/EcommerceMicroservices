@@ -73,6 +73,12 @@ services:
     environment:
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/order_db
 
+  realtime-migrate:
+    <<: *migrate
+    build: { <<: *migrate-build, args: { APP: realtime-service } }
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/chat_db
+
   # Services (chỉ mạng nội bộ)
   auth-service:
     <<: *app
@@ -115,6 +121,8 @@ services:
         condition: service_completed_successfully
       redis:
         condition: service_started
+      rabbitmq:
+        condition: service_started
 
   order-service:
     <<: *app
@@ -125,6 +133,14 @@ services:
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/order_db
       PRODUCT_SERVICE_URL: http://product-service:3002
       AUTH_SERVICE_URL: http://auth-service:3001
+      # Thanh toán online (9.6): Return URL về web, IPN về Gateway; key trống → phương thức đó báo chưa cấu hình
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3005}
+      PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:3000}
+      VNPAY_TMN_CODE: ${VNPAY_TMN_CODE:-}
+      VNPAY_HASH_SECRET: ${VNPAY_HASH_SECRET:-}
+      MOMO_PARTNER_CODE: ${MOMO_PARTNER_CODE:-}
+      MOMO_ACCESS_KEY: ${MOMO_ACCESS_KEY:-}
+      MOMO_SECRET_KEY: ${MOMO_SECRET_KEY:-}
     depends_on:
       order-migrate:
         condition: service_completed_successfully
@@ -137,8 +153,15 @@ services:
     environment:
       <<: *env
       PORT: 3004
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/chat_db
       AUTH_SERVICE_URL: http://auth-service:3001
-    depends_on: [auth-service, rabbitmq]
+    depends_on:
+      realtime-migrate:
+        condition: service_completed_successfully
+      auth-service:
+        condition: service_started
+      rabbitmq:
+        condition: service_started
 
   api-gateway:
     <<: *app

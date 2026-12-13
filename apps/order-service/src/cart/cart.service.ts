@@ -1,7 +1,7 @@
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { ProductClient } from '../product/product.client.js';
-import { AddCartItemDto, SelectCartItemsDto } from './dto/cart.dto.js';
+import { AddCartItemDto, MergeCartDto, SelectCartItemsDto } from './dto/cart.dto.js';
 
 @Injectable()
 export class CartService {
@@ -49,17 +49,27 @@ export class CartService {
     if (!order) throw new NotFoundException('Order not found');
     if (order.buyerId !== userId) throw new ForbiddenException();
     if (order.status !== 'DELIVERED' && order.status !== 'CANCELLED') throw new BadRequestException('Chỉ mua lại đơn đã giao hoặc đã huỷ');
+    return this.addAvailable(userId, order.items);
+  }
 
-    const products = new Map((await this.products.findMany(order.items.map((item) => item.productId))).map((product) => [product.id, product]));
+  // Gộp giỏ khách (10.12) sau đăng nhập: cùng quy tắc mua lại
+  merge(userId: string, { items }: MergeCartDto) {
+    return this.addAvailable(userId, items);
+  }
+
+  // Thêm item còn bán vào giỏ: SL kẹp theo tồn kho trừ phần đã có trong giỏ; không thêm được → skipped kèm lý do
+  private async addAvailable(userId: string, items: { productId: string; variantId?: string | null; quantity: number; name?: string }[]) {
+    const products = new Map((await this.products.findMany([...new Set(items.map((item) => item.productId))])).map((product) => [product.id, product]));
     const cart = await this.prisma.cart.upsert({ where: { userId }, create: { userId }, update: {}, include: { items: true } });
     const inCart = new Map(cart.items.map((item) => [`${item.productId}:${item.variantId}`, item.quantity]));
     const added: { productId: string; name: string; quantity: number }[] = [];
     const skipped: { productId: string; name: string; reason: string }[] = [];
 
-    for (const item of order.items) {
+    for (const item of items) {
       const variantId = item.variantId ?? '';
       const key = `${item.productId}:${variantId}`;
       const product = products.get(item.productId);
+      const name = item.name ?? product?.name ?? 'Sản phẩm';
       const variants = product?.variants ?? [];
       const stock = !product ? undefined : variantId ? variants.find((v) => v.id === variantId)?.stock : variants.length ? undefined : product.stock;
       const available = (stock ?? 0) - (inCart.get(key) ?? 0);
@@ -69,7 +79,7 @@ export class CartService {
         : !inCart.has(key) && inCart.size >= 100 ? 'Giỏ hàng đã đầy'
         : undefined;
       if (reason) {
-        skipped.push({ productId: item.productId, name: item.name, reason });
+        skipped.push({ productId: item.productId, name, reason });
         continue;
       }
       const quantity = Math.min(item.quantity, available);
@@ -79,7 +89,7 @@ export class CartService {
         update: { quantity: { increment: quantity }, selected: true },
       });
       inCart.set(key, (inCart.get(key) ?? 0) + quantity);
-      added.push({ productId: item.productId, name: item.name, quantity });
+      added.push({ productId: item.productId, name, quantity });
     }
     return { added, skipped };
   }

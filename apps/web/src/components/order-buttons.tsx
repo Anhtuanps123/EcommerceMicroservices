@@ -22,11 +22,12 @@ const SELLER_STEPS: Partial<Record<OrderStatus, [OrderStatus, string][]>> = {
   SHIPPING: [['DELIVERED', 'Đã giao hàng']],
 };
 
-export function OrderButtons({ orderId, status, seller }: { orderId: string; status: OrderStatus; seller?: boolean }) {
+// unpaid: đơn online chưa thanh toán → seller chưa xác nhận được (chỉ huỷ)
+export function OrderButtons({ orderId, status, seller, unpaid }: { orderId: string; status: OrderStatus; seller?: boolean; unpaid?: boolean }) {
   const [error, setError] = useState<string>();
   const [pending, startTransition] = useTransition();
   const [shipping, setShipping] = useState(false);
-  const steps = seller ? (SELLER_STEPS[status] ?? []) : status === 'PENDING' ? [['CANCELLED', 'Huỷ đơn'] as [OrderStatus, string]] : [];
+  const steps = seller ? (SELLER_STEPS[status] ?? []).filter(([next]) => !(unpaid && next === 'CONFIRMED')) : status === 'PENDING' ? [['CANCELLED', 'Huỷ đơn'] as [OrderStatus, string]] : [];
 
   const change = (next: OrderStatus, form?: FormData) => {
     if (next === 'CANCELLED' && !confirm('Huỷ đơn hàng này?')) return;
@@ -78,6 +79,7 @@ export function OrderButtons({ orderId, status, seller }: { orderId: string; sta
   return (
     <>
       {error && <span className="basis-full text-caption text-error md:basis-auto">{error}</span>}
+      {seller && unpaid && <span className="text-caption text-warning">Chờ người mua thanh toán online</span>}
       {steps.map(([next, label]) =>
         next === 'CANCELLED' ? (
           <Button key={next} variant="secondary" className="h-10 flex-1 bg-brand-subtle md:w-30 md:flex-none" disabled={pending} onClick={() => change(next)}>
