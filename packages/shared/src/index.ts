@@ -58,12 +58,29 @@ export interface OrderStatusChangedEvent extends OrderEvent {
   shipping?: ShippingInfo;
 }
 
+// Đánh giá mới (10.11): Product Service cộng điểm vào sản phẩm
+export const REVIEW_CREATED = 'review.created';
+export interface ReviewCreatedEvent {
+  reviewId: string;
+  productId: string;
+  rating: number;
+}
+
 // Vận chuyển (10.2): phí cố định mỗi đơn (1 seller), miễn phí khi tạm tính đơn ≥ ngưỡng
 export const SHIPPING_FEE = 30000;
 export const FREE_SHIPPING_MIN = 500000;
 export const shippingFee = (subtotal: number) => (subtotal >= FREE_SHIPPING_MIN ? 0 : SHIPPING_FEE);
 
-export type PaymentMethod = 'COD';
+export type PaymentMethod = 'COD' | 'VNPAY' | 'MOMO';
+
+// Thanh toán online (9.6): đơn chưa trả quá hạn → tự huỷ; đã trả → event cho buyer + seller
+export const PAYMENT_TIMEOUT_MINUTES = 15;
+export const ORDER_PAID = 'order.paid';
+export interface OrderPaidEvent extends OrderEvent {
+  orderId: string;
+  paymentId: string;
+  method: PaymentMethod;
+}
 export type PaymentStatus = 'UNPAID' | 'PAID' | 'CANCELLED' | 'REFUNDED';
 
 // Trả hàng (10.7): yêu cầu trong 7 ngày sau giao, seller xử lý trong 48h (quá hạn tự chấp nhận)
@@ -82,3 +99,13 @@ export interface ReturnStatusChangedEvent extends OrderEvent {
 }
 
 export { callService, type ServiceCallOptions } from './service-call.js';
+
+// Chat (10.9): Realtime Service lưu tin → exchange `chat` → mọi instance đẩy socket tới buyer + seller
+export const CHAT_EXCHANGE = 'chat';
+export const CHAT_MESSAGE = 'chat.message';
+export const CHAT_READ = 'chat.read';
+export interface ChatEvent {
+  conversationId: string;
+  buyerId: string;
+  sellerId: string;
+}

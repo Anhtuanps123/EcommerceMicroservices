@@ -54,7 +54,7 @@ export const errorMessage = (error: unknown) =>
     : 'Không kết nối được máy chủ, thử lại sau.';
 
 // { page: 2, search: '' } → "?page=2" (bỏ giá trị rỗng)
-export const query = (params: Record<string, string | number | null | undefined>) => {
+export const query = (params: Record<string, string | number | boolean | null | undefined>) => {
   const search = new URLSearchParams(
     Object.entries(params).flatMap(([key, value]) => (value === undefined || value === null || value === '' ? [] : [[key, String(value)]])),
   ).toString();

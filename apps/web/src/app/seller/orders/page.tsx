@@ -4,7 +4,7 @@ import { Suspense } from 'react';
 import { ShoppingBag } from 'lucide-react';
 import { api, query } from '@/lib/api';
 import { getUsers, pageParam, textParam } from '@/lib/catalog';
-import { ORDER_STATUS, buyerName } from '@/lib/format';
+import { ORDER_STATUS, buyerName, awaitingPayment } from '@/lib/format';
 import { authed, requireSeller } from '@/lib/session';
 import type { Order, OrderStatus, Paged } from '@/lib/types';
 import { OrderButtons } from '@/components/order-buttons';
@@ -74,7 +74,7 @@ async function OrderList({ searchParams }: Pick<PageProps<'/seller/orders'>, 'se
                   <Link href={`/seller/orders/${order.id}`} className={buttonClass('ghost', 'h-10 flex-1 border border-border md:w-30 md:flex-none')}>
                     Xem chi tiết
                   </Link>
-                  <OrderButtons orderId={order.id} status={order.status} seller />
+                  <OrderButtons orderId={order.id} status={order.status} seller unpaid={awaitingPayment(order)} />
                 </>
               }
             />

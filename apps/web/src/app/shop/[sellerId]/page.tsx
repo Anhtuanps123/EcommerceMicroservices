@@ -4,14 +4,16 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { PackageOpen, Store } from 'lucide-react';
 import { api, query } from '@/lib/api';
-import { getCategories, getProducts, getSeller, idParam, pageParam, textParam } from '@/lib/catalog';
+import { getCategories, getProducts, getSeller, idParam, pageParam, sortParam, textParam } from '@/lib/catalog';
 import { shopName } from '@/lib/format';
 import { getCurrentUser, getToken } from '@/lib/session';
 import type { FollowStatus } from '@/lib/types';
 import { FollowButton } from '@/components/follow-button';
+import { ChatButton } from '@/components/chat-button';
 import { Breadcrumb, EmptyState, Input, chipClass } from '@/components/ui';
 import { Pagination } from '@/components/pagination';
 import { ProductCard } from '@/components/product-card';
+import { SortSelect } from '@/components/sort-select';
 
 export const metadata: Metadata = { title: 'Gian hàng — MarketHub' };
 
@@ -30,12 +32,13 @@ async function Shop({ params, searchParams }: PageProps<'/shop/[sellerId]'>) {
   const search = textParam(filters.search);
   const categoryId = idParam(filters.categoryId);
   const page = pageParam(filters.page);
+  const sort = sortParam(filters.sort, 'newest');
   const seller = await getSeller(sellerId);
   if (!seller) notFound();
 
   const [categories, { items, total }, user, token] = await Promise.all([
     getCategories(),
-    getProducts({ sellerId, search, categoryId, page, limit: LIMIT }),
+    getProducts({ sellerId, search, categoryId, page, limit: LIMIT, sort }),
     getCurrentUser(),
     getToken(),
   ]);
@@ -43,7 +46,7 @@ async function Shop({ params, searchParams }: PageProps<'/shop/[sellerId]'>) {
   const guest: FollowStatus = { following: false, followers: seller.followers ?? 0 };
   const follow = user && token ? await api<FollowStatus>(`/auth/follows/${sellerId}`, { token, cache: 'no-store' }).catch(() => guest) : guest;
   const name = shopName(seller, sellerId);
-  const href = (next: { categoryId?: string; page?: number }) => `/shop/${sellerId}${query({ search, categoryId, ...next })}`;
+  const href = (next: { categoryId?: string; page?: number }) => `/shop/${sellerId}${query({ search, categoryId, sort: sort === 'newest' ? undefined : sort, ...next })}`;
 
   return (
     <div className="flex flex-col gap-4">
@@ -57,20 +60,31 @@ async function Shop({ params, searchParams }: PageProps<'/shop/[sellerId]'>) {
           <h1 className="text-h2">{name}</h1>
           <p className="text-fg-secondary">{total} sản phẩm</p>
         </div>
-        {seller.role === 'SELLER' && user?.id !== sellerId && <FollowButton key={String(follow.following)} sellerId={sellerId} initial={follow} />}
+        {seller.role === 'SELLER' && user?.id !== sellerId && (
+          <div className="flex items-start gap-3">
+            <FollowButton key={String(follow.following)} sellerId={sellerId} initial={follow} />
+            <ChatButton sellerId={sellerId} next={`/shop/${sellerId}`} />
+          </div>
+        )}
         {/* GET form: tìm trong shop, giữ danh mục đang chọn */}
         <form className="w-full md:w-90">
           {categoryId && <input type="hidden" name="categoryId" value={categoryId} />}
+          {sort !== 'newest' && <input type="hidden" name="sort" value={sort} />}
           <Input name="search" defaultValue={search} placeholder="Tìm trong shop..." />
         </form>
       </section>
 
-      <div className="flex gap-2 overflow-x-auto md:flex-wrap">
-        {[{ id: '', name: 'Tất cả' }, ...categories].map((item) => (
-          <Link key={item.id} href={href({ categoryId: item.id, page: undefined })} className={chipClass(item.id === categoryId)}>
-            {item.name}
-          </Link>
-        ))}
+      <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+        <div className="flex gap-2 overflow-x-auto md:flex-wrap">
+          {[{ id: '', name: 'Tất cả' }, ...categories].map((item) => (
+            <Link key={item.id} href={href({ categoryId: item.id, page: undefined })} className={chipClass(item.id === categoryId)}>
+              {item.name}
+            </Link>
+          ))}
+        </div>
+        <div className="shrink-0">
+          <SortSelect value={sort} fallback="newest" options={['newest', 'best_selling', 'rating', 'price_asc', 'price_desc', 'discount']} />
+        </div>
       </div>
 
       {items.length ? (

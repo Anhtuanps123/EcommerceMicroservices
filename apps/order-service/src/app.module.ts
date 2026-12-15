@@ -10,6 +10,8 @@ import { OrderModule } from './order/order.module.js';
 import { VoucherModule } from './voucher/voucher.module.js';
 import { ReviewModule } from './review/review.module.js';
 import { ReturnModule } from './return/return.module.js';
+import { PaymentModule } from './payment/payment.module.js';
+import { RecommendationModule } from './recommendation/recommendation.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { ProductModule } from './product/product.module.js';
 
@@ -23,10 +25,12 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     ProductModule,
     EventsModule,
     CartModule,
+    RecommendationModule,
     OrderModule,
     VoucherModule,
     ReviewModule,
     ReturnModule,
+    PaymentModule,
     // Observe (observe.nestjs.com): chỉ bật khi có OBSERVE_APP_KEY + OBSERVE_APP_SECRET
     ...(process.env.OBSERVE_APP_KEY && process.env.OBSERVE_APP_SECRET
       ? [

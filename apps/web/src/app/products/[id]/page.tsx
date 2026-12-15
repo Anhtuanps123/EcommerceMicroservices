@@ -3,12 +3,16 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { Store } from 'lucide-react';
-import { getProduct, getProducts, getSeller } from '@/lib/catalog';
+import { getProduct, getRecommendations, getSeller } from '@/lib/catalog';
 import { shopName } from '@/lib/format';
-import type { Product } from '@/lib/types';
+import { ChatButton } from '@/components/chat-button';
+import { ChatWidget } from '@/components/chat-widget';
+import type { ChatProduct } from '@/components/chat-app';
+import { getCurrentUser, getToken } from '@/lib/session';
 import { Breadcrumb } from '@/components/ui';
 import { LikeButton } from '@/components/like-button';
-import { ProductCard } from '@/components/product-card';
+import { ProductGrid } from '@/components/product-card';
+import { TrackView } from '@/components/track-view';
 import { AddToCart } from './add-to-cart';
 import { Gallery } from './gallery';
 import { ProductReviews } from './reviews';
@@ -32,6 +36,7 @@ async function ProductDetail({ params }: Pick<PageProps<'/products/[id]'>, 'para
 
   return (
     <div className="flex flex-col gap-4">
+      <TrackView productId={product.id} />
       <Breadcrumb
         hideLastOnMobile
         items={[
@@ -46,7 +51,7 @@ async function ProductDetail({ params }: Pick<PageProps<'/products/[id]'>, 'para
         <div className="flex min-w-0 flex-1 flex-col gap-4 lg:gap-5">
           <div className="flex items-start justify-between gap-4">
             <h1 className="text-h1">{product.name}</h1>
-            <LikeButton productId={product.id} label className="shrink-0 pt-1" />
+            <LikeButton productId={product.id} label className="relative shrink-0 pt-1" />
           </div>
           <p className="flex gap-4 text-fg-secondary">
             Danh mục:
@@ -60,7 +65,7 @@ async function ProductDetail({ params }: Pick<PageProps<'/products/[id]'>, 'para
           </p>
           <AddToCart product={product}>
             <Suspense fallback={<div className="h-5" />}>
-              <Seller sellerId={product.sellerId} />
+              <Seller sellerId={product.sellerId} product={{ id: product.id, name: product.name, price: product.price, imageUrl: product.imageUrl }} />
             </Suspense>
           </AddToCart>
         </div>
@@ -73,41 +78,41 @@ async function ProductDetail({ params }: Pick<PageProps<'/products/[id]'>, 'para
 
       <ProductReviews productId={product.id} />
 
-      {product.category && (
-        <Suspense>
-          <Related product={product} />
-        </Suspense>
+      <Suspense>
+        <Related productId={product.id} />
+      </Suspense>
+    </div>
+  );
+}
+
+// Đã đăng nhập (không phải shop của mình) → chat nổi ngay trên trang; còn lại nút mở /chat (khách → login)
+async function Seller({ sellerId, product }: { sellerId: string; product: ChatProduct }) {
+  const [seller, user, token] = await Promise.all([getSeller(sellerId), getCurrentUser(), getToken()]);
+  const name = shopName(seller, sellerId);
+  return (
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-3 font-medium">
+      <Store className="size-5" />
+      {name}
+      <Link href={`/shop/${sellerId}`} className="ml-4 text-brand hover:underline">
+        Xem shop ›
+      </Link>
+      {user && token && user.id !== sellerId ? (
+        <ChatWidget token={token} userId={user.id} sellerId={sellerId} shopName={name} product={product} className="ml-auto h-9" />
+      ) : (
+        <ChatButton sellerId={sellerId} productId={product.id} next={`/products/${product.id}`} className="ml-auto h-9" />
       )}
     </div>
   );
 }
 
-async function Seller({ sellerId }: { sellerId: string }) {
-  const seller = await getSeller(sellerId);
-  return (
-    <div className="flex items-center gap-2 font-medium">
-      <Store className="size-5" />
-      {shopName(seller, sellerId)}
-      <Link href={`/shop/${sellerId}`} className="ml-4 text-brand hover:underline">
-        Xem shop ›
-      </Link>
-    </div>
-  );
-}
-
-async function Related({ product }: { product: Product }) {
-  const { items } = await getProducts({ categoryId: product.categoryId ?? undefined, limit: 7 });
-  const related = items.filter((item) => item.id !== product.id).slice(0, 6);
+// 10.10: cùng danh mục, bán chạy → đánh giá cao; thiếu bù bán chạy toàn sàn
+async function Related({ productId }: { productId: string }) {
+  const related = await getRecommendations([productId], 6).catch(() => []);
   if (!related.length) return null;
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-h3 text-fg-secondary">SẢN PHẨM CÙNG DANH MỤC</h2>
-      {/* < lg: 4 sp (2 / 4 cột) */}
-      <div className="grid grid-cols-2 gap-3 max-lg:[&>:nth-child(n+5)]:hidden md:grid-cols-4 lg:grid-cols-6">
-        {related.map((item) => (
-          <ProductCard key={item.id} product={item} />
-        ))}
-      </div>
+      <h2 className="text-h3 text-fg-secondary">CÓ THỂ BẠN CŨNG THÍCH</h2>
+      <ProductGrid products={related} row />
     </section>
   );
 }

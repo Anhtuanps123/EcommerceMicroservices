@@ -3,6 +3,8 @@
 import { cookies } from 'next/headers';
 import { redirect, unstable_rethrow } from 'next/navigation';
 import { api, ApiError, errorMessage } from './api';
+import { mergeRecent } from './recent';
+import { mergeGuestCart } from './guest-cart';
 import { authed, TOKEN_COOKIE } from './session';
 import type { User } from './types';
 
@@ -16,8 +18,9 @@ export interface FormState {
 
 const field = (formData: FormData, name: string) => String(formData.get(name) ?? '');
 
-// JWT hết hạn sau 1 ngày (JWT_EXPIRES_IN) → cookie cùng thời hạn
+// JWT hết hạn sau 1 ngày (JWT_EXPIRES_IN) → cookie cùng thời hạn; đăng nhập → gộp giỏ khách (10.12)
 async function saveToken(token: string) {
+  await Promise.all([mergeGuestCart(token), mergeRecent(token)]);
   (await cookies()).set(TOKEN_COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',

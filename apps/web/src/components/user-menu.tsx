@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { Heart, Image, RotateCcw, ShoppingBag, Store, Star, User as UserIcon } from 'lucide-react';
+import { Heart, History, Image, RotateCcw, ShoppingBag, Store, Star, User as UserIcon } from 'lucide-react';
 import { logout } from '@/lib/auth-actions';
 import type { User } from '@/lib/types';
 import { Badge } from './ui';
@@ -25,6 +25,7 @@ export function UserMenu({ user }: { user: User }) {
     { href: '/orders', label: 'Đơn hàng của tôi', icon: ShoppingBag },
     { href: '/returns', label: 'Trả hàng / Hoàn tiền', icon: RotateCcw },
     { href: '/account/wishlist', label: 'Sản phẩm yêu thích', icon: Heart },
+    { href: '/recent', label: 'Đã xem gần đây', icon: History },
     { href: '/account/following', label: 'Shop đang theo dõi', icon: Star },
     user.role === 'SELLER' && { href: '/seller/products', label: 'Kênh người bán', icon: Store, badge: 'SELLER' },
     user.role === 'ADMIN' && { href: '/admin/categories', label: 'Quản lý danh mục', icon: Image, badge: 'ADMIN' },

@@ -5,7 +5,8 @@ import { Suspense } from 'react';
 import { Check } from 'lucide-react';
 import { api } from '@/lib/api';
 import { getUsers, idParam } from '@/lib/catalog';
-import { formatPrice, orderCode, shopName } from '@/lib/format';
+import { awaitingPayment, formatPrice, orderCode, PAYMENT_METHOD, shopName } from '@/lib/format';
+import { PayButton } from '@/components/pay-button';
 import { authed } from '@/lib/session';
 import type { Order } from '@/lib/types';
 import { StatusBadge } from '@/components/order';
@@ -32,6 +33,8 @@ async function Success({ searchParams }: Pick<PageProps<'/checkout/success'>, 's
   ).filter((order) => order !== null);
   if (!orders.length) redirect('/orders');
   const sellers = await getUsers(orders.map((order) => order.sellerId));
+  const unpaid = orders.filter(awaitingPayment);
+  const method = orders[0].paymentMethod;
 
   return (
     <section className="mx-auto flex w-full max-w-180 flex-col items-center gap-4 rounded-md bg-surface p-5 text-center md:p-8">
@@ -42,8 +45,16 @@ async function Success({ searchParams }: Pick<PageProps<'/checkout/success'>, 's
       <p className="text-fg-secondary">
         Đã tạo {orders.length} đơn hàng. Người bán sẽ xác nhận đơn của bạn.
         <br />
-        Thanh toán khi nhận hàng (COD) — tổng đã gồm phí vận chuyển.
+        {method === 'COD' ? 'Thanh toán khi nhận hàng (COD)' : PAYMENT_METHOD[method]} — tổng đã gồm phí vận chuyển.
       </p>
+      {!!unpaid.length && method !== 'COD' && (
+        <div role="alert" className="flex w-full flex-col items-center gap-3 rounded-md border border-warning bg-warning-subtle p-4">
+          <p>Đơn chưa được thanh toán. Hãy thanh toán để người bán xác nhận đơn.</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <PayButton orderIds={unpaid.map((order) => order.id)} method={method} />
+          </div>
+        </div>
+      )}
       <div className="w-full rounded-md border border-border">
         {orders.map((order) => (
           <Link

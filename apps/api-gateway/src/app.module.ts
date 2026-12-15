@@ -7,6 +7,7 @@ import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
 import { ProductModule } from './product/product.module.js';
 import { OrderModule } from './order/order.module.js';
+import { ChatModule } from './chat/chat.module.js';
 import { RateLimitMiddleware } from './rate-limit/rate-limit.middleware.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -22,6 +23,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AuthModule,
     ProductModule,
     OrderModule,
+    ChatModule,
     // Observe (observe.nestjs.com): chỉ bật khi có OBSERVE_APP_KEY + OBSERVE_APP_SECRET
     ...(process.env.OBSERVE_APP_KEY && process.env.OBSERVE_APP_SECRET
       ? [

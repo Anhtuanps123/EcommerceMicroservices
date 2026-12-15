@@ -5,7 +5,7 @@ import { Plus, X } from 'lucide-react';
 import type { Product } from '@/lib/types';
 import { Button, cx } from '@/components/ui';
 
-type Row = { sku: string; price: string; stock: string };
+type Row = { sku: string; price: string; originalPrice: string; stock: string };
 const cell = 'h-9 w-full rounded-sm border border-border bg-surface px-2 outline-none focus:border-brand';
 
 // Figma seller 71:8873: tối đa 2 nhóm × 10 lựa chọn, bảng giá/kho/SKU theo tổ hợp → hidden input `variants` (JSON)
@@ -15,20 +15,20 @@ export function VariantEditor({ product, submitted, error }: { product?: Product
     ? (JSON.parse(submitted) as { groups: { name: string; options: string[] }[]; variants: (Row & { option1: string; option2?: string | null })[] })
     : {
         groups: product?.variantGroups ?? [],
-        variants: (product?.variants ?? []).map((v) => ({ ...v, price: String(Number(v.price)), stock: String(v.stock) })),
+        variants: (product?.variants ?? []).map((v) => ({ ...v, price: String(Number(v.price)), originalPrice: v.originalPrice ? String(Number(v.originalPrice)) : '', stock: String(v.stock) })),
       };
   const [groups, setGroups] = useState(initial.groups.map((g) => ({ name: g.name, options: g.options.join(', ') })));
   const [rows, setRows] = useState<Record<string, Row>>(() =>
-    Object.fromEntries(initial.variants.map((v) => [`${v.option1}\0${v.option2 ?? ''}`, { sku: v.sku, price: v.price, stock: v.stock }])),
+    Object.fromEntries(initial.variants.map((v) => [`${v.option1}\0${v.option2 ?? ''}`, { sku: v.sku, price: v.price, originalPrice: v.originalPrice ?? '', stock: v.stock }])),
   );
 
   const parsed = groups.map((g) => ({ name: g.name.trim(), options: [...new Set(g.options.split(',').map((o) => o.trim()).filter(Boolean))].slice(0, 10) }));
   const combos = parsed.length
     ? parsed[0].options.flatMap((one) => (parsed[1] ? parsed[1].options : [undefined]).map((two) => ({ one, two, key: `${one}\0${two ?? ''}` })))
     : [];
-  const variants = combos.map(({ one, two, key }) => ({ option1: one, option2: two, ...(rows[key] ?? { sku: '', price: '', stock: '0' }) }));
+  const variants = combos.map(({ one, two, key }) => ({ option1: one, option2: two, ...(rows[key] ?? { sku: '', price: '', originalPrice: '', stock: '0' }) }));
   const setRow = (key: string, field: keyof Row, value: string) =>
-    setRows((r) => ({ ...r, [key]: { ...(r[key] ?? { sku: '', price: '', stock: '0' }), [field]: value } }));
+    setRows((r) => ({ ...r, [key]: { ...(r[key] ?? { sku: '', price: '', originalPrice: '', stock: '0' }), [field]: value } }));
 
   return (
     <div className="flex flex-col gap-3">
@@ -64,11 +64,12 @@ export function VariantEditor({ product, submitted, error }: { product?: Product
       ))}
       {combos.length > 0 && (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-120 text-left">
+          <table className="w-full min-w-150 text-left">
             <thead className="text-caption text-fg-secondary">
               <tr>
                 <th className="py-2 pr-2 font-medium">Phân loại</th>
                 <th className="p-2 font-medium">Giá (₫) *</th>
+                <th className="p-2 font-medium">Giá gốc (₫)</th>
                 <th className="p-2 font-medium">Kho *</th>
                 <th className="p-2 font-medium">SKU *</th>
               </tr>
@@ -80,6 +81,7 @@ export function VariantEditor({ product, submitted, error }: { product?: Product
                   <tr key={key} className="border-t border-border">
                     <td className="py-2 pr-2">{[v.option1, v.option2].filter(Boolean).join(' · ')}</td>
                     <td className="p-2"><input className={cell} inputMode="decimal" value={v.price} onChange={(e) => setRow(key, 'price', e.target.value)} /></td>
+                    <td className="p-2"><input className={cell} inputMode="decimal" placeholder="Không giảm" value={v.originalPrice} onChange={(e) => setRow(key, 'originalPrice', e.target.value)} /></td>
                     <td className="p-2"><input className={cell} inputMode="numeric" value={v.stock} onChange={(e) => setRow(key, 'stock', e.target.value)} /></td>
                     <td className="p-2"><input className={cell} maxLength={100} value={v.sku} onChange={(e) => setRow(key, 'sku', e.target.value)} /></td>
                   </tr>

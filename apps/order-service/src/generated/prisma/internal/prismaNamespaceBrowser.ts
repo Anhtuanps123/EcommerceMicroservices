@@ -54,6 +54,7 @@ export const ModelName = {
   Cart: 'Cart',
   CartItem: 'CartItem',
   Order: 'Order',
+  Payment: 'Payment',
   OrderStatusHistory: 'OrderStatusHistory',
   OrderItem: 'OrderItem',
   Voucher: 'Voucher',
@@ -131,6 +132,25 @@ export const OrderScalarFieldEnum = {
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
+
+
+export const PaymentScalarFieldEnum = {
+  id: 'id',
+  buyerId: 'buyerId',
+  method: 'method',
+  orderIds: 'orderIds',
+  amount: 'amount',
+  status: 'status',
+  txnRef: 'txnRef',
+  payUrl: 'payUrl',
+  providerTxn: 'providerTxn',
+  result: 'result',
+  paidAt: 'paidAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
 
 
 export const OrderStatusHistoryScalarFieldEnum = {
@@ -289,6 +309,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const JsonNullValueInput = {

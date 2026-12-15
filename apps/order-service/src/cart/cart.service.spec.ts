@@ -57,4 +57,20 @@ describe('Reorder (10.13)', () => {
     await expect(setup(order({ status: 'SHIPPING' })).cart.reorder('buyer', 'order')).rejects.toThrow('Chỉ mua lại');
     await expect(setup(null).cart.reorder('buyer', 'order')).rejects.toThrow('Order not found');
   });
+
+  it('merges guest cart with product names and no variant chosen → skipped (10.12)', async () => {
+    const { prisma, cart } = setup(null);
+    const result = await cart.merge('buyer', { items: [
+      { productId: 'p1', quantity: 2 },
+      { productId: 'p2', quantity: 1 },
+      { productId: 'p2', variantId: 'v-new', quantity: 9 },
+      { productId: 'gone', quantity: 1 },
+    ] });
+    expect(result.added).toEqual([{ productId: 'p1', name: 'Áo', quantity: 2 }, { productId: 'p2', name: 'Quần', quantity: 5 }]);
+    expect(result.skipped).toEqual([
+      { productId: 'p2', name: 'Quần', reason: 'Phân loại không còn bán' },
+      { productId: 'gone', name: 'Sản phẩm', reason: 'Sản phẩm đã ngừng bán' },
+    ]);
+    expect(prisma.cartItem.upsert).toHaveBeenCalledTimes(2);
+  });
 });

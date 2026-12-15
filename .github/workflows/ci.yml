@@ -20,7 +20,7 @@ jobs:
 
       # Prisma client nằm trong src/generated (gitignore), generate không cần DB thật
       - name: Prisma generate
-        run: pnpm --filter auth-service --filter product-service --filter order-service exec prisma generate
+        run: pnpm --filter auth-service --filter product-service --filter order-service --filter realtime-service exec prisma generate
         env:
           DATABASE_URL: postgresql://build
 

@@ -403,7 +403,9 @@ export const ModelName = {
   ProductVariant: 'ProductVariant',
   StockRelease: 'StockRelease',
   StockReservation: 'StockReservation',
-  Wishlist: 'Wishlist'
+  Wishlist: 'Wishlist',
+  ProcessedEvent: 'ProcessedEvent',
+  RecentView: 'RecentView'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -419,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "category" | "product" | "productImage" | "productVariant" | "stockRelease" | "stockReservation" | "wishlist"
+    modelProps: "category" | "product" | "productImage" | "productVariant" | "stockRelease" | "stockReservation" | "wishlist" | "processedEvent" | "recentView"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -941,6 +943,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ProcessedEvent: {
+      payload: Prisma.$ProcessedEventPayload<ExtArgs>
+      fields: Prisma.ProcessedEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProcessedEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcessedEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProcessedEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcessedEventPayload>
+        }
+        findFirst: {
+          args: Prisma.ProcessedEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcessedEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProcessedEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcessedEventPayload>
+        }
+        findMany: {
+          args: Prisma.ProcessedEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcessedEventPayload>[]
+        }
+        create: {
+          args: Prisma.ProcessedEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcessedEventPayload>
+        }
+        createMany: {
+          args: Prisma.ProcessedEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProcessedEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcessedEventPayload>[]
+        }
+        delete: {
+          args: Prisma.ProcessedEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcessedEventPayload>
+        }
+        update: {
+          args: Prisma.ProcessedEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcessedEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProcessedEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProcessedEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProcessedEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcessedEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.ProcessedEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProcessedEventPayload>
+        }
+        aggregate: {
+          args: Prisma.ProcessedEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProcessedEvent>
+        }
+        groupBy: {
+          args: Prisma.ProcessedEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProcessedEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProcessedEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProcessedEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    RecentView: {
+      payload: Prisma.$RecentViewPayload<ExtArgs>
+      fields: Prisma.RecentViewFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RecentViewFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecentViewPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RecentViewFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecentViewPayload>
+        }
+        findFirst: {
+          args: Prisma.RecentViewFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecentViewPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RecentViewFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecentViewPayload>
+        }
+        findMany: {
+          args: Prisma.RecentViewFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecentViewPayload>[]
+        }
+        create: {
+          args: Prisma.RecentViewCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecentViewPayload>
+        }
+        createMany: {
+          args: Prisma.RecentViewCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RecentViewCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecentViewPayload>[]
+        }
+        delete: {
+          args: Prisma.RecentViewDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecentViewPayload>
+        }
+        update: {
+          args: Prisma.RecentViewUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecentViewPayload>
+        }
+        deleteMany: {
+          args: Prisma.RecentViewDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RecentViewUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RecentViewUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecentViewPayload>[]
+        }
+        upsert: {
+          args: Prisma.RecentViewUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecentViewPayload>
+        }
+        aggregate: {
+          args: Prisma.RecentViewAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRecentView>
+        }
+        groupBy: {
+          args: Prisma.RecentViewGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecentViewGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RecentViewCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecentViewCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -995,11 +1145,17 @@ export const ProductScalarFieldEnum = {
   name: 'name',
   description: 'description',
   price: 'price',
+  originalPrice: 'originalPrice',
+  discountPercent: 'discountPercent',
   stock: 'stock',
   imageUrl: 'imageUrl',
   variantGroups: 'variantGroups',
   sellerId: 'sellerId',
   categoryId: 'categoryId',
+  soldCount: 'soldCount',
+  ratingSum: 'ratingSum',
+  ratingCount: 'ratingCount',
+  ratingAvg: 'ratingAvg',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1025,6 +1181,7 @@ export const ProductVariantScalarFieldEnum = {
   option2: 'option2',
   sku: 'sku',
   price: 'price',
+  originalPrice: 'originalPrice',
   stock: 'stock'
 } as const
 
@@ -1059,6 +1216,23 @@ export const WishlistScalarFieldEnum = {
 } as const
 
 export type WishlistScalarFieldEnum = (typeof WishlistScalarFieldEnum)[keyof typeof WishlistScalarFieldEnum]
+
+
+export const ProcessedEventScalarFieldEnum = {
+  eventId: 'eventId',
+  createdAt: 'createdAt'
+} as const
+
+export type ProcessedEventScalarFieldEnum = (typeof ProcessedEventScalarFieldEnum)[keyof typeof ProcessedEventScalarFieldEnum]
+
+
+export const RecentViewScalarFieldEnum = {
+  userId: 'userId',
+  productId: 'productId',
+  viewedAt: 'viewedAt'
+} as const
+
+export type RecentViewScalarFieldEnum = (typeof RecentViewScalarFieldEnum)[keyof typeof RecentViewScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1356,6 +1530,8 @@ export type GlobalOmitConfig = {
   stockRelease?: Prisma.StockReleaseOmit
   stockReservation?: Prisma.StockReservationOmit
   wishlist?: Prisma.WishlistOmit
+  processedEvent?: Prisma.ProcessedEventOmit
+  recentView?: Prisma.RecentViewOmit
 }
 
 /* Types for Logging */

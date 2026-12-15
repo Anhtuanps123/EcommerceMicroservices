@@ -28,11 +28,13 @@ export type AggregateProductVariant = {
 
 export type ProductVariantAvgAggregateOutputType = {
   price: runtime.Decimal | null
+  originalPrice: runtime.Decimal | null
   stock: number | null
 }
 
 export type ProductVariantSumAggregateOutputType = {
   price: runtime.Decimal | null
+  originalPrice: runtime.Decimal | null
   stock: number | null
 }
 
@@ -44,6 +46,7 @@ export type ProductVariantMinAggregateOutputType = {
   option2: string | null
   sku: string | null
   price: runtime.Decimal | null
+  originalPrice: runtime.Decimal | null
   stock: number | null
 }
 
@@ -55,6 +58,7 @@ export type ProductVariantMaxAggregateOutputType = {
   option2: string | null
   sku: string | null
   price: runtime.Decimal | null
+  originalPrice: runtime.Decimal | null
   stock: number | null
 }
 
@@ -66,6 +70,7 @@ export type ProductVariantCountAggregateOutputType = {
   option2: number
   sku: number
   price: number
+  originalPrice: number
   stock: number
   _all: number
 }
@@ -73,11 +78,13 @@ export type ProductVariantCountAggregateOutputType = {
 
 export type ProductVariantAvgAggregateInputType = {
   price?: true
+  originalPrice?: true
   stock?: true
 }
 
 export type ProductVariantSumAggregateInputType = {
   price?: true
+  originalPrice?: true
   stock?: true
 }
 
@@ -89,6 +96,7 @@ export type ProductVariantMinAggregateInputType = {
   option2?: true
   sku?: true
   price?: true
+  originalPrice?: true
   stock?: true
 }
 
@@ -100,6 +108,7 @@ export type ProductVariantMaxAggregateInputType = {
   option2?: true
   sku?: true
   price?: true
+  originalPrice?: true
   stock?: true
 }
 
@@ -111,6 +120,7 @@ export type ProductVariantCountAggregateInputType = {
   option2?: true
   sku?: true
   price?: true
+  originalPrice?: true
   stock?: true
   _all?: true
 }
@@ -209,6 +219,7 @@ export type ProductVariantGroupByOutputType = {
   option2: string | null
   sku: string
   price: runtime.Decimal
+  originalPrice: runtime.Decimal | null
   stock: number
   _count: ProductVariantCountAggregateOutputType | null
   _avg: ProductVariantAvgAggregateOutputType | null
@@ -243,6 +254,7 @@ export type ProductVariantWhereInput = {
   option2?: Prisma.StringNullableFilter<"ProductVariant"> | string | null
   sku?: Prisma.StringFilter<"ProductVariant"> | string
   price?: Prisma.DecimalFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalPrice?: Prisma.DecimalNullableFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stock?: Prisma.IntFilter<"ProductVariant"> | number
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
 }
@@ -255,6 +267,7 @@ export type ProductVariantOrderByWithRelationInput = {
   option2?: Prisma.SortOrderInput | Prisma.SortOrder
   sku?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  originalPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   stock?: Prisma.SortOrder
   product?: Prisma.ProductOrderByWithRelationInput
 }
@@ -272,6 +285,7 @@ export type ProductVariantWhereUniqueInput = Prisma.AtLeast<{
   option2?: Prisma.StringNullableFilter<"ProductVariant"> | string | null
   sku?: Prisma.StringFilter<"ProductVariant"> | string
   price?: Prisma.DecimalFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalPrice?: Prisma.DecimalNullableFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stock?: Prisma.IntFilter<"ProductVariant"> | number
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
 }, "id" | "productId_option1_option2" | "sellerId_sku">
@@ -284,6 +298,7 @@ export type ProductVariantOrderByWithAggregationInput = {
   option2?: Prisma.SortOrderInput | Prisma.SortOrder
   sku?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  originalPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   stock?: Prisma.SortOrder
   _count?: Prisma.ProductVariantCountOrderByAggregateInput
   _avg?: Prisma.ProductVariantAvgOrderByAggregateInput
@@ -303,6 +318,7 @@ export type ProductVariantScalarWhereWithAggregatesInput = {
   option2?: Prisma.StringNullableWithAggregatesFilter<"ProductVariant"> | string | null
   sku?: Prisma.StringWithAggregatesFilter<"ProductVariant"> | string
   price?: Prisma.DecimalWithAggregatesFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalPrice?: Prisma.DecimalNullableWithAggregatesFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stock?: Prisma.IntWithAggregatesFilter<"ProductVariant"> | number
 }
 
@@ -313,6 +329,7 @@ export type ProductVariantCreateInput = {
   option2?: string | null
   sku: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stock?: number
   product: Prisma.ProductCreateNestedOneWithoutVariantsInput
 }
@@ -325,6 +342,7 @@ export type ProductVariantUncheckedCreateInput = {
   option2?: string | null
   sku: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stock?: number
 }
 
@@ -335,6 +353,7 @@ export type ProductVariantUpdateInput = {
   option2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
   product?: Prisma.ProductUpdateOneRequiredWithoutVariantsNestedInput
 }
@@ -347,6 +366,7 @@ export type ProductVariantUncheckedUpdateInput = {
   option2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -358,6 +378,7 @@ export type ProductVariantCreateManyInput = {
   option2?: string | null
   sku: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stock?: number
 }
 
@@ -368,6 +389,7 @@ export type ProductVariantUpdateManyMutationInput = {
   option2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -379,6 +401,7 @@ export type ProductVariantUncheckedUpdateManyInput = {
   option2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -411,11 +434,13 @@ export type ProductVariantCountOrderByAggregateInput = {
   option2?: Prisma.SortOrder
   sku?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  originalPrice?: Prisma.SortOrder
   stock?: Prisma.SortOrder
 }
 
 export type ProductVariantAvgOrderByAggregateInput = {
   price?: Prisma.SortOrder
+  originalPrice?: Prisma.SortOrder
   stock?: Prisma.SortOrder
 }
 
@@ -427,6 +452,7 @@ export type ProductVariantMaxOrderByAggregateInput = {
   option2?: Prisma.SortOrder
   sku?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  originalPrice?: Prisma.SortOrder
   stock?: Prisma.SortOrder
 }
 
@@ -438,11 +464,13 @@ export type ProductVariantMinOrderByAggregateInput = {
   option2?: Prisma.SortOrder
   sku?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  originalPrice?: Prisma.SortOrder
   stock?: Prisma.SortOrder
 }
 
 export type ProductVariantSumOrderByAggregateInput = {
   price?: Prisma.SortOrder
+  originalPrice?: Prisma.SortOrder
   stock?: Prisma.SortOrder
 }
 
@@ -495,6 +523,7 @@ export type ProductVariantCreateWithoutProductInput = {
   option2?: string | null
   sku: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stock?: number
 }
 
@@ -505,6 +534,7 @@ export type ProductVariantUncheckedCreateWithoutProductInput = {
   option2?: string | null
   sku: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stock?: number
 }
 
@@ -545,6 +575,7 @@ export type ProductVariantScalarWhereInput = {
   option2?: Prisma.StringNullableFilter<"ProductVariant"> | string | null
   sku?: Prisma.StringFilter<"ProductVariant"> | string
   price?: Prisma.DecimalFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalPrice?: Prisma.DecimalNullableFilter<"ProductVariant"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stock?: Prisma.IntFilter<"ProductVariant"> | number
 }
 
@@ -555,6 +586,7 @@ export type ProductVariantCreateManyProductInput = {
   option2?: string | null
   sku: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stock?: number
 }
 
@@ -565,6 +597,7 @@ export type ProductVariantUpdateWithoutProductInput = {
   option2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -575,6 +608,7 @@ export type ProductVariantUncheckedUpdateWithoutProductInput = {
   option2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -585,6 +619,7 @@ export type ProductVariantUncheckedUpdateManyWithoutProductInput = {
   option2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   stock?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
@@ -598,6 +633,7 @@ export type ProductVariantSelect<ExtArgs extends runtime.Types.Extensions.Intern
   option2?: boolean
   sku?: boolean
   price?: boolean
+  originalPrice?: boolean
   stock?: boolean
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productVariant"]>
@@ -610,6 +646,7 @@ export type ProductVariantSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   option2?: boolean
   sku?: boolean
   price?: boolean
+  originalPrice?: boolean
   stock?: boolean
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productVariant"]>
@@ -622,6 +659,7 @@ export type ProductVariantSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   option2?: boolean
   sku?: boolean
   price?: boolean
+  originalPrice?: boolean
   stock?: boolean
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productVariant"]>
@@ -634,10 +672,11 @@ export type ProductVariantSelectScalar = {
   option2?: boolean
   sku?: boolean
   price?: boolean
+  originalPrice?: boolean
   stock?: boolean
 }
 
-export type ProductVariantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "productId" | "sellerId" | "option1" | "option2" | "sku" | "price" | "stock", ExtArgs["result"]["productVariant"]>
+export type ProductVariantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "productId" | "sellerId" | "option1" | "option2" | "sku" | "price" | "originalPrice" | "stock", ExtArgs["result"]["productVariant"]>
 export type ProductVariantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }
@@ -661,6 +700,7 @@ export type $ProductVariantPayload<ExtArgs extends runtime.Types.Extensions.Inte
     option2: string | null
     sku: string
     price: runtime.Decimal
+    originalPrice: runtime.Decimal | null
     stock: number
   }, ExtArgs["result"]["productVariant"]>
   composites: {}
@@ -1093,6 +1133,7 @@ export interface ProductVariantFieldRefs {
   readonly option2: Prisma.FieldRef<"ProductVariant", 'String'>
   readonly sku: Prisma.FieldRef<"ProductVariant", 'String'>
   readonly price: Prisma.FieldRef<"ProductVariant", 'Decimal'>
+  readonly originalPrice: Prisma.FieldRef<"ProductVariant", 'Decimal'>
   readonly stock: Prisma.FieldRef<"ProductVariant", 'Int'>
 }
     

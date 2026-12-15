@@ -1,7 +1,7 @@
 import { Type } from 'class-transformer';
 import { ArrayMaxSize, IsArray, IsDateString, IsEnum, IsInt, IsOptional, IsString, IsUUID, Matches, Max, MaxLength, Min, ValidateNested } from 'class-validator';
 import { AddCartItemDto } from '../../cart/dto/cart.dto.js';
-import { OrderStatus } from '../../generated/prisma/enums.js';
+import { OrderStatus, PaymentMethod } from '../../generated/prisma/enums.js';
 
 export class UpdateOrderStatusDto {
   @IsEnum(OrderStatus)
@@ -29,6 +29,10 @@ export class CreateOrderDto {
   // Tối đa 1 voucher / đơn (seller): voucher shop đó hoặc MarketHub
   @IsOptional() @IsArray() @ArrayMaxSize(50) @ValidateNested({ each: true }) @Type(() => OrderVoucherDto)
   vouchers?: OrderVoucherDto[];
+
+  // COD (mặc định) / VNPAY / MOMO: online → tạo đơn rồi gọi POST /payments để lấy payUrl
+  @IsOptional() @IsEnum(PaymentMethod)
+  paymentMethod?: PaymentMethod;
 }
 
 export class OrderVoucherDto {

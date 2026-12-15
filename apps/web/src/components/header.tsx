@@ -2,8 +2,9 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { ShoppingBag, ShoppingCart, User as UserIcon } from 'lucide-react';
 import { api } from '@/lib/api';
+import { readGuestCart } from '@/lib/guest-cart';
 import { getCurrentUser, getToken } from '@/lib/session';
-import type { Cart } from '@/lib/types';
+import type { Cart, ChatUnread } from '@/lib/types';
 import { SearchBox, SearchForm } from './search-box';
 import { UserMenu } from './user-menu';
 import { Realtime } from './realtime';
@@ -41,6 +42,7 @@ export function Header() {
 
 async function Account() {
   const [user, token] = await Promise.all([getCurrentUser(), getToken()]);
+  const unread = token ? await api<ChatUnread>('/chat/unread', { token }).catch(() => null) : null;
   if (!user || !token)
     return (
       <>
@@ -57,7 +59,7 @@ async function Account() {
   return (
     <div className="flex items-center gap-3">
       {/* Đăng xuất → unmount → disconnect; đổi token (become-seller) → kết nối lại */}
-      <Realtime key={token} token={token} userId={user.id} />
+      <Realtime key={token} token={token} userId={user.id} chatUnread={unread ?? { buyer: 0, seller: 0, total: 0 }} />
       <UserMenu user={user} />
     </div>
   );
@@ -66,11 +68,11 @@ async function Account() {
 // Số dòng trong giỏ (cập nhật khi Server Action giỏ gọi refresh())
 async function CartCount() {
   const token = await getToken();
-  const cart = token ? await api<Cart>('/cart', { token }).catch(() => null) : null;
-  if (!cart?.items.length) return null;
+  const count = token ? ((await api<Cart>('/cart', { token }).catch(() => null))?.items.length ?? 0) : (await readGuestCart()).length;
+  if (!count) return null;
   return (
     <span className="absolute -top-0.5 -right-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full border border-brand bg-surface px-1 text-[11px] font-semibold text-brand">
-      {cart.items.length > 99 ? '99+' : cart.items.length}
+      {count > 99 ? '99+' : count}
     </span>
   );
 }

@@ -1,12 +1,16 @@
 import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
-import type { JwtPayload } from '@ecommerce/shared';
+import { REVIEW_CREATED, type JwtPayload, type ReviewCreatedEvent } from '@ecommerce/shared';
+import { EventsService } from '../events/events.service.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateReviewDto, ReplyReviewDto, ReviewQuery } from './dto/review.dto.js';
 
 @Injectable()
 export class ReviewService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly events: EventsService,
+  ) {}
 
   // Buyer đánh giá item thuộc đơn DELIVERED của mình, mỗi item 1 lần
   async create(dto: CreateReviewDto, buyerId: string) {
@@ -15,19 +19,24 @@ export class ReviewService {
     if (item.order.buyerId !== buyerId) throw new ForbiddenException();
     if (item.order.status !== 'DELIVERED') throw new BadRequestException('Chỉ đánh giá được đơn đã giao');
     try {
-      return await this.prisma.review.create({
-        data: {
-          orderItemId: item.id,
-          orderId: item.orderId,
-          productId: item.productId,
-          sellerId: item.order.sellerId,
-          buyerId,
-          variantLabel: item.variantLabel,
-          rating: dto.rating,
-          content: dto.content?.trim() || null,
-          images: dto.images ?? [],
-          anonymous: dto.anonymous ?? false,
-        },
+      // Review + outbox cùng transaction → Product Service cộng điểm (10.11)
+      return await this.prisma.$transaction(async (tx) => {
+        const review = await tx.review.create({
+          data: {
+            orderItemId: item.id,
+            orderId: item.orderId,
+            productId: item.productId,
+            sellerId: item.order.sellerId,
+            buyerId,
+            variantLabel: item.variantLabel,
+            rating: dto.rating,
+            content: dto.content?.trim() || null,
+            images: dto.images ?? [],
+            anonymous: dto.anonymous ?? false,
+          },
+        });
+        await this.events.enqueue(tx, REVIEW_CREATED, { reviewId: review.id, productId: review.productId, rating: review.rating } satisfies ReviewCreatedEvent);
+        return review;
       });
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') throw new ConflictException('Sản phẩm này đã được đánh giá');

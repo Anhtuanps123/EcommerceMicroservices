@@ -7,11 +7,12 @@ import {
   Post,
   Req,
   UploadedFiles,
+  UseGuards,
   UseInterceptors,
 } from '@nestjs/common';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
-import { Roles } from '../auth/roles.guard.js';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import {
   allowedImageTypes,
   maxImageCount,
@@ -28,7 +29,8 @@ const extensionByType: Record<string, string> = {
 @Controller('media')
 export class MediaController {
   @Post('images')
-  @Roles('SELLER', 'ADMIN')
+  // Mọi user đăng nhập (ảnh sản phẩm, chat, đánh giá); Gateway giới hạn MEDIA_UPLOAD_RATE_LIMIT
+  @UseGuards(JwtAuthGuard)
   @UseInterceptors(
     FilesInterceptor('files', maxImageCount, {
       storage: diskStorage({

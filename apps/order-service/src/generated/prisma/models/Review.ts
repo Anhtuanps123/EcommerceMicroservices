@@ -491,14 +491,6 @@ export type ReviewNullableScalarRelationFilter = {
   isNot?: Prisma.ReviewWhereInput | null
 }
 
-export type StringNullableListFilter<$PrismaModel = never> = {
-  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
-  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
-  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  isEmpty?: boolean
-}
-
 export type ReviewCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   orderItemId?: Prisma.SortOrder

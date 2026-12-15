@@ -35,9 +35,9 @@ export class OrderService {
   ) {}
 
   // Nest service chỉ nối các adapter; thứ tự và bù trừ checkout nằm ở use case thuần TypeScript.
-  async create(buyerId: string, { addressId, buyNow, vouchers = [] }: CreateOrderDto, authorization?: string, idempotencyKey?: string) {
+  async create(buyerId: string, { addressId, buyNow, vouchers = [], paymentMethod }: CreateOrderDto, authorization?: string, idempotencyKey?: string) {
     if (new Set(vouchers.map((voucher) => voucher.code)).size !== vouchers.length) throw new BadRequestException('Mỗi mã voucher chỉ dùng cho một shop trong một lần đặt hàng');
-    const input: CheckoutInput = { buyerId, addressId, buyNow, vouchers, authorization, idempotencyKey };
+    const input: CheckoutInput = { buyerId, addressId, buyNow, vouchers, paymentMethod, authorization, idempotencyKey };
     const checkout = new CheckoutUseCase({
       address: { get: (value) => this.checkoutAddress(value) },
       attempts: {
@@ -73,10 +73,10 @@ export class OrderService {
     return { recipient: address.recipient, phone: address.phone, address: [address.street, address.ward, address.district, address.province].join(', ') };
   }
 
-  private async beginCheckoutAttempt({ buyerId, idempotencyKey, addressId, buyNow, vouchers }: CheckoutInput) {
+  private async beginCheckoutAttempt({ buyerId, idempotencyKey, addressId, buyNow, vouchers, paymentMethod }: CheckoutInput) {
     if (idempotencyKey && !/^[a-f0-9-]{36}$/i.test(idempotencyKey)) throw new BadRequestException('Invalid idempotency key');
     const key = idempotencyKey ?? randomUUID();
-    const requestHash = createHash('sha256').update(JSON.stringify({ addressId, buyNow, vouchers })).digest('hex');
+    const requestHash = createHash('sha256').update(JSON.stringify({ addressId, buyNow, vouchers, ...(paymentMethod && paymentMethod !== 'COD' && { paymentMethod }) })).digest('hex');
     let created = true;
     const attempt = await this.prisma.checkoutAttempt.create({ data: { buyerId, key, requestHash, orderIds: [], expiresAt: new Date(Date.now() + 15 * 60_000) } }).catch(async (error: unknown) => {
       if (!(error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002')) throw error;
@@ -124,7 +124,7 @@ export class OrderService {
         const order = await tx.order.create({
           data: {
             buyerId: input.buyerId, sellerId, subtotal, shippingFee: fee, discount, shippingDiscount, voucherCode: voucher?.code,
-            total: subtotal.add(fee).sub(discount).sub(shippingDiscount), ...snapshot,
+            total: subtotal.add(fee).sub(discount).sub(shippingDiscount), paymentMethod: input.paymentMethod ?? 'COD', ...snapshot,
             items: { create: items }, history: { create: { status: 'PENDING', changedBy: input.buyerId } },
           },
           include: { items: true },
@@ -136,6 +136,19 @@ export class OrderService {
       await tx.checkoutAttempt.update({ where: { id: attemptId }, data: { orderIds: created.map((order) => order.id) } });
       return created;
     });
+  }
+
+  // Thống kê theo sản phẩm (10.11): đã bán = SL trong đơn DELIVERED, điểm đánh giá; Product Service dùng khi resync
+  async productStats() {
+    const [sold, ratings] = await Promise.all([
+      this.prisma.orderItem.groupBy({ by: ['productId'], where: { order: { status: 'DELIVERED' } }, _sum: { quantity: true } }),
+      this.prisma.review.groupBy({ by: ['productId'], _sum: { rating: true }, _count: true }),
+    ]);
+    const stats = new Map<string, { productId: string; soldCount: number; ratingSum: number; ratingCount: number }>();
+    const entry = (productId: string) => stats.get(productId) ?? stats.set(productId, { productId, soldCount: 0, ratingSum: 0, ratingCount: 0 }).get(productId)!;
+    for (const row of sold) entry(row.productId).soldCount = row._sum.quantity ?? 0;
+    for (const row of ratings) Object.assign(entry(row.productId), { ratingSum: row._sum.rating ?? 0, ratingCount: row._count });
+    return [...stats.values()];
   }
 
   async reconcileAttempt(id: string) {
@@ -173,7 +186,7 @@ export class OrderService {
   }
 
   // ADMIN / seller chủ đơn: đổi theo NEXT_STATUS; buyer chủ đơn: chỉ huỷ khi PENDING
-  // SHIPPING: bắt buộc đơn vị vận chuyển + mã vận đơn; COD: DELIVERED → PAID, CANCELLED → CANCELLED
+  // SHIPPING: bắt buộc đơn vị vận chuyển + mã vận đơn; DELIVERED → PAID, CANCELLED → CANCELLED (đã trả online → REFUNDED)
   async updateStatus(id: string, { status, carrier, trackingCode, estimatedDelivery }: UpdateOrderStatusDto, user: JwtPayload) {
     const order = await this.prisma.order.findUnique({ where: { id }, include: { items: true } });
     if (!order) throw new NotFoundException('Order not found');
@@ -185,6 +198,9 @@ export class OrderService {
     const retryingRelease = status === 'CANCELLED' && order.stockReleasePending;
     if (!retryingRelease && !NEXT_STATUS[order.status].includes(status)) throw new BadRequestException(`Cannot change ${order.status} → ${status}`);
 
+    // Đơn online: seller chỉ xác nhận khi buyer đã thanh toán
+    if (status === 'CONFIRMED' && order.paymentMethod !== 'COD' && order.paymentStatus !== 'PAID')
+      throw new BadRequestException('Đơn chưa thanh toán online');
     if (status === 'SHIPPING' && (!carrier?.trim() || !trackingCode?.trim()))
       throw new BadRequestException('Carrier and tracking code are required');
 
@@ -192,7 +208,8 @@ export class OrderService {
       status,
       ...(status === 'SHIPPING' && { carrier: carrier!.trim(), trackingCode: trackingCode!.trim(), estimatedDelivery: estimatedDelivery ? new Date(estimatedDelivery) : null }),
       ...(status === 'DELIVERED' && { paymentStatus: 'PAID' }),
-      ...(status === 'CANCELLED' && { paymentStatus: 'CANCELLED' }),
+      // Huỷ đơn đã trả online → REFUNDED (ghi nhận hoàn tiền, sandbox không hoàn thật)
+      ...(status === 'CANCELLED' && { paymentStatus: order.paymentStatus === 'PAID' ? 'REFUNDED' : 'CANCELLED' }),
     };
     // Huỷ: đánh dấu stockReleasePending → hoàn kho (idempotent theo cancel:<id>) → mới ghi CANCELLED; Product lỗi → 503, gọi lại sẽ retry
     const cancelling = status === 'CANCELLED';

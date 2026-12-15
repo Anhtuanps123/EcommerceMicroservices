@@ -2,7 +2,7 @@ import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, P
 import type { JwtPayload } from '@ecommerce/shared';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
 import { CartService } from './cart.service.js';
-import { AddCartItemDto, SelectCartItemsDto, UpdateCartItemDto } from './dto/cart.dto.js';
+import { AddCartItemDto, MergeCartDto, SelectCartItemsDto, UpdateCartItemDto } from './dto/cart.dto.js';
 
 @Controller('cart')
 @UseGuards(JwtAuthGuard)
@@ -17,6 +17,12 @@ export class CartController {
   @Post('items')
   addItem(@Body() dto: AddCartItemDto, @Req() req: { user: JwtPayload }) {
     return this.cartService.addItem(req.user.sub, dto);
+  }
+
+  @Post('merge')
+  @HttpCode(200)
+  merge(@Body() dto: MergeCartDto, @Req() req: { user: JwtPayload }) {
+    return this.cartService.merge(req.user.sub, dto);
   }
 
   @Patch('selection')
