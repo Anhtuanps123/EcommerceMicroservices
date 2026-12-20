@@ -331,6 +331,7 @@ Ghi chú chạy test:
   - ✅ i. Lên server: (phát sinh: sửa `seed-demo.mjs` — FREESHIP30K dùng cho đơn tai nghe 890k đã miễn ship → 400, chuyển sang đơn chuột 249k ✅) `.env` production (a–c, 1.12), migrate, seed ADMIN + sản phẩm mẫu `.env` production (secret `openssl rand`, chmod 600, chỉ trên VM), `dc up -d` 10 container, seed demo bằng container `node:24-slim` trong mạng compose. Google/SMTP chưa điền (a, d)
   - 🔄 j. Test end-to-end (smoke 2026-12-05 PASS: HTTPS Let's Encrypt, login, 5 đơn đủ trạng thái, 20 sp, socket.io 200, CORS 204, port 3000/5433/6379/5672/15672 đóng; còn test tay trên trình duyệt) trên domain thật: đăng ký, Google login, quên mật khẩu, mua hàng, realtime
 - 🔄 9.4 Báo cáo đánh giá hiệu năng & khả năng mở rộng — [danh sách task chi tiết và trạng thái](./REPORT_TASKS.md).
+  - ✅ 9.30 Xử lý merge conflict khi đồng bộ nhánh `main`, giữ đầy đủ nhật ký từ hai phía và kiểm tra lại trạng thái Git (không tự commit/push).
   - ✅ 9.4w Viết lại báo cáo MarketHub theo bố cục 3 phần đã duyệt, dàn trang Google Docs và kiểm tra PDF.
   - ✅ 9.4x Vẽ và chèn sơ đồ kiến trúc tổng thể và sơ đồ luồng Chương 2–9, xuất PDF để duyệt.
   - ✅ 9.4y Đối chiếu hình mục 2.2 Sổ địa chỉ với Figma, sửa hình và chú thích trên báo cáo gốc.
@@ -346,6 +347,10 @@ Ghi chú chạy test:
   - ✅ 9.4ai Hoàn thành bản nháp ERD và danh mục trường của bốn cơ sở dữ liệu. Chờ duyệt trước khi cập nhật báo cáo.
   - ✅ 9.4aj Chèn ảnh ERD đã duyệt vào mục 1.5 Kiến trúc tổng thể và kiểm tra lại mục lục, PDF.
   - ✅ 9.4ak Bổ sung ảnh Figma minh chứng tìm kiếm và chi tiết sản phẩm vào Chương 3 của báo cáo.
+  - ✅ 9.4al Thêm mục "Liên kết dự án" (link Figma, GitHub) ở cuối báo cáo tiến độ Google Docs; quyền công khai do người dùng tự bật.
+  - ✅ 9.4am Thay link Figma ở mục "Liên kết dự án" bằng link share người dùng gửi (node 10-328).
+  - ✅ 9.4an Rà văn phong báo cáo tiến độ: thống nhất thuật ngữ (nhóm 2) và sửa câu văn, trình bày (nhóm 3) trên Google Doc.
+  - ✅ 9.4ao Viết lại mục 10.4 Công việc còn lại: hoàn thành các phần đang hoàn thiện và làm thêm các chức năng chưa triển khai (theo 10.2).
 - 🔄 9.6 Thanh toán online thử nghiệm qua **VNPay Sandbox + MoMo Test** (không thu tiền thật; giữ COD). Chốt 2026-12-13: 1 giao dịch `Payment` gom mọi đơn của 1 lần checkout (nhiều shop), số tiền = Σ total; đơn online chưa trả → seller chưa xác nhận được; quá 15 phút chưa trả → tự huỷ + hoàn kho.
   - ✅ a. Rà soát checkout/Order/Gateway/trạng thái thanh toán, chốt thiết kế (ở trên), chia task.
   - ✅ b. Order: `PaymentMethod` VNPAY/MOMO, bảng `Payment` (orders, amount, status, mã giao dịch cổng, raw), migration.
@@ -442,6 +447,9 @@ Ghi chú chạy test:
 
 ## 4. Nhật ký (mới nhất ở trên)
 
+### 2026-12-20 (9.30 — xử lý merge conflict)
+- Đã resolve `docs/PROGRESS.md` bằng cách giữ nội dung từ cả hai phía; đổi nhóm task báo cáo trùng mã từ nhánh được merge thành 9.4al–9.4ao. Kiểm tra không còn conflict marker, unmerged path hoặc lỗi whitespace. Merge còn chứa các thư mục hồ sơ Chrome `.tmp-chrome-1013*` từ nhánh được merge; chưa tự ý loại bỏ.
+
 ### 2026-12-15 (9.4ak — ảnh Figma Chương 3)
 - Xuất từ Figma MCP ảnh kết quả tìm kiếm có lọc và sắp xếp (71:13208) cùng vùng giá, biến thể và thao tác mua trên trang chi tiết (71:7263 trong frame 71:7254). Chèn Hình 3.1 và 3.2 vào mục 3.1 và 3.2, đổi sơ đồ tra cứu thành Hình 3.3. Đã kiểm tra hai đường dẫn Figma, trang đánh số 8–9 và 43 liên kết mục lục trong PDF 21 trang.
 
@@ -468,7 +476,44 @@ Ghi chú chạy test:
 
 ### 2026-12-14 (9.4ad — bản nháp sơ đồ kiến trúc)
 - Vẽ riêng Auth, Product, Order và Realtime theo Docker Compose và tuyến Gateway. Thể hiện Caddy trên VM, bốn CSDL PostgreSQL, vai trò Redis và RabbitMQ, cùng các lời gọi API nội bộ chính. Đã kiểm tra bản PNG để người dùng duyệt trước khi chèn vào Google Doc.
+### 2026-12-15 (9.4ao — mục 10.4)
+- Google Doc báo cáo tiến độ: mục 10.4 (người dùng đã xóa đoạn cũ) viết thành 2 đoạn: "Thứ nhất" hoàn thành các phần đang hoàn thiện (VNPay/MoMo thử nghiệm, giao diện điện thoại/máy tính bảng, VPS + kiểm thử tên miền demo), "Thứ hai" làm thêm các chức năng chưa triển khai (hoàn tiền COD thực tế, gợi ý cá nhân hóa, trợ lý AI); chép định dạng đoạn 10.3, kiểm tra trên trang.
 
+### 2026-12-15 (9.4an — văn phong báo cáo)
+- Google Doc báo cáo tiến độ, sửa bằng Tìm và thay thế (khớp hoa/thường, giữ dấu): thống nhất "người mua" (thay "khách"), "API Gateway", tên dịch vụ dạng "Order/Auth/Product/Realtime Service", "voucher" (thay ưu đãi / mã giảm giá), "bộ nhớ đệm". Viết lại câu ở 1.1, 1.3, 1.4, 3.2, 4.4, 8.2, 9.1, 10.2 (bỏ Docker/local, responsive, AI agent; thêm dấu chấm), 10.3 (7/7 ca gửi lại); đổi tiêu đề 4.3 thành "Đường đi của dữ liệu đặt hàng"; Tóm tắt thêm 2 câu kiến trúc + kết quả; sửa dòng 8.2 trong mục lục. Xuất txt kiểm tra: không còn cụm cũ. Nhóm 1 (bìa tháng 11, chủ thể "nhóm", mục tiêu đo bộ nhớ đệm, mã 9.10) chưa sửa.
+
+### 2026-12-15 (9.4am — link Figma)
+- Thay link Figma ở mục “Liên kết dự án” (Google Doc báo cáo tiến độ) bằng link share người dùng gửi (`.../MarketHub?node-id=10-328&t=...`); kiểm tra hyperlink trỏ đúng địa chỉ mới, định dạng giữ nguyên.
+
+### 2026-12-15 (9.4al — liên kết dự án)
+- Thêm mục “Liên kết dự án” ở cuối Google Doc báo cáo tiến độ (trang Tài liệu tham khảo, TNR 13, căn trái): Figma `figma.com/design/AtzitVsFhYGlEBL0l0mgm6`, GitHub `github.com/Anhtuanps123/EcommerceMicroservices`, đã kiểm tra hai hyperlink hiển thị đúng. Repo GitHub còn private, file Figma chưa xác nhận chế độ chia sẻ: người dùng tự bật công khai.
+
+### 2026-12-15 (9.4u — thông tin bìa)
+- Điền “GV HƯỚNG DẪN: Đỗ Thị Hương Lan” theo thông tin người dùng cung cấp trên bìa Google Doc báo cáo tiến độ; đọc lại dòng bìa để xác nhận. Task 9.4u tiếp tục 🔄.
+
+### 2026-12-15 (9.4u — bổ sung trạng thái chức năng)
+- Mục 10.2 Google Doc: hoàn thiện dòng “Deploy” người dùng đang sửa thành triển khai VPS + kiểm thử tên miền demo; thêm hai dòng chưa triển khai về chat với AI agent và AI agent nghiên cứu nhu cầu/gợi ý sản phẩm. Đọc lại ba dòng trong đúng nhóm; đây là nội dung báo cáo, chưa mở task triển khai AI. Task 9.4u tiếp tục 🔄.
+
+### 2026-12-15 (9.4u — trình bày mục 10.2)
+- Tách ba nhóm trạng thái ở mục 10.2 Google Doc thành tiêu đề đậm và 14 dòng tính năng riêng, giữ các phân biệt đã hoàn thành/đang hoàn thiện/chưa triển khai. Kiểm tra lại đúng ba tiêu đề không có bullet, các dòng tính năng là bullet. Task 9.4u tiếp tục 🔄.
+
+### 2026-12-15 (9.4u — mục 10.2 báo cáo)
+- Đối chiếu báo cáo với trạng thái Phase 9–10; đổi mục 10.2 thành “Trạng thái chức năng và kiểm thử” và chia ba nhóm: đã hoàn thành/kiểm thử local-Docker, đang hoàn thiện/chờ nghiệm thu, chưa triển khai. Ghi rõ giới hạn thanh toán sandbox, in PDF, responsive, E2E domain và hoàn tiền COD; đọc lại nội dung Google Doc sau khi sửa. Task 9.4u tiếp tục 🔄.
+
+### 2026-12-15 (9.4u — đồng bộ kiểu Hình 6.4)
+- Tạo lại Hình 6.4 từ cùng mẫu SVG của Hình 7.3: canvas 1056 × 252, hộp 300 × 66, Arial 26, màu/viền/mũi tên/khoảng cách thống nhất; export PNG và thay trong Google Doc ở đúng vị trí, kích thước 430 × 102,6 pt bằng hình cùng loại ở Chương 7. Kiểm tra lại ảnh mới và chú thích. Task 9.4u tiếp tục 🔄.
+
+### 2026-12-15 (9.4u — ảnh Figma Chương 6–8)
+- Kết nối Figma UI MCP Bridge 2.5.30, export 6 frame trực tiếp: đánh giá, yêu cầu trả hàng, hóa đơn (Chương 6); danh sách yêu thích (Chương 7); biểu mẫu sản phẩm có biến thể và danh sách voucher (Chương 8). Chèn ảnh vào Google Doc cạnh đoạn mô tả tương ứng, căn giữa/chú thích nghiêng 11 pt, đánh lại số hình 6.1–6.4, 7.1–7.3, 8.1–8.3; đọc lại cấu trúc xác nhận 10 chú thích của ba chương đều có ảnh ngay trước. Cập nhật ma trận nguồn `REPORT_EVIDENCE.md`. Chưa kiểm bố cục PDF và số trang mục lục sau khi thêm hình; 9.4u tiếp tục 🔄.
+
+### 2026-12-15 (9.4u — vẽ lại Hình 6.1)
+- Vẽ lại sơ đồ đánh giá, trả hàng, mua lại thành ba cột Người mua → Order Service → Kết quả tại `docs/report-assets/flows/chuong-06.svg`/`.png`; thay ảnh cũ trong Google Doc, kiểm tra ảnh mới 430 × 150,5 pt nằm ngay trước chú thích Hình 6.1. Task 9.4u tiếp tục 🔄.
+
+### 2026-12-15 (9.4u — chú thích hình)
+- Bỏ phần “Nguồn” khỏi 16 chú thích hình trong Google Doc báo cáo tiến độ; kiểm tra lại đủ 17 chú thích, không còn dòng nào ghi nguồn trong tên hình. Task 9.4u tiếp tục 🔄.
+
+### 2026-12-15 (9.4u — chú thích Hình 1.2)
+- Đã sửa chú thích trong Google Doc báo cáo tiến độ thành “Hình 1.2. Sơ đồ liên kết dữ liệu.” và đọc lại để xác nhận. Task rà soát báo cáo 9.4u tiếp tục 🔄.
 ### 2026-12-13 (9.4ac — rút gọn sơ đồ báo cáo)
 - Rút gọn chín sơ đồ trong Google Doc gốc và cập nhật ảnh nguồn. Cắt phần chân trang của ảnh Figma xác nhận đặt hàng để bố trí mục 4.4 cùng trang với sơ đồ COD. Bản PDF giảm từ 21 còn 18 trang, 43 liên kết mục lục khớp với số trang.
 
