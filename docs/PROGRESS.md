@@ -338,6 +338,14 @@ Ghi chú chạy test:
   - ✅ 9.4aa Rút gọn mục Kết quả kiểm thử, chỉ liệt kê các tính năng đã hoàn thành có kết quả xác nhận.
   - ✅ 9.4ab Bỏ mục Thử tải API sản phẩm, cập nhật dẫn chiếu, mục lục và PDF báo cáo.
   - ✅ 9.4ac Rút gọn sơ đồ tổng thể và sơ đồ Chương 2–9, kiểm tra bố cục và mục lục báo cáo.
+  - ✅ 9.4ad Vẽ bản nháp Hình 1.1 với từng service và các kết nối chính. Chờ duyệt hình để cập nhật báo cáo.
+  - ✅ 9.4ae Chèn sơ đồ kiến trúc đã duyệt, thêm chú thích Caddy và từng service bằng văn bản, kiểm tra lại PDF.
+  - ✅ 9.4af Vẽ hai sơ đồ riêng cho đăng nhập và lưu địa chỉ. Chờ duyệt hình để cập nhật Chương 2.
+  - ✅ 9.4ag Chèn riêng sơ đồ đăng nhập ở mục 2.1 và sơ đồ lưu địa chỉ ở mục 2.2, theo bố cục đã duyệt.
+  - ✅ 9.4ah Vẽ bản nháp sơ đồ triển khai Azure VM và đối chiếu Docker Compose. Chờ duyệt hình để cập nhật báo cáo.
+  - ✅ 9.4ai Hoàn thành bản nháp ERD và danh mục trường của bốn cơ sở dữ liệu. Chờ duyệt trước khi cập nhật báo cáo.
+  - ✅ 9.4aj Chèn ảnh ERD đã duyệt vào mục 1.5 Kiến trúc tổng thể và kiểm tra lại mục lục, PDF.
+  - ✅ 9.4ak Bổ sung ảnh Figma minh chứng tìm kiếm và chi tiết sản phẩm vào Chương 3 của báo cáo.
 - 🔄 9.6 Thanh toán online thử nghiệm qua **VNPay Sandbox + MoMo Test** (không thu tiền thật; giữ COD). Chốt 2026-12-13: 1 giao dịch `Payment` gom mọi đơn của 1 lần checkout (nhiều shop), số tiền = Σ total; đơn online chưa trả → seller chưa xác nhận được; quá 15 phút chưa trả → tự huỷ + hoàn kho.
   - ✅ a. Rà soát checkout/Order/Gateway/trạng thái thanh toán, chốt thiết kế (ở trên), chia task.
   - ✅ b. Order: `PaymentMethod` VNPAY/MOMO, bảng `Payment` (orders, amount, status, mã giao dịch cổng, raw), migration.
@@ -433,6 +441,33 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-12-15 (9.4ak — ảnh Figma Chương 3)
+- Xuất từ Figma MCP ảnh kết quả tìm kiếm có lọc và sắp xếp (71:13208) cùng vùng giá, biến thể và thao tác mua trên trang chi tiết (71:7263 trong frame 71:7254). Chèn Hình 3.1 và 3.2 vào mục 3.1 và 3.2, đổi sơ đồ tra cứu thành Hình 3.3. Đã kiểm tra hai đường dẫn Figma, trang đánh số 8–9 và 43 liên kết mục lục trong PDF 21 trang.
+
+### 2026-12-15 (9.4aj — ERD trong Kiến trúc tổng thể)
+- Chèn ảnh ERD đã duyệt thành Hình 1.2 trong mục 1.5, trên trang đánh số 5. Chú thích là văn bản Google Docs. Lưu danh mục 29 bảng và các trường trong HTML riêng. Đã kiểm tra ảnh, bản PDF 20 trang và 43 liên kết mục lục.
+
+### 2026-12-15 (9.4ai — bản nháp ERD và danh mục trường)
+- Đối chiếu Prisma schema và SQL migration của auth_db, product_db, order_db và chat_db. Bản nháp thể hiện 29 bảng, liệt kê 237 cột và 20 khóa ngoại, đồng thời ghi rõ hướng tham chiếu bằng ID giữa các database. Đã kiểm tra ảnh sơ đồ và liên kết từ tên bảng đến danh mục cột.
+- Theo góp ý khi duyệt, rút phần hình xuống bốn database và các liên kết bằng ID. Chuyển danh mục chi tiết của 29 bảng và 237 trường xuống ngay sau sơ đồ.
+
+### 2026-12-15 (9.4ah — bản nháp sơ đồ triển khai Azure VM)
+- Đọc cấu hình Docker Compose hợp nhất của bản triển khai và đối chiếu nhật ký Azure. Cấu hình định nghĩa 10 image build từ mã nguồn gồm 6 image ứng dụng và 4 image Prisma migration, cùng 4 image hạ tầng có sẵn. Sơ đồ thể hiện 10 container chạy thường xuyên theo cấu hình, 4 job migration và đường truy cập HTTPS qua Caddy. Đã mở bản nháp trên Chrome để duyệt.
+- Theo phản hồi khi duyệt, vẽ lại sơ đồ theo quy trình chuẩn bị và vận hành một VM. Bản mới thể hiện phần mềm cần cài, cấu hình trên VM, số image build và thứ tự khởi động từ PostgreSQL đến migration và các dịch vụ ứng dụng.
+
+### 2026-12-15 (9.4ag — chèn hai sơ đồ riêng trong Chương 2)
+- Đặt sơ đồ đăng nhập dưới ảnh biểu mẫu ở mục 2.1 và sơ đồ lưu địa chỉ dưới ảnh sổ địa chỉ ở mục 2.2. Bỏ chú thích của sơ đồ gộp và ghi nguồn hai sơ đồ trong REPORT_EVIDENCE. Đã kiểm tra hai trang đánh số 5–6, PDF 19 trang và 43 liên kết mục lục.
+
+### 2026-12-15 (9.4af — bản nháp sơ đồ Chương 2)
+- Đối chiếu mã Auth, API Gateway và Web, vẽ riêng luồng đăng nhập bằng email có nhánh báo sai thông tin và luồng lưu địa chỉ theo phiên người dùng. Đã kiểm tra hai ảnh PNG và mở bản duyệt trên Chrome.
+
+### 2026-12-14 (9.4ae — Hình 1.1 và chú thích service)
+- Thay Hình 1.1 trên Google Doc bằng ảnh riêng của sơ đồ đã duyệt. Viết vai trò của Auth, Product, Order và Realtime thành bốn đoạn văn bản dưới hình. Mục 1.5 nằm trọn ở trang đánh số 4. Đã cập nhật PDF 19 trang và kiểm tra 43 liên kết mục lục.
+- Thêm đoạn giải thích Caddy tiếp nhận HTTPS, quản lý chứng chỉ TLS và định tuyến theo tên miền. Đã kiểm tra lại trang 4 và mục lục trong PDF.
+
+### 2026-12-14 (9.4ad — bản nháp sơ đồ kiến trúc)
+- Vẽ riêng Auth, Product, Order và Realtime theo Docker Compose và tuyến Gateway. Thể hiện Caddy trên VM, bốn CSDL PostgreSQL, vai trò Redis và RabbitMQ, cùng các lời gọi API nội bộ chính. Đã kiểm tra bản PNG để người dùng duyệt trước khi chèn vào Google Doc.
 
 ### 2026-12-13 (9.4ac — rút gọn sơ đồ báo cáo)
 - Rút gọn chín sơ đồ trong Google Doc gốc và cập nhật ảnh nguồn. Cắt phần chân trang của ảnh Figma xác nhận đặt hàng để bố trí mục 4.4 cùng trang với sơ đồ COD. Bản PDF giảm từ 21 còn 18 trang, 43 liên kết mục lục khớp với số trang.

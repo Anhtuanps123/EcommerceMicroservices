@@ -9,7 +9,8 @@ Quy ước: ảnh Figma chứng minh thiết kế; mã nguồn chứng minh đã
 | Giỏ và checkout nhiều shop | [Cart](./report-assets/figma-cart.png) 71:7030; [Checkout](./report-assets/figma-checkout.png) 14:1475, page 01 | web cart/checkout; Order checkout use case | PROGRESS 9.12: Order 55/55; 9.13: hai shop → hai đơn COD; đã thử local |
 | Wishlist và theo dõi | page 01, nodes 71:11020, 71:11502 | web account/wishlist; Product/Auth API | PROGRESS 10.8, 10.19: Newman 15/15; tim giữ trạng thái khi tải lại |
 | Chat buyer/seller | [Seller Chat](./report-assets/figma-seller-chat.png), 71:12603, page 02 | web chat và seller/chat; Realtime Service có chat DB | PROGRESS 10.9a–d: đã code; chưa có E2E domain |
-| Tìm kiếm/lọc | page 01, nodes 71:11719, 71:13208 | web search; Product Service | PROGRESS 10.11: thử lọc/sort, mobile 390; Newman 46/50 với 4 endpoint internal không public |
+| Tìm kiếm/lọc | Page 01 Buyer, [ảnh kết quả tìm kiếm](./report-assets/figma-search-results.png), [frame 71:13208](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=71-13208), Hình 3.1 | web search; Product Service | PROGRESS 10.11: thử lọc/sort, mobile 390; Newman 46/50 với 4 endpoint internal không public |
+| Chi tiết sản phẩm và biến thể | Page 01 Buyer, [ảnh vùng chọn biến thể](./report-assets/figma-product-variants.png), node 71:7263 trong [frame 71:7254](https://www.figma.com/design/AtzitVsFhYGlEBL0l0mgm6/Untitled?node-id=71-7254), Hình 3.2 | web product detail; Product Service | PROGRESS 10.4: kiểm thử chọn biến thể, kiểm tồn và ghi biến thể trong đơn |
 | Giỏ khách | page 01, node 71:12876 | web cart; Order cart/merge | PROGRESS 10.12: Newman 64/64; Chrome gộp giỏ sau login |
 | Hoá đơn/in | page 01, nodes 71:13851, 71:13938 | web orders/[id]/invoice | PROGRESS 10.13: nội dung hiển thị; hộp thoại in/PDF chưa xác nhận; không phải hoá đơn GTGT |
 | Thanh toán sandbox | Figma checkout cũ ghi VNPay “Sắp có” | Order Payment; web payment-result | PROGRESS 9.6: unit 46/46, Newman 76/76, MoMo tạo payUrl; VNPay key, thẻ test, IPN thật còn mở |
@@ -38,9 +39,11 @@ Nhật ký PROGRESS mục 9.10 ghi Buyer An đặt giỏ hai cửa hàng thành 
 
 | Hình | Nguồn kiểm tra |
 |---|---|
-| [1.1 – Tổng thể](./report-assets/flows/tong-the.svg) | `infrastructure/docker-compose.yml`, `apps/api-gateway/src/main.ts` và các bộ định tuyến của cổng API |
-| [2.3 – Tài khoản](./report-assets/flows/chuong-02.svg) | `apps/auth-service/src/auth/auth.controller.ts` |
-| [3.1 – Tra cứu](./report-assets/flows/chuong-03.svg) | `apps/product-service/src/product/product.service.ts` |
+| [1.1 – Tổng thể](./report-assets/flows/tong-the.svg) | `infrastructure/docker-compose.yml`, `infrastructure/docker-compose.prod.yml`, `infrastructure/Caddyfile`, `apps/api-gateway/src/main.ts` và các bộ định tuyến của cổng API |
+| [1.2 – ERD và danh mục bảng](./report-assets/database-erd.html) | `infrastructure/postgres-init.sql` và Prisma schema, SQL migration của Auth, Product, Order, Realtime |
+| [Mục 2.1 – Luồng đăng nhập](./report-assets/flows/chuong-02-dang-nhap.svg) | `apps/auth-service/src/auth/auth.service.ts`, `apps/api-gateway/src/auth/auth.controller.ts`, `apps/web/src/lib/auth-actions.ts` |
+| [Mục 2.2 – Luồng lưu địa chỉ](./report-assets/flows/chuong-02-luu-dia-chi.svg) | `apps/auth-service/src/auth/auth.controller.ts`, `apps/auth-service/src/auth/address.service.ts`, `apps/web/src/app/account/addresses/address-book.tsx` |
+| [3.3 – Tra cứu](./report-assets/flows/chuong-03.svg) | `apps/product-service/src/product/product.service.ts` |
 | [4.3 – Giỏ và COD](./report-assets/flows/chuong-04.svg) | `apps/order-service/src/cart/cart.controller.ts`, `apps/order-service/src/order/checkout.use-case.ts` |
 | [5.2 – Trạng thái đơn](./report-assets/flows/chuong-05.svg) | `apps/order-service/src/order/order.service.ts`, `apps/realtime-service/src/realtime/realtime.gateway.ts` |
 | [6.1 – Sau mua](./report-assets/flows/chuong-06.svg) | `apps/order-service/src/review`, `apps/order-service/src/return`, chức năng đặt lại trong Order |

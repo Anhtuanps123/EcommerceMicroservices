@@ -1,8 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1056" height="302" viewBox="0 0 1056 302" role="img" aria-labelledby="tong-the-title tong-the-desc" id="tong-the-root">
-<title id="tong-the-title">Kiến trúc tổng thể MarketHub</title>
-<desc id="tong-the-desc">Giao diện đi qua API Gateway đến các dịch vụ. Các dịch vụ truy cập PostgreSQL và Redis theo chức năng, đồng thời trao đổi sự kiện qua RabbitMQ.</desc>
-<defs><marker id="tong-the-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3a607f"/></marker><marker id="tong-the-event" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c2410c"/></marker></defs>
-<rect width="1056" height="302" fill="#ffffff"/>
-<g font-family="Arial, Helvetica, sans-serif"><path d="M246 88 H292" fill="none" stroke="#3a607f" stroke-width="2.5"/><path d="M292 88 L281 83 V93 Z" fill="#3a607f"/><path d="M524 88 H570" fill="none" stroke="#3a607f" stroke-width="2.5"/><path d="M570 88 L559 83 V93 Z" fill="#3a607f"/><path d="M810 52 H856" fill="none" stroke="#3a607f" stroke-width="2.5"/><path d="M856 52 L845 47 V57 Z" fill="#3a607f"/><path d="M810 124 H856" fill="none" stroke="#3a607f" stroke-width="2.5"/><path d="M856 124 L845 119 V129 Z" fill="#3a607f"/><path d="M688 168 V222" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-dasharray="7 5"/><path d="M688 222 L683 211 H693 Z" fill="#c2410c"/><rect x="12" y="48" width="234" height="80" rx="8" fill="#f5f8fa" stroke="#9eb0be" stroke-width="2"/><text x="129.0" y="82.5" fill="#13243b" font-size="26" font-weight="600" text-anchor="middle">Giao diện Web</text><text x="129.0" y="111.5" fill="#13243b" font-size="23" font-weight="400" text-anchor="middle">Mua · bán · quản trị</text><rect x="296" y="48" width="228" height="80" rx="8" fill="#fff2e8" stroke="#c2410c" stroke-width="2"/><text x="410.0" y="82.5" fill="#13243b" font-size="26" font-weight="600" text-anchor="middle">API Gateway</text><text x="410.0" y="111.5" fill="#13243b" font-size="23" font-weight="400" text-anchor="middle">HTTP / Socket.IO</text><rect x="574" y="8" width="236" height="160" rx="8" fill="#f5f8fa" stroke="#9eb0be" stroke-width="2"/><text x="692.0" y="68.0" fill="#13243b" font-size="26" font-weight="600" text-anchor="middle">Các dịch vụ</text><text x="692.0" y="97.0" fill="#13243b" font-size="23" font-weight="400" text-anchor="middle">Auth · Product · Order</text><text x="692.0" y="126.0" fill="#13243b" font-size="23" font-weight="400" text-anchor="middle">Realtime</text><rect x="860" y="12" width="184" height="80" rx="8" fill="#f5f8fa" stroke="#9eb0be" stroke-width="2"/><text x="952.0" y="46.5" fill="#13243b" font-size="26" font-weight="600" text-anchor="middle">PostgreSQL</text><text x="952.0" y="75.5" fill="#13243b" font-size="23" font-weight="400" text-anchor="middle">CSDL riêng</text><rect x="860" y="94" width="184" height="60" rx="8" fill="#f5f8fa" stroke="#9eb0be" stroke-width="2"/><text x="952.0" y="133.0" fill="#13243b" font-size="26" font-weight="600" text-anchor="middle">Redis</text><rect x="566" y="226" width="244" height="64" rx="8" fill="#f5f8fa" stroke="#9eb0be" stroke-width="2"/><text x="688.0" y="252.5" fill="#13243b" font-size="26" font-weight="600" text-anchor="middle">RabbitMQ</text><text x="688.0" y="281.5" fill="#13243b" font-size="23" font-weight="400" text-anchor="middle">Hàng đợi sự kiện</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1056" height="624" viewBox="0 0 1056 624" role="img" aria-labelledby="markethub-title markethub-desc" id="MarketHub-Kien-truc-ban-duyet-root">
+<title id="markethub-title">Kiến trúc tổng thể MarketHub</title>
+<desc id="markethub-desc">Caddy định tuyến HTTPS tới Web và Gateway. Gateway kết nối bốn dịch vụ Auth, Product, Order và Realtime. Mỗi dịch vụ dùng một cơ sở dữ liệu PostgreSQL riêng. Redis được Gateway và Product sử dụng. RabbitMQ chuyển các sự kiện Order và chat.</desc>
+<rect width="1056" height="624" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="12" y="390" width="1032" height="90" rx="9" fill="#f8fafc" stroke="#cad4de" stroke-width="1.8"/>
+<path d="M300 53 L392 53" fill="none" stroke="#3a607f" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M392 53 l-11 -5 v10 Z" fill="#3a607f"/>
+<path d="M528 90 L528 129" fill="none" stroke="#3a607f" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M528 129 l-5 -11 h10 Z" fill="#3a607f"/>
+<path d="M462 90 V103 Q462 111 454 111 H177 Q169 111 169 119 V129" fill="none" stroke="#3a607f" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M169 129 l-5 -11 h10 Z" fill="#3a607f"/>
+<path d="M300 170 L392 170" fill="none" stroke="#3a607f" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M392 170 l-11 -5 v10 Z" fill="#3a607f"/>
+<path d="M528 207 V239" fill="none" stroke="#3a607f" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M140 253 V247 Q140 239 148 239 H908 Q916 239 916 247 V253" fill="none" stroke="#3a607f" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M140 253 L140 273" fill="none" stroke="#3a607f" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M140 273 l-5 -11 h10 Z" fill="#3a607f"/>
+<path d="M398 239 L398 273" fill="none" stroke="#3a607f" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M398 273 l-5 -11 h10 Z" fill="#3a607f"/>
+<path d="M658 239 L658 273" fill="none" stroke="#3a607f" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M658 273 l-5 -11 h10 Z" fill="#3a607f"/>
+<path d="M916 253 L916 273" fill="none" stroke="#3a607f" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M916 273 l-5 -11 h10 Z" fill="#3a607f"/>
+<path d="M140 351 L140 419" fill="none" stroke="#3a607f" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M140 419 l-5 -11 h10 Z" fill="#3a607f"/>
+<path d="M398 351 L398 419" fill="none" stroke="#3a607f" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M398 419 l-5 -11 h10 Z" fill="#3a607f"/>
+<path d="M658 351 L658 419" fill="none" stroke="#3a607f" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M658 419 l-5 -11 h10 Z" fill="#3a607f"/>
+<path d="M916 351 L916 419" fill="none" stroke="#3a607f" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M916 419 l-5 -11 h10 Z" fill="#3a607f"/>
+<rect x="38" y="16" width="262" height="74" rx="9" fill="#f4f8fc" stroke="#9eafbe" stroke-width="1.8"/>
+<text x="169.0" y="62" text-anchor="middle" font-size="26" fill="#13243b" font-weight="700">Trình duyệt</text>
+<rect x="396" y="16" width="264" height="74" rx="9" fill="#f4f8fc" stroke="#9eafbe" stroke-width="1.8"/>
+<text x="528.0" y="62" text-anchor="middle" font-size="26" fill="#13243b" font-weight="700">Caddy</text>
+<text x="346" y="41" text-anchor="middle" font-size="18" fill="#415970" font-weight="500">HTTPS</text>
+<rect x="38" y="133" width="262" height="74" rx="9" fill="#f4f8fc" stroke="#9eafbe" stroke-width="1.8"/>
+<text x="169.0" y="179" text-anchor="middle" font-size="26" fill="#13243b" font-weight="700">Web Next.js</text>
+<rect x="396" y="133" width="264" height="74" rx="9" fill="#fff3ea" stroke="#ad4928" stroke-width="1.8"/>
+<text x="528.0" y="179" text-anchor="middle" font-size="26" fill="#13243b" font-weight="700">API Gateway</text>
+<text x="346" y="157" text-anchor="middle" font-size="18" fill="#415970" font-weight="500">SSR</text>
+<rect x="692" y="16" width="344" height="191" rx="9" fill="#f8fafc" stroke="#cad4de" stroke-width="1.8"/>
+<text x="709" y="49" text-anchor="start" font-size="22" fill="#13243b" font-weight="700">API nội bộ giữa các dịch vụ</text>
+<text x="709" y="81" text-anchor="start" font-size="20" fill="#415970" font-weight="400">Order → Auth</text>
+<text x="709" y="111" text-anchor="start" font-size="20" fill="#415970" font-weight="400">Order → Product</text>
+<text x="709" y="141" text-anchor="start" font-size="20" fill="#415970" font-weight="400">Product → Order</text>
+<text x="709" y="171" text-anchor="start" font-size="20" fill="#415970" font-weight="400">Realtime → Auth</text>
+<text x="528" y="414" text-anchor="middle" font-size="22" fill="#13243b" font-weight="700">PostgreSQL</text>
+<rect x="20" y="277" width="240" height="74" rx="9" fill="#f4f8fc" stroke="#9eafbe" stroke-width="1.8"/>
+<text x="140.0" y="323" text-anchor="middle" font-size="26" fill="#13243b" font-weight="700">Auth Service</text>
+<rect x="37" y="423" width="206" height="40" rx="6" fill="#fff" stroke="#b4c3cf" stroke-width="1.8"/>
+<text x="140" y="451" text-anchor="middle" font-size="23" fill="#13243b" font-weight="600">auth_db</text>
+<rect x="278" y="277" width="240" height="74" rx="9" fill="#f4f8fc" stroke="#9eafbe" stroke-width="1.8"/>
+<text x="398.0" y="323" text-anchor="middle" font-size="26" fill="#13243b" font-weight="700">Product Service</text>
+<rect x="295" y="423" width="206" height="40" rx="6" fill="#fff" stroke="#b4c3cf" stroke-width="1.8"/>
+<text x="398" y="451" text-anchor="middle" font-size="23" fill="#13243b" font-weight="600">product_db</text>
+<rect x="538" y="277" width="240" height="74" rx="9" fill="#f4f8fc" stroke="#9eafbe" stroke-width="1.8"/>
+<text x="658.0" y="323" text-anchor="middle" font-size="26" fill="#13243b" font-weight="700">Order Service</text>
+<rect x="555" y="423" width="206" height="40" rx="6" fill="#fff" stroke="#b4c3cf" stroke-width="1.8"/>
+<text x="658" y="451" text-anchor="middle" font-size="23" fill="#13243b" font-weight="600">order_db</text>
+<rect x="796" y="277" width="240" height="74" rx="9" fill="#f4f8fc" stroke="#9eafbe" stroke-width="1.8"/>
+<text x="916.0" y="323" text-anchor="middle" font-size="26" fill="#13243b" font-weight="700">Realtime Service</text>
+<rect x="813" y="423" width="206" height="40" rx="6" fill="#fff" stroke="#b4c3cf" stroke-width="1.8"/>
+<text x="916" y="451" text-anchor="middle" font-size="23" fill="#13243b" font-weight="600">chat_db</text>
+<rect x="20" y="503" width="362" height="105" rx="9" fill="#f4f8fc" stroke="#9eafbe" stroke-width="1.8"/>
+<text x="38" y="534" text-anchor="start" font-size="25" fill="#13243b" font-weight="700">Redis</text>
+<text x="38" y="571" text-anchor="start" font-size="20" fill="#415970" font-weight="400">API Gateway, Product → Redis</text>
+<rect x="402" y="503" width="634" height="105" rx="9" fill="#fff7f0" stroke="#bb7d62" stroke-width="1.8"/>
+<text x="420" y="534" text-anchor="start" font-size="25" fill="#13243b" font-weight="700">RabbitMQ</text>
+<text x="420" y="562" text-anchor="start" font-size="21" fill="#13243b" font-weight="400">Order → RabbitMQ → Product, Realtime</text>
+<text x="420" y="588" text-anchor="start" font-size="20" fill="#415970" font-weight="400">Realtime ↔ RabbitMQ</text>
+</g>
 </svg>
