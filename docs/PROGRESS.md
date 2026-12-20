@@ -332,6 +332,7 @@ Ghi chú chạy test:
   - 🔄 j. Test end-to-end (smoke 2026-12-05 PASS: HTTPS Let's Encrypt, login, 5 đơn đủ trạng thái, 20 sp, socket.io 200, CORS 204, port 3000/5433/6379/5672/15672 đóng; còn test tay trên trình duyệt) trên domain thật: đăng ký, Google login, quên mật khẩu, mua hàng, realtime
 - 🔄 9.4 Báo cáo đánh giá hiệu năng & khả năng mở rộng — [danh sách task chi tiết và trạng thái](./REPORT_TASKS.md).
   - ✅ 9.30 Xử lý merge conflict khi đồng bộ nhánh `main`, giữ đầy đủ nhật ký từ hai phía và kiểm tra lại trạng thái Git (không tự commit/push).
+  - ✅ 9.31 Loại hồ sơ Chrome tạm `.tmp-chrome-*` khỏi Git và thêm quy tắc ignore; giữ dữ liệu trên máy, không tự commit/push hoặc rewrite lịch sử remote.
   - ✅ 9.4w Viết lại báo cáo MarketHub theo bố cục 3 phần đã duyệt, dàn trang Google Docs và kiểm tra PDF.
   - ✅ 9.4x Vẽ và chèn sơ đồ kiến trúc tổng thể và sơ đồ luồng Chương 2–9, xuất PDF để duyệt.
   - ✅ 9.4y Đối chiếu hình mục 2.2 Sổ địa chỉ với Figma, sửa hình và chú thích trên báo cáo gốc.
@@ -446,6 +447,9 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-12-20 (9.31 — loại hồ sơ Chrome khỏi Git)
+- Đã bỏ theo dõi 1.273 file trong `.tmp-chrome-1013`, `.tmp-chrome-1013b`, `.tmp-chrome-1013c` bằng `git rm --cached`; ba thư mục vẫn còn nguyên trên máy. Thêm `.tmp-chrome-*/` vào `.gitignore`, xác nhận Git không còn theo dõi và sẽ bỏ qua dữ liệu mới. Các file đã tồn tại trong commit `c010e15` trên `origin/main`; chưa rewrite lịch sử hoặc force-push.
 
 ### 2026-12-20 (9.30 — xử lý merge conflict)
 - Đã resolve `docs/PROGRESS.md` bằng cách giữ nội dung từ cả hai phía; đổi nhóm task báo cáo trùng mã từ nhánh được merge thành 9.4al–9.4ao. Kiểm tra không còn conflict marker, unmerged path hoặc lỗi whitespace. Merge còn chứa các thư mục hồ sơ Chrome `.tmp-chrome-1013*` từ nhánh được merge; chưa tự ý loại bỏ.

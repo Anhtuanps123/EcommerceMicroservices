@@ -10,3 +10,6 @@ captures/
 
 # Log / ảnh Playwright MCP khi test UI
 .playwright-mcp/
+
+# Hồ sơ Chrome tạm dùng khi kiểm thử UI
+.tmp-chrome-*/
