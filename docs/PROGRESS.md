@@ -236,6 +236,38 @@ Ghi chú chạy test:
 
 ### Phase 9 – CI / Hiệu năng / Deploy 🔄
 
+- ✅ 9.47 Tạm tắt VM Azure sau lượt thử VNPay Sandbox.
+
+- 🔄 9.46 VNPay Sandbox trên Azure tạo đơn và giao dịch thành công; chờ xác nhận thanh toán để kiểm tra IPN và trạng thái.
+
+- 🔄 9.45 Đã sao lưu, migrate và triển khai bản thanh toán trên Azure. HTTPS hoạt động; MoMo Sandbox trả 403 cho yêu cầu từ VPS.
+
+- ✅ 9.44 Build tuần tự toàn bộ 10 image MarketHub trên VPS từ worktree `08cf1ac`.
+
+- 🔄 9.43 Khởi động VM Azure, khôi phục dịch vụ và thử MoMo Sandbox qua HTTPS công khai. VM và HTTPS đã hoạt động; chờ triển khai bản có thanh toán và cấu hình Sandbox trên VM.
+
+- ✅ 9.42 Đối chiếu trạng thái QR MoMo Sandbox và làm rõ phương thức thử trên checkout.
+
+- ✅ 9.41 Thử QR MoMo Sandbox bằng captureWallet: cổng hiện QR còn hạn, app người dùng báo giao dịch hết hạn hoặc không tồn tại.
+
+- ✅ 9.40 Đối chiếu repo mẫu Class-Payment-MOMO với tích hợp MarketHub để tìm cách kiểm thử Sandbox.
+
+- 🔄 9.39 Kiểm thử MoMo Sandbox local: đã tạo đơn và mở cổng, chờ xác nhận thanh toán test.
+
+- ✅ 9.38 Chạy hồi quy thanh toán trên image Order Service vừa build và mở giao dịch VNPay Sandbox mới. Chờ xác nhận giao dịch ở 9.36.
+
+- ✅ 9.37 Build lại Docker Order Service và kiểm tra cấu hình VNPay local.
+
+- 🔄 9.36 Kiểm thử checkout VNPay Sandbox trên Docker local với thông tin merchant vừa cấp. Đã mở cổng test, chờ hoàn tất giao dịch và kiểm tra kết quả.
+
+- ✅ 9.35 Đăng ký và xác nhận kích hoạt VNPay Sandbox cho MarketHub.
+
+- ✅ 9.34 Kiểm tra credit và chi phí Azure của subscription dùng cho MarketHub.
+
+- ✅ 9.33 Kiểm tra VM Azure cho VNPay Sandbox: `markethub-vm` đang Stopped (deallocated), IP công khai `52.175.126.50`.
+
+- ✅ 9.32 Rà soát tiến độ và dọn hồ sơ Chrome, ảnh chụp kiểm thử cùng các tệp tạm trong workspace.
+
 - ✅ 9.4h Tài liệu báo cáo MarketHub (cập nhật 07/12/2026)
   - [Báo cáo tiến độ 10 trang](https://docs.google.com/document/d/1498nIT89CWgnB0GpEquLv3Zv67JgLVxElCzqAoL0SaM/edit) là bản dùng để trình bày. [Báo cáo đồ án gốc](https://docs.google.com/document/d/18EAFRJT5A8EBBlbMWuSTi5iOE5sMA9eJ4RzqmUdvnmU/edit) dùng để tra cứu mô tả hệ thống và danh sách màn hình.
   - **Kịch bản demo.** Khách chọn hàng từ hai cửa hàng và đặt COD một lần. MarketHub tạo hai đơn riêng, mỗi cửa hàng xử lý đơn của mình và khách theo dõi từng đơn. [Sơ đồ hoạt động](./DEMO_ACTIVITY.html)
@@ -363,6 +395,8 @@ Ghi chú chạy test:
   - ✅ h. Web: checkout chọn COD/VNPay/MoMo, `/checkout/payment-result`, nút Thanh toán lại ở chi tiết đơn, badge phương thức.
   - 🔄 i. Test (2026-12-13: unit 46/46, newman order 76/76 + 110 assertion, MoMo sandbox tạo payUrl thật + web chọn MoMo → cổng MoMo → trang kết quả huỷ / thanh toán lại / thành công (redirect ký giả lập), tự huỷ quá hạn PASS; còn: thanh toán thẻ test thật trên trang MoMo, VNPay chờ TmnCode/HashSecret, IPN thật trên VM): unit test chữ ký + xử lý kết quả, newman, sandbox thật trên web, COD vẫn chạy; cập nhật context + PROGRESS. IPN thật cần HTTPS public (thử trên VM Azure); local: trang kết quả kiểm chữ ký / query trạng thái.
 
+  - ✅ 9.6j Rà cấu hình sandbox và chạy lại unit test, smoke test và Postman Order cho thanh toán/COD local. Các bước sandbox và IPN còn lại theo 9.6i.
+
 ### Phase 10 – Các luồng Figma mở rộng 🔄
 
 > Rà soát qua `figma-ui-mcp` ngày 2026-11-25. Phase 7 chỉ hoàn tất bộ MVP ban đầu. Các frame dưới đây đã có trên Figma nhưng chưa có luồng hoàn chỉnh trong code; mỗi task gồm schema/migration, API/ủy quyền, UI buyer/seller liên quan và test nghiệp vụ. Các frame mới chủ yếu là desktop 1440; cần thiết kế/duyệt responsive trước khi code mobile/tablet. ID frame giúp tra đúng màn trong Figma.
@@ -447,6 +481,58 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-12-20 (9.47 — tạm dừng Azure)
+- Dừng `markethub-vm` trong Azure Portal và xác nhận Stopped (deallocated). Lượt tới bật VM và tạo giao dịch VNPay Sandbox mới để thử thanh toán và IPN.
+
+### 2026-12-20 (9.46 — VNPay Sandbox trên Azure)
+- Nạp hai biến Sandbox vào cấu hình VPS và tạo lại riêng Order Service. Tạo đơn và giao dịch VNPay qua Gateway công khai đều trả 201, giao dịch PENDING, Return URL trỏ về web Azure qua HTTPS. Đã mở cổng VNPay bằng Playwright; chờ người dùng xác nhận để đối chiếu trạng thái và IPN.
+
+### 2026-12-20 (9.45 — triển khai thanh toán trên Azure)
+- Sao lưu PostgreSQL trên VPS, tạo chat_db, chạy migration Auth/Product/Order/Realtime và chuyển stack sang image từ commit `08cf1ac`. Nạp ba biến MoMo Sandbox và xác nhận URL web/API HTTPS. Web, API sản phẩm trả 200; tạo đơn MoMo trả 201. Tạo giao dịch qua API trả 503 vì phía MoMo trả HTML 403. Thử yêu cầu tương đương cùng merchant Sandbox và URL callback: máy local trả 200 JSON với resultCode 0, VPS trả 403 HTML. Chưa có giao dịch Azure để xác nhận thanh toán hoặc IPN.
+
+### 2026-12-20 (9.44 — build Docker trên Azure)
+- Build qua SSH tuần tự 6 image ứng dụng và 4 image migration trong worktree riêng của commit `08cf1ac`. Lệnh báo BUILD_ALL_OK. Các container hiện tại chưa chuyển sang image mới; còn chuẩn bị chat_db, migration và cấu hình MoMo theo 9.43.
+
+### 2026-12-20 (9.43 — khởi động Azure cho kiểm thử MoMo)
+- Azure xác nhận VM đang chạy với IP 52.175.126.50. Docker tự khởi động lại stack sau khi VM lên; web và API công khai trả 200. Checkout trên VM ở commit `50ba44f`, cũ hơn commit có thanh toán `54ed342`. Order Service hiện thiếu cấu hình Sandbox và URL callback công khai, nên chưa tạo giao dịch trên Azure.
+
+### 2026-12-20 (9.42 — thông báo MoMo Sandbox)
+- Truy vấn chính giao dịch QR 15.000đ: MoMo trả mã 1000, giao dịch đã tạo và đang chờ xác nhận. Thêm hướng dẫn khi chọn MoMo trên checkout và gợi ý VNPay Sandbox hoặc COD. TypeScript web và git diff --check đều qua; chưa build lại image web hoặc xác nhận giao dịch bằng ví test.
+
+### 2026-12-20 (9.41 — thử QR captureWallet)
+- Gọi MoMo Sandbox bằng cấu hình local và `captureWallet` cho giao dịch riêng 15.000đ. Cổng hiển thị QR; người dùng quét bằng app MoMo thường và gặp thông báo giao dịch hết hạn hoặc không tồn tại. Cổng vẫn hiển thị khoảng 1 giờ 39 phút còn lại. Giữ nguyên luồng checkout MarketHub.
+
+### 2026-12-20 (9.40 — đối chiếu demo MoMo)
+- Demo và MarketHub cùng gọi API tạo giao dịch MoMo Sandbox; demo dùng `captureWallet`, MarketHub dùng `payWithMethod`. Demo vẫn yêu cầu xác nhận qua app và chưa đưa ra đường thử riêng khi không truy cập được app test.
+
+### 2026-12-20 (9.39 — MoMo Sandbox local)
+- Postman qua Gateway local tạo đơn và giao dịch đều trả 201, truy vấn giao dịch trả 200 và xác nhận PENDING. Playwright mở cổng MoMo Test, hiển thị thông tin đơn và phương thức thanh toán. Chờ xác nhận giao dịch test để kiểm tra kết quả trên MarketHub.
+
+### 2026-12-20 (9.38 — hồi quy thanh toán sau build Docker)
+- Unit test Order Service 46/46. Postman qua Gateway local: 76 request và 110 assertion đều qua, gồm COD, tạo giao dịch MoMo và xử lý phản hồi không hợp lệ. Ca VNPay tạo đơn và giao dịch trả 201, trạng thái PENDING; Playwright mở được trang chọn phương thức Sandbox. Chưa nghiệm thu thanh toán thành công, trang kết quả hoặc IPN Azure.
+
+### 2026-12-20 (9.37 — Docker Order Service)
+- Build image Order Service thành công, tạo lại riêng container và xác nhận hai biến VNPay đã được nạp. Nest khởi động thành công, PostgreSQL healthy, yêu cầu `GET /orders` không có token trả 401 sau khi khởi động.
+
+### 2026-12-20 (9.36 — VNPay Sandbox local)
+- Tạo lại container Order Service, xác nhận hai biến VNPay đã được nạp. Tạo đơn test qua Gateway: API đặt đơn và tạo giao dịch đều trả HTTP 201; giao dịch ở trạng thái PENDING. Playwright xác nhận VNPay hiển thị trang Chọn phương thức thanh toán (Test). Chưa xác nhận giao dịch, trạng thái sau khi quay về hoặc IPN.
+
+### 2026-12-20 (9.35 — VNPay Sandbox)
+- Xác nhận thư VNPay đã cấp thông tin tích hợp và trang kích hoạt báo thành công. Bước tiếp theo là cấu hình môi trường và thử thanh toán.
+
+### 2026-12-20 (9.34 — kiểm tra chi phí Azure)
+- Đối chiếu credit trong Education Hub và chi phí tháng 12 theo tài nguyên trong tổng quan subscription Azure for Students đang hoạt động.
+
+### 2026-12-20 (9.33 — kiểm tra Azure cho VNPay)
+- Sau khi đăng nhập Azure Portal, trang Overview xác nhận VM đang Stopped (deallocated) với IP công khai `52.175.126.50`. Chờ người dùng quyết định khởi động để kiểm tra lại HTTPS và IPN.
+- Azure Portal chuyển sang trang đăng nhập Microsoft. Hai địa chỉ HTTPS web và API đã ghi trong Phase 9 đều hết thời gian kết nối khi kiểm tra từ máy local. Chưa xác nhận được trạng thái nguồn hoặc IP hiện tại của VM.
+
+### 2026-12-20 (9.6j — kiểm thử lại thanh toán local)
+- Khởi động lại PostgreSQL, Redis và RabbitMQ của Compose local. Order Service unit test 46/46, smoke test 1/1, Postman Order 76 request và 110 assertion đều qua. Đã kiểm tra tạo giao dịch MoMo Sandbox, quyền xem, hủy thủ công đơn MoMo chưa trả và hồi quy COD. Lượt này chưa chạy lại ca worker tự hủy quá hạn, chưa thanh toán trên cổng và chưa kiểm IPN từ cổng về VM. Hai biến VNPay vẫn để trống trong cấu hình local.
+
+### 2026-12-20 (9.32 — dọn tệp tạm và ảnh kiểm thử)
+- Chuyển ba hồ sơ Chrome tạm, thư mục log và ảnh Playwright, tệp `.DS_Store` ở gốc cùng 10 ảnh chụp kiểm thử Audit/Archify vào Thùng rác. Giữ ảnh và sơ đồ báo cáo trong `docs/report-assets`. Các ảnh đã xóa vẫn có thể khôi phục từ Thùng rác hoặc Git nếu đã được theo dõi.
 
 ### 2026-12-20 (9.31 — loại hồ sơ Chrome khỏi Git)
 - Đã bỏ theo dõi 1.273 file trong `.tmp-chrome-1013`, `.tmp-chrome-1013b`, `.tmp-chrome-1013c` bằng `git rm --cached`; ba thư mục vẫn còn nguyên trên máy. Thêm `.tmp-chrome-*/` vào `.gitignore`, xác nhận Git không còn theo dõi và sẽ bỏ qua dữ liệu mới. Các file đã tồn tại trong commit `c010e15` trên `origin/main`; chưa rewrite lịch sử hoặc force-push.

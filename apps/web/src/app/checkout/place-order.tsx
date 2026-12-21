@@ -106,6 +106,11 @@ export function PlaceOrder({ total, summary, breakdown, addresses, buyNow, vouch
           ))}
         </div>
         {method !== 'COD' && <p className="text-caption text-fg-muted">Bạn sẽ được chuyển sang cổng {PAYMENT_METHOD[method]} (sandbox, không trừ tiền thật). Tất cả đơn trong lần đặt này thanh toán một lần; chưa thanh toán sau {PAYMENT_TIMEOUT_MINUTES} phút đơn sẽ tự huỷ.</p>}
+        {method === 'MOMO' && (
+          <p role="status" className="text-caption text-fg-secondary">
+            Mã QR Sandbox có thể không mở được trong app MoMo thường. Chỉ tiếp tục với ví hoặc thẻ test được MoMo hỗ trợ. Nếu chưa có thông tin test, chọn VNPay Sandbox hoặc COD ngay tại đây.
+          </p>
+        )}
       </section>
       {/* Summary Bar: tablet dọc (nút căn phải), desktop ngang, mobile dính đáy */}
       <section className="hidden flex-col gap-4 rounded-md bg-surface px-6 py-5 md:flex lg:flex-row lg:items-center">
