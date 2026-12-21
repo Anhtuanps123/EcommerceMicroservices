@@ -26,7 +26,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 9 | CI, load test, deploy, báo cáo | 🔄 (9.1, 9.2, 9.7–9.9, 9.11 xong; 9.10 đang test web; 9.3 deploy Azure: đã tạo VM 2026-12-05; 9.5c đổi secret khi deploy) |
 | 10 | Các luồng Figma mở rộng (sau bộ MVP Phase 7) | 🔄 (10.1–10.12, 10.15, 10.17–10.20 xong) |
 
-**Đang làm:** 9.6 thanh toán online VNPay Sandbox + MoMo Test (🔄 code xong, MoMo chạy; chờ VNPay sandbox key + test tay thẻ test + IPN trên VM). 10.14 QA responsive ⏸️ (b xong, c–e để sau). 10.13 Mua lại + hoá đơn (code + newman + test tay xong, fix ♥ đã kiểm lại 10.19; còn thử hộp thoại in). 9.3 deploy (tạm hoãn): Azure (VM `markethub-vm` East Asia, `52.175.126.50`, đã chạy tại **https://52-175-126-50.sslip.io**, API `https://api.52-175-126-50.sslip.io`; còn test tay 9.3j, Google login/SMTP, commit file deploy); 9.13 đã sửa và kiểm thử trên Docker.
+**Đang làm:** 9.48 VPS OCI Coolify + Hermes + n8n (chờ tên miền Cloudflare cho 9.48f–g). 9.6 thanh toán online VNPay Sandbox + MoMo Test (🔄 code xong, MoMo chạy; chờ VNPay sandbox key + test tay thẻ test + IPN trên VM). 10.14 QA responsive ⏸️ (b xong, c–e để sau). 10.13 Mua lại + hoá đơn (code + newman + test tay xong, fix ♥ đã kiểm lại 10.19; còn thử hộp thoại in). 9.3 deploy (tạm hoãn): Azure (VM `markethub-vm` East Asia, `52.175.126.50`, đã chạy tại **https://52-175-126-50.sslip.io**, API `https://api.52-175-126-50.sslip.io`; còn test tay 9.3j, Google login/SMTP, commit file deploy); 9.13 đã sửa và kiểm thử trên Docker.
 **Hoàn tất bổ sung:** 9.18 vẽ luồng checkout chi tiết, xử lý nhiều request và trường hợp Product cache miss (2026-11-29).
 **Task kế tiếp:** 9.3j test tay trên domain → 9.3a/d SMTP + Google login production → 10.13 Mua lại + hoá đơn (🔄, còn thử hộp thoại in) → 10.14 QA responsive → 1.18 Google login (compose) → 1.10 gửi email thật (chờ Gmail App Password) → 9.3 Deploy Cloud / VPS (kèm 9.5c đổi secret thật) → 9.4 Báo cáo hiệu năng
 
@@ -236,6 +236,14 @@ Ghi chú chạy test:
 
 ### Phase 9 – CI / Hiệu năng / Deploy 🔄
 
+- 🔄 9.48 VPS OCI (Singapore, ngoài repo) chạy Coolify + Hermes Agent + n8n; mục tiêu: luồng n8n báo cáo giá vàng 6h sáng qua Telegram + Gmail, AI viết báo cáo qua Hermes, có lớp bảo mật Cloudflare.
+  - ✅ a. Tạo lại máy OCI với SSH key mới, cùng cấu hình máy cũ; SSH thành công
+  - ✅ b. Cài Coolify (`:8000`), tạo tài khoản root, server localhost Ready
+  - ✅ c. Deploy Hermes Agent (`nousresearch/hermes-agent`) trên Coolify; NVIDIA không nhận OTP SMS → chuyển Gemini (`GOOGLE_API_KEY`, `gemini-2.5-flash`), chat chạy được
+  - ✅ d. Deploy n8n (Postgres + Worker): lần đầu Exited (thiếu Database Name) → tạo lại với DB `n8n`, domain HTTPS (sslip.io, Let's Encrypt qua Traefik) để hết lỗi secure cookie
+  - ✅ e. Bật API Server của Hermes (`0.0.0.0:8642`, OpenAI-compatible), Hermes nối mạng Coolify. Thử nối n8n vào mạng Coolify → trùng tên `redis` với Redis của Coolify (`NOAUTH`) → trả n8n về stack network
+  - ⬜ f. Cloudflare Tunnel + Access (Service Token) trước API Hermes, cần tên miền trên Cloudflare
+  - ⬜ g. Credential n8n (CF Access header, Bearer Hermes, Telegram bot, Gmail App Password; người dùng tự dán) + workflow `0 6 * * *` Asia/Ho_Chi_Minh: gold-api.com XAU → Hermes → Telegram + Gmail, chạy thử
 - ✅ 9.47 Tạm tắt VM Azure sau lượt thử VNPay Sandbox.
 
 - 🔄 9.46 VNPay Sandbox trên Azure tạo đơn và giao dịch thành công; chờ xác nhận thanh toán để kiểm tra IPN và trạng thái.
@@ -481,6 +489,10 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-12-21 (9.48 — VPS OCI: Coolify, Hermes, n8n)
+- Tạo lại máy OCI với SSH key mới, cài Coolify. Deploy Hermes Agent dùng Gemini (NVIDIA không gửi OTP), chat thành công. Deploy n8n Postgres + Worker, chuyển domain sang HTTPS, tạo tài khoản. Bật API Server Hermes cổng 8642 và nối Hermes vào mạng Coolify; nối n8n vào mạng này gây lỗi Redis `NOAUTH` nên đã trả về stack network. Kiểm tra gold-api.com trả JSON giá XAU. Việc mở domain công khai cho API Hermes đã dừng, chuyển sang phương án Cloudflare Tunnel + Access. Chờ tên miền trên Cloudflare để làm 9.48f–g.
+- Codex CLI: `codex login --device-auth` lỗi vì tài khoản ChatGPT chưa bật device code trong Security Settings.
 
 ### 2026-12-20 (9.47 — tạm dừng Azure)
 - Dừng `markethub-vm` trong Azure Portal và xác nhận Stopped (deallocated). Lượt tới bật VM và tạo giao dịch VNPay Sandbox mới để thử thanh toán và IPN.
