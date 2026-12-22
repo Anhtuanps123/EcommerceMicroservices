@@ -47,3 +47,24 @@ model Message {
   @@unique([senderId, clientId])
   @@index([conversationId, createdAt])
 }
+
+// Hội thoại với Trợ lý Market tách khỏi chat buyer-seller.
+model AiConversation {
+  id        String      @id @default(uuid())
+  userId    String      @unique
+  createdAt DateTime    @default(now())
+  messages  AiMessage[]
+}
+
+model AiMessage {
+  id             String         @id @default(uuid())
+  conversationId String
+  conversation   AiConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String
+  text           String
+  clientId       String?
+  createdAt      DateTime       @default(now())
+
+  @@unique([conversationId, clientId])
+  @@index([conversationId, createdAt])
+}

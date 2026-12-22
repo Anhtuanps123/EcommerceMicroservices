@@ -236,6 +236,18 @@ Ghi chú chạy test:
 
 ### Phase 9 – CI / Hiệu năng / Deploy 🔄
 
+- ⬜ 9.63 Thanh toán chuyển khoản VietQR qua SePay (tiền về tài khoản ngân hàng cá nhân; chốt 2026-12-22, chưa làm). Kết quả mong muốn: checkout chọn "Chuyển khoản QR" → trang QR (số tiền + nội dung `MH<mã>`) → khách quét bằng app ngân hàng bất kỳ → SePay webhook → Payment/đơn PAID + `order.paid` → web tự báo thành công; quá 15 phút tự huỷ; thiếu tiền / sai nội dung → log xử lý tay; tiền đến sau khi huỷ → `REFUND_REQUIRED`, hoàn tiền tay.
+  - ⬜ a. (Người dùng) Đăng ký my.sepay.vn, liên kết ngân hàng, tạo API Token, webhook `https://api.markethub.tuandev.me/payments/sepay/webhook` xác thực API Key, tiền tố mã thanh toán `MH`
+  - ⬜ b. `PaymentMethod` thêm `BANK_TRANSFER` (shared + Prisma enum) + migration
+  - ⬜ c. `POST /payments` method `BANK_TRANSFER` trả `qrUrl` (qr.sepay.vn), ngân hàng, số TK, tên chủ TK, số tiền, nội dung, hạn thanh toán (không redirect cổng)
+  - ⬜ d. Webhook `POST /payments/sepay/webhook`: kiểm API Key, chỉ tiền vào, khớp mã `MH…` + số tiền, idempotent theo id giao dịch SePay, gọi `apply`
+  - ⬜ e. Worker dự phòng: Payment chuyển khoản PENDING → đối soát bằng SePay API `transactions/list`
+  - ⬜ f. Gateway: xác nhận `/payments/sepay/webhook` public
+  - ⬜ g. Web: lựa chọn "Chuyển khoản QR" ở checkout, trang `/checkout/bank-transfer/[id]` (QR, copy STK/nội dung, đếm ngược, tự kiểm tra trạng thái), nút Thanh toán lại
+  - ⬜ h. Env `SEPAY_WEBHOOK_KEY`, `SEPAY_API_TOKEN`, `SEPAY_BANK`, `SEPAY_ACCOUNT_NUMBER`, `SEPAY_ACCOUNT_NAME` (compose, `.env.prod.example`, không commit secret)
+  - ⬜ i. Test: unit (khớp mã, sai key, lệch tiền, webhook lặp), webhook giả lập local, tiền thật số nhỏ trên VM (phí ship 30.000₫ → dùng voucher FREESHIP)
+  - ⬜ j. Cập nhật PROGRESS + AGENT_CONTEXT
+- ✅ 9.49 Domain thật `tuandev.me` (Namecheap, Student Pack) → DNS Cloudflare (NS `lilith`/`nero.ns.cloudflare.com`), A `markethub` + `api.markethub` → `52.175.126.50` (DNS only); VM `.env` đổi sang `markethub.tuandev.me`, build lại web, Caddy cấp Let's Encrypt. Web https://markethub.tuandev.me, API https://api.markethub.tuandev.me
 - 🔄 9.48 VPS OCI (Singapore, ngoài repo) chạy Coolify + Hermes Agent + n8n; mục tiêu: luồng n8n báo cáo giá vàng 6h sáng qua Telegram + Gmail, AI viết báo cáo qua Hermes, có lớp bảo mật Cloudflare.
   - ✅ a. Tạo lại máy OCI với SSH key mới, cùng cấu hình máy cũ; SSH thành công
   - ✅ b. Cài Coolify (`:8000`), tạo tài khoản root, server localhost Ready
@@ -244,9 +256,11 @@ Ghi chú chạy test:
   - ✅ e. Bật API Server của Hermes (`0.0.0.0:8642`, OpenAI-compatible), Hermes nối mạng Coolify. Thử nối n8n vào mạng Coolify → trùng tên `redis` với Redis của Coolify (`NOAUTH`) → trả n8n về stack network
   - ⬜ f. Cloudflare Tunnel + Access (Service Token) trước API Hermes, cần tên miền trên Cloudflare
   - ⬜ g. Credential n8n (CF Access header, Bearer Hermes, Telegram bot, Gmail App Password; người dùng tự dán) + workflow `0 6 * * *` Asia/Ho_Chi_Minh: gold-api.com XAU → Hermes → Telegram + Gmail, chạy thử
+  - ✅ h. Lập checklist kiểm tra fallback Hermes qua terminal (dịch vụ, API, model dự phòng, n8n); chưa chạy trên VPS vì repo không có host SSH OCI và sandbox không cho đọc `~/.ssh`.
+  - 🔄 i. Chat Trợ lý Market cho người dùng đã đăng nhập: code UI/API, migration, tra cứu sản phẩm và gọi Hermes trực tiếp đã xong; chờ URL/khóa Hermes cùng đường mạng Market → Hermes để kiểm thử tích hợp và triển khai.
 - ✅ 9.47 Tạm tắt VM Azure sau lượt thử VNPay Sandbox.
 
-- 🔄 9.46 VNPay Sandbox trên Azure tạo đơn và giao dịch thành công; chờ xác nhận thanh toán để kiểm tra IPN và trạng thái.
+- ✅ 9.46 VNPay Sandbox trên Azure: thanh toán thẻ test NCB trên `markethub.tuandev.me` thành công, Payment PAID qua Return URL (2026-12-22). VNPay không gọi IPN (IPN URL khai lúc đăng ký sandbox không phải domain mới) → muốn có IPN thì đăng ký lại form sandbox với `https://api.markethub.tuandev.me/payments/vnpay/ipn` và thay key.
 
 - 🔄 9.45 Đã sao lưu, migrate và triển khai bản thanh toán trên Azure. HTTPS hoạt động; MoMo Sandbox trả 403 cho yêu cầu từ VPS.
 
@@ -489,6 +503,17 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-12-22 (9.49 — domain tuandev.me)
+- Thêm `tuandev.me` vào Cloudflare (Free), tạo A `markethub`, `api.markethub` → VM Azure (DNS only để Caddy tự lấy cert), Namecheap đổi sang Custom DNS Cloudflare; registry `.me` cập nhật sau ~15 phút. Trên VM: sao lưu `.env` (`.env.bak-sslip-*`), thay sslip.io → `markethub.tuandev.me`, build web từ worktree `08cf1ac` (`--env-file` chính + worktree), `up -d`. Kiểm tra: web 200, `/products` 200, CORS đúng origin, `/socket.io` 200, nút Google trỏ `api.markethub.tuandev.me`; sslip.io cũ ngừng. Còn: thêm redirect URI Google `https://api.markethub.tuandev.me/auth/google/callback` trên Google Console, IPN VNPay/MoMo đổi domain, test tay 9.3j; checkout chính trên VM vẫn `50ba44f` (chạy từ worktree).
+- Google login lỗi `?error=google`: `.env` VM để trống `GOOGLE_CLIENT_ID/SECRET` → chép từ `infrastructure/.env` local (sao lưu `.env.bak-google-*`), tạo lại auth-service (không build); `/auth/google` 302 sang Google với redirect URI domain mới. VNPay: key đã nạp, IPN `/payments/vnpay/ipn` truy cập được (97 khi thiếu chữ ký); IPN URL khai lúc đăng ký sandbox, thanh toán thử thẻ NCB 389.000₫ → Payment PAID qua Return URL, không có request IPN từ VNPay.
+
+### 2026-12-22 (9.48i — Chat Trợ lý Market)
+- Thêm chat AI riêng `/chat/ai` cho tài khoản đăng nhập; Realtime Service lưu hội thoại/tin vào `chat_db`, giới hạn 10 câu hỏi/5 phút, phân loại câu hỏi, tìm Product API trước khi Hermes tư vấn về sản phẩm. Hermes được gọi qua API OpenAI-compatible và dùng fallback đã cấu hình trong Hermes. Gateway tăng timeout riêng cho POST chat AI; compose có biến `HERMES_API_URL`, `HERMES_API_KEY`, `HERMES_MODEL`.
+- Kiểm tra cú pháp TypeScript mới, `git diff --check`, Docker Compose config đều qua. Web typecheck vẫn báo lỗi có sẵn ở chat cũ/checkout/shared; không báo lỗi ở file chat AI mới. Chưa kiểm thử end-to-end vì chưa có URL/khóa/đường mạng Hermes cho Market và backend dependencies không được cài trong workspace hiện tại.
+
+### 2026-12-22 (9.48h — checklist fallback Hermes)
+- Đã xác nhận repo chỉ ghi cấu hình Hermes trên VPS OCI (Gemini `gemini-2.5-flash`, API :8642), chưa có code fallback trong repo. Soạn checklist lệnh terminal cho trạng thái container, API, cấu hình model dự phòng và kết nối n8n. Chưa kiểm tra trực tiếp VPS: không có SSH host OCI trong repo; sandbox từ chối đọc `~/.ssh`.
 
 ### 2026-12-21 (9.48 — VPS OCI: Coolify, Hermes, n8n)
 - Tạo lại máy OCI với SSH key mới, cài Coolify. Deploy Hermes Agent dùng Gemini (NVIDIA không gửi OTP), chat thành công. Deploy n8n Postgres + Worker, chuyển domain sang HTTPS, tạo tài khoản. Bật API Server Hermes cổng 8642 và nối Hermes vào mạng Coolify; nối n8n vào mạng này gây lỗi Redis `NOAUTH` nên đã trả về stack network. Kiểm tra gold-api.com trả JSON giá XAU. Việc mở domain công khai cho API Hermes đã dừng, chuyển sang phương án Cloudflare Tunnel + Access. Chờ tên miền trên Cloudflare để làm 9.48f–g.

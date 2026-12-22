@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { Heart, History, Image, RotateCcw, ShoppingBag, Store, Star, User as UserIcon } from 'lucide-react';
+import { Heart, History, Image, MessageCircle, RotateCcw, ShoppingBag, Store, Star, User as UserIcon } from 'lucide-react';
 import { logout } from '@/lib/auth-actions';
 import type { User } from '@/lib/types';
 import { Badge } from './ui';
@@ -21,6 +21,7 @@ export function UserMenu({ user }: { user: User }) {
   }, [open]);
 
   const items = [
+    { href: '/chat/ai', label: 'Trợ lý Market', icon: MessageCircle },
     { href: '/account', label: 'Tài khoản', icon: UserIcon },
     { href: '/orders', label: 'Đơn hàng của tôi', icon: ShoppingBag },
     { href: '/returns', label: 'Trả hàng / Hoàn tiền', icon: RotateCcw },

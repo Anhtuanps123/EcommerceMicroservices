@@ -1159,7 +1159,8 @@ docker exec -i infrastructure-postgres-1 psql -U postgres -d product_db < loadte
 # DEPLOY (Azure VM, 9.3)
 
 - VM `markethub-vm` (Azure for Students, East Asia, B2als_v2 2 vCPU / 4GB + swap 4GB, Ubuntu 24.04), IP static `52.175.126.50`, `ssh azureuser@52.175.126.50`
-- Web `https://52-175-126-50.sslip.io`, API `https://api.52-175-126-50.sslip.io` (sslip.io tạm; đổi domain = sửa `.env` + build lại web)
+- Web `https://markethub.tuandev.me`, API `https://api.markethub.tuandev.me` (domain `tuandev.me` Namecheap, DNS Cloudflare, bản ghi A DNS only → IP VM; đổi domain = sửa `.env` + build lại web)
+- Container chạy từ worktree `~/markethub-build-08cf1ac/infrastructure`: `docker compose --env-file ~/EcommerceMicroservices/infrastructure/.env --env-file .env -f docker-compose.yml -f docker-compose.prod.yml --profile app ...` (`.env` worktree chứa key VNPay/MoMo)
 - `infrastructure/docker-compose.prod.yml` ghi đè compose: Postgres/Redis/RabbitMQ không public, `POSTGRES_PASSWORD` từ env, Gateway/web chỉ `127.0.0.1`, **Caddy** (`infrastructure/Caddyfile`, `WEB_DOMAIN`/`API_DOMAIN`) mở 80/443 + Let's Encrypt tự động
 - Secret: `infrastructure/.env` trên VM (mẫu `.env.prod.example`, không commit); ADMIN `admin@test.com`, mật khẩu ngẫu nhiên trong `.env`
 - Trên VM: `~/bin/dc` = `docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app`; build trên VM bằng `~/bin/build-all.sh` (~17 phút, Mac M1 build ra arm64 nên không dùng)

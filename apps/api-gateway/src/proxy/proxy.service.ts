@@ -42,7 +42,7 @@ export class ProxyService {
           ? (req as unknown as BodyInit)
           : JSON.stringify(req.body),
       redirect: 'manual',
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.timeout(req.originalUrl.startsWith('/chat/ai/messages') && req.method === 'POST' ? 70_000 : 10_000),
     };
     if (isMultipart) init.duplex = 'half';
     const upstream = await fetch(baseUrl + req.originalUrl, init).catch(() => {
