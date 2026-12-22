@@ -236,6 +236,34 @@ Ghi chú chạy test:
 
 ### Phase 9 – CI / Hiệu năng / Deploy 🔄
 
+- ✅ 9.62 Đổi thứ tự fallback Hermes trên Coolify: OpenRouter trước Gemini.
+
+- ✅ 9.61 Đối chiếu fallback provider của Hermes Agent và cách kiểm tra trên Coolify.
+
+- ✅ 9.60 Workflow bản tin vàng: nến cuối mỗi khung = nến đang chạy tính đến giờ chốt; bỏ nến cuối tuần (XAU giao ngay nghỉ) cho cả hình và nhận định; dòng Giá dùng % nến hiện tại. Gửi mail thật PASS, đã Publish lại.
+
+- ✅ 9.59 Workflow bản tin vàng: thêm 3 hình nến 1h/4h/1D (QuickChart, Chart.js v3 candlestick, giờ VN) vào mail HTML + đính kèm PNG; QuickChart lỗi vẫn gửi mail chữ. Gửi mail thật PASS, đã Publish lại.
+
+- ✅ 9.58 Workflow bản tin vàng: thêm lịch ForexFactory (USD High, 24h sau giờ chốt) vào cuối mail; prompt Hermes ngắn gọn, nhận định rõ TĂNG/GIẢM/ĐI NGANG; node Ghép bản tin chặn gửi mail khi Hermes lỗi; gửi mail thật PASS, đã Publish (07:00 Asia/Ho_Chi_Minh).
+
+- ✅ 9.57 Workflow bản tin vàng: đổi nguồn nến sang Binance Futures XAUUSDT, tải riêng 3 khung 1h (24 nến) / 4h (30) / 1D (30) trước giờ chốt, prompt phân tích theo từng khung. Chạy thử dữ liệu PASS.
+
+- ✅ 9.56 Workflow bản tin vàng: tính biến động giá từ nến 1h Binance PAXGUSDT (như provider của Vela) chỉ lấy nến đóng trước giờ chạy lịch; lọc RSS 24h trước giờ chốt; prompt + tiêu đề mail ghi giờ chốt. Chạy thử dữ liệu PASS; Hermes đang hết lượt model (429).
+
+- ✅ 9.55 Sửa workflow bản tin vàng: bỏ đọc `$env` (Gold API dùng endpoint miễn phí, Hermes dùng Header Auth credential), gửi mail qua SMTP Gmail App Password; chạy thử gửi mail thật PASS. Chưa Publish (lịch 05:00 chưa tự chạy).
+
+- ✅ 9.54 Chẩn đoán lỗi workflow bản tin vàng: node lấy OHLC bị chặn đọc biến môi trường; workflow hiện chưa có node email.
+
+- ✅ 9.53 Kết nối n8n Assistant với API Server nội bộ của Hermes, hỏi thử thành công.
+
+- 🔄 9.52 Đã triển khai và kết nối n8n Sandbox 1.8.1 trên Coolify. Assistant đã bật; câu hỏi thử bị OpenRouter từ chối 402 vì giới hạn token vượt credit.
+
+- 🔄 9.51 Kiểm tra cấu hình và lịch sử thực thi workflow báo cáo giá vàng trong n8n. Đã xem sơ đồ; chờ đăng nhập lại để xem lịch và execution.
+
+- ✅ 9.50 Kiểm tra nơi lưu thông tin tài khoản Coolify: tài liệu thiếu email và chưa tìm thấy mục đăng nhập trong các hồ sơ Chrome đọc được.
+
+- 🔄 9.49 Kiểm tra và bật lại VM OCI Singapore chạy Coolify, Hermes và n8n.
+
 - 🔄 9.48 VPS OCI (Singapore, ngoài repo) chạy Coolify + Hermes Agent + n8n; mục tiêu: luồng n8n báo cáo giá vàng 6h sáng qua Telegram + Gmail, AI viết báo cáo qua Hermes, có lớp bảo mật Cloudflare.
   - ✅ a. Tạo lại máy OCI với SSH key mới, cùng cấu hình máy cũ; SSH thành công
   - ✅ b. Cài Coolify (`:8000`), tạo tài khoản root, server localhost Ready
@@ -489,6 +517,46 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-12-22 (9.62 — thứ tự fallback Hermes)
+- Đã sao lưu `/opt/data/config.yaml` và đảo hai mục fallback trong terminal Coolify. `hermes fallback list` xác nhận OpenRouter trước Gemini, model chính là `gpt-6.1-sol`.
+
+### 2026-12-22 (9.61 — fallback Hermes Agent)
+- Đối chiếu tài liệu chính thức về fallback khi gặp HTTP 429 và cách kiểm tra bằng `hermes fallback list` trong container. Chưa xác minh cấu hình thực tế trên VPS.
+
+### 2026-12-22 (9.60 — nến đang chạy, bỏ cuối tuần)
+- Người dùng báo hình 1D sai: XAUUSDT Futures giao dịch cả T7/CN (XAU giao ngay nghỉ) và nến 1D Binance đóng 07:00 VN nên chạy giờ khác bị trễ 1 ngày. Sửa: `Code in JavaScript` thêm `limit` (1h 80, 4h 60, 1d 50), Binance dùng `limit`; `Code in JavaScript1` lấy nến mở trước giờ chốt (nến cuối đang chạy, close = giá lúc chốt), bỏ nến mở trong khoảng T6 22:00 → CN 22:00 UTC, xuất `nenRaw`, `nenCuoiDangChay`; `Cấu hình biểu đồ` dùng `nenRaw` (tiêu đề ghi "bỏ cuối tuần - nến cuối đang chạy"); prompt ghi rõ nến cuối đang chạy, dòng Giá dùng % nến hiện tại (trước đó % cả 30 phiên, 1D −12,55% dễ hiểu nhầm). Kiểm tra: 24/30/30 nến, không còn nến cuối tuần, 3 hình đúng; gửi mail thật SMTP 250 OK; Publish, REST `active: true`. Hình bỏ khoảng trống cuối tuần (nến liền nhau như TradingView).
+
+### 2026-12-22 (9.59 — hình nến trong mail)
+- Thêm 3 node sau `Ghép bản tin`: `Cấu hình biểu đồ` (Code: lấy lại nến Binance đã đóng trước giờ chốt của từng khung, dựng URL `quickchart.io/chart?v=3` candlestick, trục giờ +7h), `Vẽ biểu đồ` (HTTP GET → file PNG, lỗi vẫn chạy tiếp), `Gộp ảnh` (Code: gom 3 PNG thành binary `chart_1h/4h/1d`, mail HTML = nội dung Hermes + link rút gọn + 3 ảnh). `Send a message` đổi định dạng `both` (text + HTML), đính kèm theo `$json.attachments`. QuickChart cần Chart.js v3 (v2 báo lỗi). Chạy thử: 3 ảnh ~50 KB, xem hình 4h/1D đúng; gửi mail thật 227 KB, SMTP 250 OK; Publish, REST `active: true`, version mới. Ảnh trong thân mail tải từ quickchart.io khi mở mail; file đính kèm vẫn còn nếu QuickChart lỗi.
+
+### 2026-12-22 (9.58 — lịch ForexFactory + Publish)
+- Thêm node `ForexFactory Calendar` (`nfs.faireconomy.media/ff_calendar_thisweek.json`, không key, Execute Once, lỗi vẫn chạy tiếp) giữa Code in JavaScript1 và RSS Read. Code in JavaScript2 lọc tin USD High trong 24h sau giờ chốt (giờ VN, dự báo, kỳ trước; file không có số thực tế), prompt rút gọn: NHẬN ĐỊNH / Giá / Hỗ trợ-Kháng cự / Vô hiệu / tối đa 3 tin. Node `Ghép bản tin` sau Hermes: nội dung rỗng hoặc chứa 429/rate limit/quota → báo lỗi, không gửi mail; nối thêm mục lịch kinh tế vào cuối mail. Thử bộ lọc với mốc 07:00 23/12 → Core PCE + Final GDP 20:30. Chạy cả luồng: Hermes trả bản tin ~1.450 ký tự, SMTP 250 OK. Publish, REST xác nhận `active: true`.
+
+### 2026-12-22 (9.57 — nến XAUUSDT 3 khung)
+- Binance spot không có XAU; Futures có `XAUUSDT` (chênh XAU giao ngay ~0,15%, PAXG ~0,6%). Thay node `Binance PAXG 1h` bằng `Binance XAUUSDT` (`fapi.binance.com/fapi/v1/klines`, không key): Code in JavaScript ra 3 item (1h/24, 4h/30, 1d/30) → 3 lần gọi; Gold API đặt Execute Once; Code in JavaScript1 lọc nến đóng trước giờ chốt, mỗi khung có % nến cuối, % cả khung, cao/thấp, danh sách OHLC; prompt yêu cầu phân tích từng khung và độ đồng thuận. Lưu, xác nhận qua REST. Chạy thử đến Code in JavaScript2 PASS từ VPS (fapi không bị chặn): đủ 24/30/30 nến, 8 tin, prompt ~9.000 ký tự. Chưa gọi Hermes (đang 429), chưa gửi mail.
+
+### 2026-12-22 (9.56 — biến động giá trước giờ chốt)
+- Giờ chốt = `timestamp` của Schedule Trigger (chạy tay dùng giờ hiện tại). Thêm node `Binance PAXG 1h` (`data-api.binance.vision` klines, `endTime` = giờ chốt, không cần key), Code in JavaScript1 chỉ dùng nến đã đóng trước giờ chốt, tính % thay đổi 1h/4h/24h, cao/thấp 24h; Code in JavaScript2 lọc RSS trong 24h trước giờ chốt, prompt ghi giờ chốt; tiêu đề mail dùng giờ chốt thay "05:00". Lịch hiện 07:00. Đã lưu. Chạy thử đến Code in JavaScript2 PASS (chốt 01:44, nến cuối 01:00, 24h −0,78%, 8 tin). Hermes trả 200 nhưng nội dung là lỗi 429 hết lượt subscription ChatGPT/Codex (reset ~21:09) → nếu lịch chạy lúc đó, mail sẽ chứa thông báo lỗi; chưa gửi mail.
+
+### 2026-12-22 (9.55 — sửa workflow giá vàng)
+- Hai node HTTP (Gold API, Hermes) chuyển sang Header Auth credential, bỏ header đọc `$env`; đã lưu, tải lại xác nhận không còn `$env`. Workflow đã có node Gmail gửi bản tin. Chờ người dùng tạo 3 credential (Gold API, Hermes, Gmail OAuth2) rồi chạy thử.
+- n8n và Coolify không có `GOLD_API_KEY`; người dùng chọn bỏ key: node Gold API đổi sang `/price/XAU` (không auth, chỉ giá giao ngay, không OHLC), sửa Code in JavaScript1 và prompt Code in JavaScript2 tương ứng. Lưu, tải lại xác nhận; chạy thử đến Code in JavaScript2 PASS (giá XAU 3.614,48, RSS 40 tin). Còn credential Hermes và Gmail.
+- Người dùng nhập lại credential Hermes API; chạy thử HTTP Request1 PASS: Hermes trả bản tin tiếng Việt (giá spot, 3 khung, tin RSS, kịch bản, rủi ro, URL nguồn). Còn credential Gmail và chạy gửi thật.
+- n8n tự host không có nút đăng nhập Google sẵn cho Gmail OAuth2 (cần tự tạo Client ID/Secret); người dùng chọn SMTP: node "Send a message" đổi sang Send Email v2.1 (from/to Gmail, giữ tiêu đề + nội dung Hermes), đã lưu; credential SMTP điền sẵn User + `smtp.gmail.com:465` SSL, chờ người dùng dán Gmail App Password.
+- Người dùng dán App Password, chạy thử node gửi mail: SMTP `250 OK`, accepted Gmail, rejected rỗng. Lưu workflow, xác nhận credential SMTP gắn đúng, Schedule Trigger 05:00 hằng ngày. Workflow chưa Publish nên lịch chưa tự chạy.
+
+### 2026-12-22 (9.54 — kiểm tra workflow giá vàng)
+- Hai execution gần nhất lỗi `access to env vars denied` trong HTTP Request lấy OHLC, header lấy khóa qua biểu thức biến môi trường. Sơ đồ hiện gọi Hermes rồi gửi Telegram; chưa có Gmail hoặc Send Email. Chỉ kiểm tra lịch sử và cấu hình.
+
+### 2026-12-22 (9.53 — n8n Assistant qua Hermes)
+- Gắn container Hermes vào mạng stack n8n với alias `hermes-agent`, dùng Base URL `http://hermes-agent:8642/v1`, model `hermes-agent` và khóa API Server riêng. n8n lưu model và trả lời câu hỏi về Schedule Trigger bằng tiếng Việt. Kết nối mạng được gắn vào container đang chạy; cần kiểm tra lại nếu Coolify tạo lại container Hermes.
+
+### 2026-12-22 (9.52 — n8n Assistant Sandbox)
+- Với phê duyệt của người dùng, tạo stack riêng dùng image Sandbox 1.8.1 tương ứng n8n 2.47.7. API Sandbox chỉ nối mạng Docker nội bộ, runner đăng ký thành công và n8n kiểm tra kết nối qua. Sửa restart policy của job chứng chỉ để job thoát một lần. Bật Assistant, bỏ qua web search. Câu hỏi thử không chạy workflow; model OpenRouter DeepSeek đang chọn trả HTTP 402 do max_tokens vượt credit.
+
+### 2026-12-21 (9.50 — tìm thông tin đăng nhập Coolify)
+- Tài liệu xác nhận tài khoản quản trị đã được tạo. Trang đăng nhập không điền sẵn email và không thấy mục Coolify trong các hồ sơ Chrome đọc được. Một số hồ sơ đang khóa; người dùng có thể kiểm tra từ Password Manager.
 
 ### 2026-12-21 (9.48 — VPS OCI: Coolify, Hermes, n8n)
 - Tạo lại máy OCI với SSH key mới, cài Coolify. Deploy Hermes Agent dùng Gemini (NVIDIA không gửi OTP), chat thành công. Deploy n8n Postgres + Worker, chuyển domain sang HTTPS, tạo tài khoản. Bật API Server Hermes cổng 8642 và nối Hermes vào mạng Coolify; nối n8n vào mạng này gây lỗi Redis `NOAUTH` nên đã trả về stack network. Kiểm tra gold-api.com trả JSON giá XAU. Việc mở domain công khai cho API Hermes đã dừng, chuyển sang phương án Cloudflare Tunnel + Access. Chờ tên miền trên Cloudflare để làm 9.48f–g.
