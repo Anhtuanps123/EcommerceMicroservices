@@ -26,9 +26,14 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 | 9 | CI, load test, deploy, báo cáo | 🔄 (9.1, 9.2, 9.7–9.9, 9.11 xong; 9.10 đang test web; 9.3 deploy Azure: đã tạo VM 2026-12-05; 9.5c đổi secret khi deploy) |
 | 10 | Các luồng Figma mở rộng (sau bộ MVP Phase 7) | 🔄 (10.1–10.12, 10.15, 10.17–10.20 xong) |
 
-**Đang làm:** 9.48 VPS OCI Coolify + Hermes + n8n (chờ tên miền Cloudflare cho 9.48f–g). 9.6 thanh toán online VNPay Sandbox + MoMo Test (🔄 code xong, MoMo chạy; chờ VNPay sandbox key + test tay thẻ test + IPN trên VM). 10.14 QA responsive ⏸️ (b xong, c–e để sau). 10.13 Mua lại + hoá đơn (code + newman + test tay xong, fix ♥ đã kiểm lại 10.19; còn thử hộp thoại in). 9.3 deploy (tạm hoãn): Azure (VM `markethub-vm` East Asia, `52.175.126.50`, đã chạy tại **https://52-175-126-50.sslip.io**, API `https://api.52-175-126-50.sslip.io`; còn test tay 9.3j, Google login/SMTP, commit file deploy); 9.13 đã sửa và kiểm thử trên Docker.
+**Đang làm:** 9.48 VPS OCI Coolify + Hermes + n8n (chat AI web chạy qua `hermes.tuandev.me`; còn 9.48g n8n, 9.48f Tunnel tạm hoãn). 9.6 thanh toán online VNPay Sandbox + MoMo Test (🔄 code xong, MoMo chạy; chờ VNPay sandbox key + test tay thẻ test + IPN trên VM). 10.14 QA responsive ⏸️ (b xong, c–e để sau). 10.13 Mua lại + hoá đơn (code + newman + test tay xong, fix ♥ đã kiểm lại 10.19; còn thử hộp thoại in). 9.3 deploy (tạm hoãn): Azure (VM `markethub-vm` East Asia, `52.175.126.50`, đã chạy tại **https://52-175-126-50.sslip.io**, API `https://api.52-175-126-50.sslip.io`; còn test tay 9.3j, Google login/SMTP, commit file deploy); 9.13 đã sửa và kiểm thử trên Docker.
 **Hoàn tất bổ sung:** 9.18 vẽ luồng checkout chi tiết, xử lý nhiều request và trường hợp Product cache miss (2026-11-29).
 **Task kế tiếp:** 9.3j test tay trên domain → 9.3a/d SMTP + Google login production → 10.13 Mua lại + hoá đơn (🔄, còn thử hộp thoại in) → 10.14 QA responsive → 1.18 Google login (compose) → 1.10 gửi email thật (chờ Gmail App Password) → 9.3 Deploy Cloud / VPS (kèm 9.5c đổi secret thật) → 9.4 Báo cáo hiệu năng
+
+### 🌙 Việc tối nay (ghi 2026-12-22)
+
+1. **Thanh toán:** 9.63 chuyển khoản VietQR qua SePay (bắt đầu từ bước a: người dùng đăng ký my.sepay.vn, liên kết ngân hàng, tạo API Token + webhook; sau đó b–j). Kèm việc treo: đăng ký lại IPN VNPay với `https://api.markethub.tuandev.me/payments/vnpay/ipn` (9.46), MoMo 403 trên VM (9.45)
+2. **Làm lại chat AI:** 9.48k — sửa luồng gọi Hermes (`apps/realtime-service/src/chat/ai-chat.service.ts`), chọn hướng A hoặc B; cân nhắc giới hạn chỉ gợi ý sản phẩm có trên MarketHub. Test trên web với câu "bạn biết mình là ai k" và "Gợi ý tai nghe dưới 500k"
 
 ### 📝 Việc người dùng tự làm (ghi 2026-12-13)
 
@@ -254,10 +259,12 @@ Ghi chú chạy test:
   - ✅ c. Deploy Hermes Agent (`nousresearch/hermes-agent`) trên Coolify; NVIDIA không nhận OTP SMS → chuyển Gemini (`GOOGLE_API_KEY`, `gemini-2.5-flash`), chat chạy được
   - ✅ d. Deploy n8n (Postgres + Worker): lần đầu Exited (thiếu Database Name) → tạo lại với DB `n8n`, domain HTTPS (sslip.io, Let's Encrypt qua Traefik) để hết lỗi secure cookie
   - ✅ e. Bật API Server của Hermes (`0.0.0.0:8642`, OpenAI-compatible), Hermes nối mạng Coolify. Thử nối n8n vào mạng Coolify → trùng tên `redis` với Redis của Coolify (`NOAUTH`) → trả n8n về stack network
-  - ⬜ f. Cloudflare Tunnel + Access (Service Token) trước API Hermes, cần tên miền trên Cloudflare
+  - ⏸️ f. Cloudflare Tunnel + Access (Service Token) trước API Hermes. Tạm hoãn 2026-12-22: Zero Trust Free bắt thêm thẻ/PayPal khi kích hoạt; người dùng giữ cách 9.48j (HTTPS + Bearer key)
   - ⬜ g. Credential n8n (CF Access header, Bearer Hermes, Telegram bot, Gmail App Password; người dùng tự dán) + workflow `0 6 * * *` Asia/Ho_Chi_Minh: gold-api.com XAU → Hermes → Telegram + Gmail, chạy thử
   - ✅ h. Lập checklist kiểm tra fallback Hermes qua terminal (dịch vụ, API, model dự phòng, n8n); chưa chạy trên VPS vì repo không có host SSH OCI và sandbox không cho đọc `~/.ssh`.
-  - 🔄 i. Chat Trợ lý Market cho người dùng đã đăng nhập: code UI/API, migration, tra cứu sản phẩm và gọi Hermes trực tiếp đã xong; chờ URL/khóa Hermes cùng đường mạng Market → Hermes để kiểm thử tích hợp và triển khai.
+  - ✅ j. Mở API Hermes qua `https://hermes.tuandev.me` (Cloudflare A `hermes` → `168.107.64.199` DNS only, domain Coolify cổng 8642 + Let's Encrypt, API bắt Bearer key: không key 401); VM Azure `.env` thêm `HERMES_API_URL/KEY/MODEL`, tạo lại realtime-service; chat `/chat/ai` trả lời được. Thay tạm cho 9.48f.
+  - ⬜ k. 🐞 Chat AI báo "Trợ lý đang gặp sự cố" với câu không về sản phẩm (vd "bạn biết mình là ai k"): bước phân loại Hermes trả văn xuôi thay vì JSON → `generate` ném lỗi (`ai-chat.service.ts:81-84`). Hướng sửa: A (không đọc được JSON → `productQuery = null`, vẫn trả lời) hoặc B (bỏ bước phân loại, gọi Hermes 1 lần); người dùng sửa sau
+  - ✅ i. Chat Trợ lý Market cho người dùng đã đăng nhập: code UI/API, migration, tra cứu sản phẩm, gọi Hermes; deploy VM (commit `9e2282f`) và kiểm tra trên web trả lời được (qua 9.48j).
 - ✅ 9.47 Tạm tắt VM Azure sau lượt thử VNPay Sandbox.
 
 - ✅ 9.46 VNPay Sandbox trên Azure: thanh toán thẻ test NCB trên `markethub.tuandev.me` thành công, Payment PAID qua Return URL (2026-12-22). VNPay không gọi IPN (IPN URL khai lúc đăng ký sandbox không phải domain mới) → muốn có IPN thì đăng ký lại form sandbox với `https://api.markethub.tuandev.me/payments/vnpay/ipn` và thay key.
@@ -508,8 +515,12 @@ Ghi chú chạy test:
 - Thêm `tuandev.me` vào Cloudflare (Free), tạo A `markethub`, `api.markethub` → VM Azure (DNS only để Caddy tự lấy cert), Namecheap đổi sang Custom DNS Cloudflare; registry `.me` cập nhật sau ~15 phút. Trên VM: sao lưu `.env` (`.env.bak-sslip-*`), thay sslip.io → `markethub.tuandev.me`, build web từ worktree `08cf1ac` (`--env-file` chính + worktree), `up -d`. Kiểm tra: web 200, `/products` 200, CORS đúng origin, `/socket.io` 200, nút Google trỏ `api.markethub.tuandev.me`; sslip.io cũ ngừng. Còn: thêm redirect URI Google `https://api.markethub.tuandev.me/auth/google/callback` trên Google Console, IPN VNPay/MoMo đổi domain, test tay 9.3j; checkout chính trên VM vẫn `50ba44f` (chạy từ worktree).
 - Google login lỗi `?error=google`: `.env` VM để trống `GOOGLE_CLIENT_ID/SECRET` → chép từ `infrastructure/.env` local (sao lưu `.env.bak-google-*`), tạo lại auth-service (không build); `/auth/google` 302 sang Google với redirect URI domain mới. VNPay: key đã nạp, IPN `/payments/vnpay/ipn` truy cập được (97 khi thiếu chữ ký); IPN URL khai lúc đăng ký sandbox, thanh toán thử thẻ NCB 389.000₫ → Payment PAID qua Return URL, không có request IPN từ VNPay.
 
+### 2026-12-22 (9.48j — nối Hermes cho chat AI)
+- Cloudflare thêm A `hermes` → `168.107.64.199` (DNS only); Coolify thêm domain `https://hermes.tuandev.me` cổng 8642 cho service Hermes, restart. Kiểm tra: không key → 401, có key → 200 (`hermes-agent`). VM `.env` thêm `HERMES_API_URL/KEY/MODEL` (sao lưu `.env.bak-hermes-*`), tạo lại realtime-service. Web `/chat/ai` hỏi "Gợi ý tai nghe dưới 500k" → có câu trả lời (gợi ý hàng ngoài thị trường, chưa giới hạn sản phẩm MarketHub).
+- Thử chuyển sang Cloudflare Tunnel (9.48f): Zero Trust Free đòi thẻ/PayPal + đồng ý điều khoản → người dùng chọn giữ cách hiện tại, 9.48f ⏸️.
+
 ### 2026-12-22 (9.48i — deploy chat AI lên VM)
-- Worktree VM chuyển sang `origin/main` (`fedcd75`), build realtime-migrate/realtime-service/api-gateway/web, migration `ai_chat` đã chạy. Build web ban đầu lỗi vì `/chat/ai` đọc cookie ngoài `<Suspense>` → bọc `Suspense` (`apps/web/src/app/chat/ai/page.tsx`, chưa commit; trên VM chép tay vào worktree). `https://markethub.tuandev.me/chat/ai` 200, mục "Trợ lý Market" trong menu tài khoản. VM chưa có `HERMES_*` nên Trợ lý chưa trả lời.
+- Worktree VM chuyển sang `origin/main` (`fedcd75`), build realtime-migrate/realtime-service/api-gateway/web, migration `ai_chat` đã chạy. Build web ban đầu lỗi vì `/chat/ai` đọc cookie ngoài `<Suspense>` → bọc `Suspense` (`apps/web/src/app/chat/ai/page.tsx`); người dùng push `9e2282f`, VM pull từ git và build lại. `https://markethub.tuandev.me/chat/ai` 200, mục "Trợ lý Market" trong menu tài khoản. VM chưa có `HERMES_*` nên Trợ lý chưa trả lời.
 
 ### 2026-12-22 (9.48i — Chat Trợ lý Market)
 - Thêm chat AI riêng `/chat/ai` cho tài khoản đăng nhập; Realtime Service lưu hội thoại/tin vào `chat_db`, giới hạn 10 câu hỏi/5 phút, phân loại câu hỏi, tìm Product API trước khi Hermes tư vấn về sản phẩm. Hermes được gọi qua API OpenAI-compatible và dùng fallback đã cấu hình trong Hermes. Gateway tăng timeout riêng cho POST chat AI; compose có biến `HERMES_API_URL`, `HERMES_API_KEY`, `HERMES_MODEL`.
