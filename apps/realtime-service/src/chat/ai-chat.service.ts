@@ -9,6 +9,19 @@ type Product = { id: string; name: string; price: string | number; stock: number
 type Conversation = { id: string };
 type StoredMessage = { id: string; conversationId: string; role: string; text: string; clientId: string | null; createdAt: Date };
 
+export function parseProductQuery(text: string): string | null {
+  const clean = text.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, '');
+  for (const candidate of [clean, clean.match(/\{[^{}]*\}/)?.[0]]) {
+    if (!candidate) continue;
+    try {
+      const parsed = JSON.parse(candidate) as { productQuery?: unknown } | null;
+      const query = typeof parsed?.productQuery === 'string' ? parsed.productQuery.trim().slice(0, 100) : '';
+      return query || null;
+    } catch { /* thử cụm {...} tiếp theo */ }
+  }
+  return null;
+}
+
 @Injectable()
 export class AiChatService {
   private readonly logger = new Logger(AiChatService.name);
@@ -73,15 +86,16 @@ export class AiChatService {
   }
 
   private async generate(conversationId: string, question: string) {
-    const classification = await this.hermes([
-      { role: 'system', content: 'Phân loại câu hỏi về sản phẩm đang bán. Chỉ trả JSON {"productQuery": string|null}. Nếu hỏi sản phẩm, productQuery là tên/loại sản phẩm ngắn gọn để tìm theo tên; nếu không, null. Không viết gì ngoài JSON.' },
-      { role: 'user', content: question },
-    ], 15_000);
+    // Classify: lỗi / không phải JSON → coi như không hỏi sản phẩm
     let productQuery: string | null = null;
     try {
-      const parsed = JSON.parse(classification.replace(/^```(?:json)?\s*|\s*```$/g, '')) as { productQuery?: unknown };
-      if (typeof parsed.productQuery === 'string') productQuery = parsed.productQuery.trim().slice(0, 100);
-    } catch { throw new Error('Hermes classification was not valid JSON'); }
+      productQuery = parseProductQuery(await this.hermes([
+        { role: 'system', content: 'Phân loại câu hỏi về sản phẩm đang bán. Chỉ trả JSON {"productQuery": string|null}. Nếu hỏi sản phẩm, productQuery là tên/loại sản phẩm ngắn gọn để tìm theo tên; nếu không, null. Không viết gì ngoài JSON.' },
+        { role: 'user', content: question },
+      ], 15_000));
+    } catch (error) {
+      this.logger.warn(`AI classification failed: ${(error as Error).message}`);
+    }
 
     let products: Product[] = [];
     if (productQuery) {

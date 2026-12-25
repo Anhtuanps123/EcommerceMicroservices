@@ -33,7 +33,7 @@ Ký hiệu: ✅ xong · 🔄 đang làm · ⬜ chưa làm · ⏸️ tạm hoãn
 ### 🌙 Việc tối nay (ghi 2026-12-22)
 
 1. **Thanh toán:** 9.63 chuyển khoản VietQR qua SePay (bắt đầu từ bước a: người dùng đăng ký my.sepay.vn, liên kết ngân hàng, tạo API Token + webhook; sau đó b–j). Kèm việc treo: đăng ký lại IPN VNPay với `https://api.markethub.tuandev.me/payments/vnpay/ipn` (9.46), MoMo 403 trên VM (9.45)
-2. **Làm lại chat AI:** 9.48k — sửa luồng gọi Hermes (`apps/realtime-service/src/chat/ai-chat.service.ts`), chọn hướng A hoặc B; cân nhắc giới hạn chỉ gợi ý sản phẩm có trên MarketHub. Test trên web với câu "bạn biết mình là ai k" và "Gợi ý tai nghe dưới 500k"
+2. **Làm lại chat AI:** 9.48k ✅ code (2026-12-24, hướng A; còn build lại realtime-service trên VM + test web) — sửa luồng gọi Hermes (`apps/realtime-service/src/chat/ai-chat.service.ts`), chọn hướng A hoặc B; cân nhắc giới hạn chỉ gợi ý sản phẩm có trên MarketHub. Test trên web với câu "bạn biết mình là ai k" và "Gợi ý tai nghe dưới 500k"
 
 ### 📝 Việc người dùng tự làm (ghi 2026-12-13)
 
@@ -263,7 +263,7 @@ Ghi chú chạy test:
   - ⬜ g. Credential n8n (CF Access header, Bearer Hermes, Telegram bot, Gmail App Password; người dùng tự dán) + workflow `0 6 * * *` Asia/Ho_Chi_Minh: gold-api.com XAU → Hermes → Telegram + Gmail, chạy thử
   - ✅ h. Lập checklist kiểm tra fallback Hermes qua terminal (dịch vụ, API, model dự phòng, n8n); chưa chạy trên VPS vì repo không có host SSH OCI và sandbox không cho đọc `~/.ssh`.
   - ✅ j. Mở API Hermes qua `https://hermes.tuandev.me` (Cloudflare A `hermes` → `168.107.64.199` DNS only, domain Coolify cổng 8642 + Let's Encrypt, API bắt Bearer key: không key 401); VM Azure `.env` thêm `HERMES_API_URL/KEY/MODEL`, tạo lại realtime-service; chat `/chat/ai` trả lời được. Thay tạm cho 9.48f.
-  - ⬜ k. 🐞 Chat AI báo "Trợ lý đang gặp sự cố" với câu không về sản phẩm (vd "bạn biết mình là ai k"): bước phân loại Hermes trả văn xuôi thay vì JSON → `generate` ném lỗi (`ai-chat.service.ts:81-84`). Hướng sửa: A (không đọc được JSON → `productQuery = null`, vẫn trả lời) hoặc B (bỏ bước phân loại, gọi Hermes 1 lần); người dùng sửa sau
+  - ✅ k. 🐞 Chat AI báo "Trợ lý đang gặp sự cố" với câu không về sản phẩm (vd "bạn biết mình là ai k"): sửa hướng A — tách `parseProductQuery` (bỏ fence, parse JSON hoặc cụm `{...}` đầu tiên, sai → `null`), bước phân loại Hermes lỗi (timeout/HTTP/rỗng/văn xuôi) → `productQuery = null` + log warn, vẫn gọi Hermes trả lời; thêm `ai-chat.service.spec.ts` (5 test). Còn: build lại realtime-service trên VM Azure, test web "bạn biết mình là ai k", "Gợi ý tai nghe dưới 500k"
   - ✅ i. Chat Trợ lý Market cho người dùng đã đăng nhập: code UI/API, migration, tra cứu sản phẩm, gọi Hermes; deploy VM (commit `9e2282f`) và kiểm tra trên web trả lời được (qua 9.48j).
 - ✅ 9.47 Tạm tắt VM Azure sau lượt thử VNPay Sandbox.
 
@@ -510,6 +510,9 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-12-24 (9.48k — chat AI lỗi với câu không về sản phẩm)
+- Nguyên nhân: Hermes trả văn xuôi ở bước phân loại → `JSON.parse` lỗi → `generate` ném lỗi → lưu "Trợ lý đang gặp sự cố". Sửa `ai-chat.service.ts`: hàm thuần `parseProductQuery` (không ném lỗi), bọc lần gọi phân loại bằng try/catch (lỗi → không tra sản phẩm, log warn); lỗi ở lần gọi trả lời giữ hành vi cũ. Thêm `ai-chat.service.spec.ts`; realtime-service `pnpm test` 13/13, `pnpm build` PASS, lint không thêm warning. Còn: build lại realtime-service trên VM Azure, test web với "bạn biết mình là ai k", "Gợi ý tai nghe dưới 500k".
 
 ### 2026-12-22 (9.49 — domain tuandev.me)
 - Thêm `tuandev.me` vào Cloudflare (Free), tạo A `markethub`, `api.markethub` → VM Azure (DNS only để Caddy tự lấy cert), Namecheap đổi sang Custom DNS Cloudflare; registry `.me` cập nhật sau ~15 phút. Trên VM: sao lưu `.env` (`.env.bak-sslip-*`), thay sslip.io → `markethub.tuandev.me`, build web từ worktree `08cf1ac` (`--env-file` chính + worktree), `up -d`. Kiểm tra: web 200, `/products` 200, CORS đúng origin, `/socket.io` 200, nút Google trỏ `api.markethub.tuandev.me`; sslip.io cũ ngừng. Còn: thêm redirect URI Google `https://api.markethub.tuandev.me/auth/google/callback` trên Google Console, IPN VNPay/MoMo đổi domain, test tay 9.3j; checkout chính trên VM vẫn `50ba44f` (chạy từ worktree).
