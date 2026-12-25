@@ -5,6 +5,8 @@
 > 2. `docs/ECOMMERCE_MICROSERVICES_AGENT_CONTEXT.md` (kiến trúc, API, port, DB)
 > 3. `docs/PROGRESS.md` (tiến độ, Phase 10)
 
+> Deploy tự động (9.3k, 2026-12-25): CI pass trên `main` → build image GHCR → VM tự kéo về. Bước người dùng tự làm (SSH key, secrets, PAT GHCR, lần đầu): [`docs/DEPLOY_CICD.md`](./DEPLOY_CICD.md).
+
 ## 1. Quy tắc bắt buộc với người dùng
 
 - Trả lời **tiếng Việt**, ngắn gọn.
