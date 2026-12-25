@@ -1165,6 +1165,7 @@ docker exec -i infrastructure-postgres-1 psql -U postgres -d product_db < loadte
 - Secret: `infrastructure/.env` trên VM (mẫu `.env.prod.example`, không commit); ADMIN `admin@test.com`, mật khẩu ngẫu nhiên trong `.env`
 - Trên VM: `~/bin/dc` = `docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app`; build trên VM bằng `~/bin/build-all.sh` (~17 phút, Mac M1 build ra arm64 nên không dùng)
 - Cập nhật code: `git pull` → `build-all.sh` (hoặc `dc build <service>`) → `dc up -d`
+- CI/CD (9.3k, `docs/DEPLOY_CICD.md`): `.github/workflows/deploy.yml` chạy sau CI pass trên main → 10 image `ghcr.io/anhtuanps123/ecommerce-*:<sha>` → SSH VM `scripts/deploy-vm.sh` (thêm `-f docker-compose.ghcr.yml`, pull → migrate → up); web build với Repository variable `PUBLIC_API_URL`
 - Seed: `docker run --rm --network infrastructure_default -v ~/EcommerceMicroservices/scripts:/scripts:ro -e API_URL=http://api-gateway:3000 -e ADMIN_EMAIL -e ADMIN_PASSWORD node:24-slim node /scripts/seed-demo.mjs` (sau `set -a; . ./.env`)
 - Không dùng → Stop VM trên Portal (deallocated, chỉ tính phí disk)
 

@@ -390,6 +390,7 @@ Ghi chú chạy test:
   - ✅ g. HTTPS: Caddy reverse proxy trước Gateway :3000 (tự cấp cert) — `infrastructure/docker-compose.prod.yml` (override: đóng port DB/Redis/RabbitMQ, mật khẩu Postgres từ env, Gateway/web chỉ 127.0.0.1, thêm Caddy 80/443) + `infrastructure/Caddyfile` + `.env.prod.example`
   - ✅ h. Image: **build trên VM** (Mac M1 ra arm64, `gh` token hỏng → chưa GHCR): `~/bin/build-all.sh` build lần lượt 9 image ~17 phút, RAM + swap đủ
   - ✅ i. Lên server: (phát sinh: sửa `seed-demo.mjs` — FREESHIP30K dùng cho đơn tai nghe 890k đã miễn ship → 400, chuyển sang đơn chuột 249k ✅) `.env` production (a–c, 1.12), migrate, seed ADMIN + sản phẩm mẫu `.env` production (secret `openssl rand`, chmod 600, chỉ trên VM), `dc up -d` 10 container, seed demo bằng container `node:24-slim` trong mạng compose. Google/SMTP chưa điền (a, d)
+  - 🔄 k. CI/CD GHCR (2026-12-25, [hướng dẫn](./DEPLOY_CICD.md)): ✅ code — `.github/workflows/deploy.yml` (CI pass trên main / chạy tay → build 10 image matrix, cache `type=gha`, đẩy `ghcr.io/anhtuanps123/ecommerce-*:<sha>|latest` → SSH VM `appleboy/ssh-action` ghim SHA v1.2.5), `infrastructure/docker-compose.ghcr.yml` (gán `image:`), `scripts/deploy-vm.sh` (pull → migrate → up → prune); actionlint, shellcheck, `compose config` PASS. ⬜ người dùng: SSH key deploy, secrets `VM_HOST`/`VM_USER`/`VM_SSH_KEY`, variable `PUBLIC_API_URL`, PAT `read:packages` + `docker login ghcr.io` trên VM, chuyển VM về checkout chính, chạy Deploy lần đầu
   - 🔄 j. Test end-to-end (smoke 2026-12-05 PASS: HTTPS Let's Encrypt, login, 5 đơn đủ trạng thái, 20 sp, socket.io 200, CORS 204, port 3000/5433/6379/5672/15672 đóng; còn test tay trên trình duyệt) trên domain thật: đăng ký, Google login, quên mật khẩu, mua hàng, realtime
 - 🔄 9.4 Báo cáo đánh giá hiệu năng & khả năng mở rộng — [danh sách task chi tiết và trạng thái](./REPORT_TASKS.md).
   - ✅ 9.30 Xử lý merge conflict khi đồng bộ nhánh `main`, giữ đầy đủ nhật ký từ hai phía và kiểm tra lại trạng thái Git (không tự commit/push).
@@ -510,6 +511,9 @@ Ghi chú chạy test:
 ---
 
 ## 4. Nhật ký (mới nhất ở trên)
+
+### 2026-12-25 (9.3k — CI/CD GHCR)
+- Thêm `.github/workflows/deploy.yml`, `infrastructure/docker-compose.ghcr.yml`, `scripts/deploy-vm.sh`, `docs/DEPLOY_CICD.md`. Build mọi image mỗi lần (cache gha) thay vì dò thay đổi vì shared/lockfile/Dockerfile dùng chung. Web lấy `NEXT_PUBLIC_API_URL` từ Repository variable `PUBLIC_API_URL`. Kiểm tra: actionlint 1.7.7 + shellcheck 0.10 PASS, `bash -n` PASS, `compose config` (gốc + prod + ghcr, `.env.prod.example`, `POSTGRES_PASSWORD` giả) PASS, compose local không đổi. Chưa chạy thật: chờ người dùng tạo secrets/variable/PAT và commit.
 
 ### 2026-12-22 (9.49 — domain tuandev.me)
 - Thêm `tuandev.me` vào Cloudflare (Free), tạo A `markethub`, `api.markethub` → VM Azure (DNS only để Caddy tự lấy cert), Namecheap đổi sang Custom DNS Cloudflare; registry `.me` cập nhật sau ~15 phút. Trên VM: sao lưu `.env` (`.env.bak-sslip-*`), thay sslip.io → `markethub.tuandev.me`, build web từ worktree `08cf1ac` (`--env-file` chính + worktree), `up -d`. Kiểm tra: web 200, `/products` 200, CORS đúng origin, `/socket.io` 200, nút Google trỏ `api.markethub.tuandev.me`; sslip.io cũ ngừng. Còn: thêm redirect URI Google `https://api.markethub.tuandev.me/auth/google/callback` trên Google Console, IPN VNPay/MoMo đổi domain, test tay 9.3j; checkout chính trên VM vẫn `50ba44f` (chạy từ worktree).

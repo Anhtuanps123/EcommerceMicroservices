@@ -1,0 +1,24 @@
+# VM dùng image build sẵn trên GitHub Actions (GHCR) thay vì build tại chỗ
+# docker compose -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.ghcr.yml --profile app pull
+# IMAGE_TAG: commit SHA (mặc định latest); IMAGE_REPO: tiền tố image
+services:
+  auth-migrate:
+    image: ${IMAGE_REPO:-ghcr.io/anhtuanps123/ecommerce}-auth-service-migrate:${IMAGE_TAG:-latest}
+  product-migrate:
+    image: ${IMAGE_REPO:-ghcr.io/anhtuanps123/ecommerce}-product-service-migrate:${IMAGE_TAG:-latest}
+  order-migrate:
+    image: ${IMAGE_REPO:-ghcr.io/anhtuanps123/ecommerce}-order-service-migrate:${IMAGE_TAG:-latest}
+  realtime-migrate:
+    image: ${IMAGE_REPO:-ghcr.io/anhtuanps123/ecommerce}-realtime-service-migrate:${IMAGE_TAG:-latest}
+  auth-service:
+    image: ${IMAGE_REPO:-ghcr.io/anhtuanps123/ecommerce}-auth-service:${IMAGE_TAG:-latest}
+  product-service:
+    image: ${IMAGE_REPO:-ghcr.io/anhtuanps123/ecommerce}-product-service:${IMAGE_TAG:-latest}
+  order-service:
+    image: ${IMAGE_REPO:-ghcr.io/anhtuanps123/ecommerce}-order-service:${IMAGE_TAG:-latest}
+  realtime-service:
+    image: ${IMAGE_REPO:-ghcr.io/anhtuanps123/ecommerce}-realtime-service:${IMAGE_TAG:-latest}
+  api-gateway:
+    image: ${IMAGE_REPO:-ghcr.io/anhtuanps123/ecommerce}-api-gateway:${IMAGE_TAG:-latest}
+  web:
+    image: ${IMAGE_REPO:-ghcr.io/anhtuanps123/ecommerce}-web:${IMAGE_TAG:-latest}
