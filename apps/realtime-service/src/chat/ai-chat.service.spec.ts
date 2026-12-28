@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { AiChatService, parseProductQuery } from './ai-chat.service.js';
+import { AiChatService, parseProductIntent, searchAttempts, stripPriceWords } from './ai-chat.service.js';
 
 const question = { id: 'q1', conversationId: 'c1', role: 'user', text: 'bạn biết mình là ai k', clientId: 'k1', createdAt: new Date() };
 
@@ -19,19 +19,45 @@ function setup() {
 
 const hermesReply = (content: string) => ({ ok: true, status: 200, json: async () => ({ choices: [{ message: { content } }] }) });
 
-describe('parseProductQuery', () => {
-  it('reads productQuery from JSON, fenced JSON or JSON inside prose', () => {
-    expect(parseProductQuery('{"productQuery": " tai nghe "}')).toBe('tai nghe');
-    expect(parseProductQuery('```json\n{"productQuery": "áo khoác"}\n```')).toBe('áo khoác');
-    expect(parseProductQuery('Kết quả: {"productQuery": "giày"} nhé')).toBe('giày');
+const items = (list: { id: string; name: string; price: string }[]) => ({ ok: true, status: 200, json: async () => ({ items: list.map((p) => ({ ...p, stock: 3 })) }) });
+
+describe('parseProductIntent', () => {
+  it('reads productQuery and price range from JSON, fenced JSON or JSON inside prose', () => {
+    expect(parseProductIntent('{"productQuery": " tai nghe ", "minPrice": null, "maxPrice": 1000000}')).toEqual({ productQuery: 'tai nghe', minPrice: null, maxPrice: 1000000 });
+    expect(parseProductIntent('```json\n{"productQuery": "áo khoác", "minPrice": 200000}\n```')).toEqual({ productQuery: 'áo khoác', minPrice: 200000, maxPrice: null });
+    expect(parseProductIntent('Kết quả: {"productQuery": "giày"} nhé')).toEqual({ productQuery: 'giày', minPrice: null, maxPrice: null });
+  });
+
+  it('ignores invalid prices and swaps a reversed range', () => {
+    expect(parseProductIntent('{"productQuery": "tai nghe", "minPrice": "500k", "maxPrice": -1}')).toEqual({ productQuery: 'tai nghe', minPrice: null, maxPrice: null });
+    expect(parseProductIntent('{"productQuery": "tai nghe", "minPrice": 1200000, "maxPrice": 800000}')).toEqual({ productQuery: 'tai nghe', minPrice: 800000, maxPrice: 1200000 });
   });
 
   it('returns null for prose, null or non-string productQuery', () => {
-    expect(parseProductQuery('Mình là trợ lý MarketHub, không biết bạn là ai.')).toBeNull();
-    expect(parseProductQuery('{"productQuery": null}')).toBeNull();
-    expect(parseProductQuery('{"productQuery": 123}')).toBeNull();
-    expect(parseProductQuery('{"productQuery": "   "}')).toBeNull();
-    expect(parseProductQuery('null')).toBeNull();
+    expect(parseProductIntent('Mình là trợ lý MarketHub, không biết bạn là ai.')).toBeNull();
+    expect(parseProductIntent('{"productQuery": null, "maxPrice": 500000}')).toBeNull();
+    expect(parseProductIntent('{"productQuery": 123}')).toBeNull();
+    expect(parseProductIntent('{"productQuery": "   "}')).toBeNull();
+    expect(parseProductIntent('null')).toBeNull();
+  });
+});
+
+describe('stripPriceWords / searchAttempts', () => {
+  it('removes numbers and price words', () => {
+    expect(stripPriceWords('tai nghe dưới 500k')).toBe('tai nghe');
+    expect(stripPriceWords('Tai nghe khoảng 1tr')).toBe('Tai nghe');
+    expect(stripPriceWords('tai nghe 1 triệu')).toBe('tai nghe');
+    expect(stripPriceWords('áo khoác tầm 300 nghìn')).toBe('áo khoác');
+  });
+
+  it('tries the original query, then without price words, then without the price filter', () => {
+    expect(searchAttempts({ productQuery: 'tai nghe dưới 500k', minPrice: null, maxPrice: 500000 })).toEqual([
+      { search: 'tai nghe dưới 500k', minPrice: null, maxPrice: 500000 },
+      { search: 'tai nghe', minPrice: null, maxPrice: 500000 },
+      { search: 'tai nghe dưới 500k', minPrice: null, maxPrice: null },
+      { search: 'tai nghe', minPrice: null, maxPrice: null },
+    ]);
+    expect(searchAttempts({ productQuery: 'tai nghe', minPrice: null, maxPrice: null })).toEqual([{ search: 'tai nghe', minPrice: null, maxPrice: null }]);
   });
 });
 
@@ -45,7 +71,7 @@ describe('AiChatService.ask', () => {
     vi.stubGlobal('fetch', fetch);
     const result = await setup().ask('u1', { text: 'bạn biết mình là ai k', clientId: 'k1' } as never);
     expect(fetch).toHaveBeenCalledTimes(2);
-    expect(result.answer?.text).toBe('Mình là Trợ lý MarketHub.');
+    expect((result as { answer?: { text?: string } }).answer?.text).toBe('Mình là Trợ lý MarketHub.');
   });
 
   it('still answers when classification fails with HTTP 500', async () => {
@@ -54,17 +80,50 @@ describe('AiChatService.ask', () => {
       .mockResolvedValueOnce(hermesReply('Xin chào!'));
     vi.stubGlobal('fetch', fetch);
     const result = await setup().ask('u1', { text: 'xin chào', clientId: 'k1' } as never);
-    expect(result.answer?.text).toBe('Xin chào!');
+    expect((result as { answer?: { text?: string } }).answer?.text).toBe('Xin chào!');
   });
 
-  it('searches products when classification returns productQuery', async () => {
+  it('searches products with the price range from classification', async () => {
     const fetch = vi.fn()
-      .mockResolvedValueOnce(hermesReply('{"productQuery": "tai nghe"}'))
-      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ items: [{ id: 'p1', name: 'Tai nghe', price: '450000', stock: 3 }] }) })
+      .mockResolvedValueOnce(hermesReply('{"productQuery": "tai nghe", "minPrice": null, "maxPrice": 500000}'))
+      .mockResolvedValueOnce(items([{ id: 'p1', name: 'Tai nghe', price: '450000' }]))
       .mockResolvedValueOnce(hermesReply('Có Tai nghe giá 450.000₫.'));
     vi.stubGlobal('fetch', fetch);
     const result = await setup().ask('u1', { text: 'Gợi ý tai nghe dưới 500k', clientId: 'k1' } as never);
-    expect(fetch.mock.calls[1][0]).toBe('http://product/products?search=tai%20nghe&limit=5');
-    expect(result.answer?.text).toBe('Có Tai nghe giá 450.000₫.');
+    expect(fetch.mock.calls[1][0]).toBe('http://product/products?search=tai+nghe&limit=5&maxPrice=500000');
+    expect((result as { answer?: { text?: string } }).answer?.text).toBe('Có Tai nghe giá 450.000₫.');
+  });
+
+  it('retries without price words, then without the price filter, and tells the real price range', async () => {
+    const fetch = vi.fn()
+      .mockResolvedValueOnce(hermesReply('{"productQuery": "tai nghe 1 triệu", "minPrice": 800000, "maxPrice": 1200000}'))
+      .mockResolvedValueOnce(items([]))
+      .mockResolvedValueOnce(items([]))
+      .mockResolvedValueOnce(items([]))
+      .mockResolvedValueOnce(items([{ id: 'p1', name: 'Tai nghe A', price: '58300' }, { id: 'p2', name: 'Tai nghe B', price: '445500' }]))
+      .mockResolvedValueOnce(hermesReply('Shop chỉ có tai nghe từ 58.300₫ đến 445.500₫.'));
+    vi.stubGlobal('fetch', fetch);
+    const result = await setup().ask('u1', { text: 'tai nghe khoảng 1tr', clientId: 'k1' } as never);
+    expect(fetch.mock.calls.slice(1, 5).map((c) => c[0])).toEqual([
+      'http://product/products?search=tai+nghe+1+tri%E1%BB%87u&limit=5&minPrice=800000&maxPrice=1200000',
+      'http://product/products?search=tai+nghe&limit=5&minPrice=800000&maxPrice=1200000',
+      'http://product/products?search=tai+nghe+1+tri%E1%BB%87u&limit=5',
+      'http://product/products?search=tai+nghe&limit=5',
+    ]);
+    const system = JSON.parse(fetch.mock.calls[5][1].body).messages[0].content as string;
+    expect(system).toContain('giá thực tế từ 58300₫ đến 445500₫');
+    expect(system).not.toContain('chưa tìm thấy sản phẩm phù hợp');
+    expect((result as { answer?: { text?: string } }).answer?.text).toBe('Shop chỉ có tai nghe từ 58.300₫ đến 445.500₫.');
+  });
+
+  it('says nothing was found when every attempt is empty', async () => {
+    const fetch = vi.fn()
+      .mockResolvedValueOnce(hermesReply('{"productQuery": "máy bay"}'))
+      .mockResolvedValueOnce(items([]))
+      .mockResolvedValueOnce(hermesReply('Chưa tìm thấy.'));
+    vi.stubGlobal('fetch', fetch);
+    await setup().ask('u1', { text: 'bán máy bay không', clientId: 'k1' } as never);
+    expect(fetch).toHaveBeenCalledTimes(3);
+    expect(JSON.parse(fetch.mock.calls[2][1].body).messages[0].content).toContain('chưa tìm thấy sản phẩm phù hợp');
   });
 });
