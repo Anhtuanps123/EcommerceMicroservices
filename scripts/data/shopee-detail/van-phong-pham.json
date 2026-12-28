@@ -1,0 +1,6423 @@
+{
+ "category": "Văn phòng phẩm",
+ "slug": "van-phong-pham",
+ "generatedAt": "2026-12-28T05:19:11.191Z",
+ "products": [
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "231496373:4126371934",
+   "shopId": "231496373",
+   "itemId": "4126371934",
+   "sourceUrl": "https://shopee.vn/product/231496373/4126371934",
+   "title": "Combo10 bịch Dây rút nhựa giá sỉ các cỡ 10cm, 15cm, 20cm, 25cm, 30cm,(80sợi/bịch)",
+   "description": "Mô tả sản phẩm các loại dây rút:\nSố lượng nhiều liên hệ để được giá tốt.\n👍 TỔNG KHO DÂY RÚT MIỀN NAM. BÊN EM LUÔN CÓ SỐ LƯỢNG LỚN, GIÁ TỐT NHẤT THỊ TRƯỜNG.\nCó các loại và kích cỡ như sau: Dây rút trắng đen bằng giá mọi bịch 80 sợi.\n👍DÂY RÚT DẺO,  KHÔNG BUNG KHÓA.\nSỐ LƯỢNG NHIỀU HƠN GIÁ GIẢM THÊM \nDÂY RÚT GP ĐƠN GIÁ  Áp dụng MỌI LOẠI 50 BỊCH\nDây rút 10 cm bản dây 2li đầu khóa 3li : 2.200đ/bịch\nDây rút 10cm lớn bản dây 2.5li khóa 4li: 2.400đ/bịch\nDây rút 15cm bản dây 2.6li  khóa 4li  : 4.300đ/bịch\nDây rút 20cm bản dây 2.6li khóa 4li : 4.800đ/bịch\nDây rút 25cm bản dây 2.8li khóa 5li : 7.000đ/bịch\nDây rút 30cm bản dây 2.8li khóa 5li:  8.500đ/bịch\nDây rút này bản nhỏ, cần bản lớn link khác ạ.\n👉CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI BĂNG KEO GIA PHÁT. QUẬN 12. TP.HCM\n👉THÔNG TIN SẢN Phẩm\n- Chất liệu : nhựa Nylon PA66\n- Tính năng: chống axit, chống ăn mòn, cách nhiệt tốt, đàn hồi tốt,\n- Màu sắc : màu trắng,màu đen\n\nƯu điêm: An toàn, không bị đứt, nút khoá chắn chắc, không bung, độ bền cao...\n👉. Một bịch khoản  80 sợi, mua lẻ giá sỉ rất \nHàng luôn có sẵn tại cửa hàng.\n#Dayrut,#Dayutnhua,#dayruttrang,#dayrutnhua, #daythit",
+   "brand": null,
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Thiết Bị Trường Học",
+    "Dây & Băng Keo Dán"
+   ],
+   "categoryIds": [
+    100638,
+    100732,
+    101346
+   ],
+   "priceVnd": 29999,
+   "priceMaxVnd": 109000,
+   "originalPriceVnd": 29999,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/sg-11134201-824g4-mptfmait1jwif5",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-md44jlty8funbc"
+   ],
+   "tierVariations": [
+    {
+     "name": "Quy cách.",
+     "options": [
+      "10 BỊCH 10CM",
+      "10 BỊCH 15CM",
+      "10 BỊCH 20CM",
+      "10 BỊCH 25CM",
+      "10 BỊCH 30Cm"
+     ]
+    },
+    {
+     "name": "Màu sắc",
+     "options": [
+      "ĐEN",
+      "TRẮNG"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 30271555174,
+     "name": "10 BỊCH 10CM,TRẮNG",
+     "tierIndex": [
+      0,
+      1
+     ],
+     "options": [
+      "10 BỊCH 10CM",
+      "TRẮNG"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-md41t3wvg9jw4b",
+     "priceVnd": 29999,
+     "originalPriceVnd": 29999,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 30271555175,
+     "name": "10 BỊCH 30Cm,ĐEN",
+     "tierIndex": [
+      4,
+      0
+     ],
+     "options": [
+      "10 BỊCH 30Cm",
+      "ĐEN"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-md41t3wvlvto3a",
+     "priceVnd": 109000,
+     "originalPriceVnd": 125000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 30271555170,
+     "name": "10 BỊCH 15CM,TRẮNG",
+     "tierIndex": [
+      1,
+      1
+     ],
+     "options": [
+      "10 BỊCH 15CM",
+      "TRẮNG"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-md41t3wvho4ca0",
+     "priceVnd": 62000,
+     "originalPriceVnd": 65000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 30271555169,
+     "name": "10 BỊCH 25CM,TRẮNG",
+     "tierIndex": [
+      3,
+      1
+     ],
+     "options": [
+      "10 BỊCH 25CM",
+      "TRẮNG"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-md41t3wvkh9836",
+     "priceVnd": 92000,
+     "originalPriceVnd": 99000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 30271555168,
+     "name": "10 BỊCH 20CM,TRẮNG",
+     "tierIndex": [
+      2,
+      1
+     ],
+     "options": [
+      "10 BỊCH 20CM",
+      "TRẮNG"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-md41t3wvj2os48",
+     "priceVnd": 69000,
+     "originalPriceVnd": 77000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 30271555171,
+     "name": "10 BỊCH 10CM,ĐEN",
+     "tierIndex": [
+      0,
+      0
+     ],
+     "options": [
+      "10 BỊCH 10CM",
+      "ĐEN"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-md41t3wvg9jw4b",
+     "priceVnd": 29999,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 30271555173,
+     "name": "10 BỊCH 30Cm,TRẮNG",
+     "tierIndex": [
+      4,
+      1
+     ],
+     "options": [
+      "10 BỊCH 30Cm",
+      "TRẮNG"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-md41t3wvlvto3a",
+     "priceVnd": 109000,
+     "originalPriceVnd": 125000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 30271555172,
+     "name": "10 BỊCH 25CM,ĐEN",
+     "tierIndex": [
+      3,
+      0
+     ],
+     "options": [
+      "10 BỊCH 25CM",
+      "ĐEN"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-md41t3wvkh9836",
+     "priceVnd": 92000,
+     "originalPriceVnd": 99000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 30271555176,
+     "name": "10 BỊCH 15CM,ĐEN",
+     "tierIndex": [
+      1,
+      0
+     ],
+     "options": [
+      "10 BỊCH 15CM",
+      "ĐEN"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-md41t3wvho4ca0",
+     "priceVnd": 62000,
+     "originalPriceVnd": 65000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 30271555167,
+     "name": "10 BỊCH 20CM,ĐEN",
+     "tierIndex": [
+      2,
+      0
+     ],
+     "options": [
+      "10 BỊCH 20CM",
+      "ĐEN"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-md41t3wvj2os48",
+     "priceVnd": 69000,
+     "originalPriceVnd": 77000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108591
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "1145688:7000901953",
+   "shopId": "1145688",
+   "itemId": "7000901953",
+   "sourceUrl": "https://shopee.vn/product/1145688/7000901953",
+   "title": "Kệ đựng bút DecorMe kệ bút ống đựng bút 4 ngăn basic BW hộp cắm bút để bàn nhiều ngăn Muji văn phòng phẩm combo kệ bút",
+   "description": "Kệ đựng bút DecorMe ống đựng bút 4 ngăn basic BW hộp cắm bút để bàn nhiều ngăn đa năng Muji văn phòng phẩm\n\n\nLink sp gồm:\n1. Kệ nhựa đựng bút 4 ngăn chéo và ống tròn\n- Chất liệu: nhựa trong \n- Phân loại: kệ đựng bút, ống tròn. \n- Kích thước: \n+ Nhiều ngăn nhỏ cao 20cm; sâu 9cm; rộng 5cm\n+ Nhiều ngăn lớn: cao 20 cm; sâu 9 cm; rộng 7cm\n+ Ống tròn: cao 10cm; đường kính 7cm\n- Màu : đen mờ , trắng mờ\n* NOTE: Đối với dòng ỐNG TRÒN do chất liệu làm ống bút là dòng nhựa sần, không trơn nên nhìn kỹ sẽ có các đường nét trên ống nhưng KHÔNG PHẢI XƯỚC nhé các bạn. Khi sản xuất xong ống bút đã có các đường nét đó.\n\n2. Ống bút nhựa Mica vuông\n- Quy cách đóng gói: 1 Hộp \n- Kích thước 10,5x7x7\n- Chất liệu: nhựa mica trong suốt\n3 . Hộp Nhựa Vuông\n- Quy cách đóng gói: 1 Hộp \n- Kích thước 10,4x9,5x7,7\n- Chất liệu: nhựa nhám\n4. Khay khút 3 ngăn mica\n- Màu Sắc: Trắng và Đen\n- Kích thước: 13x9.5x8.5cm\n- Chất Liệu: nhựa mica trong suốt\n\nHỘP ĐỰNG BÚT VÀ ĐỒ VĂN PHÒNG PHẨM\nMột trong những item không thể không kể đến trong góc học tập, làm việc của các\nThiết kế nhỏ gọn giúp bạn để các vật dụng văn phòng một cách gọn gàng. Được làm bằng chất liệu dày dặn; cứng cáp; bền đẹp cho thời gian sử dụng dài lâu. Giỏ đựng bút kiểu dáng xinh xắn sẽ là một vật trang trí độc đáo trên bàn làm việc của bạn.\n\nDECORME CAM KẾT\n✅ Đảm bảo chất lượng 100%\n✅ Hàng được kiểm tra kĩ càng, cẩn thận và tư vấn nhiệt tình trước khi gói hàng giao cho Quý Khách\n✅ Giao hàng trên toàn quốc, nhận hàng trả tiền\n✅ Luôn có đội ngũ trực tin nhắn Tư vấn, chăm sóc và giải đáp thắc mắc - HOÀN TOÀN MIỄN PHÍ\n✅ Hỗ trợ đổi trả theo quy định của Shopee \n\n❗LƯU Ý: Quý khách vui lòng QUAY VIDEO khi bóc đơn hàng để khiếu nại với shop khi sản phẩm có vấn đề. Shop sẽ không giải quyết khiếu nại khi KHÔNG CÓ VIDEO.\nDo màn hình và điều kiện ánh sáng khác nhau, màu sắc thực tế của sản phẩm có thể chênh lệch khoảng 3-5%\nDECORME CẢM ƠN QUÝ KHÁCH ĐÃ TIN TƯỞNG VÀ ỦNG HỘ !\n\nDECORME CẢM ƠN QUÝ KHÁCH ĐÃ TIN TƯỞNG VÀ ỦNG HỘ !\n#hộpbút #ốngđựngbút #kệbút #đồdùngvănphòng #sắpxếpđồđạc #hộpđựngbút",
+   "brand": null,
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Thiết Bị Trường Học",
+    "Hộp Bút"
+   ],
+   "categoryIds": [
+    100638,
+    100732,
+    101359
+   ],
+   "priceVnd": 28500,
+   "priceMaxVnd": 40800,
+   "originalPriceVnd": 35000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m0y6044hx06l6b",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-ll00ihkurruzb1",
+    "https://down-vn.img.susercontent.com/file/5cbe637cee1701a8b73225ad71b6ef1a",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-22100-z13wl3thj8iv7c",
+    "https://down-vn.img.susercontent.com/file/a3f3ad57e1f13ea72e4b7de5ba400642",
+    "https://down-vn.img.susercontent.com/file/43cbf5c42d50b1a283ff650f5996de99",
+    "https://down-vn.img.susercontent.com/file/1475f5ab66ef9318e6d6c2202d49df6a",
+    "https://down-vn.img.susercontent.com/file/fd9dee9f2233bf2d6ab32485b975c457",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-7r98o-lvmji9peh0rzc0"
+   ],
+   "tierVariations": [
+    {
+     "name": "màu",
+     "options": [
+      "Trắng nhiều ngăn lớn",
+      "Đen nhiều ngăn nhỏ",
+      "Đen nhiều ngăn lớn",
+      "ÔB lúa mạch Be nhỏ",
+      "ÔB lúa mạch X.Lá nhỏ",
+      "ÔB lúa mạch Hồng nhỏ",
+      "Trắng nhiều ngăn nhỏ"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 200146843521,
+     "name": "Trắng nhiều ngăn lớn",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "Trắng nhiều ngăn lớn"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/5b7fd19e9529f1b69bccf37c54135267",
+     "priceVnd": 40800,
+     "originalPriceVnd": 60000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 200146843524,
+     "name": "Đen nhiều ngăn nhỏ",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "Đen nhiều ngăn nhỏ"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/c8630ff104257a1a9a94b31449ab4bc1",
+     "priceVnd": 28500,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 222841042424,
+     "name": "ÔB lúa mạch X.Lá nhỏ",
+     "tierIndex": [
+      4
+     ],
+     "options": [
+      "ÔB lúa mạch X.Lá nhỏ"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lvv7xc0uo2xlca",
+     "priceVnd": 28500,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 222841042426,
+     "name": "ÔB lúa mạch Hồng nhỏ",
+     "tierIndex": [
+      5
+     ],
+     "options": [
+      "ÔB lúa mạch Hồng nhỏ"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lvv7xc0uqw2h0c",
+     "priceVnd": 28500,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 128915162374,
+     "name": "ÔB lúa mạch Be nhỏ",
+     "tierIndex": [
+      3
+     ],
+     "options": [
+      "ÔB lúa mạch Be nhỏ"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lua4obpx0ro1f8",
+     "priceVnd": 28500,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 190146843704,
+     "name": "Trắng nhiều ngăn nhỏ",
+     "tierIndex": [
+      6
+     ],
+     "options": [
+      "Trắng nhiều ngăn nhỏ"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/d2ebe670de7d9a9ae9a2cb0d22fecfdc",
+     "priceVnd": 35000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 190146843710,
+     "name": "Đen nhiều ngăn lớn",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "Đen nhiều ngăn lớn"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/8d2925a96c00ef9985891c4d4ff9f0c0",
+     "priceVnd": 40800,
+     "originalPriceVnd": 60000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108591
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "55301979:16319925131",
+   "shopId": "55301979",
+   "itemId": "16319925131",
+   "sourceUrl": "https://shopee.vn/product/55301979/16319925131",
+   "title": "Tấm nhựa mica trong suốt A4 20x30cm (1.2mm, 1.8mm, 3mm, 5mm, 7mm) handmade",
+   "description": "📌📌LƯU Ý: Mica có sai số -+2mm. Các A5, A4 shop cắt kích thước không chuẩn như giấy trắng (khách vui lòng cân nhắc ạ)\n\n\nTấm nhựa mica kiếng trong\n\nĐộ dày: 1.2mm, 1,8mm, 3mm, 5mm\n\nKích thước: 15x20cm, 20x20cm, 20x30cm,30x30cm\n\nMàu sắc: Trong suốt\n\nCông dụng dùng để làm cửa kiếng mô hình, làm biển quảng cáo, bảng hiệu, hộp đèn, bể cá ...\n\nTấm nhựa mica có thể uốn cong với độ uốn cong lên đến 35% tùy thuộc theo độ dày của tấm\n\nAcrylic (nhựa trong suốt), còn gọi là Acrylic glass (kính thủy tinh). Tấm Acrylic được sản xuất bởi vật chất thuộc nhóm silicat lớp bao gồm các loại vật liệu có mối liên kết chặt chẽ, có tính cát khai cơ bản hoàn toàn.\n\nKhả năng xuyên sáng đạt đến 98% khiến mọi tia sáng đều thể hiện rõ nét\n\nChất liệu có thể chịu được nhiệt độ cao, hạn chế bị ăn mòn và ít ảnh hưởng từ tác động môi trường.\n\nĐặc tính của tấm Mica xuyên sáng không dẫn điện, không dẫn nhiệt. Người thi công dễ dàng tạo hình sản phẩm đa dạng.\n\nBên cạnh những ưu điểm trên, nhựa Mica vẫn tồn tại một số hạn chế như dễ bị trầy xước, có thể vở khi chịu va đập quá mạnh. Đây cũng chính là lưu ý quan trọng để chúng ta biết cách gia công, sử dụng tấm nhựa Mica hợp lý. \n\n\n#biamica #hanmade #mica #bìamica #bìamôhình #tấmmicatrongsuốt #acrylic",
+   "brand": null,
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Thiết Bị Trường Học",
+    "Khác"
+   ],
+   "categoryIds": [
+    100638,
+    100732,
+    101360
+   ],
+   "priceVnd": 13318,
+   "priceMaxVnd": 66150,
+   "originalPriceVnd": 13318,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mrmg6nogx6o05f",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mrmg6g9k07wo6b",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mrmg6nogvs3k51",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mrmg7gg17jlw18",
+    "https://down-vn.img.susercontent.com/file/446deef4edccfd8577ac705e32045b1a",
+    "https://down-vn.img.susercontent.com/file/2ce7469c7bc04805e8e2b1902fcd388b",
+    "https://down-vn.img.susercontent.com/file/a7064ab1df41cb3001de7d4a85619042",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-8258o-mqnbiutoxn9q04",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxkf8js5kuca8"
+   ],
+   "tierVariations": [
+    {
+     "name": "Độ dày",
+     "options": [
+      "1.2MM_BÌA MICA",
+      "1.8MM_BÌA MICA",
+      "3MM_BÌA MICA",
+      "5MM_BÌA MICA",
+      "7MM_BÌA MICA"
+     ]
+    },
+    {
+     "name": "Kích thước",
+     "options": [
+      "COMBO 3TẤM_10X10CM",
+      "COMBO 3TẤM_10X15CM",
+      "COMBO 2TẤM_15X20CM",
+      "A5 (15 X 20CM)",
+      "20CM X 20CM",
+      "A4 (20 X 30CM)",
+      "30CM X 30CM"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 38461766540,
+     "name": "1.8MM_BÌA MICA,A4 (20 X 30CM)",
+     "tierIndex": [
+      1,
+      5
+     ],
+     "options": [
+      "1.8MM_BÌA MICA",
+      "A4 (20 X 30CM)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxk9odrdyu138",
+     "priceVnd": 21791,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 139501072809,
+     "name": "7MM_BÌA MICA,COMBO 3TẤM_10X15CM",
+     "tierIndex": [
+      4,
+      1
+     ],
+     "options": [
+      "7MM_BÌA MICA",
+      "COMBO 3TẤM_10X15CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mnz6p17eybcx61",
+     "priceVnd": 54573,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 203752807829,
+     "name": "3MM_BÌA MICA,COMBO 3TẤM_10X10CM",
+     "tierIndex": [
+      2,
+      0
+     ],
+     "options": [
+      "3MM_BÌA MICA",
+      "COMBO 3TẤM_10X10CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxkf8js2rpga5",
+     "priceVnd": 21789,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 128623998091,
+     "name": "3MM_BÌA MICA,COMBO 3TẤM_10X15CM",
+     "tierIndex": [
+      2,
+      1
+     ],
+     "options": [
+      "3MM_BÌA MICA",
+      "COMBO 3TẤM_10X15CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxkf8js2rpga5",
+     "priceVnd": 26406,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 38461766534,
+     "name": "1.8MM_BÌA MICA,30CM X 30CM",
+     "tierIndex": [
+      1,
+      6
+     ],
+     "options": [
+      "1.8MM_BÌA MICA",
+      "30CM X 30CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxk9odrdyu138",
+     "priceVnd": 33075,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 139501072811,
+     "name": "7MM_BÌA MICA,20CM X 20CM",
+     "tierIndex": [
+      4,
+      4
+     ],
+     "options": [
+      "7MM_BÌA MICA",
+      "20CM X 20CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mnz6p17eybcx61",
+     "priceVnd": 48510,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 38461766542,
+     "name": "1.2MM_BÌA MICA,30CM X 30CM",
+     "tierIndex": [
+      0,
+      6
+     ],
+     "options": [
+      "1.2MM_BÌA MICA",
+      "30CM X 30CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxk9odrck9la5",
+     "priceVnd": 25633,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 38461766536,
+     "name": "3MM_BÌA MICA,30CM X 30CM",
+     "tierIndex": [
+      2,
+      6
+     ],
+     "options": [
+      "3MM_BÌA MICA",
+      "30CM X 30CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxkf8js2rpga5",
+     "priceVnd": 47958,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 38461766537,
+     "name": "1.2MM_BÌA MICA,A5 (15 X 20CM)",
+     "tierIndex": [
+      0,
+      3
+     ],
+     "options": [
+      "1.2MM_BÌA MICA",
+      "A5 (15 X 20CM)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxk9odrck9la5",
+     "priceVnd": 13883,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 148013639224,
+     "name": "7MM_BÌA MICA,30CM X 30CM",
+     "tierIndex": [
+      4,
+      6
+     ],
+     "options": [
+      "7MM_BÌA MICA",
+      "30CM X 30CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mnz6p17eybcx61",
+     "priceVnd": 66150,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 128623998093,
+     "name": "5MM_BÌA MICA,COMBO 3TẤM_10X10CM",
+     "tierIndex": [
+      3,
+      0
+     ],
+     "options": [
+      "5MM_BÌA MICA",
+      "COMBO 3TẤM_10X10CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxkf8js469w10",
+     "priceVnd": 28400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 405892994797,
+     "name": "5MM_BÌA MICA,COMBO 2TẤM_15X20CM",
+     "tierIndex": [
+      3,
+      2
+     ],
+     "options": [
+      "5MM_BÌA MICA",
+      "COMBO 2TẤM_15X20CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxkf8js469w10",
+     "priceVnd": 42997,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 38461766539,
+     "name": "1.2MM_BÌA MICA,20CM X 20CM",
+     "tierIndex": [
+      0,
+      4
+     ],
+     "options": [
+      "1.2MM_BÌA MICA",
+      "20CM X 20CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxk9odrck9la5",
+     "priceVnd": 14013,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 128623998096,
+     "name": "5MM_BÌA MICA,A4 (20 X 30CM)",
+     "tierIndex": [
+      3,
+      5
+     ],
+     "options": [
+      "5MM_BÌA MICA",
+      "A4 (20 X 30CM)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxkf8js469w10",
+     "priceVnd": 43016,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 38461766543,
+     "name": "1.8MM_BÌA MICA,A5 (15 X 20CM)",
+     "tierIndex": [
+      1,
+      3
+     ],
+     "options": [
+      "1.8MM_BÌA MICA",
+      "A5 (15 X 20CM)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxk9odrdyu138",
+     "priceVnd": 13318,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 48461026508,
+     "name": "3MM_BÌA MICA,A5 (15 X 20CM)",
+     "tierIndex": [
+      2,
+      3
+     ],
+     "options": [
+      "3MM_BÌA MICA",
+      "A5 (15 X 20CM)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxkf8js2rpga5",
+     "priceVnd": 17590,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 128623998095,
+     "name": "5MM_BÌA MICA,A5 (15 X 20CM)",
+     "tierIndex": [
+      3,
+      3
+     ],
+     "options": [
+      "5MM_BÌA MICA",
+      "A5 (15 X 20CM)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxkf8js469w10",
+     "priceVnd": 23748,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 48461026509,
+     "name": "3MM_BÌA MICA,20CM X 20CM",
+     "tierIndex": [
+      2,
+      4
+     ],
+     "options": [
+      "3MM_BÌA MICA",
+      "20CM X 20CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxkf8js2rpga5",
+     "priceVnd": 23446,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 128623998097,
+     "name": "5MM_BÌA MICA,COMBO 3TẤM_10X15CM",
+     "tierIndex": [
+      3,
+      1
+     ],
+     "options": [
+      "5MM_BÌA MICA",
+      "COMBO 3TẤM_10X15CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxkf8js469w10",
+     "priceVnd": 35780,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 139501072808,
+     "name": "7MM_BÌA MICA,COMBO 3TẤM_10X10CM",
+     "tierIndex": [
+      4,
+      0
+     ],
+     "options": [
+      "7MM_BÌA MICA",
+      "COMBO 3TẤM_10X10CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mnz6p17eybcx61",
+     "priceVnd": 43659,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 405892994796,
+     "name": "3MM_BÌA MICA,COMBO 2TẤM_15X20CM",
+     "tierIndex": [
+      2,
+      2
+     ],
+     "options": [
+      "3MM_BÌA MICA",
+      "COMBO 2TẤM_15X20CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxkf8js2rpga5",
+     "priceVnd": 31972,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 38461766541,
+     "name": "1.8MM_BÌA MICA,20CM X 20CM",
+     "tierIndex": [
+      1,
+      4
+     ],
+     "options": [
+      "1.8MM_BÌA MICA",
+      "20CM X 20CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxk9odrdyu138",
+     "priceVnd": 17540,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 139501072810,
+     "name": "7MM_BÌA MICA,A5 (15 X 20CM)",
+     "tierIndex": [
+      4,
+      3
+     ],
+     "options": [
+      "7MM_BÌA MICA",
+      "A5 (15 X 20CM)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mnz6p17eybcx61",
+     "priceVnd": 36382,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 148013639223,
+     "name": "7MM_BÌA MICA,A4 (20 X 30CM)",
+     "tierIndex": [
+      4,
+      5
+     ],
+     "options": [
+      "7MM_BÌA MICA",
+      "A4 (20 X 30CM)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mnz6p17eybcx61",
+     "priceVnd": 66150,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 128623998092,
+     "name": "5MM_BÌA MICA,20CM X 20CM",
+     "tierIndex": [
+      3,
+      4
+     ],
+     "options": [
+      "5MM_BÌA MICA",
+      "20CM X 20CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxkf8js469w10",
+     "priceVnd": 31540,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 405892994798,
+     "name": "7MM_BÌA MICA,COMBO 2TẤM_15X20CM",
+     "tierIndex": [
+      4,
+      2
+     ],
+     "options": [
+      "7MM_BÌA MICA",
+      "COMBO 2TẤM_15X20CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mnz6p17eybcx61",
+     "priceVnd": 66150,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 38461766535,
+     "name": "3MM_BÌA MICA,A4 (20 X 30CM)",
+     "tierIndex": [
+      2,
+      5
+     ],
+     "options": [
+      "3MM_BÌA MICA",
+      "A4 (20 X 30CM)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxkf8js2rpga5",
+     "priceVnd": 32035,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 203752807828,
+     "name": "1.2MM_BÌA MICA,COMBO 3TẤM_10X10CM",
+     "tierIndex": [
+      0,
+      0
+     ],
+     "options": [
+      "1.2MM_BÌA MICA",
+      "COMBO 3TẤM_10X10CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxk9odrck9la5",
+     "priceVnd": 13516,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 405892994795,
+     "name": "1.8MM_BÌA MICA,COMBO 2TẤM_15X20CM",
+     "tierIndex": [
+      1,
+      2
+     ],
+     "options": [
+      "1.8MM_BÌA MICA",
+      "COMBO 2TẤM_15X20CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxk9odrdyu138",
+     "priceVnd": 22050,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 128623998098,
+     "name": "1.2MM_BÌA MICA,COMBO 3TẤM_10X15CM",
+     "tierIndex": [
+      0,
+      1
+     ],
+     "options": [
+      "1.2MM_BÌA MICA",
+      "COMBO 3TẤM_10X15CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxk9odrck9la5",
+     "priceVnd": 14096,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 203752807827,
+     "name": "1.8MM_BÌA MICA,COMBO 3TẤM_10X10CM",
+     "tierIndex": [
+      1,
+      0
+     ],
+     "options": [
+      "1.8MM_BÌA MICA",
+      "COMBO 3TẤM_10X10CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxk9odrdyu138",
+     "priceVnd": 14584,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 128623998094,
+     "name": "5MM_BÌA MICA,30CM X 30CM",
+     "tierIndex": [
+      3,
+      6
+     ],
+     "options": [
+      "5MM_BÌA MICA",
+      "30CM X 30CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxkf8js469w10",
+     "priceVnd": 64496,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 38461766538,
+     "name": "1.2MM_BÌA MICA,A4 (20 X 30CM)",
+     "tierIndex": [
+      0,
+      5
+     ],
+     "options": [
+      "1.2MM_BÌA MICA",
+      "A4 (20 X 30CM)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxk9odrck9la5",
+     "priceVnd": 17088,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 128623998090,
+     "name": "1.8MM_BÌA MICA,COMBO 3TẤM_10X15CM",
+     "tierIndex": [
+      1,
+      1
+     ],
+     "options": [
+      "1.8MM_BÌA MICA",
+      "COMBO 3TẤM_10X15CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxk9odrdyu138",
+     "priceVnd": 18191,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 405892994794,
+     "name": "1.2MM_BÌA MICA,COMBO 2TẤM_15X20CM",
+     "tierIndex": [
+      0,
+      2
+     ],
+     "options": [
+      "1.2MM_BÌA MICA",
+      "COMBO 2TẤM_15X20CM"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsxk9odrck9la5",
+     "priceVnd": 17088,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108591
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "373457533:8310600766",
+   "shopId": "373457533",
+   "itemId": "8310600766",
+   "sourceUrl": "https://shopee.vn/product/373457533/8310600766",
+   "title": "{SHOP BÁN SỈ VÀ LẺ} Đủ size 2-8.8cm Khoen tròn Khoen vòng mở , làm flashcard, Gáy Sách - Album - Nhật Kí-Tài",
+   "description": "Lấy buôn KB  nhé.\nKích thước mô tả\n20mm:Đường kính vòng trong 16mm,dây độ dày 2mm,cân nặng 1.5gram\n25mm:Đường kính vòng trong 20mm,dây độ dày 2.2mm,cân nặng 2.2gram\n30mm:Đường kính vòng trong 25mm,dây độ dày 2.2mm,cân nặng 2.8gram\n35mm:Đường kính vòng trong 30mm,dây độ dày 2.2mm,cân nặng 3.9gram\n38mm:Đường kính vòng trong 32mm,dây độ dày 2.7mm,cân nặng 5.2gram\n40mm:Đường kính vòng trong 35mm,dây độ dày 2.7mm,cân nặng 6.6gram\n45mm:Đường kính vòng trong 38mm,dây độ dày 3mm,cân nặng 7gram\n50mm:Đường kính vòng trong 45mm,dây độ dày 3mm,cân nặng8.3gram\n55mm:Đường kính vòng trong 50mm,dây độ dày 3mm,cân nặng 9.2gram\n60mm:Đường kính vòng trong 55mm,dây độ dày 3mm,cân nặng 10gram\n70mm:Đường kính vòng trong 62mm,dây độ dày 3.2mm,cân nặng 13.2gram\n78mm:Đường kính vòng trong 70mm,dây độ dày 4mm,cân nặng 23.5gram\n85mm:Đường kính vòng trong 75mm,dây độ dày 4mm,cân nặng 26gram\n88mm:Đường kính vòng trong 80mm,dây độ dày 4mm,cân nặng 28gram\n__Chất liệu :Inox thép không rỉ\nLƯU Ý: GIÁ BÁN THEO CHIẾC",
+   "brand": null,
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Thiết Bị Trường Học",
+    "Khác"
+   ],
+   "categoryIds": [
+    100638,
+    100732,
+    101360
+   ],
+   "priceVnd": 9900,
+   "priceMaxVnd": 18900,
+   "originalPriceVnd": 9900,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/6be6fefea5743a05c7c05cca828c5ea0",
+    "https://down-vn.img.susercontent.com/file/01670e08a63232119842a7aab80d8bee",
+    "https://down-vn.img.susercontent.com/file/2cf5c211d36d09c63bba0010abc43e4a",
+    "https://down-vn.img.susercontent.com/file/dd2e5dae3f06ff2d4596fa251236ffd3",
+    "https://down-vn.img.susercontent.com/file/cba0f9b3cfe897d376222f57a9a39542",
+    "https://down-vn.img.susercontent.com/file/ddbc32dde02458a8840f56462596334a",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-8257z-mqldopysjqbx36",
+    "https://down-vn.img.susercontent.com/file/9a50b6d11a143bc639aea68bbebee9a3"
+   ],
+   "tierVariations": [
+    {
+     "name": "ĐK Ngoài",
+     "options": [
+      "20mm-10 vòng",
+      "25mm-10 vòng",
+      "30mm-10 vòng",
+      "35mm-10 vòng",
+      "38mm-10 vòng",
+      "40mm-10 vòng",
+      "45mm-5 vòng",
+      "50mm-5 vòng",
+      "55mm-5 vòng",
+      "60mm-5 vòng",
+      "70mm-5 vòng",
+      "78mm-2 vòng",
+      "85mm-2 vòng",
+      "88mm-2 vòng"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 45309995417,
+     "name": "38mm-10 vòng",
+     "tierIndex": [
+      4
+     ],
+     "options": [
+      "38mm-10 vòng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cbff5ba3e2a355fac0189247898f2eb3",
+     "priceVnd": 16562,
+     "originalPriceVnd": 18900,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 45309995424,
+     "name": "55mm-5 vòng",
+     "tierIndex": [
+      8
+     ],
+     "options": [
+      "55mm-5 vòng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/479b0d787ada3d9d50e3ab076415c99f",
+     "priceVnd": 14900,
+     "originalPriceVnd": 14900,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 45309995414,
+     "name": "78mm-2 vòng",
+     "tierIndex": [
+      11
+     ],
+     "options": [
+      "78mm-2 vòng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/c9080429a195e40901f3465d4f75b75b",
+     "priceVnd": 9900,
+     "originalPriceVnd": 9900,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 45309995426,
+     "name": "88mm-2 vòng",
+     "tierIndex": [
+      13
+     ],
+     "options": [
+      "88mm-2 vòng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cda4fe565ed6a736cf0b1ec695b39976",
+     "priceVnd": 14900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 45309995415,
+     "name": "20mm-10 vòng",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "20mm-10 vòng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/b4006bf0795569a7f3ac50ae50981e39",
+     "priceVnd": 14900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 45309995423,
+     "name": "45mm-5 vòng",
+     "tierIndex": [
+      6
+     ],
+     "options": [
+      "45mm-5 vòng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/38c42a302a5dac4f3c490e550ab543ae",
+     "priceVnd": 12900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 45309995422,
+     "name": "85mm-2 vòng",
+     "tierIndex": [
+      12
+     ],
+     "options": [
+      "85mm-2 vòng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/ba05fe3bfa9c4d693afeb7af235e8a23",
+     "priceVnd": 10900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 45309995419,
+     "name": "70mm-5 vòng",
+     "tierIndex": [
+      10
+     ],
+     "options": [
+      "70mm-5 vòng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/822da8b4bfffd1492dbe9f1f9db8ab94",
+     "priceVnd": 17900,
+     "originalPriceVnd": 17900,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 45309995420,
+     "name": "30mm-10 vòng",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "30mm-10 vòng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/bf0295f0d14cdaaedda0f71259000917",
+     "priceVnd": 14900,
+     "originalPriceVnd": 15900,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 45309995418,
+     "name": "50mm-5 vòng",
+     "tierIndex": [
+      7
+     ],
+     "options": [
+      "50mm-5 vòng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/d9d56b9948c6b71287417397db915457",
+     "priceVnd": 11900,
+     "originalPriceVnd": 13900,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 45309995427,
+     "name": "35mm-10 vòng",
+     "tierIndex": [
+      3
+     ],
+     "options": [
+      "35mm-10 vòng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/6dc1737830a9f43659264eb2657c320c",
+     "priceVnd": 17900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 45309995428,
+     "name": "60mm-5 vòng",
+     "tierIndex": [
+      9
+     ],
+     "options": [
+      "60mm-5 vòng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/81a5554469afa2af94b7715c9adb5708",
+     "priceVnd": 14900,
+     "originalPriceVnd": 16900,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 45309995421,
+     "name": "40mm-10 vòng",
+     "tierIndex": [
+      5
+     ],
+     "options": [
+      "40mm-10 vòng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/64d8c3694e8473384ff7d02da58310f5",
+     "priceVnd": 18900,
+     "originalPriceVnd": 19900,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 45309995416,
+     "name": "25mm-10 vòng",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "25mm-10 vòng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/49337fa1b2ec1a2d57832688d98ac261",
+     "priceVnd": 15900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108591
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "710657062:22339364809",
+   "shopId": "710657062",
+   "itemId": "22339364809",
+   "sourceUrl": "https://shopee.vn/product/710657062/22339364809",
+   "title": "Combo 10 Dao rọc giấy nhỏ mini vỏ thép, lưỡi dao sắc bén, chất liệu cứng cáp, có móc kẹp tiện dụng",
+   "description": "Bạn đồng hành cùng mọi gia đình!!! \n✓  Giao hàng nhanh chóng, ship 100% trên toàn quốc\n✓  Shop luôn sẵn sàng tư vấn, hỗ trợ khách hàng giải đáp thắc mắc những vấn đề về sản phẩm\n✓  Được đổi trả khi shop giao sai mẫu, sai màu, sp bị lỗi\n✓ Chuyên cung cấp các sản phẩm chất lượng cao và cực kỳ hữu ích cho cuộc sống của mỗi gia đình. \n✓ Tiết kiệm thời gian,công sức trong việc chăm lo nhà cửa để bạn có thể dành nhiều thời gian hơn cho những người yêu thương.\n👉 Lưu ý: Quý khách hàng vui lòng QUAY VIDEO khi nhận và bóc hàng để tiện cho việc khiếu nại và thắc mắc\n💞 Shop phân loại nhiều sản phẩm, khách hàng mua kèm nhiều sản phẩm chung đơn hàng để đủ điều kiện nhận được ưu đãi từ shopee\n___________________________________________\n✅ THÔNG TIN SẢN PHẨM : \n - Kích thước : 13 x 1.2 cm\n - Kích thước lưỡi dao : 83mm x 9mm\n - Trọng lượng : 30g\n- Chất liệu hợp kim thép\n- Lưỡi dao được làm từ thép cứng, mỏng & rất sắc có thể trượt để thay đổi độ dài ngắn của lưỡi dao sao cho phù hợp với công việc.\nHashtag: #dao #daorocgiay #daorocgiaynho #daorocgiaymini #catgiay #rocgiay #dungcucatgiay #daorocgiaythep #daorocgiaytiendung #daorocgiaysieuben #vanphongpham #daocatgiay\n                ⇨☆☆Cảm ơn bạn đã tin tưởng mua hàng tại Shop - Chúng tôi luôn sẵn sàng phục vụ☆☆⇦",
+   "brand": null,
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Thiết Bị Trường Học",
+    "Dao Rọc Giấy & Máy Cắt Giấy"
+   ],
+   "categoryIds": [
+    100638,
+    100732,
+    101345
+   ],
+   "priceVnd": 18200,
+   "priceMaxVnd": 35000,
+   "originalPriceVnd": 20000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lzu03aawbdsx11",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lfow41ly4cxh42",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lfow41lycsc545",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lfow41ly5rhxd6",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lfow41ly762d43",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lfow41ly9z7962",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lfow41ly8kmt6d",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lfow41lybdrp25",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lztzrywyim5d10"
+   ],
+   "tierVariations": [
+    {
+     "name": "PHÂN LOẠI",
+     "options": [
+      "1 RỌC GIẤY NHỎ◾B464",
+      "5 RỌC GIẤY NHỎ◾B464",
+      "10 RỌC GIẤY NHỎ◾B464",
+      "DAO R.GIẤY LỚN◾B463",
+      "10LƯỠI DAO LỚN◾B462"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 295992301676,
+     "name": "5 RỌC GIẤY NHỎ◾B464",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "5 RỌC GIẤY NHỎ◾B464"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-md4bxtrh9t1b0c",
+     "priceVnd": 20000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 295992301677,
+     "name": "10 RỌC GIẤY NHỎ◾B464",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "10 RỌC GIẤY NHỎ◾B464"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-md4bxztue9p805",
+     "priceVnd": 35000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 295992301678,
+     "name": "DAO R.GIẤY LỚN◾B463",
+     "tierIndex": [
+      3
+     ],
+     "options": [
+      "DAO R.GIẤY LỚN◾B463"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mc937uca1yv07f",
+     "priceVnd": 16000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 295992301679,
+     "name": "10LƯỠI DAO LỚN◾B462",
+     "tierIndex": [
+      4
+     ],
+     "options": [
+      "10LƯỠI DAO LỚN◾B462"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mc938iad0ev9b1",
+     "priceVnd": 18200,
+     "originalPriceVnd": 20000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 295992301675,
+     "name": "1 RỌC GIẤY NHỎ◾B464",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "1 RỌC GIẤY NHỎ◾B464"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mczua0pe9fvgdf",
+     "priceVnd": 10000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108591
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "108470748:23132420123",
+   "shopId": "108470748",
+   "itemId": "23132420123",
+   "sourceUrl": "https://shopee.vn/product/108470748/23132420123",
+   "title": "[Giá Sỉ] Bộ 10 Thẻ Đeo Tên Nhân Viên, Thẻ nhà báo, học sinh,sinh viên - Dây kẹp thẻ, dây giọt lệ nhiều màu sắc kích cỡ",
+   "description": "- Thẻ đeo có bề mặt trong suốt giúp dễ hiển thị thông tin tấm trên thẻ nhân viên. Nó vừa giúp bạn bảo quản thẻ sạch sẽ, không bị rách hay trầy xước vừa tạo nét chỉnh chu trong bộ trang phục.\n- Sản phẩm thẻ đeo bằng nhựa cứng rất phổ biến trong giới văn phòng, học đường. Bảng tên được sản xuất từ chất liệu nhựa cao cấp, đeo nhẹ, dùng được trong thời gian dài, đặc biệt viền được dập máy khá chắc chắn và đảm bảo tính thẩm mỹ.\nThiết kế dạng bảng ngang và dọc, kích cỡ thông dụng, dễ luồn thẻ vào bên trong.\nNgoài ra, văn phòng phẩm Fast còn có các loại thẻ khác như thẻ dẻo, thẻ zipper với 2 loại ngang dọc cùng nhiều kích thước khác nhau cho khách hàng lựa chọn.\n+ THẺ NHỰA DẺO\n- Thẻ nhựa dẻo (dọc)\nKích thước bao viền: 7 x 11 cm\nKích thước lọt lòng: 6 x 9 cm\n- Thẻ nhựa dẻo (ngang)\nKích thước bao viền: 7,5 x 10,2 cm\nKích thước lọt lòng: 6 x 8,5 cm\n+ THẺ ZIPPER DỌC\n- Loại nhỏ 107\nKích thước bao viền: 6,5 x 11,5 cm\nKích thước lọt lòng: 6 x 8,5 cm\n- Loại lớn 207\nKích thước bao viền: 8,5 x 13,5 cm \nKích thước lọt lòng: 7,5 x 11 cm\n+ THẺ ZIPPER NGANG\n- Loại nhỏ 108\nKích thước bao viền: 8 x 10 cm\nKích thước lọt lòng: 6 x 9 cm\n- Loại lớn 208\nKích thước bao viền: 9,5 x 11,5 cm \nKích thước lọt lòng: 7 x 11 cm\n+ Thẻ nhà báo 503 \n- Kích thước bao viền : 16x10,5cm\n- Kích thước lọt lòng : 13x9,5cm\n\nKhách hàng lựa chọn các sản phẩm của shop em sẽ được cam kết: \nSản phẩm chính hãng, nguồn gốc rõ ràng và chất lượng đạt tiêu chuẩn. \nBảo hành theo quy định của nhà sản xuất. \nGiá cả hợp lý, Cạnh tranh nhất thị trường\nHỗ trợ đổi trả hàng cho những sản phẩm bị thiếu.",
+   "brand": null,
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Thiết Bị Trường Học",
+    "Dây Đeo Thẻ & Thẻ Tên"
+   ],
+   "categoryIds": [
+    100638,
+    100732,
+    101349
+   ],
+   "priceVnd": 16000,
+   "priceMaxVnd": 35000,
+   "originalPriceVnd": 16000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134201-23030-f3qbffkahpovef",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-23030-o2qbffkahpov7c",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-23030-n13tmyi9gpov26",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-23030-ngvar5pxhpov61",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-23030-b41gtbkahpovfa",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-23030-jdeoakf4hpovd0",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-23030-o0c31hx6hpov23",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-23030-41hea4p9gpovc6",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-23030-1ioykln1hpov7c"
+   ],
+   "tierVariations": [
+    {
+     "name": "Kiểu",
+     "options": [
+      "10 Thẻ 107 Dọc",
+      "10 Thẻ 108 ngang",
+      "10 Thẻ 208 Ngang",
+      "10 Thẻ  207 Dọc",
+      "Bộ 10 Thẻ 108 + Dây",
+      "Bộ 10 Thẻ 107 + Dây",
+      "Bộ 10 Thẻ 207 + Dây",
+      "Bộ 10 Thẻ 208 + Dây",
+      "10 Thẻ nhà báo 503",
+      "Bộ 10 Kẹp cài ngực",
+      "10 Dây giọt lệ",
+      "10 Dây thẻ lụa",
+      "10 Dây Vàng",
+      "10 Dây Đen",
+      "10 Dây Đỏ",
+      "10 Dây Xanh lá",
+      "10 Dây Cam"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 204299436550,
+     "name": "10 Dây Vàng",
+     "tierIndex": [
+      12
+     ],
+     "options": [
+      "10 Dây Vàng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lgvw97uv0uer0a",
+     "priceVnd": 16000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 146729210348,
+     "name": "10 Thẻ  207 Dọc",
+     "tierIndex": [
+      3
+     ],
+     "options": [
+      "10 Thẻ  207 Dọc"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134201-23030-jdeoakf4hpovd0",
+     "priceVnd": 26000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 146729210354,
+     "name": "10 Dây giọt lệ",
+     "tierIndex": [
+      10
+     ],
+     "options": [
+      "10 Dây giọt lệ"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134201-23030-nkmyyk6fhpov8d",
+     "priceVnd": 35000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 146729210355,
+     "name": "10 Thẻ 107 Dọc",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "10 Thẻ 107 Dọc"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134201-23030-1ioykln1hpov7c",
+     "priceVnd": 18000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 204299436554,
+     "name": "10 Dây Cam",
+     "tierIndex": [
+      16
+     ],
+     "options": [
+      "10 Dây Cam"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lgvw97uv6gojd9",
+     "priceVnd": 16000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 146729210351,
+     "name": "10 Thẻ 208 Ngang",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "10 Thẻ 208 Ngang"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134201-23030-o0c31hx6hpov23",
+     "priceVnd": 26000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 146729210356,
+     "name": "Bộ 10 Thẻ 207 + Dây",
+     "tierIndex": [
+      6
+     ],
+     "options": [
+      "Bộ 10 Thẻ 207 + Dây"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134201-23030-403bd1dikbovfe",
+     "priceVnd": 35000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 204299436552,
+     "name": "10 Dây Xanh lá",
+     "tierIndex": [
+      15
+     ],
+     "options": [
+      "10 Dây Xanh lá"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lgvw97uv5243c9",
+     "priceVnd": 16000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 146729210350,
+     "name": "Bộ 10 Kẹp cài ngực",
+     "tierIndex": [
+      9
+     ],
+     "options": [
+      "Bộ 10 Kẹp cài ngực"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134201-23030-vmt8358fhpov03",
+     "priceVnd": 25000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 146729210353,
+     "name": "Bộ 10 Thẻ 208 + Dây",
+     "tierIndex": [
+      7
+     ],
+     "options": [
+      "Bộ 10 Thẻ 208 + Dây"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134201-23030-frkijzhikbov48",
+     "priceVnd": 35000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 146729210347,
+     "name": "Bộ 10 Thẻ 107 + Dây",
+     "tierIndex": [
+      5
+     ],
+     "options": [
+      "Bộ 10 Thẻ 107 + Dây"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134201-23030-bwxsy4j5abov4e",
+     "priceVnd": 25000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 146729210352,
+     "name": "10 Thẻ 108 ngang",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "10 Thẻ 108 ngang"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134201-23030-ngvar5pxhpov61",
+     "priceVnd": 18000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 204299436553,
+     "name": "10 Dây Đỏ",
+     "tierIndex": [
+      14
+     ],
+     "options": [
+      "10 Dây Đỏ"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lgvw97uv3njn8a",
+     "priceVnd": 16000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 146729210357,
+     "name": "10 Dây thẻ lụa",
+     "tierIndex": [
+      11
+     ],
+     "options": [
+      "10 Dây thẻ lụa"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134201-23030-jl1ap3obipov8e",
+     "priceVnd": 16000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 146729210349,
+     "name": "10 Thẻ nhà báo 503",
+     "tierIndex": [
+      8
+     ],
+     "options": [
+      "10 Thẻ nhà báo 503"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134201-23030-41hea4p9gpovc6",
+     "priceVnd": 30000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 204299436551,
+     "name": "10 Dây Đen",
+     "tierIndex": [
+      13
+     ],
+     "options": [
+      "10 Dây Đen"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lgvw97uv28z7e9",
+     "priceVnd": 16000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 146729210358,
+     "name": "Bộ 10 Thẻ 108 + Dây",
+     "tierIndex": [
+      4
+     ],
+     "options": [
+      "Bộ 10 Thẻ 108 + Dây"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134201-23030-2dus5apikbove5",
+     "priceVnd": 25000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108591
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "563541817:19153786093",
+   "shopId": "563541817",
+   "itemId": "19153786093",
+   "sourceUrl": "https://shopee.vn/product/563541817/19153786093",
+   "title": "Letit | 🖤【New】Hộp Bút Kẻ Caro Hàn Quốc 🖤 Dung Lượng Lớn - Túi Đựng Bút Học Sinh",
+   "description": "🤗💕Welcome to Letit ~\n\n⚡️⚡️⚡️Please be advised that the sole product offered is the pencil case. ⚡️⚡️⚡️\n⚡️⚡️⚡️Any additional items pictured are intended for decorative staging only and are not included.⚡️⚡️⚡️\n\n🚚Vận chuyển nhanh chóng✔️\n📦Hàng sẵn sàng tại VN✔️\n\n📐Kích thước: \nBàn cờ : 20*10cm\nTrong suốt: 20*8*3cm\nCún con : 18*8*6.5cm\nGấu dâu :18*7*8cm\n      \n🎨Màu sắc: đen\n⚖️Trọng lượng: 6g\n🌈Chất liệu: PVC + Canvas\n🎀Công suất: 30-40 bút\n\n🩵Sức Chứa Lớn: Có thể chứa nhiều bút và dụng cụ học tập khác\n🩵Phong Cách Hàn Quốc: Thiết kế hiện đại, phù hợp với xu hướng thời trang\n🩵Chất Liệu Bền Bỉ: Bền đẹp, sử dụng lâu dài\n\nฅ’ω’ฅ ฅ ‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒‒\n\n🥳Kính chào quý khách!🥳\nLogistics thường đến trong 10-15 ngày.\nXin vui lòng không cho ý kiến xấu một cách dễ dàng, xin vui lòng liên hệ với chúng tôi nếu bạn có bất kỳ câu hỏi nào.\nNếu bạn thích cửa hàng, bạn có thể chú ý đến nó hơn. Nó mới theo thời gian. Cảm ơn bạn ~🥰🥰\n\n⚠️Đo thủ công có lỗi, kích thước chỉ để tham khảo\n⚠️Do ánh sáng chụp và góc chụp khác nhau, sẽ có một chút khác biệt về màu sắc, không thuộc về vấn đề chất lượng.  ",
+   "brand": null,
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Thiết Bị Trường Học",
+    "Hộp Bút"
+   ],
+   "categoryIds": [
+    100638,
+    100732,
+    101359
+   ],
+   "priceVnd": 19800,
+   "priceMaxVnd": 52800,
+   "originalPriceVnd": 30300,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-m9nwv601vb8y52",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-m8a4da4e3w1e25",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7qukw-lj6by5jm09di60",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-lmpgqvbeggys80",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7qukw-lj6by5jm1nxy2e",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-lmjp79hx4an8d5",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-lkq6cwcrod0x64",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-lmpgqvbet42se3"
+   ],
+   "tierVariations": [
+    {
+     "name": "Màu sắc",
+     "options": [
+      "Capybara",
+      "Pochacco B",
+      "Chó con",
+      "Dâu tây gấu",
+      "Pochacco 🏁",
+      "Pochacco🖤",
+      "🖤C-đen",
+      "🩵C-xanh lam",
+      "🩷C-màu hồng",
+      "🌼Bông hoa",
+      "🌼Trắng",
+      "Sang trọng màu hồng",
+      "Sang trọng màu xanh",
+      "Sang trọng màu trắng",
+      "Sang trọng màu tím",
+      "🎀001",
+      "🎀002",
+      "🎀004",
+      "🌈Hành tinh Thỏ",
+      "🌈Cỏ bốn lá",
+      "🌈Cung đen",
+      "🌈Nơ hồng",
+      "🌈Con mèo cá",
+      "🌈Ruy-băng Rabbit",
+      "🌈Chấm bi mèo",
+      "🌈Strawberry Cat",
+      "🌈Star Cat",
+      "🌼#01",
+      "🌼#02",
+      "🌼#05",
+      "🤍001",
+      "🤍002",
+      "🤍003",
+      "🤍004",
+      "🤍005",
+      "🤍006",
+      "🤍007",
+      "🤍008",
+      "🤍009",
+      "🤍010",
+      "🤍011",
+      "🤍012",
+      "💎"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 361050162181,
+     "name": "🤍003",
+     "tierIndex": [
+      32
+     ],
+     "options": [
+      "🤍003"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mvpgnhlilp1j81",
+     "priceVnd": 20800,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 187339482992,
+     "name": "🩷C-màu hồng",
+     "tierIndex": [
+      8
+     ],
+     "options": [
+      "🩷C-màu hồng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-lsc31fxpjly5f4",
+     "priceVnd": 26500,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 361050162184,
+     "name": "🤍006",
+     "tierIndex": [
+      35
+     ],
+     "options": [
+      "🤍006"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mvpgn59q2lmw3a",
+     "priceVnd": 20800,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 241413030548,
+     "name": "Sang trọng màu tím",
+     "tierIndex": [
+      14
+     ],
+     "options": [
+      "Sang trọng màu tím"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/sg-11134201-7rdwz-lz5pjes6j7hmff",
+     "priceVnd": 25800,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 265775355518,
+     "name": "🌈Hành tinh Thỏ",
+     "tierIndex": [
+      18
+     ],
+     "options": [
+      "🌈Hành tinh Thỏ"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mefjvjaczbb808",
+     "priceVnd": 29800,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 148381255398,
+     "name": "Pochacco🖤",
+     "tierIndex": [
+      5
+     ],
+     "options": [
+      "Pochacco🖤"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-lm5exjdekaaq7e",
+     "priceVnd": 20800,
+     "originalPriceVnd": 39000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 241413030546,
+     "name": "Sang trọng màu xanh",
+     "tierIndex": [
+      12
+     ],
+     "options": [
+      "Sang trọng màu xanh"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/sg-11134201-7rdxb-lz5pj789l3wn0c",
+     "priceVnd": 25800,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 241413030545,
+     "name": "Sang trọng màu hồng",
+     "tierIndex": [
+      11
+     ],
+     "options": [
+      "Sang trọng màu hồng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/sg-11134201-7rdyl-lz5pj5dobyyf28",
+     "priceVnd": 25800,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 361050162182,
+     "name": "🤍004",
+     "tierIndex": [
+      33
+     ],
+     "options": [
+      "🤍004"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mvpgnmzh9jic0a",
+     "priceVnd": 20800,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 341562249515,
+     "name": "🌈Strawberry Cat",
+     "tierIndex": [
+      25
+     ],
+     "options": [
+      "🌈Strawberry Cat"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mtqes3l1hxcaaa",
+     "priceVnd": 29800,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 265775355523,
+     "name": "🌈Con mèo cá",
+     "tierIndex": [
+      22
+     ],
+     "options": [
+      "🌈Con mèo cá"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-mcq2kr50iezt75",
+     "priceVnd": 29800,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 207059138385,
+     "name": "Dâu tây gấu",
+     "tierIndex": [
+      3
+     ],
+     "options": [
+      "Dâu tây gấu"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-ms3h3vpc6ps704",
+     "priceVnd": 20800,
+     "originalPriceVnd": 39000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 187402186663,
+     "name": "Capybara",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "Capybara"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-mcq2jo9re1vk78",
+     "priceVnd": 20800,
+     "originalPriceVnd": 30300,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 265775355528,
+     "name": "🌼#05",
+     "tierIndex": [
+      29
+     ],
+     "options": [
+      "🌼#05"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-mdfug4u9mcuc18",
+     "priceVnd": 19800,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 361050162186,
+     "name": "🤍008",
+     "tierIndex": [
+      37
+     ],
+     "options": [
+      "🤍008"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mvpgnbosj47aed",
+     "priceVnd": 20800,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 232105865540,
+     "name": "🌼Trắng",
+     "tierIndex": [
+      10
+     ],
+     "options": [
+      "🌼Trắng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-lml6w7z7vyg2e2",
+     "priceVnd": 20000,
+     "originalPriceVnd": 33900,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 265775355521,
+     "name": "🌈Nơ hồng",
+     "tierIndex": [
+      21
+     ],
+     "options": [
+      "🌈Nơ hồng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-mcq2l8fn79q81e",
+     "priceVnd": 29800,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 214608379679,
+     "name": "Chó con",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "Chó con"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-lm3zxfck26zo3d",
+     "priceVnd": 36000,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 341562249513,
+     "name": "🌈Ruy-băng Rabbit",
+     "tierIndex": [
+      23
+     ],
+     "options": [
+      "🌈Ruy-băng Rabbit"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mtqes18nhdzb01",
+     "priceVnd": 29800,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 302989329776,
+     "name": "🤍012",
+     "tierIndex": [
+      41
+     ],
+     "options": [
+      "🤍012"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mvpg3emziolff7",
+     "priceVnd": 20800,
+     "originalPriceVnd": 40000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 265775355519,
+     "name": "🌈Cỏ bốn lá",
+     "tierIndex": [
+      19
+     ],
+     "options": [
+      "🌈Cỏ bốn lá"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mhcstqt37y8f51",
+     "priceVnd": 29800,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 265775355524,
+     "name": "🌼#01",
+     "tierIndex": [
+      27
+     ],
+     "options": [
+      "🌼#01"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-mblw8r6k446oe3",
+     "priceVnd": 19800,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 341562249516,
+     "name": "🌈Star Cat",
+     "tierIndex": [
+      26
+     ],
+     "options": [
+      "🌈Star Cat"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mtqet9dqajns67",
+     "priceVnd": 29800,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 265775355531,
+     "name": "💎",
+     "tierIndex": [
+      42
+     ],
+     "options": [
+      "💎"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/sg-11134201-82635-mj9tvyucheki79",
+     "priceVnd": 22000,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 361050162187,
+     "name": "🤍009",
+     "tierIndex": [
+      38
+     ],
+     "options": [
+      "🤍009"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mpdbr61s9b0vc1",
+     "priceVnd": 20800,
+     "originalPriceVnd": 38000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 361050162183,
+     "name": "🤍005",
+     "tierIndex": [
+      34
+     ],
+     "options": [
+      "🤍005"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mpdbqt4hpxqkd6",
+     "priceVnd": 20800,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 361050162185,
+     "name": "🤍007",
+     "tierIndex": [
+      36
+     ],
+     "options": [
+      "🤍007"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mvpgn9bify0xc9",
+     "priceVnd": 20800,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 241413030547,
+     "name": "Sang trọng màu trắng",
+     "tierIndex": [
+      13
+     ],
+     "options": [
+      "Sang trọng màu trắng"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/sg-11134201-7rdx1-lz5pjatkbwxg98",
+     "priceVnd": 25800,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 311409115895,
+     "name": "🎀002",
+     "tierIndex": [
+      16
+     ],
+     "options": [
+      "🎀002"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mtlouwyuf8qvd3",
+     "priceVnd": 52800,
+     "originalPriceVnd": 70000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 336376725532,
+     "name": "🤍011",
+     "tierIndex": [
+      40
+     ],
+     "options": [
+      "🤍011"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mrzj521x4jd419",
+     "priceVnd": 20800,
+     "originalPriceVnd": 40000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 207059138386,
+     "name": "Pochacco 🏁",
+     "tierIndex": [
+      4
+     ],
+     "options": [
+      "Pochacco 🏁"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-lm4dgcirxd0i78",
+     "priceVnd": 20800,
+     "originalPriceVnd": 39000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 187339483070,
+     "name": "🩵C-xanh lam",
+     "tierIndex": [
+      7
+     ],
+     "options": [
+      "🩵C-xanh lam"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-lsc31fxpl0il2c",
+     "priceVnd": 26500,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 361050162179,
+     "name": "🤍001",
+     "tierIndex": [
+      30
+     ],
+     "options": [
+      "🤍001"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mvpgn0smls75d7",
+     "priceVnd": 20800,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 265775355525,
+     "name": "🌼#02",
+     "tierIndex": [
+      28
+     ],
+     "options": [
+      "🌼#02"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-mblw8vn7l0rf8e",
+     "priceVnd": 19800,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 207114335925,
+     "name": "🌼Bông hoa",
+     "tierIndex": [
+      9
+     ],
+     "options": [
+      "🌼Bông hoa"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-m13i3rbuez564d",
+     "priceVnd": 19800,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 341562249514,
+     "name": "🌈Chấm bi mèo",
+     "tierIndex": [
+      24
+     ],
+     "options": [
+      "🌈Chấm bi mèo"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mtqes1xqpybmaf",
+     "priceVnd": 29800,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 311409115894,
+     "name": "🎀001",
+     "tierIndex": [
+      15
+     ],
+     "options": [
+      "🎀001"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mtlouv7aytjbcf",
+     "priceVnd": 52800,
+     "originalPriceVnd": 70000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 361050162188,
+     "name": "🤍010",
+     "tierIndex": [
+      39
+     ],
+     "options": [
+      "🤍010"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mpdbr8k7al1pb6",
+     "priceVnd": 20800,
+     "originalPriceVnd": 38000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 361050162180,
+     "name": "🤍002",
+     "tierIndex": [
+      31
+     ],
+     "options": [
+      "🤍002"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mvpgnesor7rcc0",
+     "priceVnd": 20800,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 187339482991,
+     "name": "🖤C-đen",
+     "tierIndex": [
+      6
+     ],
+     "options": [
+      "🖤C-đen"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-lsc31fxpi7dp6f",
+     "priceVnd": 39700,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 265775355520,
+     "name": "🌈Cung đen",
+     "tierIndex": [
+      20
+     ],
+     "options": [
+      "🌈Cung đen"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-mcq2l5sr24x5e8",
+     "priceVnd": 29800,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 311409115897,
+     "name": "🎀004",
+     "tierIndex": [
+      17
+     ],
+     "options": [
+      "🎀004"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mu4eqgro05j8fb",
+     "priceVnd": 49800,
+     "originalPriceVnd": 70000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 187402186666,
+     "name": "Pochacco B",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "Pochacco B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-mcq2kb14311c66",
+     "priceVnd": 29800,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108591
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "263213264:11055408250",
+   "shopId": "263213264",
+   "itemId": "11055408250",
+   "sourceUrl": "https://shopee.vn/product/263213264/11055408250",
+   "title": "Cuộn Băng Keo Sáp - Băng cuốn cành - Sáp Quấn Làm Hoa Voan - Hoa Giấy - Làm Đồ Trang Trí Handmade",
+   "description": "💎 THÔNG TIN SẢN PHẨM 💎\n✅ Màu Sắc: Xanh, Nâu, Xanh đậm\n✅ Kích thước: 1cm*25m\n✅ Size : 1cm \n\n- Ưu điểm nổi bật : \nBám dính tốt khi kéo giãn, không cần sử dụng keo.\nChất liệu sáp co giãn, dễ quấn quanh cành và dây kẽm.\nMàu sắc tự nhiên, tăng tính thẩm mỹ cho sản phẩm.\nKhông để lại vết keo khi sử dụng đúng cách.\nDễ cắt, dễ tạo hình, tiết kiệm thời gian.\nThích hợp cho nhiều loại hoa handmade và trang trí\n\n- Ứng dụng : Hoa giấy, hoa đất sét, hoa lụa, hoa sáp, hoa cưới, trang trí thủ công DIY\n\n* Hướng dẫn sử dụng : \nCố định đầu băng keo vào cành hoặc dây kẽm.\nKéo nhẹ để kích hoạt lớp sáp bám dính.\nQuấn đều tay theo chiều xoắn đến vị trí mong muốn.\nCắt phần băng keo thừa và miết nhẹ để tăng độ bám.\n\n- Ứng dụng :\nLàm hoa giấy nghệ thuật.\nLàm hoa đất sét, hoa sáp, hoa lụa.\nQuấn cành hoa cưới, hoa trang trí.\nCố định lá, cành và dây kẽm.\nPhù hợp cho các dự án DIY và đồ thủ công\n                             \n#bangkeosap #bangkeocuoncanh #bangkeocuonhoa #bangkeolamhoa #bangkeohoagiay #bangkeohandmade #phukienlamhoa #hoahandmade #hoagiay #hoadatsat #hoasap #hoalua #phukienDIY #quancanhhoa #daykemlamhoa #phukienhandmade #nguyenlieulamhoa #cuonbangkeosap\n#hoacuoi #trangtri #decor",
+   "brand": null,
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Thiết Bị Trường Học",
+    "Dây & Băng Keo Dán"
+   ],
+   "categoryIds": [
+    100638,
+    100732,
+    101346
+   ],
+   "priceVnd": 20000,
+   "priceMaxVnd": 55000,
+   "originalPriceVnd": 20000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lry7ul61vwrd04",
+    "https://down-vn.img.susercontent.com/file/8973660b7c15a01466789a785aed91c5",
+    "https://down-vn.img.susercontent.com/file/e1e39aa21870f0ba0850e60f9b6c1a44",
+    "https://down-vn.img.susercontent.com/file/cf6e7532aef852641e4410d0e04658e6",
+    "https://down-vn.img.susercontent.com/file/2ce650e1a1c7938cccf1cafa9bd48034",
+    "https://down-vn.img.susercontent.com/file/703d43ff9d13ef93eeabaef23ff9e217",
+    "https://down-vn.img.susercontent.com/file/e4482f2c9dcbfb1e0681c8cfb9b0b69e",
+    "https://down-vn.img.susercontent.com/file/aa9b7576b2b6946f5d00fe5d3c6c3ab0",
+    "https://down-vn.img.susercontent.com/file/25bb09cd6d016235c02047c837a6a713"
+   ],
+   "tierVariations": [
+    {
+     "name": "Phân Loại",
+     "options": [
+      "Xanh x 1 Cuộn",
+      "Xanh x 3 Cuộn",
+      "Xanh x 5 Cuộn",
+      "Xanh Đậm x 1 Cuộn",
+      "Xanh Đậm x 3 Cuộn",
+      "Xanh Đậm x 5 Cuộn",
+      "Nâu x 1 Cuộn",
+      "Nâu x 3 Cuộn",
+      "Nâu x 5 Cuộn",
+      "Cành Kẽm40cm x 10que",
+      "Cành Kẽm40cm x 30que",
+      "Cành Kẽm40cm x 50que"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 300629741942,
+     "name": "Nâu x 1 Cuộn",
+     "tierIndex": [
+      6
+     ],
+     "options": [
+      "Nâu x 1 Cuộn"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbt9w3kxfuz22f",
+     "priceVnd": 20000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 300629741946,
+     "name": "Cành Kẽm40cm x 30que",
+     "tierIndex": [
+      10
+     ],
+     "options": [
+      "Cành Kẽm40cm x 30que"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbt9wmndm4y649",
+     "priceVnd": 40000,
+     "originalPriceVnd": 40000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 295629734207,
+     "name": "Xanh x 1 Cuộn",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "Xanh x 1 Cuộn"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbt9tyjy74vee2",
+     "priceVnd": 20000,
+     "originalPriceVnd": 20000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 295629734211,
+     "name": "Xanh Đậm x 3 Cuộn",
+     "tierIndex": [
+      4
+     ],
+     "options": [
+      "Xanh Đậm x 3 Cuộn"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbt9vnl6udhx94",
+     "priceVnd": 35000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 295629734210,
+     "name": "Xanh Đậm x 1 Cuộn",
+     "tierIndex": [
+      3
+     ],
+     "options": [
+      "Xanh Đậm x 1 Cuộn"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbt9vnl6udhx94",
+     "priceVnd": 20000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 295629734208,
+     "name": "Xanh x 3 Cuộn",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "Xanh x 3 Cuộn"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbt9tyjy74vee2",
+     "priceVnd": 35000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 300629741941,
+     "name": "Xanh Đậm x 5 Cuộn",
+     "tierIndex": [
+      5
+     ],
+     "options": [
+      "Xanh Đậm x 5 Cuộn"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbt9vnl6udhx94",
+     "priceVnd": 50000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 300629741943,
+     "name": "Nâu x 3 Cuộn",
+     "tierIndex": [
+      7
+     ],
+     "options": [
+      "Nâu x 3 Cuộn"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbt9w3kxfuz22f",
+     "priceVnd": 35000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 300629741945,
+     "name": "Cành Kẽm40cm x 10que",
+     "tierIndex": [
+      9
+     ],
+     "options": [
+      "Cành Kẽm40cm x 10que"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbt9wmndm4y649",
+     "priceVnd": 22000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 300629741947,
+     "name": "Cành Kẽm40cm x 50que",
+     "tierIndex": [
+      11
+     ],
+     "options": [
+      "Cành Kẽm40cm x 50que"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbt9wmndm4y649",
+     "priceVnd": 55000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 295629734209,
+     "name": "Xanh x 5 Cuộn",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "Xanh x 5 Cuộn"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbt9tyjy74vee2",
+     "priceVnd": 50000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 300629741944,
+     "name": "Nâu x 5 Cuộn",
+     "tierIndex": [
+      8
+     ],
+     "options": [
+      "Nâu x 5 Cuộn"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbt9w3kxfuz22f",
+     "priceVnd": 50000,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108591
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "711295837:16721378317",
+   "shopId": "711295837",
+   "itemId": "16721378317",
+   "sourceUrl": "https://shopee.vn/product/711295837/16721378317",
+   "title": "5 Sheet Meet / sheet meet YX size A4 chính hãng chất lượng tốt dùng để làm sheet đựng card, postcard, thẻ bài, vé...",
+   "description": "                                 MEET YX-VN CỬA HÀNG MEET YX CHÍNH HÃNG TẠI VIỆT NAM\n3 lưu ý trước khi đặt hàng:\n1 - Miễn phí vận chuyển 70k đơn từ 300k (Nhập mã FREESHIP XTRA)\n2 - Nhận ship đơn hàng trên 100k\n3 - Đơn Hỏa tốc ship vào 11h và 16h mỗi ngày. (Trừ CN)\n4 - Cần tư vấn về size, hãy liên hệ shop trước khi đặt hàng. Shop không giải quyết nếu không chịu hỏi mà đặt sai size.\n----- \n- Thương hiệu : MEET/ MeeTXY\nLƯU Ý: Sản phẩm này là sheet lẻ, không bìa\nVui lòng mua trên 10 sheet. Mua dưới 10 sheet sẽ bị gấp lại cho đủ khối lượng. Mua trên 10 sheet được ship hộp an toàn không gấp gãy.\n----------------------------------------\nSheet 11 lỗ. Thích hợp với nhiều loại bìa còng. Có 13 loại sheet gồm: \n\n+ Sheet 1 ô A4: 21x30cm (Poster A4)\n+ Sheet 2 ô A5: 2 ô size 13x21cm (Vé máy bay/ Tiền)\n+ Sheet 2 ô dọc đựng banner: 2 ô size 10.5x30cm (Banner cầm tay)\n+ Sheet 3 ô ngang: 3 ô size 9.3x21cm (Strip/ Mini banner/ Bookmark)\n+ Sheet 3 ô 2 size: 1 ô trên 13x21cm, 2 ô dưới 10.5x15.5cm (Postcard)\n\n+ Sheet 4 ô A6: 4 ô size 10.3x15cm (postcard)\n+ Sheet 4 ô ngang: 4 ô size 7x21cm (vé máy bay/ Strip/ Mini banner/ Bookmark)\n+ Sheet 6 ô dọc: 6 ô size 7x14cm (Strip/ Mini banner/ Bookmark)\n+ Sheet 6 ô vuông: 6 ô size 9.5x11cm (Card/ Postcard/ Mini banner vuông)\n\n+ Sheet 8 ô NHỎ 6.8x9.5cm: (Pola/ photocard)\n+ Sheet 8 ô LỚN 7.2x10.5cm (Pola/ photocard)\n+ Sheet 8 ô 2 size: Gồm 6 ô 6.5x9.2cm (Khe đút card ở bên hông) và 2 ô 7.7x14cm (Pola/ Photocard/ Postcard)\n+ Sheet 10 ô: mỗi ô size 6x10cm, đựng card 5.5x9cm\n+ Sheet 12 ô: mỗi ô 6.5x6.8cm đựng huy hiệu\n+ Sheet 16: 16 ô đựng size 5x7cm (Minicard/ ảnh thẻ/ Tiền xu)\n\n\n#socard #sodungcard #binder @meet @meetxy #sheet #Meet #đựngcard #MeetYX",
+   "brand": "MEET YX",
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Thiết Bị Trường Học",
+    "Dụng Cụ Lưu Trữ Giấy Tờ"
+   ],
+   "categoryIds": [
+    100638,
+    100732,
+    101356
+   ],
+   "priceVnd": 44000,
+   "priceMaxVnd": 44100,
+   "originalPriceVnd": 45000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/fd6fa82491be6c04f64eb57cd664252e",
+    "https://down-vn.img.susercontent.com/file/c5b9996d7665c5edb85250dc5a411520",
+    "https://down-vn.img.susercontent.com/file/a62f21c9e55ded2d4616acf985fc0701",
+    "https://down-vn.img.susercontent.com/file/9c1376f2d20d57ceb85a1d5a61df1b47",
+    "https://down-vn.img.susercontent.com/file/ac0a062a72b13f3acbaa3aafcec69a71",
+    "https://down-vn.img.susercontent.com/file/6acf6bd8f2576f517f3877c573fdc339",
+    "https://down-vn.img.susercontent.com/file/5c64d2a9edeba570a951a56184d07036",
+    "https://down-vn.img.susercontent.com/file/8a7d75c8e4cde13f4680c9a1a03f9754"
+   ],
+   "tierVariations": [
+    {
+     "name": "Loại sheet",
+     "options": [
+      "1 ô A4",
+      "2 ô A5",
+      "2 ô dọc",
+      "3 ô ngang",
+      "3 ô dọc",
+      "4 ô A6",
+      "4 ô ngang",
+      "6 ô dọc",
+      "8 ô pola",
+      "8 ô pola lớn 7x10cm",
+      "9 ô nhét dọc",
+      "9 ô nhét ngang",
+      "16 ô",
+      "6 ô vuông",
+      "4 ô 2 size dọc",
+      "9 ô đen 2 mặt",
+      "9 ô holo trơn",
+      "9 ô holo kính vỡ",
+      "10 ô card 6x10cm",
+      "12 ô 6.5x6.8cm",
+      "4 ô 2 size ngang"
+     ]
+    },
+    {
+     "name": "Phân loại",
+     "options": [
+      "5 sheet"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 261541965632,
+     "name": "9 ô holo trơn,5 sheet",
+     "tierIndex": [
+      16,
+      0
+     ],
+     "options": [
+      "9 ô holo trơn",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/6acf6bd8f2576f517f3877c573fdc339",
+     "priceVnd": 60000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 261541965616,
+     "name": "2 ô dọc,5 sheet",
+     "tierIndex": [
+      2,
+      0
+     ],
+     "options": [
+      "2 ô dọc",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/296c33d809a4decce05d46b0097ac15e",
+     "priceVnd": 45000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 261541965624,
+     "name": "9 ô đen 2 mặt,5 sheet",
+     "tierIndex": [
+      15,
+      0
+     ],
+     "options": [
+      "9 ô đen 2 mặt",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lje6ag9k31si96",
+     "priceVnd": 60000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 261541965629,
+     "name": "9 ô nhét dọc,5 sheet",
+     "tierIndex": [
+      10,
+      0
+     ],
+     "options": [
+      "9 ô nhét dọc",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/2bf62f94fb70d1d595afd8e61d2be4ab",
+     "priceVnd": 44000,
+     "originalPriceVnd": 45000,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 360553492520,
+     "name": "9 ô nhét ngang,5 sheet",
+     "tierIndex": [
+      11,
+      0
+     ],
+     "options": [
+      "9 ô nhét ngang",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mk7k119gyx3987",
+     "priceVnd": 45000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 261541965602,
+     "name": "4 ô 2 size dọc,5 sheet",
+     "tierIndex": [
+      14,
+      0
+     ],
+     "options": [
+      "4 ô 2 size dọc",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/82f53d1be1fdadd23974335f6d1b4ff4",
+     "priceVnd": 45000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 261541965618,
+     "name": "3 ô ngang,5 sheet",
+     "tierIndex": [
+      3,
+      0
+     ],
+     "options": [
+      "3 ô ngang",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/805947cc573fb0e30d925db026e19b46",
+     "priceVnd": 44100,
+     "originalPriceVnd": 45000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 261541965628,
+     "name": "8 ô pola lớn 7x10cm,5 sheet",
+     "tierIndex": [
+      9,
+      0
+     ],
+     "options": [
+      "8 ô pola lớn 7x10cm",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cca327fe17f4d45cb4482a0b83b6a518",
+     "priceVnd": 44100,
+     "originalPriceVnd": 45000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 261541965596,
+     "name": "4 ô A6,5 sheet",
+     "tierIndex": [
+      5,
+      0
+     ],
+     "options": [
+      "4 ô A6",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/9b896a169288083d55bb92e531a29867",
+     "priceVnd": 45000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 261541965614,
+     "name": "1 ô A4,5 sheet",
+     "tierIndex": [
+      0,
+      0
+     ],
+     "options": [
+      "1 ô A4",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/45c0df52f0ff84b8db9170efa67b3dfd",
+     "priceVnd": 44000,
+     "originalPriceVnd": 45000,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 261541965609,
+     "name": "16 ô,5 sheet",
+     "tierIndex": [
+      12,
+      0
+     ],
+     "options": [
+      "16 ô",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/22cc7986d3ca94a839e6c06c9295420c",
+     "priceVnd": 45000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 261541965631,
+     "name": "10 ô card 6x10cm,5 sheet",
+     "tierIndex": [
+      18,
+      0
+     ],
+     "options": [
+      "10 ô card 6x10cm",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/ac0a062a72b13f3acbaa3aafcec69a71",
+     "priceVnd": 45000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 261541965621,
+     "name": "2 ô A5,5 sheet",
+     "tierIndex": [
+      1,
+      0
+     ],
+     "options": [
+      "2 ô A5",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/ec9537299659607ed7bec1bd92a34110",
+     "priceVnd": 45000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 261541965626,
+     "name": "4 ô ngang,5 sheet",
+     "tierIndex": [
+      6,
+      0
+     ],
+     "options": [
+      "4 ô ngang",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/6d7f706616f4092fa0930d4668a760e5",
+     "priceVnd": 44000,
+     "originalPriceVnd": 45000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 261541965601,
+     "name": "6 ô vuông,5 sheet",
+     "tierIndex": [
+      13,
+      0
+     ],
+     "options": [
+      "6 ô vuông",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/241e355d1b12b5e4559e01265ca3f9ad",
+     "priceVnd": 44000,
+     "originalPriceVnd": 45000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 261541965610,
+     "name": "12 ô 6.5x6.8cm,5 sheet",
+     "tierIndex": [
+      19,
+      0
+     ],
+     "options": [
+      "12 ô 6.5x6.8cm",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/8a7d75c8e4cde13f4680c9a1a03f9754",
+     "priceVnd": 45000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 261541965603,
+     "name": "9 ô holo kính vỡ,5 sheet",
+     "tierIndex": [
+      17,
+      0
+     ],
+     "options": [
+      "9 ô holo kính vỡ",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/5c64d2a9edeba570a951a56184d07036",
+     "priceVnd": 44000,
+     "originalPriceVnd": 60000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 261541965611,
+     "name": "4 ô 2 size ngang,5 sheet",
+     "tierIndex": [
+      20,
+      0
+     ],
+     "options": [
+      "4 ô 2 size ngang",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lj2jca7xfnwy91",
+     "priceVnd": 45000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 261541965620,
+     "name": "3 ô dọc,5 sheet",
+     "tierIndex": [
+      4,
+      0
+     ],
+     "options": [
+      "3 ô dọc",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/21b2b667541fb78092952c4f6a75b20c",
+     "priceVnd": 45000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 261541965604,
+     "name": "6 ô dọc,5 sheet",
+     "tierIndex": [
+      7,
+      0
+     ],
+     "options": [
+      "6 ô dọc",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/1b075f2b039151b9e8b2e82c2fbf977d",
+     "priceVnd": 44000,
+     "originalPriceVnd": 45000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 261541965606,
+     "name": "8 ô pola,5 sheet",
+     "tierIndex": [
+      8,
+      0
+     ],
+     "options": [
+      "8 ô pola",
+      "5 sheet"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/7f372da3f25076de4920a8b9a2d66dd7",
+     "priceVnd": 44000,
+     "originalPriceVnd": 45000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108591
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "1332358515:24288366229",
+   "shopId": "1332358515",
+   "itemId": "24288366229",
+   "sourceUrl": "https://shopee.vn/product/1332358515/24288366229",
+   "title": "Dao Rọc Giấy Đa Năng Bằng Thép Không Gỉ Cao Cấp, Thước Đo, Vặn Ốc, Có Núm Xoay Cố Định",
+   "description": "Dao Rọc Giấy Đa Năng\n✨ Đặc điểm nổi bật:- Dao rọc giấy đa năng, dùng lưỡi thông dụng 18mm.- Thước đo 10cm trên cùng, giúp đo chính xác.- Cờ lê 4-10 ở cuối, đa năng.- Có chức năng mở nắp chai, đa năng.\nKích thước và trọng lượng\nKích thước: 150x35x2.5mm.\nTrọng lượng: 55g.\nThông tin sản phẩm\nChất liệu: Thép không gỉ cao cấp.\nSản phẩm bao gồm: 1 dao và 1 lưỡi.\nPhù hợp cho nhiều mục đích sử dụng.",
+   "brand": null,
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Thiết Bị Trường Học",
+    "Dao Rọc Giấy & Máy Cắt Giấy"
+   ],
+   "categoryIds": [
+    100638,
+    100732,
+    101345
+   ],
+   "priceVnd": 21800,
+   "priceMaxVnd": 26145,
+   "originalPriceVnd": 21800,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mc72pbbr0426eb",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-7reqj-m2l56kxat9k736",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-7repc-m2l56lkbvjzt4e",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-7rept-m2l56lx3cvjhe1",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-7reqe-m2l56mb8wdrhfe",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-7reqe-m2l56mlscqqvf5",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-7reof-m2l56mwlyb5yea"
+   ],
+   "tierVariations": [
+    {
+     "name": "Phân Loại",
+     "options": [
+      "1 con dao mẫu 1",
+      "Dao Mẫu 1 + 10 Lưỡi",
+      "1 con dao mẫu 2",
+      "Dao Mẫu 2 + 10 Lưỡi",
+      "1 con dao ngẫu nhiên"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 257030406058,
+     "name": "Dao Mẫu 1 + 10 Lưỡi",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "Dao Mẫu 1 + 10 Lưỡi"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m6gyinq7fiqp29",
+     "priceVnd": 36282,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 176978555232,
+     "name": "Dao Mẫu 2 + 10 Lưỡi",
+     "tierIndex": [
+      3
+     ],
+     "options": [
+      "Dao Mẫu 2 + 10 Lưỡi"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mc72t2uomxd6a9",
+     "priceVnd": 26145,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 177316703054,
+     "name": "1 con dao ngẫu nhiên",
+     "tierIndex": [
+      4
+     ],
+     "options": [
+      "1 con dao ngẫu nhiên"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mc72pbbr0426eb",
+     "priceVnd": 21800,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 185803655899,
+     "name": "1 con dao mẫu 2",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "1 con dao mẫu 2"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mc72pbbr0426eb",
+     "priceVnd": 21840,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 257030406057,
+     "name": "1 con dao mẫu 1",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "1 con dao mẫu 1"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m6gxxzb0u81k6d",
+     "priceVnd": 26254,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108591
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "348955539:9951634937",
+   "shopId": "348955539",
+   "itemId": "9951634937",
+   "sourceUrl": "https://shopee.vn/product/348955539/9951634937",
+   "title": "Gôm Tẩy Chì 2B/4B Đen Deli Siêu Sạch Ít Vụn Không Rách Giấy Phù Hợp Cho Học Sinh Sinh Viên Văn Phòng Vẽ Thi Trắc Nghiệm",
+   "description": "@𝐃𝐄𝐋𝐈𝐇𝐂𝐌 𝐎𝐅𝐅𝐈𝐂𝐈𝐀𝐋 𝐒𝐓𝐎𝐑𝐄 - 𝐂Ử𝐀 𝐇À𝐍𝐆 ĐỘ𝐂 𝐐𝐔𝐘Ề𝐍 𝐒Ả𝐍 𝐏𝐇Ẩ𝐌 𝐃𝐄𝐋𝐈 𝐓Ạ𝐈 𝐕𝐈Ệ𝐓 𝐍𝐀𝐌\n✨ TẨY 2B DELI – E3043 \n\nTÍNH NĂNG SẢN PHẨM:\n✔️ Thiết kế góc cạnh để bảo vệ giấy;\n✔️ Tẩy mềm cho cầm thoải mái và tẩy trên giấy dễ dàng\n✔️ Công thức tẩy thông minh sử dụng cho kỳ thi\n\n\n\n\n\nTHÔNG TIN SẢN PHẨM:\n👉 Tên sản phẩm: Tẩy 2B Deli \n👉 Mã sản phẩm: E3043\n👉 Quy cách đóng gói:  1 chiếc\n👉 Kích thước:\n👉Xuất xứ: Trung Quốc\n\n📦 GỢI Ý MUA KÈM:\n👉 Kết hợp cùng bút chì 2B Deli, vở học sinh Deli, thước & compa Deli để có bộ dụng cụ học tập hoàn chỉnh cho mùa thi!\n------------------------------------------------------------------------------------------\n💎 TỰ HÀO THƯƠNG HIỆU DELI – CHẤT LƯỢNG TẠI MỌI BÀN HỌC\n@DeliHCM cam kết phân phối sản phẩm chính hãng từ nhà máy Deli, với chất lượng kiểm định nghiêm ngặt, mang đến trải nghiệm học tập tuyệt vời cho mọi học sinh, giáo viên và phụ huynh.  Với phương châm sản xuất những sản phẩm chất lượng tốt nhất và luôn đặt khách hàng làm trọng tâm, sứ mệnh của Deli là làm hài lòng người tiêu dùng toàn cầu với những sản phẩm chất lượng cao, độ tin cậy tuyệt đối và thân thiện với người dùng.\n\n💬 KHI MUA HÀNG TẠI @DeliHCM Official Store, KHÁCH HÀNG SẼ ĐƯỢC:\n🔻 Sản phẩm chính hãng 100% – bảo hành theo quy định nhà sản xuất\n🔻 Giá cả hợp lý, cạnh tranh – nhiều chương trình combo tiết kiệm\n🔻 Đổi trả dễ dàng với sản phẩm lỗi/thiếu hàng\n🔻 Hỗ trợ tư vấn tận tâm – giao hàng nhanh chóng trên toàn quốc\n\n#tay2b #tayDeli #taythiDeli #delihcm #vanphongpham #dungcuhoctap #tayhocinh #tay2bden #vanphongphamgiare #delivietnam #taytracnghiem #DELI #Tẩy #2B #đen #45 #viên",
+   "brand": "Deli",
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Bút Các Loại",
+    "Dụng Cụ Tẩy Xóa"
+   ],
+   "categoryIds": [
+    100638,
+    100731,
+    101339
+   ],
+   "priceVnd": 3000,
+   "priceMaxVnd": 21000,
+   "originalPriceVnd": 9000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-muvsqr7lpgcmf8",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lnfmxh4iqfhp0f",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lnfmxh4iru258c",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lnfmxh4ixgbx57",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lnfmxh4iw1rhb2",
+    "https://down-vn.img.susercontent.com/file/b90fff7a6c93371b2a42fe9599ac3526",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lnfmxh4it8ml7d",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-muvr3fj9u7sz80"
+   ],
+   "tierVariations": [
+    {
+     "name": "Tẩy Đen",
+     "options": [
+      "2B Đen",
+      "Combo 3 Gôm 2B Đen",
+      "4B Đen",
+      "Combo 3 gôm 4B Đen",
+      "4B Tam Giác",
+      "3 Gôm 4B Tam Giác",
+      "4B Đen Nhỏ",
+      "3 Gôm 4B Đen Nhỏ",
+      "4B One Piece",
+      "3 Gôm 4B One Piece",
+      "4B Vàng Mới",
+      "3 Gôm 4B Vàng Mới",
+      "Comiko",
+      "3 Gôm Comiko"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 214762854711,
+     "name": "4B Tam Giác",
+     "tierIndex": [
+      4
+     ],
+     "options": [
+      "4B Tam Giác"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-loce84ztjskeb1",
+     "priceVnd": 6000,
+     "originalPriceVnd": 12600,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 336494944480,
+     "name": "3 Gôm 4B One Piece",
+     "tierIndex": [
+      9
+     ],
+     "options": [
+      "3 Gôm 4B One Piece"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-msxohjc6l98q1f",
+     "priceVnd": 15000,
+     "originalPriceVnd": 27000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 224395441070,
+     "name": "4B Vàng Mới",
+     "tierIndex": [
+      10
+     ],
+     "options": [
+      "4B Vàng Mới"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mczs3e1ukxwc39",
+     "priceVnd": 3000,
+     "originalPriceVnd": 9000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 336494944481,
+     "name": "3 Gôm 4B Đen Nhỏ",
+     "tierIndex": [
+      7
+     ],
+     "options": [
+      "3 Gôm 4B Đen Nhỏ"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-msxoixw9k3k4d7",
+     "priceVnd": 9000,
+     "originalPriceVnd": 16200,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 336494944482,
+     "name": "3 Gôm 4B Vàng Mới",
+     "tierIndex": [
+      11
+     ],
+     "options": [
+      "3 Gôm 4B Vàng Mới"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-msxojwz7sqh194",
+     "priceVnd": 15000,
+     "originalPriceVnd": 27000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 128427956555,
+     "name": "4B Đen Nhỏ",
+     "tierIndex": [
+      6
+     ],
+     "options": [
+      "4B Đen Nhỏ"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mf85wpnd6ej160",
+     "priceVnd": 3000,
+     "originalPriceVnd": 9000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 336494944479,
+     "name": "3 Gôm 4B Tam Giác",
+     "tierIndex": [
+      5
+     ],
+     "options": [
+      "3 Gôm 4B Tam Giác"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-msxog49m093430",
+     "priceVnd": 18000,
+     "originalPriceVnd": 37800,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 336494944478,
+     "name": "Combo 3 Gôm 2B Đen",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "Combo 3 Gôm 2B Đen"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-msxoehqdgcg1aa",
+     "priceVnd": 15000,
+     "originalPriceVnd": 32400,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 266995291156,
+     "name": "2B Đen",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "2B Đen"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mfxece83pfyi80",
+     "priceVnd": 6000,
+     "originalPriceVnd": 12600,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 336494944483,
+     "name": "3 Gôm Comiko",
+     "tierIndex": [
+      13
+     ],
+     "options": [
+      "3 Gôm Comiko"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-msxoky2id0xs99",
+     "priceVnd": 21000,
+     "originalPriceVnd": 37800,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 138176697936,
+     "name": "4B One Piece",
+     "tierIndex": [
+      8
+     ],
+     "options": [
+      "4B One Piece"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mjnj6ntq06px2e",
+     "priceVnd": 5000,
+     "originalPriceVnd": 9000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270603993710,
+     "name": "4B Đen",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "4B Đen"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbq8f59tb74lfd",
+     "priceVnd": 4000,
+     "originalPriceVnd": 10800,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 320480915790,
+     "name": "Comiko",
+     "tierIndex": [
+      12
+     ],
+     "options": [
+      "Comiko"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mjvgnkg32nt2f0",
+     "priceVnd": 7000,
+     "originalPriceVnd": 12600,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 208870276019,
+     "name": "Combo 3 gôm 4B Đen",
+     "tierIndex": [
+      3
+     ],
+     "options": [
+      "Combo 3 gôm 4B Đen"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mscin6uegowaa7",
+     "priceVnd": 12000,
+     "originalPriceVnd": 22000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108584
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "827650386:24677815783",
+   "shopId": "827650386",
+   "itemId": "24677815783",
+   "sourceUrl": "https://shopee.vn/product/827650386/24677815783",
+   "title": "5 Cái / bộ Bọt Biển Báo Chí Trong Suốt Bút Gel Nhanh Khô Đen 0.5 Mm Sinh Viên Kỳ Thi Chữ Ký Bút",
+   "description": "> > > > Chào mừng đến với cửa hàng của tôi!!!!!!\nLợi thế của chúng tôi:\n1. Chúng tôi là một nhà máy văn phòng phẩm chuyên nghiệp.\n2. Hàng hóa sẽ được vận chuyển sau khi kiểm tra.\n3. Bao bì tinh tế, chất lượng cao và giá thấp.\n4. Giao hàng trong vòng 24 giờ.\n5. Sẽ có sản phẩm mới trong cửa hàng mỗi ngày.\n6. Dịch vụ khách hàng trực tuyến 24 giờ một ngày.\n7. Nếu sản phẩm bị hư hỏng, bạn có thể xin hoàn lại tiền.\nMua sắm vui vẻ, thân yêu của tôi!!\n\n> > > > Mô tả sản phẩm:\n1. Tên: Bút gel\n2. Chất liệu: Khác\n3. Phong cách: Nhật Bản và Hàn Quốc\n4. Kích thước: Như được hiển thị\n5. Hình dạng: Như hình\n6. Thời gian: 2026\n\n> > > > Vui lòng đọc trước khi đặt hàng:\n1. Shop không nhận sửa đổi, thay đổi địa chỉ.\n2. Nếu nhập địa chỉ không chính xác, vui lòng nhấn > > Hủy < < và nhấn lại đơn hàng.\n3. Tất cả các sản phẩm tại cửa hàng đều có trong kho, và giá sỉ tại cửa hàng.\n4. Cửa hàng của chúng tôi giao hàng mỗi ngày, vui lòng không hủy đơn hàng sau khi đặt hàng.\n5. Hàng được vận chuyển từ Trung Quốc, tốc độ tùy thuộc vào tình hình vận chuyển của từng khu vực.\n6. Nếu có vấn đề với sản phẩm, vui lòng liên hệ với cửa hàng trước khi đánh giá.\n7. Vui lòng kiểm tra gói hàng của bạn một cách cẩn thận khi đến nơi. Nếu sản phẩm bị mất hoặc hư hỏng, vui lòng liên hệ với chúng tôi kịp thời, cung cấp nền tảng hình ảnh hoặc video của gói hàng, xin hoàn lại tiền cho sản phẩm bị mất hoặc bị hư hỏng, và chúng tôi sẽ bồi thường cho bạn Thời gian sau khi xác minh. (Lưu ý: Bạn chỉ có thể chọn sản phẩm bị mất hoặc hư hỏng khi áp dụng nền, vui lòng không chọn hoàn tiền đầy đủ, nếu không hệ thống sẽ không đồng ý với yêu cầu của bạn)",
+   "brand": null,
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Bút Các Loại",
+    "Bút & Mực"
+   ],
+   "categoryIds": [
+    100638,
+    100731,
+    101337
+   ],
+   "priceVnd": 9900,
+   "priceMaxVnd": 16900,
+   "originalPriceVnd": 18000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-luswzwjuqzls71",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-lusw49co0xlqe1",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-lusw49co2c6630",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-lusw49co3qqmcc",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-luswzwjumrwg3e"
+   ],
+   "tierVariations": [
+    {
+     "name": "Màu sắc",
+     "options": [
+      "Bút A (5 Bút / Mực đen)",
+      "Bút A (5 Bút / Mực xanh)",
+      "Bút A (5 Bút / Mực đỏ)",
+      "Bút B (5 Bút / Mực đen)",
+      "Bút B (5 Bút / Mực xanh)",
+      "Bút B (5 Bút / Mực đỏ)",
+      "Bút C (5 Bút / Mực đen)",
+      "Bút C (5 Bút / Mực xanh)",
+      "Bút C (5 Bút / Mực đỏ)",
+      "Bút F (5 Bút / Mực đen)",
+      "Bút F (5 Bút / Mực xanh)",
+      "Bút F (5 Bút / Mực đỏ)",
+      "10 cái nạp đen",
+      "10 chiếc nạp màu xanh lam",
+      "10 cái nạp màu đỏ"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 385530150360,
+     "name": "Bút B (5 Bút / Mực xanh)",
+     "tierIndex": [
+      4
+     ],
+     "options": [
+      "Bút B (5 Bút / Mực xanh)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mkcjamwa639hd7",
+     "priceVnd": 16900,
+     "originalPriceVnd": 19000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 240749833511,
+     "name": "10 chiếc nạp màu xanh lam",
+     "tierIndex": [
+      13
+     ],
+     "options": [
+      "10 chiếc nạp màu xanh lam"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mie04ie8yxvr5a",
+     "priceVnd": 9900,
+     "originalPriceVnd": 18000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 222816611708,
+     "name": "Bút C (5 Bút / Mực xanh)",
+     "tierIndex": [
+      7
+     ],
+     "options": [
+      "Bút C (5 Bút / Mực xanh)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mkcgi2onkf0mdf",
+     "priceVnd": 16900,
+     "originalPriceVnd": 19000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 240749833512,
+     "name": "10 cái nạp màu đỏ",
+     "tierIndex": [
+      14
+     ],
+     "options": [
+      "10 cái nạp màu đỏ"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mie04k7qcirrad",
+     "priceVnd": 9900,
+     "originalPriceVnd": 18000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 222816611710,
+     "name": "Bút F (5 Bút / Mực đen)",
+     "tierIndex": [
+      9
+     ],
+     "options": [
+      "Bút F (5 Bút / Mực đen)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mkcgii8n9j47c8",
+     "priceVnd": 16900,
+     "originalPriceVnd": 19000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 385529972079,
+     "name": "Bút C (5 Bút / Mực đen)",
+     "tierIndex": [
+      6
+     ],
+     "options": [
+      "Bút C (5 Bút / Mực đen)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mkcglv2hrv9f91",
+     "priceVnd": 16900,
+     "originalPriceVnd": 19000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 240749833506,
+     "name": "Bút A (5 Bút / Mực đỏ)",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "Bút A (5 Bút / Mực đỏ)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mf6hh09ikn4846",
+     "priceVnd": 16500,
+     "originalPriceVnd": 19000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 385530150361,
+     "name": "Bút B (5 Bút / Mực đỏ)",
+     "tierIndex": [
+      5
+     ],
+     "options": [
+      "Bút B (5 Bút / Mực đỏ)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mkcjaqpzgn42ab",
+     "priceVnd": 16900,
+     "originalPriceVnd": 19000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 222816611711,
+     "name": "Bút F (5 Bút / Mực xanh)",
+     "tierIndex": [
+      10
+     ],
+     "options": [
+      "Bút F (5 Bút / Mực xanh)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mkcgintjygp46a",
+     "priceVnd": 16900,
+     "originalPriceVnd": 19000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 385530150358,
+     "name": "Bút B (5 Bút / Mực đen)",
+     "tierIndex": [
+      3
+     ],
+     "options": [
+      "Bút B (5 Bút / Mực đen)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mkcj4poqknwgdf",
+     "priceVnd": 16900,
+     "originalPriceVnd": 19000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 240749833505,
+     "name": "Bút A (5 Bút / Mực đen)",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "Bút A (5 Bút / Mực đen)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-7ras8-md607u17pt3w63",
+     "priceVnd": 16500,
+     "originalPriceVnd": 19000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 385529972080,
+     "name": "Bút C (5 Bút / Mực đỏ)",
+     "tierIndex": [
+      8
+     ],
+     "options": [
+      "Bút C (5 Bút / Mực đỏ)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mkcgm01yeps2ad",
+     "priceVnd": 16900,
+     "originalPriceVnd": 19000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 240749833510,
+     "name": "10 cái nạp đen",
+     "tierIndex": [
+      12
+     ],
+     "options": [
+      "10 cái nạp đen"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mie04g1v2m8643",
+     "priceVnd": 9900,
+     "originalPriceVnd": 18000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 222816611712,
+     "name": "Bút F (5 Bút / Mực đỏ)",
+     "tierIndex": [
+      11
+     ],
+     "options": [
+      "Bút F (5 Bút / Mực đỏ)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mkcgirb7y804b7",
+     "priceVnd": 16900,
+     "originalPriceVnd": 19000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 240749833508,
+     "name": "Bút A (5 Bút / Mực xanh)",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "Bút A (5 Bút / Mực xanh)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mf6hgy5lg5c925",
+     "priceVnd": 16500,
+     "originalPriceVnd": 19000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108584
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "174672045:2760020208",
+   "shopId": "174672045",
+   "itemId": "2760020208",
+   "sourceUrl": "https://shopee.vn/product/174672045/2760020208",
+   "title": "Combo 100 Ruột Bút,Ngòi Bút Bi Nước Thay Thế Tiện Dụng Đầu 0.5mm.(2 Đầu To/ Đầu Kim)",
+   "description": "- Đơn từ 50k có ngay mã Freeship toàn quốc tới 20k.\n-Ngòi bút bi nước với 3 lựa chọn màu.. Xanh , Đỏ ,Đen \n.. Ngòi phù hợp với nhiều loại vỏ bút như : bút bi thân trơn, bút chữ A, các bút Kute..v..v\n.. Đầu ngòi có Nút bảo vệ chắc chắn\n... có 2 loại đầu bút là đầu đạn , đầu kim\nKhách muốn MIX màu vui lòng ib shop để được MIX màu phù hợp nhu cầu dùng\nQuý Khách Lưu ý:\n- Khi đặt hàng xong vui lòng nghe máy để bên vận chuyển liên lạc giao sản phẩm đến Quý khách. Mọi thắc mắc về vận chuyển xin liên lạc Shopee: 19001221\n- Sp vẫn còn thấy ở trên shop nghĩa là vẫn còn hàng nên Quý khách cứ yên tâm mua hàng\n- Vui lòng đọc kĩ mô tả về sản phẩm trước khi đặt hàng\n-Các bạn vui lòng phân loại mẫu ra , mỗi mẫu bạn bấm vào mua hàng, xong rồi quay lại bấm mẫu khác, lần lượt như vậy sẽ chung 1 đơn hàng\n- Nhận được sp nhớ đánh giá 5 sao để shop được phục vụ Quý khách tốt hơn trong những lần tiếp theo!\nCảm ơn các bạn đã ủng hộ shop!!! Khách buôn lấy số lượng lớn vui lòng inbox để nhận giá tốt!",
+   "brand": null,
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Bút Các Loại",
+    "Bút & Mực"
+   ],
+   "categoryIds": [
+    100638,
+    100731,
+    101337
+   ],
+   "priceVnd": 25000,
+   "priceMaxVnd": 50000,
+   "originalPriceVnd": 25000,
+   "stock": 54,
+   "stockDisplay": "54",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/sg-11134201-22110-w3iszq4fahjv00",
+    "https://down-vn.img.susercontent.com/file/1744e2f09a9f70dbc2beae06d14b6b19",
+    "https://down-vn.img.susercontent.com/file/14b654fb2e9afb92316718b1c3d523af",
+    "https://down-vn.img.susercontent.com/file/07f4c53566379ca44cc795db51597b48",
+    "https://down-vn.img.susercontent.com/file/50cb207a41d3b06fc370e1dcc8fbef6b",
+    "https://down-vn.img.susercontent.com/file/47c727e78c0b059ef0893ba902812e91"
+   ],
+   "tierVariations": [
+    {
+     "name": "Variation",
+     "options": [
+      "100 Xanh đầu kim",
+      "100 Đỏ đỏ đầu kim",
+      "100 Đen đầu kim",
+      "50 xanh,50 đen kim",
+      "50 đỏ,50 đen kim",
+      "50 đỏ,50 xanh kim",
+      "100 Đỏ Đầu To",
+      "100 Xanh Đầu To 0.5",
+      "100 Đen Đầu To",
+      "50Xanh 50Đen Đầu To",
+      "50Xanh 50 Đỏ Đầu To",
+      "50 Đen 50 Đỏ Đầu To",
+      "50 Xanh đầu kim",
+      "50 Đỏ đầu kim",
+      "50 Đen đầu kim",
+      "50 Đen đầu To",
+      "50 Xanh  đầu To",
+      "50 Đỏ đầu To"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 9549972112,
+     "name": "100 Đỏ Đầu To",
+     "tierIndex": [
+      6
+     ],
+     "options": [
+      "100 Đỏ Đầu To"
+     ],
+     "image": null,
+     "priceVnd": 50000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 70666217457,
+     "name": "100 Xanh Đầu To 0.5",
+     "tierIndex": [
+      7
+     ],
+     "options": [
+      "100 Xanh Đầu To 0.5"
+     ],
+     "image": null,
+     "priceVnd": 50000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 156200107866,
+     "name": "50 Đen đầu To",
+     "tierIndex": [
+      15
+     ],
+     "options": [
+      "50 Đen đầu To"
+     ],
+     "image": null,
+     "priceVnd": 25000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 156200107867,
+     "name": "50 Đen đầu kim",
+     "tierIndex": [
+      14
+     ],
+     "options": [
+      "50 Đen đầu kim"
+     ],
+     "image": null,
+     "priceVnd": 25000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 156200107869,
+     "name": "50 Đỏ đầu To",
+     "tierIndex": [
+      17
+     ],
+     "options": [
+      "50 Đỏ đầu To"
+     ],
+     "image": null,
+     "priceVnd": 25000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 6719655517,
+     "name": "50 xanh,50 đen kim",
+     "tierIndex": [
+      3
+     ],
+     "options": [
+      "50 xanh,50 đen kim"
+     ],
+     "image": null,
+     "priceVnd": 50000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 156200107865,
+     "name": "50 Đỏ đầu kim",
+     "tierIndex": [
+      13
+     ],
+     "options": [
+      "50 Đỏ đầu kim"
+     ],
+     "image": null,
+     "priceVnd": 25000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 6719655515,
+     "name": "100 Đỏ đỏ đầu kim",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "100 Đỏ đỏ đầu kim"
+     ],
+     "image": null,
+     "priceVnd": 50000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 156200107864,
+     "name": "50 Xanh đầu kim",
+     "tierIndex": [
+      12
+     ],
+     "options": [
+      "50 Xanh đầu kim"
+     ],
+     "image": null,
+     "priceVnd": 25000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 70666217458,
+     "name": "50Xanh 50Đen Đầu To",
+     "tierIndex": [
+      9
+     ],
+     "options": [
+      "50Xanh 50Đen Đầu To"
+     ],
+     "image": null,
+     "priceVnd": 50000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 6719655518,
+     "name": "50 đỏ,50 đen kim",
+     "tierIndex": [
+      4
+     ],
+     "options": [
+      "50 đỏ,50 đen kim"
+     ],
+     "image": null,
+     "priceVnd": 50000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 70666217461,
+     "name": "50 Đen 50 Đỏ Đầu To",
+     "tierIndex": [
+      11
+     ],
+     "options": [
+      "50 Đen 50 Đỏ Đầu To"
+     ],
+     "image": null,
+     "priceVnd": 50000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 156200107868,
+     "name": "50 Xanh  đầu To",
+     "tierIndex": [
+      16
+     ],
+     "options": [
+      "50 Xanh  đầu To"
+     ],
+     "image": null,
+     "priceVnd": 25000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 6719655514,
+     "name": "100 Xanh đầu kim",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "100 Xanh đầu kim"
+     ],
+     "image": null,
+     "priceVnd": 50000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 70666217460,
+     "name": "50Xanh 50 Đỏ Đầu To",
+     "tierIndex": [
+      10
+     ],
+     "options": [
+      "50Xanh 50 Đỏ Đầu To"
+     ],
+     "image": null,
+     "priceVnd": 50000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 6719655519,
+     "name": "50 đỏ,50 xanh kim",
+     "tierIndex": [
+      5
+     ],
+     "options": [
+      "50 đỏ,50 xanh kim"
+     ],
+     "image": null,
+     "priceVnd": 50000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 70666217459,
+     "name": "100 Đen Đầu To",
+     "tierIndex": [
+      8
+     ],
+     "options": [
+      "100 Đen Đầu To"
+     ],
+     "image": null,
+     "priceVnd": 50000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 6719655516,
+     "name": "100 Đen đầu kim",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "100 Đen đầu kim"
+     ],
+     "image": null,
+     "priceVnd": 50000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108584
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "127805122:3293664149",
+   "shopId": "127805122",
+   "itemId": "3293664149",
+   "sourceUrl": "https://shopee.vn/product/127805122/3293664149",
+   "title": "[🔥HOT] Bút chì phác thảo phiên bản cao cấp Deli - 2H, HB, 2B, 4B, 6B, 8B - Dành cho mỹ thuật chuyên nghiệp chì mềm",
+   "description": "@𝐃𝐄𝐋𝐈𝐕𝐈𝐄𝐓𝐍𝐀𝐌 𝐎𝐅𝐅𝐈𝐂𝐈𝐀𝐋 𝐒𝐓𝐎𝐑𝐄 - 𝐂Ử𝐀 𝐇À𝐍𝐆 ĐỘ𝐂 𝐐𝐔𝐘Ề𝐍 𝐒Ả𝐍 𝐏𝐇Ẩ𝐌 𝐃𝐄𝐋𝐈 𝐃𝐔𝐘 𝐍𝐇Ấ𝐓 𝐓Ạ𝐈 𝐕𝐈Ệ𝐓 𝐍𝐀𝐌\n\nDòng sản phẩm Bút chì cao cấp Deli bao gồm 6 độ đậm khác nhau : 2H, HB, 2B, 4B, 6B, 8B \n*** Ký hiệu trên bút chì : H là viết tắt của Hard(cứng), B viết tắt cho từ Black, còn F là Fine có thể gọt rất nhọn mà không làm gãy đầu chì(loại bút này rất hiếm gặp). Các bút chì black là màu đen đậm nhất tỉ lệ nghịch với độ cứng, độ cứng càng nhiều thì độ đen càng ít đi.\nThang số trên chính là chỉ độ cứng(Hard), độ cứng tăng dần từ trái qua phải (từ 9B đến 9H) vậy bút chì 9B là đậm nhất thuần màu đen và mềm nhất, 7B thì nhạt hơn, 5B thì nhạt hơn nữa, còn 9H thì cứng nhất bởi vậy nên nét bút cũng nhạt nhất trong thang phân loại. Cho nên phần lớn những cây bút chì thông dụng thường ở mức HB(hard = black) – nghĩa là trung bình về độ cứng và màu đen, không quá cứng và cũng không quá đậm.\n\n\n\n\nTÍNH NĂNG SẢN PHẨM:\n\n ✔️ Ruột chì cứng đến mềm, nét đậm tùy thuộc vào các độ.\n✔️  Thân gỗ mềm dễ chuốt, có thể sử dụng dao chuốt, gọt chì \n✔️  Bền đẹp không gãy chì \n✔️  Bút dùng để viết, vẽ phác thảo trên giấy tập học sinh, sổ tay, gỗ hoặc giấy vẽ chuyên dụng, phục vụ nhiều mục đích khác nhau về mỹ thuật và học tập.\n ✔️ Lướt rất nhẹ nhàng trên bề mặt giấy.\n✔️ Dùng để đánh bóng các bức vẽ, đạt đến nhiều mức độ sáng tối khác nhau tùy theo kỹ thuật.\n\nBảo quản: \n- Tránh va đập mạnh làm gãy chì. \n- Tránh xa nguồn nhiệt . \n\nTHÔNG TIN SẢN PHẨM:\n👉 Tên sản phẩm: Bút chì cao cấp Deli Nuevo\n👉 Mã sản phẩm: S999\n👉Quy cách: 1 chiếc\n👉 Độ cứng: B/ 2B/ 3B/ 4B/ 5B/ 6B/ 7B/ 8B/ 9B/ 10B/ 12B/ 14B/ H/ 2H/ 3H/ HB\n👉 Lưu ý: Để tránh gãy ngòi trong quá trình vận chuyển, bút chì sẽ không được gọt sẵn.\nXuất xứ: Trung Quốc\n--------------------------------------------------------------------------------------\nTự hào là một trong những nhãn hàng văn phòng phẩm lớn nhất tại Việt Nam, @Delivietnam không ngừng nỗ lực và phát triển trong lĩnh vực phân phối các sản phẩm cho các đơn vị văn phòng, trường học,...  Với phương châm sản xuất những sản phẩm chất lượng tốt nhất và luôn đặt khách hàng làm trọng tâm, sứ mệnh của Deli là làm hài lòng người tiêu dùng toàn cầu với những sản phẩm chất lượng cao, độ tin cậy tuyệt đối và thân thiện với người dùng.\n\nKhách hàng lựa chọn các sản phẩm của @Delivietnam sẽ được cam kết: \n🔻 Sản phẩm chính hãng từ nhà máy Deli, nguồn gốc rõ ràng và chất lượng đạt tiêu chuẩn. \n🔻Bảo hành theo quy định của nhà sản xuất. \n🔻Giá cả hợp lý, cạnh tranh, rẻ nhất thị trường.\n🔻Hỗ trợ đổi trả hàng cho những sản phẩm bị thiếu.\n\n#butchi #cayvietchi #vietchi #phacthao #vetranh #thietke #2b #hb #4b #6b #8b #2h #hocsinh #sinhvien #mythuat #chuyennghiep",
+   "brand": "Deli",
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Bút Các Loại",
+    "Bút Chì"
+   ],
+   "categoryIds": [
+    100638,
+    100731,
+    101338
+   ],
+   "priceVnd": 2000,
+   "priceMaxVnd": 17000,
+   "originalPriceVnd": 12600,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m4imxzmaplfzeb",
+    "https://down-vn.img.susercontent.com/file/a680bf81877372125e2c7816c4bfe826",
+    "https://down-vn.img.susercontent.com/file/c092e6f2b48768ad14468a3196acbc93",
+    "https://down-vn.img.susercontent.com/file/d1f11a6d46affa1ce01a0d921cd8eee9",
+    "https://down-vn.img.susercontent.com/file/f08126e54ebdd6fa951f7f1fd4f77c5c",
+    "https://down-vn.img.susercontent.com/file/c083fb276d97df0b7a8ee017d66b060e",
+    "https://down-vn.img.susercontent.com/file/ef138fa6002556ad8569520c037efceb",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxhpgb5nnqb4"
+   ],
+   "tierVariations": [
+    {
+     "name": "Màu vỏ",
+     "options": [
+      "Đen - S998",
+      "Đen Cao Cấp - S999",
+      "Xám Dmast - RK3",
+      "Xám - EC392"
+     ]
+    },
+    {
+     "name": "Phân loại",
+     "options": [
+      "F",
+      "H",
+      "2H",
+      "B",
+      "HB",
+      "2B",
+      "3B",
+      "4B",
+      "5B",
+      "6B",
+      "7B",
+      "8B",
+      "9B",
+      "10B",
+      "12B",
+      "14B"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 242060842267,
+     "name": "Xám Dmast - RK3,5B",
+     "tierIndex": [
+      2,
+      8
+     ],
+     "options": [
+      "Xám Dmast - RK3",
+      "5B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxuj09q7lyc9",
+     "priceVnd": 14400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842261,
+     "name": "Xám Dmast - RK3,2H",
+     "tierIndex": [
+      2,
+      2
+     ],
+     "options": [
+      "Xám Dmast - RK3",
+      "2H"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxuj09q7lyc9",
+     "priceVnd": 7000,
+     "originalPriceVnd": 12600,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842226,
+     "name": "Đen - S998,F",
+     "tierIndex": [
+      0,
+      0
+     ],
+     "options": [
+      "Đen - S998",
+      "F"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxhvno472216",
+     "priceVnd": 14400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842274,
+     "name": "Xám Dmast - RK3,14B",
+     "tierIndex": [
+      2,
+      15
+     ],
+     "options": [
+      "Xám Dmast - RK3",
+      "14B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxuj09q7lyc9",
+     "priceVnd": 16200,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842288,
+     "name": "Xám - EC392,10B",
+     "tierIndex": [
+      3,
+      13
+     ],
+     "options": [
+      "Xám - EC392",
+      "10B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2ry1ejvh5fe31",
+     "priceVnd": 16200,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842268,
+     "name": "Xám Dmast - RK3,6B",
+     "tierIndex": [
+      2,
+      9
+     ],
+     "options": [
+      "Xám Dmast - RK3",
+      "6B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxuj09q7lyc9",
+     "priceVnd": 14400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842262,
+     "name": "Xám Dmast - RK3,B",
+     "tierIndex": [
+      2,
+      3
+     ],
+     "options": [
+      "Xám Dmast - RK3",
+      "B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxuj09q7lyc9",
+     "priceVnd": 12600,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 291157656935,
+     "name": "Xám Dmast - RK3,4B",
+     "tierIndex": [
+      2,
+      7
+     ],
+     "options": [
+      "Xám Dmast - RK3",
+      "4B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxuj09q7lyc9",
+     "priceVnd": 10000,
+     "originalPriceVnd": 14400,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842273,
+     "name": "Xám Dmast - RK3,12B",
+     "tierIndex": [
+      2,
+      14
+     ],
+     "options": [
+      "Xám Dmast - RK3",
+      "12B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxuj09q7lyc9",
+     "priceVnd": 11000,
+     "originalPriceVnd": 16200,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842287,
+     "name": "Xám - EC392,9B",
+     "tierIndex": [
+      3,
+      12
+     ],
+     "options": [
+      "Xám - EC392",
+      "9B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2ry1ejvh5fe31",
+     "priceVnd": 16200,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842239,
+     "name": "Đen - S998,10B",
+     "tierIndex": [
+      0,
+      13
+     ],
+     "options": [
+      "Đen - S998",
+      "10B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxhvno472216",
+     "priceVnd": 14400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842284,
+     "name": "Xám - EC392,6B",
+     "tierIndex": [
+      3,
+      9
+     ],
+     "options": [
+      "Xám - EC392",
+      "6B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2ry1ejvh5fe31",
+     "priceVnd": 11000,
+     "originalPriceVnd": 16200,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842242,
+     "name": "Đen Cao Cấp - S999,F",
+     "tierIndex": [
+      1,
+      0
+     ],
+     "options": [
+      "Đen Cao Cấp - S999",
+      "F"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxi3dz2s5i0a",
+     "priceVnd": 23400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842278,
+     "name": "Xám - EC392,B",
+     "tierIndex": [
+      3,
+      3
+     ],
+     "options": [
+      "Xám - EC392",
+      "B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2ry1ejvh5fe31",
+     "priceVnd": 3000,
+     "originalPriceVnd": 14400,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842245,
+     "name": "Đen Cao Cấp - S999,B",
+     "tierIndex": [
+      1,
+      3
+     ],
+     "options": [
+      "Đen Cao Cấp - S999",
+      "B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxi3dz2s5i0a",
+     "priceVnd": 23400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842230,
+     "name": "Đen - S998,HB",
+     "tierIndex": [
+      0,
+      4
+     ],
+     "options": [
+      "Đen - S998",
+      "HB"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxhvno472216",
+     "priceVnd": 7500,
+     "originalPriceVnd": 14400,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842254,
+     "name": "Đen Cao Cấp - S999,9B",
+     "tierIndex": [
+      1,
+      12
+     ],
+     "options": [
+      "Đen Cao Cấp - S999",
+      "9B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxi3dz2s5i0a",
+     "priceVnd": 12000,
+     "originalPriceVnd": 25200,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842263,
+     "name": "Xám Dmast - RK3,HB",
+     "tierIndex": [
+      2,
+      4
+     ],
+     "options": [
+      "Xám Dmast - RK3",
+      "HB"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxuj09q7lyc9",
+     "priceVnd": 12600,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842286,
+     "name": "Xám - EC392,8B",
+     "tierIndex": [
+      3,
+      11
+     ],
+     "options": [
+      "Xám - EC392",
+      "8B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2ry1ejvh5fe31",
+     "priceVnd": 11000,
+     "originalPriceVnd": 16200,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842251,
+     "name": "Đen Cao Cấp - S999,6B",
+     "tierIndex": [
+      1,
+      9
+     ],
+     "options": [
+      "Đen Cao Cấp - S999",
+      "6B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxi3dz2s5i0a",
+     "priceVnd": 23400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842290,
+     "name": "Xám - EC392,14B",
+     "tierIndex": [
+      3,
+      15
+     ],
+     "options": [
+      "Xám - EC392",
+      "14B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2ry1ejvh5fe31",
+     "priceVnd": 16200,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842237,
+     "name": "Đen - S998,8B",
+     "tierIndex": [
+      0,
+      11
+     ],
+     "options": [
+      "Đen - S998",
+      "8B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxhvno472216",
+     "priceVnd": 8000,
+     "originalPriceVnd": 14400,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842259,
+     "name": "Xám Dmast - RK3,F",
+     "tierIndex": [
+      2,
+      0
+     ],
+     "options": [
+      "Xám Dmast - RK3",
+      "F"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxuj09q7lyc9",
+     "priceVnd": 12600,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842285,
+     "name": "Xám - EC392,7B",
+     "tierIndex": [
+      3,
+      10
+     ],
+     "options": [
+      "Xám - EC392",
+      "7B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2ry1ejvh5fe31",
+     "priceVnd": 8000,
+     "originalPriceVnd": 16200,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842271,
+     "name": "Xám Dmast - RK3,9B",
+     "tierIndex": [
+      2,
+      12
+     ],
+     "options": [
+      "Xám Dmast - RK3",
+      "9B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxuj09q7lyc9",
+     "priceVnd": 16200,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842256,
+     "name": "Đen Cao Cấp - S999,10B",
+     "tierIndex": [
+      1,
+      13
+     ],
+     "options": [
+      "Đen Cao Cấp - S999",
+      "10B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxi3dz2s5i0a",
+     "priceVnd": 32400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842235,
+     "name": "Đen - S998,6B",
+     "tierIndex": [
+      0,
+      9
+     ],
+     "options": [
+      "Đen - S998",
+      "6B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxhvno472216",
+     "priceVnd": 7500,
+     "originalPriceVnd": 14400,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842281,
+     "name": "Xám - EC392,3B",
+     "tierIndex": [
+      3,
+      6
+     ],
+     "options": [
+      "Xám - EC392",
+      "3B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2ry1ejvh5fe31",
+     "priceVnd": 10000,
+     "originalPriceVnd": 14400,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 291157656934,
+     "name": "Đen Cao Cấp - S999,4B",
+     "tierIndex": [
+      1,
+      7
+     ],
+     "options": [
+      "Đen Cao Cấp - S999",
+      "4B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxi3dz2s5i0a",
+     "priceVnd": 23400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842272,
+     "name": "Xám Dmast - RK3,10B",
+     "tierIndex": [
+      2,
+      13
+     ],
+     "options": [
+      "Xám Dmast - RK3",
+      "10B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxuj09q7lyc9",
+     "priceVnd": 10000,
+     "originalPriceVnd": 16200,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842283,
+     "name": "Xám - EC392,5B",
+     "tierIndex": [
+      3,
+      8
+     ],
+     "options": [
+      "Xám - EC392",
+      "5B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2ry1ejvh5fe31",
+     "priceVnd": 4000,
+     "originalPriceVnd": 16200,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842248,
+     "name": "Đen Cao Cấp - S999,3B",
+     "tierIndex": [
+      1,
+      6
+     ],
+     "options": [
+      "Đen Cao Cấp - S999",
+      "3B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxi3dz2s5i0a",
+     "priceVnd": 16000,
+     "originalPriceVnd": 23400,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842234,
+     "name": "Đen - S998,5B",
+     "tierIndex": [
+      0,
+      8
+     ],
+     "options": [
+      "Đen - S998",
+      "5B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxhvno472216",
+     "priceVnd": 14400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842227,
+     "name": "Đen - S998,H",
+     "tierIndex": [
+      0,
+      1
+     ],
+     "options": [
+      "Đen - S998",
+      "H"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxhvno472216",
+     "priceVnd": 14400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842264,
+     "name": "Xám Dmast - RK3,2B",
+     "tierIndex": [
+      2,
+      5
+     ],
+     "options": [
+      "Xám Dmast - RK3",
+      "2B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxuj09q7lyc9",
+     "priceVnd": 10000,
+     "originalPriceVnd": 12600,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842232,
+     "name": "Đen - S998,3B",
+     "tierIndex": [
+      0,
+      6
+     ],
+     "options": [
+      "Đen - S998",
+      "3B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxhvno472216",
+     "priceVnd": 14400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842250,
+     "name": "Đen Cao Cấp - S999,5B",
+     "tierIndex": [
+      1,
+      8
+     ],
+     "options": [
+      "Đen Cao Cấp - S999",
+      "5B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxi3dz2s5i0a",
+     "priceVnd": 23400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842269,
+     "name": "Xám Dmast - RK3,7B",
+     "tierIndex": [
+      2,
+      10
+     ],
+     "options": [
+      "Xám Dmast - RK3",
+      "7B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxuj09q7lyc9",
+     "priceVnd": 14400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842260,
+     "name": "Xám Dmast - RK3,H",
+     "tierIndex": [
+      2,
+      1
+     ],
+     "options": [
+      "Xám Dmast - RK3",
+      "H"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxuj09q7lyc9",
+     "priceVnd": 12600,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842276,
+     "name": "Xám - EC392,H",
+     "tierIndex": [
+      3,
+      1
+     ],
+     "options": [
+      "Xám - EC392",
+      "H"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2ry1ejvh5fe31",
+     "priceVnd": 3000,
+     "originalPriceVnd": 14400,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842279,
+     "name": "Xám - EC392,HB",
+     "tierIndex": [
+      3,
+      4
+     ],
+     "options": [
+      "Xám - EC392",
+      "HB"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2ry1ejvh5fe31",
+     "priceVnd": 2000,
+     "originalPriceVnd": 14400,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842231,
+     "name": "Đen - S998,2B",
+     "tierIndex": [
+      0,
+      5
+     ],
+     "options": [
+      "Đen - S998",
+      "2B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxhvno472216",
+     "priceVnd": 7000,
+     "originalPriceVnd": 14400,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842275,
+     "name": "Xám - EC392,F",
+     "tierIndex": [
+      3,
+      0
+     ],
+     "options": [
+      "Xám - EC392",
+      "F"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2ry1ejvh5fe31",
+     "priceVnd": 9000,
+     "originalPriceVnd": 12600,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 291157656936,
+     "name": "Xám - EC392,4B",
+     "tierIndex": [
+      3,
+      7
+     ],
+     "options": [
+      "Xám - EC392",
+      "4B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2ry1ejvh5fe31",
+     "priceVnd": 12000,
+     "originalPriceVnd": 14400,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842247,
+     "name": "Đen Cao Cấp - S999,2B",
+     "tierIndex": [
+      1,
+      5
+     ],
+     "options": [
+      "Đen Cao Cấp - S999",
+      "2B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxi3dz2s5i0a",
+     "priceVnd": 23400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842277,
+     "name": "Xám - EC392,2H",
+     "tierIndex": [
+      3,
+      2
+     ],
+     "options": [
+      "Xám - EC392",
+      "2H"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2ry1ejvh5fe31",
+     "priceVnd": 7000,
+     "originalPriceVnd": 12600,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842289,
+     "name": "Xám - EC392,12B",
+     "tierIndex": [
+      3,
+      14
+     ],
+     "options": [
+      "Xám - EC392",
+      "12B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2ry1ejvh5fe31",
+     "priceVnd": 16200,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842243,
+     "name": "Đen Cao Cấp - S999,H",
+     "tierIndex": [
+      1,
+      1
+     ],
+     "options": [
+      "Đen Cao Cấp - S999",
+      "H"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxi3dz2s5i0a",
+     "priceVnd": 23400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842280,
+     "name": "Xám - EC392,2B",
+     "tierIndex": [
+      3,
+      5
+     ],
+     "options": [
+      "Xám - EC392",
+      "2B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2ry1ejvh5fe31",
+     "priceVnd": 3000,
+     "originalPriceVnd": 14400,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842236,
+     "name": "Đen - S998,7B",
+     "tierIndex": [
+      0,
+      10
+     ],
+     "options": [
+      "Đen - S998",
+      "7B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxhvno472216",
+     "priceVnd": 14400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842229,
+     "name": "Đen - S998,B",
+     "tierIndex": [
+      0,
+      3
+     ],
+     "options": [
+      "Đen - S998",
+      "B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxhvno472216",
+     "priceVnd": 14400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842270,
+     "name": "Xám Dmast - RK3,8B",
+     "tierIndex": [
+      2,
+      11
+     ],
+     "options": [
+      "Xám Dmast - RK3",
+      "8B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxuj09q7lyc9",
+     "priceVnd": 14400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842244,
+     "name": "Đen Cao Cấp - S999,2H",
+     "tierIndex": [
+      1,
+      2
+     ],
+     "options": [
+      "Đen Cao Cấp - S999",
+      "2H"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxi3dz2s5i0a",
+     "priceVnd": 23400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842228,
+     "name": "Đen - S998,2H",
+     "tierIndex": [
+      0,
+      2
+     ],
+     "options": [
+      "Đen - S998",
+      "2H"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxhvno472216",
+     "priceVnd": 9000,
+     "originalPriceVnd": 14400,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842265,
+     "name": "Xám Dmast - RK3,3B",
+     "tierIndex": [
+      2,
+      6
+     ],
+     "options": [
+      "Xám Dmast - RK3",
+      "3B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxuj09q7lyc9",
+     "priceVnd": 14400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842241,
+     "name": "Đen - S998,14B",
+     "tierIndex": [
+      0,
+      15
+     ],
+     "options": [
+      "Đen - S998",
+      "14B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxhvno472216",
+     "priceVnd": 14400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 291157656933,
+     "name": "Đen - S998,4B",
+     "tierIndex": [
+      0,
+      7
+     ],
+     "options": [
+      "Đen - S998",
+      "4B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxhvno472216",
+     "priceVnd": 8000,
+     "originalPriceVnd": 14400,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842258,
+     "name": "Đen Cao Cấp - S999,14B",
+     "tierIndex": [
+      1,
+      15
+     ],
+     "options": [
+      "Đen Cao Cấp - S999",
+      "14B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxi3dz2s5i0a",
+     "priceVnd": 32400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842252,
+     "name": "Đen Cao Cấp - S999,7B",
+     "tierIndex": [
+      1,
+      10
+     ],
+     "options": [
+      "Đen Cao Cấp - S999",
+      "7B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxi3dz2s5i0a",
+     "priceVnd": 23400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842253,
+     "name": "Đen Cao Cấp - S999,8B",
+     "tierIndex": [
+      1,
+      11
+     ],
+     "options": [
+      "Đen Cao Cấp - S999",
+      "8B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxi3dz2s5i0a",
+     "priceVnd": 16000,
+     "originalPriceVnd": 23400,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842257,
+     "name": "Đen Cao Cấp - S999,12B",
+     "tierIndex": [
+      1,
+      14
+     ],
+     "options": [
+      "Đen Cao Cấp - S999",
+      "12B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxi3dz2s5i0a",
+     "priceVnd": 17000,
+     "originalPriceVnd": 32400,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 242060842246,
+     "name": "Đen Cao Cấp - S999,HB",
+     "tierIndex": [
+      1,
+      4
+     ],
+     "options": [
+      "Đen Cao Cấp - S999",
+      "HB"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxi3dz2s5i0a",
+     "priceVnd": 23400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842238,
+     "name": "Đen - S998,9B",
+     "tierIndex": [
+      0,
+      12
+     ],
+     "options": [
+      "Đen - S998",
+      "9B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxhvno472216",
+     "priceVnd": 14400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242060842240,
+     "name": "Đen - S998,12B",
+     "tierIndex": [
+      0,
+      14
+     ],
+     "options": [
+      "Đen - S998",
+      "12B"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m2rxhvno472216",
+     "priceVnd": 14400,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108584
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "513961787:10599499393",
+   "shopId": "513961787",
+   "itemId": "10599499393",
+   "sourceUrl": "https://shopee.vn/product/513961787/10599499393",
+   "title": "12PCS Bộ bút Micron Liner Pigment 6/9/12pcs - Bút soạn thảo cho nghệ thuật vẽ, phác thảo, vẽ kiến trúc - Nghệ thuật & Nhà trường",
+   "description": " . \n📞Bất kỳ nghi ngờ nào , vui lòng liên hệ với chúng tôi .\n\n📣Thông tin sản phẩm\n🧩 Màu sắc: Đen\n\n🧩 Kích thước mẹo: Như hiển thị trong hình\n\n🧩 Maerial: nhựa\n\n🧩 Đóng gói: 6pcs / 9pcs / 12pcs",
+   "brand": null,
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Bút Các Loại",
+    "Bút & Mực"
+   ],
+   "categoryIds": [
+    100638,
+    100731,
+    101337
+   ],
+   "priceVnd": 54195,
+   "priceMaxVnd": 104000,
+   "originalPriceVnd": 100000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mhtwaytz864h56",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mh8huqj27oy629",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mh8hullirbbh9b",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mh8hus4809hq58",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mh8hutpx9rf3bd",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mh8hxamge1oo40",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mh8hxesfltlb3f",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mh8huwanj6ru5e"
+   ],
+   "tierVariations": [
+    {
+     "name": "Màu sắc",
+     "options": [
+      "6pcs/box",
+      "9pcs/box",
+      "12pcs/box"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 177743187907,
+     "name": "6pcs/box",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "6pcs/box"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mh8i1lsugc971f",
+     "priceVnd": 54195,
+     "originalPriceVnd": 100000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 177743187908,
+     "name": "9pcs/box",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "9pcs/box"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mh8i1lt4hc7fb5",
+     "priceVnd": 81200,
+     "originalPriceVnd": 120000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 177743187909,
+     "name": "12pcs/box",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "12pcs/box"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mh8i1lt3s1zj10",
+     "priceVnd": 104000,
+     "originalPriceVnd": 160000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108584
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "215263420:18189027683",
+   "shopId": "215263420",
+   "itemId": "18189027683",
+   "sourceUrl": "https://shopee.vn/product/215263420/18189027683",
+   "title": "Cục tẩy bút chì SIÊU TO SIÊU SẠCH Cực Dễ Thương 4B tiện lợi cho học sinh",
+   "description": "Cục tẩy bút chì SIÊU TO SIÊU SẠCH Cực Dễ Thương 4B tiện lợi cho học sinh\nTẩy hoa quả cỡ đại\nTẩy bút chì, hình thù dễ thương, giá cả cực tốt\n\nDUDU STORE cam kết:\n- Mang lại cho quý khách những sản phẩm tốt nhất, đẹp nhất.\n- Nếu hàng bị lỗi do sản xuất. DUDU STORE cam kết sẽ hoàn tiền hoặc gửi lại sản mới thay thế cho quý khách.\n- Uy tín- nhiệt tình- chất lượng.\n- Shop là xưởng quốc tế đến từ Trung Quốc, cam kết hàng chất lượng, giá tốt, Mong nhận được sự ủng hộ nhiệt tình từ các bạn!\n\nDUDU STORE đảm bảo:\n- Hình ảnh sản phẩm giống 100%.\n- Chất lượng sản phẩm tốt 100%.\n- Sản phẩm được kiểm tra kĩ càng, nghiêm ngặt trước khi giao hàng.\n- Sản phẩm luôn có sẵn trong kho hàng.\n- Giao hàng ngay khi nhận được đơn hàng.\n- Hoàn tiền ngay nếu sản phẩm không giống với mô tả.\n- Đổi trả ngay nếu bất kì lí do gì khiến quý khách không hài lòng.\n- Giao hàng toàn quốc, nhận hàng thanh toán. \n- Hỗ trợ đổi trả theo quy định.\n- Quý khách lưu ý: Do màn hình và điều kiện ánh sáng khác nhau, màu sắc thực tế của sản phẩm có thể chênh lệch khoảng 3-5%.\n\n#dao #roc #giay #mini #chan #meo #dudu #dudustore #cute #de #thuong #cao #cap #loaitot #daorocgiay #daorocgiaymini #daorocgiaycute #daorocgiaydethuong #daorocgiaycaocap #daorocgiayloaitot #dodunghoctap #vanphongpham #daorocgiaychanmeo #rocgiay #daorocgiayminicute #hopbut #tuidungbut",
+   "brand": null,
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Bút Các Loại",
+    "Dụng Cụ Tẩy Xóa"
+   ],
+   "categoryIds": [
+    100638,
+    100731,
+    101339
+   ],
+   "priceVnd": 8900,
+   "priceMaxVnd": 8900,
+   "originalPriceVnd": 8900,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mgbl553dis5oe2",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mfdhbm5htij1af",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mfdhbm5nwn4a0c",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-7qvf4-lh4yozeargvz97",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-7qvd3-lh4yozigms84ee",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-7qvcv-lh4yozlsgiizf4"
+   ],
+   "tierVariations": [
+    {
+     "name": "Phân loại",
+     "options": [
+      "Cà rốt- 74*26.8mm",
+      "Dâu tây- 54.3*28.3mm",
+      "Xoài- 75.9*24.2 mm"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 177669147063,
+     "name": "Xoài- 75.9*24.2 mm",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "Xoài- 75.9*24.2 mm"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mgbl5s6qb09a1d",
+     "priceVnd": 8900,
+     "originalPriceVnd": 8900,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 177669147061,
+     "name": "Cà rốt- 74*26.8mm",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "Cà rốt- 74*26.8mm"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mgbl5fa75o25b4",
+     "priceVnd": 8900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 177669147062,
+     "name": "Dâu tây- 54.3*28.3mm",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "Dâu tây- 54.3*28.3mm"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mgbl5lu2mgp83b",
+     "priceVnd": 8900,
+     "originalPriceVnd": 8900,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108584
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "1076210029:22485176384",
+   "shopId": "1076210029",
+   "itemId": "22485176384",
+   "sourceUrl": "https://shopee.vn/product/1076210029/22485176384",
+   "title": "Bút bi Bút mực xanh đen đỏ cute mực nước hình dễ thương cao cấp viết đẹp có nắp giá rẻ Ngòi 0,5mm",
+   "description": "Bút bi xanh đen đỏ cute mực nước hình dễ thương cao cấp viết đẹp có nắp\n\n• Loại sản phẩm: Bút bi\n• Màu mực : Xanh, đen, đỏ\n• Size ngòi: 0.5mm. Chữ đẹp, Mực trơn, đều.\n• Chất liệu, thiết kế: bút làm bằng nhựa tốt, cứng cáp, bền chắc.Chất liệu mực chất lượng, đậm nét, đều màu.\n• Tạo hình nhiều màu sắc gắn trên thân bút đẹp mắt, dễ thương, trở thành điểm nhấn vô cùng độc đáo và nổi bật, màu sắc hài hòa, tươi sáng.\n• Thích hợp làm quà tặng\n• An toàn khi sử dụng\n♥️ Bảo hành: Không bảo hành ",
+   "brand": null,
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Bút Các Loại",
+    "Bút & Mực"
+   ],
+   "categoryIds": [
+    100638,
+    100731,
+    101337
+   ],
+   "priceVnd": 14000,
+   "priceMaxVnd": 14000,
+   "originalPriceVnd": 14000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-luurryvmraj647",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lni1kprm6262b0",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lni1kprma9vecc",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lni1kprm8vayc1",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lni1kprmbofucd",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lni1kprm7gqi3a"
+   ],
+   "tierVariations": [
+    {
+     "name": "Phân loại",
+     "options": [
+      "10 Bút Mực Đen",
+      "10 Bút Mực Xanh",
+      "10 Bút Mực Đỏ",
+      "20 Ruột Đen",
+      "20 Ruột Xanh",
+      "20 Ruột Đỏ"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 166187960761,
+     "name": "20 Ruột Đen",
+     "tierIndex": [
+      3
+     ],
+     "options": [
+      "20 Ruột Đen"
+     ],
+     "image": null,
+     "priceVnd": 14000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 166187960762,
+     "name": "20 Ruột Xanh",
+     "tierIndex": [
+      4
+     ],
+     "options": [
+      "20 Ruột Xanh"
+     ],
+     "image": null,
+     "priceVnd": 14000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 166187960763,
+     "name": "20 Ruột Đỏ",
+     "tierIndex": [
+      5
+     ],
+     "options": [
+      "20 Ruột Đỏ"
+     ],
+     "image": null,
+     "priceVnd": 14000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 166187960764,
+     "name": "10 Bút Mực Đen",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "10 Bút Mực Đen"
+     ],
+     "image": null,
+     "priceVnd": 14000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 166187960759,
+     "name": "10 Bút Mực Xanh",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "10 Bút Mực Xanh"
+     ],
+     "image": null,
+     "priceVnd": 14000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 166187960760,
+     "name": "10 Bút Mực Đỏ",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "10 Bút Mực Đỏ"
+     ],
+     "image": null,
+     "priceVnd": 14000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108584
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "513961787:12993729203",
+   "shopId": "513961787",
+   "itemId": "12993729203",
+   "sourceUrl": "https://shopee.vn/product/513961787/12993729203",
+   "title": "Combo Hộp 5 Bút A575/Deli Mực Gel 0.5mm Ngòi Refill/ST Ruột Bút Thay Thế Các Loại",
+   "description": "🛒Chào mừng đến với KugoMall!   \n\n\n🚚Chúng tôi sẽ xuất xưởng trong vòng 1 ngày làm việc, mất 1-2 ngày làm việc để đến nơi cho bạn.✔️\n\n📣Thông tin sản phẩm\n🔹Kích thước: 142mm\n🔹Chiều rộng dòng: 0,5mm\n\n⚠️⚠️Lời khuyên ấm áp:\n1.Do hiệu ứng ánh sáng và màn hình, màu sắc có thể có sự khác biệt nhỏ.\n\n",
+   "brand": null,
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Bút Các Loại",
+    "Bút & Mực"
+   ],
+   "categoryIds": [
+    100638,
+    100731,
+    101337
+   ],
+   "priceVnd": 55000,
+   "priceMaxVnd": 169500,
+   "originalPriceVnd": 75700,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mjigs0hxisxva7",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-ls6odbev9a5pa0",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-ls6odbev7vl920",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-ls6odbevc3al84",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-ls6odbevaoq56b",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-ls6odbev6h0tbf",
+    "https://down-vn.img.susercontent.com/file/cn-11134207-7r98o-ls6odbev52gdde"
+   ],
+   "tierVariations": [
+    {
+     "name": "KIỂU",
+     "options": [
+      "A575 Trộn 5 CÁI",
+      "A575 Đen 5 CÁI",
+      "A575 Xanh lam 5 CÁI",
+      "🔥🔥A575 Đen 10 CÁI",
+      "🔥🔥A575 Xanh lam 10 CÁI",
+      "A575 Đen 5 CÁI + S206",
+      "A575 Xanh lam 5 CÁI + S206",
+      "🔥A575 Đen 10 CÁI + S206",
+      "🔥A575 Xanh lam 10 CÁI + S206",
+      "G057B Đen 12 CÁI",
+      "G057B Xanh lam 12 CÁI",
+      "S206-Đen (20 CÁI)",
+      "S206-Xanh lam (20 CÁI)",
+      "S206-Đỏ (20 CÁI)",
+      "S206-Xanh đậm (20 CÁI)",
+      "DL-A870 (20 CÁI)"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 416523199080,
+     "name": "🔥A575 Đen 10 CÁI + S206",
+     "tierIndex": [
+      7
+     ],
+     "options": [
+      "🔥A575 Đen 10 CÁI + S206"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mt978rp5scne2a",
+     "priceVnd": 169500,
+     "originalPriceVnd": 190000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 416523199078,
+     "name": "🔥🔥A575 Đen 10 CÁI",
+     "tierIndex": [
+      3
+     ],
+     "options": [
+      "🔥🔥A575 Đen 10 CÁI"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mt9728pu2z2h22",
+     "priceVnd": 110000,
+     "originalPriceVnd": 130000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 236392477577,
+     "name": "A575 Xanh lam 5 CÁI + S206",
+     "tierIndex": [
+      6
+     ],
+     "options": [
+      "A575 Xanh lam 5 CÁI + S206"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mhh0gvu86rcz35",
+     "priceVnd": 115300,
+     "originalPriceVnd": 150000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 416523199079,
+     "name": "🔥🔥A575 Xanh lam 10 CÁI",
+     "tierIndex": [
+      4
+     ],
+     "options": [
+      "🔥🔥A575 Xanh lam 10 CÁI"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mt9729uilmo026",
+     "priceVnd": 110000,
+     "originalPriceVnd": 130000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 48854636381,
+     "name": "A575 Trộn 5 CÁI",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "A575 Trộn 5 CÁI"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mhh2xed2twjpd9",
+     "priceVnd": 55000,
+     "originalPriceVnd": 75700,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 196395848119,
+     "name": "DL-A870 (20 CÁI)",
+     "tierIndex": [
+      15
+     ],
+     "options": [
+      "DL-A870 (20 CÁI)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-morysj70r6yqe0",
+     "priceVnd": 33900,
+     "originalPriceVnd": 50000,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 108222278231,
+     "name": "S206-Đen (20 CÁI)",
+     "tierIndex": [
+      11
+     ],
+     "options": [
+      "S206-Đen (20 CÁI)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mhgzadw0cwlj18",
+     "priceVnd": 65800,
+     "originalPriceVnd": 90000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 416523199081,
+     "name": "🔥A575 Xanh lam 10 CÁI + S206",
+     "tierIndex": [
+      8
+     ],
+     "options": [
+      "🔥A575 Xanh lam 10 CÁI + S206"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mt978t33u2oa7c",
+     "priceVnd": 169500,
+     "originalPriceVnd": 190000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 108222278230,
+     "name": "G057B Xanh lam 12 CÁI",
+     "tierIndex": [
+      10
+     ],
+     "options": [
+      "G057B Xanh lam 12 CÁI"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mhgzkmu6gc9312",
+     "priceVnd": 80000,
+     "originalPriceVnd": 160000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 108222278232,
+     "name": "S206-Xanh lam (20 CÁI)",
+     "tierIndex": [
+      12
+     ],
+     "options": [
+      "S206-Xanh lam (20 CÁI)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mhgzahxh3nrc94",
+     "priceVnd": 65800,
+     "originalPriceVnd": 90000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 236392477576,
+     "name": "A575 Đen 5 CÁI + S206",
+     "tierIndex": [
+      5
+     ],
+     "options": [
+      "A575 Đen 5 CÁI + S206"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mhh0guyzljb696",
+     "priceVnd": 115300,
+     "originalPriceVnd": 150000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 108222278229,
+     "name": "G057B Đen 12 CÁI",
+     "tierIndex": [
+      9
+     ],
+     "options": [
+      "G057B Đen 12 CÁI"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mhgzkkk1ob9j1f",
+     "priceVnd": 80000,
+     "originalPriceVnd": 160000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400388235116,
+     "name": "S206-Đỏ (20 CÁI)",
+     "tierIndex": [
+      13
+     ],
+     "options": [
+      "S206-Đỏ (20 CÁI)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mipb7383pcsh78",
+     "priceVnd": 65800,
+     "originalPriceVnd": 100000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 174967429270,
+     "name": "A575 Đen 5 CÁI",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "A575 Đen 5 CÁI"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mhh32sg6ggznc8",
+     "priceVnd": 55000,
+     "originalPriceVnd": 75700,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 233025203575,
+     "name": "A575 Xanh lam 5 CÁI",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "A575 Xanh lam 5 CÁI"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mhh310zdphxebc",
+     "priceVnd": 55000,
+     "originalPriceVnd": 75700,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400388235117,
+     "name": "S206-Xanh đậm (20 CÁI)",
+     "tierIndex": [
+      14
+     ],
+     "options": [
+      "S206-Xanh đậm (20 CÁI)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mipb6v1tf094e3",
+     "priceVnd": 65800,
+     "originalPriceVnd": 100000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108584
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "1145688:5839686442",
+   "shopId": "1145688",
+   "itemId": "5839686442",
+   "sourceUrl": "https://shopee.vn/product/1145688/5839686442",
+   "title": "Bút Dupe Muji Decorme bút bấm ngòi 0.5 thân trong suốt mực đen xanh đỏ viết đều mực phụ kiện văn phòng phẩm",
+   "description": "Thông tin sản phẩm:\n- Màu sắc: Đỏ, Xanh, Đen, trắng (mực đen)\n- Chất liệu: Vỏ bút nhựa, bút mực gel\n- Ngòi 0,5mm \n- Bút có thể thay ngòi 11cm\n- Quy cách đóng gói: 1 bút, 6 bút\n- Bút gel 3 màu mực cơ bản, viết đều mực, rất mượt phù hợp cho mọi đối tượng học sinh và văn phòng, Bút viết là 1 sản phẩm không thể thiếu trong công việc và học tập.\n(phân loại bút nhỏ có thân bút nhỏ gọn hơn)\nLƯU Ý TUY LÔ HÀNG PHẦN ĐỆM TAY CẦM BÚT CÓ THỂ KHÁC NHAU\n\nDECORME CAM KẾT \n\n✅ Đảm bảo chất lượng 100% \n\n✅ Hàng được kiểm tra kĩ càng, cẩn thận và tư vấn nhiệt tình trước khi gói hàng giao cho Quý Khách \n\n✅ Giao hàng trên toàn quốc, nhận hàng trả tiền \n\n✅ Luôn có đội ngũ trực tin nhắn Tư vấn, chăm sóc và giải đáp thắc mắc - HOÀN TOÀN MIỄN PHÍ \n\n✅ Hỗ trợ đổi trả theo quy định của Shopee \n\n\n\n❗LƯU Ý: Quý khách vui lòng QUAY VIDEO khi bóc đơn hàng để khiếu nại với shop khi sản phẩm có vấn đề. Shop sẽ không giải quyết khiếu nại khi KHÔNG CÓ VIDEO. \n\nDo màn hình và điều kiện ánh sáng khác nhau, màu sắc thực tế của sản phẩm có thể chênh lệch khoảng 3-5% \n\nDECORME CẢM ƠN QUÝ KHÁCH ĐÃ TIN TƯỞNG VÀ ỦNG HỘ !\n\n#mujibut #butmuji #butgelden #mujipen #butgelmuji #muji #butdinet #butmujigel #butmuji #vietmuc #butmuji #mujigelpen #butmuji #butbimuji #vietmuji #hopbutmuji #butmujibam #butmuji #butgeldenmuji #butgelmuji #mujipen #butgelden #butmuji038 #but #mujivanphongpham #butgeldupemuji",
+   "brand": null,
+   "categories": [
+    "Văn Phòng Phẩm",
+    "Bút Các Loại",
+    "Bút & Mực"
+   ],
+   "categoryIds": [
+    100638,
+    100731,
+    101337
+   ],
+   "priceVnd": 22000,
+   "priceMaxVnd": 29000,
+   "originalPriceVnd": 29000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134211-7ras8-mclu0huxnujg33",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-7r98o-lvmjk4hcr4qn08",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-22120-jknl9xrhzmkvc3",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-22120-n8fio17hzmkv27",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-22120-zhdh52rhzmkv8a",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-22110-qq6p8wst3zjvd9",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lkhl18gwxjmkd3",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lm2w5zli6qjj3e",
+    "https://down-vn.img.susercontent.com/file/vn-11134211-7ras8-mclu0huxz330d5"
+   ],
+   "tierVariations": [
+    {
+     "name": "màu",
+     "options": [
+      "5 bút Đen TS",
+      "5 bút xanh TS",
+      "5 bút đỏ TS",
+      "5 búttrắng TS"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 49927076439,
+     "name": "5 búttrắng TS",
+     "tierIndex": [
+      3
+     ],
+     "options": [
+      "5 búttrắng TS"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mcvre6rpxvmka1",
+     "priceVnd": 22000,
+     "originalPriceVnd": 29000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 49927076436,
+     "name": "5 bút Đen TS",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "5 bút Đen TS"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mcvre0kx1bvg0b",
+     "priceVnd": 22000,
+     "originalPriceVnd": 29000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 49927076437,
+     "name": "5 bút xanh TS",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "5 bút xanh TS"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mcvre31pdz8t9a",
+     "priceVnd": 29000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 49927076438,
+     "name": "5 bút đỏ TS",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "5 bút đỏ TS"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mcvre506hgf020",
+     "priceVnd": 29000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Văn phòng phẩm",
+   "categorySlug": "van-phong-pham",
+   "shopeeCatid": 11108584
+  }
+ ]
+}

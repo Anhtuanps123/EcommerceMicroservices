@@ -1,0 +1,244 @@
+{
+  "source": "shopee.vn /api/v4/pages/get_category_tree + link trang danh mục, đọc 2026-12-28 qua Chrome CDP (giao diện tiếng Anh nên name là tên tiếng Anh)",
+  "categories": [
+    {
+      "category": "Thời trang nam",
+      "slug": "thoi-trang-nam",
+      "shopeeCategories": [
+        {
+          "name": "Men Clothes",
+          "catid": 11035567,
+          "url": "https://shopee.vn/Men-Clothes-cat.11035567"
+        }
+      ],
+      "limit": 20,
+      "expectCategoryPattern": "^Thời Trang Nam$"
+    },
+    {
+      "category": "Thời trang nữ",
+      "slug": "thoi-trang-nu",
+      "shopeeCategories": [
+        {
+          "name": "Women Clothes",
+          "catid": 11035639,
+          "url": "https://shopee.vn/Women-Clothes-cat.11035639"
+        }
+      ],
+      "limit": 20,
+      "expectCategoryPattern": "^Thời Trang Nữ$"
+    },
+    {
+      "category": "Giày dép",
+      "slug": "giay-dep",
+      "shopeeCategories": [
+        {
+          "name": "Men Shoes",
+          "catid": 11035801,
+          "url": "https://shopee.vn/Men-Shoes-cat.11035801"
+        },
+        {
+          "name": "Women Shoes",
+          "catid": 11035825,
+          "url": "https://shopee.vn/Women-Shoes-cat.11035825"
+        }
+      ],
+      "limit": 20,
+      "note": "MarketHub gộp giày nam + nữ; chia 10 + 10 sản phẩm",
+      "expectCategoryPattern": "^Giày Dép (Nam|Nữ)$"
+    },
+    {
+      "category": "Phụ kiện",
+      "slug": "phu-kien",
+      "shopeeCategories": [
+        {
+          "name": "Fashion Accessories",
+          "catid": 11035853,
+          "url": "https://shopee.vn/Fashion-Accessories-cat.11035853"
+        },
+        {
+          "name": "Women Bags",
+          "catid": 11035761,
+          "url": "https://shopee.vn/Women-Bags-cat.11035761"
+        }
+      ],
+      "limit": 20,
+      "note": "Không khớp 1-1: Shopee tách túi xách (Women Bags, Men Bags) khỏi phụ kiện; không lấy Watches",
+      "expectCategoryPattern": "^(Phụ Kiện Thời Trang|Túi Ví Nữ|Túi Ví Nam)$"
+    },
+    {
+      "category": "Điện thoại & Phụ kiện",
+      "slug": "dien-thoai-phu-kien",
+      "shopeeCategories": [
+        {
+          "name": "Mobile & Gadgets",
+          "catid": 11036030,
+          "url": "https://shopee.vn/Mobile-Gadgets-cat.11036030"
+        }
+      ],
+      "limit": 20,
+      "expectCategoryPattern": "^Điện Thoại & Phụ Kiện$"
+    },
+    {
+      "category": "Máy tính & Laptop",
+      "slug": "may-tinh-laptop",
+      "shopeeCategories": [
+        {
+          "name": "Peripherals & Accessories",
+          "catid": 11036000,
+          "url": "https://shopee.vn/Peripherals-Accessories-cat.11035954.11036000"
+        },
+        {
+          "name": "Laptops",
+          "catid": 11036015,
+          "url": "https://shopee.vn/Laptops-cat.11035954.11036015"
+        },
+        {
+          "name": "Data Storage",
+          "catid": 11035975,
+          "url": "https://shopee.vn/Data-Storage-cat.11035954.11035975"
+        }
+      ],
+      "limit": 20,
+      "expectCategoryPattern": "^Máy tính & Laptop$"
+    },
+    {
+      "category": "Nhà cửa & Đời sống",
+      "slug": "nha-cua-doi-song",
+      "shopeeCategories": [
+        {
+          "name": "Home & Living",
+          "catid": 11036670,
+          "url": "https://shopee.vn/Home-Living-cat.11036670"
+        }
+      ],
+      "limit": 20,
+      "expectCategoryPattern": "^Nhà cửa & Đời sống$"
+    },
+    {
+      "category": "Thiết bị âm thanh",
+      "slug": "thiet-bi-am-thanh",
+      "shopeeCategories": [
+        {
+          "name": "Earphones",
+          "catid": 11036143,
+          "url": "https://shopee.vn/Earphones-cat.11036132.11036143"
+        },
+        {
+          "name": "Audio",
+          "catid": 11036135,
+          "url": "https://shopee.vn/Audio-cat.11036132.11036135"
+        }
+      ],
+      "limit": 20,
+      "note": "Không khớp 1-1: Shopee không có danh mục cấp 1 âm thanh, dùng 2 danh mục con của Consumer Electronics (còn Headphones cat.11036132.11109141); trùng với tai nghe bluetooth đã xuất",
+      "expectCategoryPattern": "^Thiết Bị Âm Thanh$"
+    },
+    {
+      "category": "Máy ảnh & Flycam",
+      "slug": "may-anh-flycam",
+      "shopeeCategories": [
+        {
+          "name": "Cameras",
+          "catid": 11036101,
+          "url": "https://shopee.vn/Cameras-cat.11036101"
+        }
+      ],
+      "limit": 20,
+      "expectCategoryPattern": "^Cameras & Flycam$"
+    },
+    {
+      "category": "Sắc đẹp",
+      "slug": "sac-dep",
+      "shopeeCategories": [
+        {
+          "name": "Beauty",
+          "catid": 11036279,
+          "url": "https://shopee.vn/Beauty-cat.11036279"
+        }
+      ],
+      "limit": 20,
+      "expectCategoryPattern": "^Sắc Đẹp$"
+    },
+    {
+      "category": "Điện gia dụng",
+      "slug": "dien-gia-dung",
+      "shopeeCategories": [
+        {
+          "name": "Home Appliances",
+          "catid": 11036971,
+          "url": "https://shopee.vn/Home-Appliances-cat.11036971"
+        }
+      ],
+      "limit": 20,
+      "expectCategoryPattern": "^Thiết Bị Điện Gia Dụng$"
+    },
+    {
+      "category": "Bách hoá",
+      "slug": "bach-hoa",
+      "shopeeCategories": [
+        {
+          "name": "Grocery",
+          "catid": 11036525,
+          "url": "https://shopee.vn/Grocery-cat.11036525"
+        }
+      ],
+      "limit": 20,
+      "note": "Lọc đồ tươi sống / đông lạnh (Fresh & Frozen Food 11036601) và đồ uống có cồn (Alcoholic Beverages 11036616) theo tên danh mục trang chi tiết + từ khoá tên sp (get_pc dùng catid nội bộ khác catid trang danh mục)",
+      "excludeCategoryPattern": "tươi|đông lạnh|có cồn|rượu|fresh|frozen|alcohol",
+      "excludeTitlePattern": "rượu|(^|\\s)bia(\\s|$)|soju|vodka|whisky|tươi sống|đông lạnh",
+      "expectCategoryPattern": "^(Thực phẩm và đồ uống|Bách Hóa Online)$"
+    },
+    {
+      "category": "Thể thao & Dã ngoại",
+      "slug": "the-thao-da-ngoai",
+      "shopeeCategories": [
+        {
+          "name": "Sport & Outdoor",
+          "catid": 11035478,
+          "url": "https://shopee.vn/Sport-Outdoor-cat.11035478"
+        }
+      ],
+      "limit": 20,
+      "expectCategoryPattern": "^(Thể Thao & Dã Ngoại|Du lịch & Hành lý)$",
+      "note": "Giữ Du lịch & Hành lý (chủ duyệt 2026-12-28)"
+    },
+    {
+      "category": "Văn phòng phẩm",
+      "slug": "van-phong-pham",
+      "shopeeCategories": [
+        {
+          "name": "School & Office Supplies",
+          "catid": 11108591,
+          "url": "https://shopee.vn/School-Office-Supplies-cat.11036863.11108591"
+        },
+        {
+          "name": "Writing & Correction",
+          "catid": 11108584,
+          "url": "https://shopee.vn/Writing-Correction-cat.11036863.11108584"
+        }
+      ],
+      "limit": 20,
+      "note": "Không khớp 1-1: Shopee gộp sách với văn phòng phẩm (Books & Stationery cat.11036863), chỉ lấy 2 danh mục con, bỏ sách",
+      "expectCategoryPattern": "^Văn Phòng Phẩm$"
+    },
+    {
+      "category": "Mẹ & Bé",
+      "slug": "me-be",
+      "shopeeCategories": [
+        {
+          "name": "Moms, Kids & Babies",
+          "catid": 11036194,
+          "url": "https://shopee.vn/Moms-Kids-Babies-cat.11036194"
+        },
+        {
+          "name": "Kid Fashion",
+          "catid": 11036382,
+          "url": "https://shopee.vn/Kid-Fashion-cat.11036382"
+        }
+      ],
+      "limit": 20,
+      "note": "Gồm cả thời trang trẻ em (như import-shopee.mjs); Moms, Kids & Babies có sữa công thức",
+      "expectCategoryPattern": "^(Mẹ & Bé|Thời trang trẻ em & trẻ sơ sinh)$"
+    }
+  ]
+}

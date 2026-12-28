@@ -1,0 +1,5478 @@
+{
+ "category": "Bách hoá",
+ "slug": "bach-hoa",
+ "generatedAt": "2026-12-28T05:08:24.539Z",
+ "products": [
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "228276623:22173620877",
+   "shopId": "228276623",
+   "itemId": "22173620877",
+   "sourceUrl": "https://shopee.vn/product/228276623/22173620877",
+   "title": "Set Bánh Tráng Muối Sặc Cay Best Seller - Ăn Vặt Cô Mai, Bánh Tráng Cô Mai",
+   "description": "📦 Set gồm:\n\n\t•\t180g bánh tráng phơi sương dẻo, mềm, thơm mùi gạo.\n\t•\t1 túi muối sặc tôm thơm nồng, cay the the, mặn ngọt hài hòa.\n\t•\t1 chai sốt tắc 50ml chua ngọt thơm lừng, vị tắc tươi mát, cân bằng độ cay.\n\t•\t50g hành phi giòn tan, thơm béo, không bị hăng.\n\n💥 Đặc điểm nổi bật:\n\n\t•\tBánh tráng dẻo, dai chuẩn bánh tráng phơi sương Củ Chi – ăn cuốn vị cực đã.\n\t•\tMuối sặc tôm mặn mà, cay đậm – đúng chuẩn ăn xong phải “hít hà” mà vẫn muốn ăn tiếp.\n\t•\tSốt tắc chua chua, ngọt ngọt, thơm nức – “chốt hạ” vị ngon, khiến bạn nghiện.\n\t•\tHành phi tự phi giòn rụm, bảo quản kín để luôn giữ độ giòn.\n\n\nLƯU Ý: Đối với bánh phơi sương hạn sử dụng ở nhiệt độ thường từ 3-4 ngày ở nhiệt độ thường kể từ ngày khách nhận hàng. Nếu khách muốn sử dụng lâu hơn, khách cột kín bánh bảo quản ở tủ đông sẽ bảo quản được lâu hơn. Trước khi ăn lấy bánh từ tủ lạnh ra rã đông 30p là sử dụng bình thường ạ. \n\n💡 Gợi ý ăn ngon:\n\t•\tXé bánh tráng → rưới sốt tắc → rắc muối sặc → thêm hành phi → trộn đều và thưởng thức.\n\t•\tCó thể thêm khô bò, khô mực, đậu phộng rang để “nâng level” topping.\n\n🎯 Phù hợp cho: Học sinh, sinh viên, dân văn phòng “thèm ăn vặt” mọi lúc mọi nơi.\n\n\n\n#banhtrang #banhtranghanhphi  #banhtrangmuoisac #banhtrangphoisuong #banhtrangcay #banhtrangmuoisaccay #anvathocsinh #banhtrangsottac #hanhphi #muoisac #cay #doanvat #anvat #comai #anvatcomai ",
+   "brand": "COMAI",
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Đồ ăn vặt",
+    "Khác"
+   ],
+   "categoryIds": [
+    100629,
+    100646,
+    100793
+   ],
+   "priceVnd": 55500,
+   "priceMaxVnd": 59500,
+   "originalPriceVnd": 55500,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mdq8pgqggy4lb6",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mdq8pgrafq9x55",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mdq8pgr0g4w59f",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-81ztc-mrambvu8ie4n0b",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbttp6t6pbhu82",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbttp6r8s67e98",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mdegr5ayfoa987"
+   ],
+   "tierVariations": [
+    {
+     "name": "LOẠI",
+     "options": [
+      "X2 CAY (tắc + rim)",
+      "Sặc (Sốt Tắc 50ml)",
+      "Sặc (Ớt Rim 50ml)"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 286201023854,
+     "name": "Sặc (Sốt Tắc 50ml)",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "Sặc (Sốt Tắc 50ml)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mdq8pgrafq9x55",
+     "priceVnd": 55500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 286201023855,
+     "name": "Sặc (Ớt Rim 50ml)",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "Sặc (Ớt Rim 50ml)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mdq8pgr0g4w59f",
+     "priceVnd": 55500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 286201023853,
+     "name": "X2 CAY (tắc + rim)",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "X2 CAY (tắc + rim)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mdq8pgqggy4lb6",
+     "priceVnd": 59500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "279658061:43508358436",
+   "shopId": "279658061",
+   "itemId": "43508358436",
+   "sourceUrl": "https://shopee.vn/product/279658061/43508358436",
+   "title": "Combo 20 chân gà rút xương tê cay - ĂN CÙNG BÀ TUYẾT M28",
+   "description": "COMBO 20 GÓI CHÂN GÀ TÊ CAY RÚT XƯƠNG – ĂN CÙNG BÀ TUYẾT ️\nNếu bạn là tín đồ của chân gà rút xương tê cay thì đây chính là combo siêu tiết kiệm dành cho bạn. 20 gói chân gà tê cay rút xương được tẩm ướp theo công thức đặc trưng, kết hợp hương thảo mộc thơm nhẹ cùng vị cay vừa phải, giúp mỗi miếng chân gà đều dai giòn, đậm đà và cực kỳ cuốn vị.\nCombo bao gồm:\n- 20 gói Chân gà tê cay rút xương\nĐiểm nổi bật của sản phẩm\n- Chân gà rút xương tiện lợi, dễ thưởng thức.\n- Dai giòn sần sật, thơm mùi thảo mộc, gia vị thấm đều.\n- Vị cay nhẹ, phù hợp với nhiều đối tượng yêu thích đồ ăn vặt.\n- Hút chân không kỹ lưỡng, đảm bảo vệ sinh an toàn thực phẩm.\n- Không cần chế biến, chỉ cần mở gói là có thể thưởng thức ngay.\n- Bao bì nhỏ gọn, thuận tiện mang theo khi đi học, đi làm, du lịch hoặc dã ngoại.\nHướng dẫn sử dụng:\n- Dùng trực tiếp sau khi mở gói.\n- Ngon hơn khi bảo quản trong ngăn mát tủ lạnh trước khi ăn.\n- Có thể chấm cùng sốt tặng kèm để tăng hương vị.\nBảo quản:\n- Bảo quản nơi khô ráo, thoáng mát.\n- Tránh ánh nắng trực tiếp.\nCam kết:\n- Hàng chính hãng Ăn Cùng Bà Tuyết.\n- Sản xuất theo quy trình đảm bảo vệ sinh an toàn thực phẩm.\n- Đóng gói cẩn thận trước khi giao đến khách hàng.\n- Hỗ trợ đổi trả nếu sản phẩm gặp lỗi do nhà sản xuất hoặc quá trình vận chuyển.\n#ancungbatuyet #changarutxuong #changatecay #changatecaybatuyet #changaanlien #doanvat #anvat #anvatngon #changagion #chan_ga #foodlover #bimbim #nuocsotcham #thachhealthy #nemnuongphen #shiptoanquoc",
+   "brand": null,
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Đồ chế biến sẵn",
+    "Khác"
+   ],
+   "categoryIds": [
+    100629,
+    100645,
+    100781
+   ],
+   "priceVnd": 203500,
+   "priceMaxVnd": 265000,
+   "originalPriceVnd": 300000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mwxwy1jvqd5l6f",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mwcmzfhsnnr70b",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mwcm40jcd2wyd4",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mwcm3y268kjs98",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mqh17ghhxafhbf",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mwcpf1efrsi170",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mwcpf1ekos1x2c",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mwcpf1eeoglf07"
+   ],
+   "tierVariations": [
+    {
+     "name": "phân loại",
+     "options": [
+      "20 rút+sốt tê cay",
+      "20 rút + snack ướt",
+      "20 rút + sốt to",
+      "20rút+DGTCay+DGRB",
+      "20rút+DGPMai+DGBSua",
+      "20rút+DGPMai+PMNgô",
+      "20 rút + 2 loại sốt",
+      "20 rút + sốt hải sản"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 291196115934,
+     "name": "20rút+DGPMai+DGBSua",
+     "tierIndex": [
+      4
+     ],
+     "options": [
+      "20rút+DGPMai+DGBSua"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mv6y5mzznua084",
+     "priceVnd": 251000,
+     "originalPriceVnd": 360000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 301571629852,
+     "name": "20 rút + 2 loại sốt",
+     "tierIndex": [
+      6
+     ],
+     "options": [
+      "20 rút + 2 loại sốt"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mq34eeivkjrh56",
+     "priceVnd": 214000,
+     "originalPriceVnd": 320000,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 258622757575,
+     "name": "20 rút+sốt tê cay",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "20 rút+sốt tê cay"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mq342vqs1v6737",
+     "priceVnd": 203500,
+     "originalPriceVnd": 300000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 258622757576,
+     "name": "20 rút + snack ướt",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "20 rút + snack ướt"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mq343q17lxjj3c",
+     "priceVnd": 230000,
+     "originalPriceVnd": 350000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 291196115935,
+     "name": "20rút+DGPMai+PMNgô",
+     "tierIndex": [
+      5
+     ],
+     "options": [
+      "20rút+DGPMai+PMNgô"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mv6y48kyd43ubc",
+     "priceVnd": 251000,
+     "originalPriceVnd": 360000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 258622757577,
+     "name": "20 rút + sốt to",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "20 rút + sốt to"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mq345m021m3239",
+     "priceVnd": 265000,
+     "originalPriceVnd": 350000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 286654287928,
+     "name": "20 rút + sốt hải sản",
+     "tierIndex": [
+      7
+     ],
+     "options": [
+      "20 rút + sốt hải sản"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mq34f3zyh7uzf0",
+     "priceVnd": 213500,
+     "originalPriceVnd": 320000,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 291196115933,
+     "name": "20rút+DGTCay+DGRB",
+     "tierIndex": [
+      3
+     ],
+     "options": [
+      "20rút+DGTCay+DGRB"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mv6y3dcxgw7535",
+     "priceVnd": 251000,
+     "originalPriceVnd": 360000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "91680258:18545930905",
+   "shopId": "91680258",
+   "itemId": "18545930905",
+   "sourceUrl": "https://shopee.vn/product/91680258/18545930905",
+   "title": "Combo kẹo Milo Cube cacao Nestle Thái Lan, kẹo Milo Energy Cube (viên 2,75g)",
+   "description": "MILO CUBE –  KHỐI VUÔNG ĐẬM ĐẶC – VỊ NGỌT VỪA PHẢI KHÔNG GẮT – THƠM BÉO NGẬY MÙI\n\nVới đặc trưng là viên milo socola được tạo thành khối vuông đậm đặc có vị ngọt vừa phải, thơm béo ngậy mùi milo. Ai là fan Milo nhớ đừng bỏ lỡ “siêu phẩm” vừa mới xuất hiện này nhé!\n\n- Hãng sản xuất: Nestle\n- Trọng lượng: viên 2,75g (275g/gói 100 viên)\n- HSD: 12 tháng\n- Cách sử dụng: ăn trực tiếp hoặc bỏ kèm vào ly sữa cùng với vài viên đá cũng hấp dẫn lắm nghennn\n\n❌Cam kết hàng chính hãng chuẩn Milo Cube của Nestle\n\n#keomilo #keo #milothailan #milo #keomilocube #milocube #keomilocube100vien #milobot #milosocola #milogoi #bimbimilo #milothanh #cubemilo",
+   "brand": null,
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Đồ ăn vặt",
+    "Sô cô la"
+   ],
+   "categoryIds": [
+    100629,
+    100646,
+    100786
+   ],
+   "priceVnd": 60000,
+   "priceMaxVnd": 60000,
+   "originalPriceVnd": 60000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lyuo2capvsf5c9",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m0e6jlsj8ict6d",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m0e6ggparonj70",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m0e6ggpaqa33a9",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m0k1n1uzz2elb5",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m0evuebf8nf373",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mo12dg95np4z55",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-22110-k1fuqt20vikvf0",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbf7sfvgxyic7b"
+   ],
+   "tierVariations": [
+    {
+     "name": "SL",
+     "options": [
+      "Túi zip 10 viên",
+      "Túi zip 15 viên"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 420955583963,
+     "name": "Túi zip 15 viên",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "Túi zip 15 viên"
+     ],
+     "image": null,
+     "priceVnd": 60000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 440402189974,
+     "name": "Túi zip 10 viên",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "Túi zip 10 viên"
+     ],
+     "image": null,
+     "priceVnd": 45000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "10815808:22272364964",
+   "shopId": "10815808",
+   "itemId": "22272364964",
+   "sourceUrl": "https://shopee.vn/product/10815808/22272364964",
+   "title": "Combo Sốt Mỳ Cay Cô Tám (50g sốt mỳ + 1gói mỳ Koreno vị Kim chi)",
+   "description": "Xốt Mỳ Cay Cô Tám giúp nấu mì cay nhanh hơn, ngon hơn, phục vụ được nhiều khách cùng lúc hơn\n  \nThành Phần: Tương ớt hàn quốc, đường, tỏi, nước, hỗn hợp gia vị\nHướng dẫn sử dụng:\n\nĐun sôi 500g nước, cho gói gia vị mỳ KORENO vị kim chi vào, thêm 50g xốt mỳ cay cô Tám (muốn đậm thì tặng thêm 1gam hạt nêm). Sau đó cho topping, đun thêm 2 đến 3 phút là hoàn thành.\"\n\nVideo hướng dẫn chi tiết tại \n\nCHÍNH SÁCH ĐỔI TRẢ\nKhi nhận hàng vui lòng quay video khui hàng để được giải quyết đổi/ trả.\n- Đối với các đơn hàng có tình trạng đổ vỡ: Hoàn lại 100% giá trị đơn hàng.\n- Đối với đơn hàng bị thiếu hàng: Hoàn lại 100% giá trị sản phẩm thiếu hoặc gửi thêm hàng thiếu (freeship).",
+   "brand": null,
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Đồ chế biến sẵn",
+    "Mì ăn liền"
+   ],
+   "categoryIds": [
+    100629,
+    100645,
+    100784
+   ],
+   "priceVnd": 15990,
+   "priceMaxVnd": 15990,
+   "originalPriceVnd": 19900,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mq9al5jsvtosd7",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-ls0rz5efomv895",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lkq7hokn5lfkba",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lp0ztt5yzm1n9d",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lkq7hokn46v45d"
+   ],
+   "tierVariations": [
+    {
+     "name": "",
+     "options": [
+      ""
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 221756298395,
+     "name": "",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      ""
+     ],
+     "image": null,
+     "priceVnd": 15990,
+     "originalPriceVnd": 19900,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "33410512:4959124161",
+   "shopId": "33410512",
+   "itemId": "4959124161",
+   "sourceUrl": "https://shopee.vn/product/33410512/4959124161",
+   "title": "BÁNH TRÁNG SATE TẮC MUỐI",
+   "description": "BÁNH TRÁNG SATE TẮC 6 k \nBánh tráng tắc sate với muối ăn chay đuợc . Bạn có thể ăn không nếu muốn; 1 ly nhỏ chứa ớt sa tế . Ớt ĐẬM ĐÀ, Muối CAY CAY, kích thích vị giác ăn là nghiện\nCó Nhìu loại bánh tráng : xike ,muối tỏi ,dẽo tôm....\n Hạn sử dụng: vì là bánh tráng phơi sương nên quý khách  dùng bánh hsd 5-7 ngày nhiệt dộ thường, bánh tráng có thể để tủ lạnh hsd trên 15 ngày\nBánh tráng khô trộn sẵn để được từ 3 tuần trở lên\n\nNguồn gốc bánh tráng Tây ninh\n#banhtrangtayninh\n#banhtrangsate\n#banhtrangtắc\n#banhtrang\n\n",
+   "brand": null,
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Đồ ăn vặt",
+    "Khác"
+   ],
+   "categoryIds": [
+    100629,
+    100646,
+    100793
+   ],
+   "priceVnd": 13900,
+   "priceMaxVnd": 33670,
+   "originalPriceVnd": 13900,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/cf09b3fc10564fc0cf62e3c44c74f302",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-8258g-mqjeckwz3570bf",
+    "https://down-vn.img.susercontent.com/file/a817bc71cc9710cbe543ba51bc7f1ea7"
+   ],
+   "tierVariations": [
+    {
+     "name": "Màu sắc",
+     "options": [
+      "5 bịch Bt muối xâu",
+      "Dẻo sợi tôm thập cẫm",
+      "2 bich Xike hành phi",
+      "Muối tỏi rong biễn",
+      "Muối tỏi khô bò",
+      "Muối tỏi chà bông",
+      "Combo 2 sate tắc",
+      "trộn khô bò giòn",
+      "2 bịch Trộn top mở",
+      "2 bịch Trộn da heo",
+      "2 bich Trộn thập cẩm",
+      "Trộn 10 vị",
+      "50 g muối béo",
+      "2b mỡ hành đậuphộg",
+      "Phô mai lá dứa",
+      "Ps ruốc bơ Chà bông",
+      "2 Xike muối tép hành",
+      "Dẻo sợi bơ muối tép",
+      "Dẻo tôm cuốn gà+bơ",
+      "Dẻo cay cuốn bơ+bò",
+      "Dẻo tôm cuốn bơ+bò",
+      "Trộn Bò mở hành",
+      "Trộn top mở+hành",
+      "Ps cuốn gà+bơ",
+      "2 bịch Sate dầu tỏi",
+      "Sốt muối béo",
+      "Ps khô gà trứng muối",
+      "Dẻo cuốn bơ lớn",
+      "Thanh Long cuốn me",
+      "T.long sợi dầu tỏi",
+      "T Long sợi thập cẩm",
+      "Tl khô bò trứng muối",
+      "Trộn top mở ớt rim",
+      "2b Sate tắc tỏi hành",
+      "Xike Mỡ hành top mở",
+      "Sợi mix dầu tỏi",
+      "Lá dứa 4 vị",
+      "Cuốn thập Cẩm bơ",
+      "Ps tép bơ trứng muối",
+      "Combo ớt rim",
+      "Sate tỏi ớt cay 150g",
+      "hànhphi tỏi cay 150g",
+      "Mỡ hàh chà bông 150g",
+      "Set ps muối hàn 100g",
+      "15 bịch bt muối xâu",
+      "3 bịch bơ 4 vị",
+      "3 bic ps muối nhuyễn",
+      "2 Xike muối tỏi bò",
+      "Set 4 bịch sate tắc",
+      "15 bịch muối xâu"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 114314338016,
+     "name": "Combo 2 sate tắc",
+     "tierIndex": [
+      6
+     ],
+     "options": [
+      "Combo 2 sate tắc"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/7f70111880e010329bf323a637df4e09",
+     "priceVnd": 19000,
+     "originalPriceVnd": 20000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 365753046207,
+     "name": "3 bic ps muối nhuyễn",
+     "tierIndex": [
+      46
+     ],
+     "options": [
+      "3 bic ps muối nhuyễn"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mmn4nee24f7ldc",
+     "priceVnd": 18990,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 108252767527,
+     "name": "Dẻo cuốn bơ lớn",
+     "tierIndex": [
+      27
+     ],
+     "options": [
+      "Dẻo cuốn bơ lớn"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lortcrd6pkwba0",
+     "priceVnd": 19800,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 162221181792,
+     "name": "2b mỡ hành đậuphộg",
+     "tierIndex": [
+      13
+     ],
+     "options": [
+      "2b mỡ hành đậuphộg"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/016b0837f73726670e5ef342d8d8fdf9",
+     "priceVnd": 25999,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 39722989679,
+     "name": "Ps khô gà trứng muối",
+     "tierIndex": [
+      26
+     ],
+     "options": [
+      "Ps khô gà trứng muối"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lo3j9d0zb5a26f",
+     "priceVnd": 25500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 166034405277,
+     "name": "2 bịch Sate dầu tỏi",
+     "tierIndex": [
+      24
+     ],
+     "options": [
+      "2 bịch Sate dầu tỏi"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lk92fr55bk4o0e",
+     "priceVnd": 19990,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 250510301251,
+     "name": "Sợi mix dầu tỏi",
+     "tierIndex": [
+      35
+     ],
+     "options": [
+      "Sợi mix dầu tỏi"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lt3nizcgrhcpd3",
+     "priceVnd": 9900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 104614409386,
+     "name": "trộn khô bò giòn",
+     "tierIndex": [
+      7
+     ],
+     "options": [
+      "trộn khô bò giòn"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/fa6864e1c3141594036d1dd1a7cd4331",
+     "priceVnd": 15345,
+     "originalPriceVnd": 15500,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 107375489825,
+     "name": "Phô mai lá dứa",
+     "tierIndex": [
+      14
+     ],
+     "options": [
+      "Phô mai lá dứa"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/163e89bd504a4923a5f1f7eec4a94a9a",
+     "priceVnd": 9900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 250510301249,
+     "name": "2b Sate tắc tỏi hành",
+     "tierIndex": [
+      33
+     ],
+     "options": [
+      "2b Sate tắc tỏi hành"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mmy32wl3fpxc35",
+     "priceVnd": 19900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 104614409383,
+     "name": "2 bịch Trộn da heo",
+     "tierIndex": [
+      9
+     ],
+     "options": [
+      "2 bịch Trộn da heo"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/88bedb3ba6eb153e00e6a94739460ff0",
+     "priceVnd": 25800,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 176159696101,
+     "name": "Sốt muối béo",
+     "tierIndex": [
+      25
+     ],
+     "options": [
+      "Sốt muối béo"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mdc32y0b92nh4c",
+     "priceVnd": 25245,
+     "originalPriceVnd": 25500,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 232588384270,
+     "name": "Trộn top mở ớt rim",
+     "tierIndex": [
+      32
+     ],
+     "options": [
+      "Trộn top mở ớt rim"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lssdlswd0gih42",
+     "priceVnd": 12500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 231584577660,
+     "name": "Dẻo cay cuốn bơ+bò",
+     "tierIndex": [
+      19
+     ],
+     "options": [
+      "Dẻo cay cuốn bơ+bò"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lgkmtvlxhppm9d",
+     "priceVnd": 25500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 214952580357,
+     "name": "Thanh Long cuốn me",
+     "tierIndex": [
+      28
+     ],
+     "options": [
+      "Thanh Long cuốn me"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsmi9yvo7yysb8",
+     "priceVnd": 9900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 345743168098,
+     "name": "3 bịch bơ 4 vị",
+     "tierIndex": [
+      45
+     ],
+     "options": [
+      "3 bịch bơ 4 vị"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mmsajafze3gg3b",
+     "priceVnd": 22900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 29702696859,
+     "name": "Trộn top mở+hành",
+     "tierIndex": [
+      22
+     ],
+     "options": [
+      "Trộn top mở+hành"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lhy9bssmm3k567",
+     "priceVnd": 15000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 122239257452,
+     "name": "Muối tỏi chà bông",
+     "tierIndex": [
+      5
+     ],
+     "options": [
+      "Muối tỏi chà bông"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/f268cd59aa3b001c27759e80ba24bd0d",
+     "priceVnd": 8900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 74416697555,
+     "name": "Dẻo sợi tôm thập cẫm",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "Dẻo sợi tôm thập cẫm"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/15d323bf4cb99a2eee5354b36e7da321",
+     "priceVnd": 15500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 214952580358,
+     "name": "T.long sợi dầu tỏi",
+     "tierIndex": [
+      29
+     ],
+     "options": [
+      "T.long sợi dầu tỏi"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsmia8aqee1l8b",
+     "priceVnd": 9900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 250510301250,
+     "name": "Xike Mỡ hành top mở",
+     "tierIndex": [
+      34
+     ],
+     "options": [
+      "Xike Mỡ hành top mở"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mf8aet7ajjm577",
+     "priceVnd": 13900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 161472856229,
+     "name": "Trộn 10 vị",
+     "tierIndex": [
+      11
+     ],
+     "options": [
+      "Trộn 10 vị"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/ea9f855edd4a378187d45b6640651184",
+     "priceVnd": 15190,
+     "originalPriceVnd": 15500,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 430824941432,
+     "name": "Set 4 bịch sate tắc",
+     "tierIndex": [
+      48
+     ],
+     "options": [
+      "Set 4 bịch sate tắc"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mnd4o2j2rbbab9",
+     "priceVnd": 33670,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 122239257451,
+     "name": "Muối tỏi khô bò",
+     "tierIndex": [
+      4
+     ],
+     "options": [
+      "Muối tỏi khô bò"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/914a6eb4cf3b94a0eaee72552136f8d9",
+     "priceVnd": 9800,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 242097608209,
+     "name": "Mỡ hàh chà bông 150g",
+     "tierIndex": [
+      42
+     ],
+     "options": [
+      "Mỡ hàh chà bông 150g"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m30rs3zhoveuc8",
+     "priceVnd": 26500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 110900562118,
+     "name": "2 bich Xike hành phi",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "2 bich Xike hành phi"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/9795dbc3014911559d2ff558f7ea89e5",
+     "priceVnd": 18248,
+     "originalPriceVnd": 19990,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 204401430596,
+     "name": "Ps cuốn gà+bơ",
+     "tierIndex": [
+      23
+     ],
+     "options": [
+      "Ps cuốn gà+bơ"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lipgee9041cie3",
+     "priceVnd": 25500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 148897805290,
+     "name": "hànhphi tỏi cay 150g",
+     "tierIndex": [
+      41
+     ],
+     "options": [
+      "hànhphi tỏi cay 150g"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m30l9f31mw34d1",
+     "priceVnd": 26500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 193493787431,
+     "name": "2 Xike muối tép hành",
+     "tierIndex": [
+      16
+     ],
+     "options": [
+      "2 Xike muối tép hành"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/sg-11134201-22120-7h0tfcszfvkv55",
+     "priceVnd": 19990,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 122239257450,
+     "name": "Muối tỏi rong biễn",
+     "tierIndex": [
+      3
+     ],
+     "options": [
+      "Muối tỏi rong biễn"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/eadbf695b429061fd9071cb0459798b4",
+     "priceVnd": 8900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 29702696858,
+     "name": "Trộn Bò mở hành",
+     "tierIndex": [
+      21
+     ],
+     "options": [
+      "Trộn Bò mở hành"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lhy9bssmkozp16",
+     "priceVnd": 15000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 118523728905,
+     "name": "Set ps muối hàn 100g",
+     "tierIndex": [
+      43
+     ],
+     "options": [
+      "Set ps muối hàn 100g"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m334edw6wxrkf8",
+     "priceVnd": 26500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 88491491419,
+     "name": "Ps ruốc bơ Chà bông",
+     "tierIndex": [
+      15
+     ],
+     "options": [
+      "Ps ruốc bơ Chà bông"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/sg-11134201-22110-m84o22034ckv14",
+     "priceVnd": 16900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 119137056339,
+     "name": "Cuốn thập Cẩm bơ",
+     "tierIndex": [
+      37
+     ],
+     "options": [
+      "Cuốn thập Cẩm bơ"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-ltz4rszf6jhb4e",
+     "priceVnd": 15500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 220579206960,
+     "name": "Dẻo sợi bơ muối tép",
+     "tierIndex": [
+      17
+     ],
+     "options": [
+      "Dẻo sợi bơ muối tép"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/sg-11134201-22120-oe9hg51diclv75",
+     "priceVnd": 15500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 247085735256,
+     "name": "Sate tỏi ớt cay 150g",
+     "tierIndex": [
+      40
+     ],
+     "options": [
+      "Sate tỏi ớt cay 150g"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m30rs3zhngue21",
+     "priceVnd": 23000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 335768529145,
+     "name": "2 Xike muối tỏi bò",
+     "tierIndex": [
+      47
+     ],
+     "options": [
+      "2 Xike muối tỏi bò"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mmy8ri2us26ad6",
+     "priceVnd": 19990,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 355835727233,
+     "name": "15 bịch muối xâu",
+     "tierIndex": [
+      49
+     ],
+     "options": [
+      "15 bịch muối xâu"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mnaygni7ot1df8",
+     "priceVnd": 29000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 146794979163,
+     "name": "Dẻo tôm cuốn gà+bơ",
+     "tierIndex": [
+      18
+     ],
+     "options": [
+      "Dẻo tôm cuốn gà+bơ"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lfbg17geftdw14",
+     "priceVnd": 24780,
+     "originalPriceVnd": 25500,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 250826972680,
+     "name": "Ps tép bơ trứng muối",
+     "tierIndex": [
+      38
+     ],
+     "options": [
+      "Ps tép bơ trứng muối"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lvbb55xyqkr113",
+     "priceVnd": 25500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 104614409384,
+     "name": "2 bich Trộn thập cẩm",
+     "tierIndex": [
+      10
+     ],
+     "options": [
+      "2 bich Trộn thập cẩm"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/6f425b6df3814bb4aecddf82548047b2",
+     "priceVnd": 25641,
+     "originalPriceVnd": 25900,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 31526314102,
+     "name": "5 bịch Bt muối xâu",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "5 bịch Bt muối xâu"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mb52dsvqw0p866",
+     "priceVnd": 9500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 177646456619,
+     "name": "Dẻo tôm cuốn bơ+bò",
+     "tierIndex": [
+      20
+     ],
+     "options": [
+      "Dẻo tôm cuốn bơ+bò"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lgknask4enai8b",
+     "priceVnd": 25500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 214952580360,
+     "name": "Tl khô bò trứng muối",
+     "tierIndex": [
+      31
+     ],
+     "options": [
+      "Tl khô bò trứng muối"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsmiain39hnd62",
+     "priceVnd": 24000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 161472856228,
+     "name": "50 g muối béo",
+     "tierIndex": [
+      12
+     ],
+     "options": [
+      "50 g muối béo"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lq7cde5xcj4i22",
+     "priceVnd": 15000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 176829218943,
+     "name": "15 bịch bt muối xâu",
+     "tierIndex": [
+      44
+     ],
+     "options": [
+      "15 bịch bt muối xâu"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m34g47dbd3ff3a",
+     "priceVnd": 22500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 89622355809,
+     "name": "Combo ớt rim",
+     "tierIndex": [
+      39
+     ],
+     "options": [
+      "Combo ớt rim"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lyxdiz3b7p9dd9",
+     "priceVnd": 24740,
+     "originalPriceVnd": 25500,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 250510301252,
+     "name": "Lá dứa 4 vị",
+     "tierIndex": [
+      36
+     ],
+     "options": [
+      "Lá dứa 4 vị"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lt3njndvl21l42",
+     "priceVnd": 7500,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 104614409387,
+     "name": "2 bịch Trộn top mở",
+     "tierIndex": [
+      8
+     ],
+     "options": [
+      "2 bịch Trộn top mở"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/b501805cb569f3563331bc3d00fe8b28",
+     "priceVnd": 25900,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 214952580359,
+     "name": "T Long sợi thập cẩm",
+     "tierIndex": [
+      30
+     ],
+     "options": [
+      "T Long sợi thập cẩm"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsmia8aqfsm1fb",
+     "priceVnd": 15000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "810752275:23488961447",
+   "shopId": "810752275",
+   "itemId": "23488961447",
+   "sourceUrl": "https://shopee.vn/product/810752275/23488961447",
+   "title": "combo bánh tráng phơi sương muối sặc sốt tắt",
+   "description": "100g bánh tráng \n100g sốt tắt -1 combo gồm \nbánh tráng siêu dẻo trộn với \nsốt tắt vị chua cay ngọt cho bạn cảm giác hoà nguyện \nkèm muối sặc siêu cay \n100g bánh tráng\n-cách sử dụng \nbánh tráng gở ra cột miệng bì lại không dùng trước quạt tránh bánh cứng \n-cách bảo quản\nbánh tráng dùng không hết cột kín bì bỏ ngoài với nhiệt độ bình thường  \n-cách bảo quản \nnơi khô ráo tránh nắng nóng trực tiếp \n ",
+   "brand": null,
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Đồ ăn vặt",
+    "Khác"
+   ],
+   "categoryIds": [
+    100629,
+    100646,
+    100793
+   ],
+   "priceVnd": 19750,
+   "priceMaxVnd": 19750,
+   "originalPriceVnd": 25000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lpkyq0h8zxynba"
+   ],
+   "tierVariations": [
+    {
+     "name": "",
+     "options": [
+      ""
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 49734769819,
+     "name": "",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      ""
+     ],
+     "image": null,
+     "priceVnd": 19750,
+     "originalPriceVnd": 25000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "313173734:12227154964",
+   "shopId": "313173734",
+   "itemId": "12227154964",
+   "sourceUrl": "https://shopee.vn/product/313173734/12227154964",
+   "title": "5 bịch bánh tráng dẻo bánh tráng muối nhuyễn sate siêu ngon Snack ăn vặt bánh tráng QUYÊN TÂY NINH",
+   "description": "GIAO HỎA TỐC 2H NỘI THÀNH HCM.\n***BÁNH TRÁNG DẺO PHƠI SƯƠNG MỀM DAI Là LOẠI ĐẶC BIỆT của bánh phơi sương. Bánh Gạo dẻo, tỉ lệ bột ngon, không mặn, không chua, Trộn lên dẻo dai ngon, ăn không bị mềm nhũng, siêu ngon, \nBÁNH TRÁNG QUYÊN TÂY NINH- XƯỞNG CHUYÊN SỈ LẺ BÁNH TRÁNG, MUỐI, GIA VỊ SLL, GIÁ TẬN LÒ, KHÔNG TRUNG GIAN, HÀNG CHỌN LỌC XỊN NHẤT MỚI BÁN.\n\nTHÀNH PHẦN\n✅ Bánh tráng Dẻo Phơi Sương mềm dai ngon \n✅ Tỏi phi nguyên chất giòn rụm thơm lừng\n✅ Dầu tỏi phi siêu giòn thơm nguyên chất nhà làm\n✅ Sate cháy tỏi siêu cay\n✅ Muối Nhuyễn tôm loại đặc biệt\n_ HÀNH PHI, TỎI PHI NGUYÊN CHẤT,TÓP MỠ.. TỰ LÀM, NÓI KHÔNG VỚI HÀNG CHỢ, HÀNG PHA,HÀNG KÉM CHẤT LƯỢNG.\nNgoài ra bên cạnh Món chính Sate Tỏi Muối Nhuyễn siêu cay, trong sản phẩm còn nhiều phân loại Dẻo Phơi Sương trộn, phân loại rõ ràng sản phẩm, có hình ảnh mô tả, mọi người bấm vào từng phân loại để chọn sản phẩm phù hợp với cả nhà nha.\n\n✅ Cách dùng : ăn trực tiếp TRỘN, CUỐN, CHẤM\n✅ Xuất xứ : Tây Ninh \n✅ Hsd: Trung bình 7-10 ngày nhiệt độ thường tính từ lúc shop gởi hàng đi (Khách lưu ý giúp shop nhé,quá hsd thì shop không thể giải quyết đơn hàng như mong muốn được ạ)\n✅ Lúc nhận hàng muốn kéo dài hsd, khách bảo quản bánh dẻo trong tủ lạnh, trước hsd nhé khách, nếu bánh đã có hiện tượng mốc vì quá 7 ngày rồi, thì không thể bỏ tủ lạnh nữa, Bánh có thể bảo quản lên đến 30 ngày nếu bảo quản bánh tốt trong tủ lạnh.\n \nĐẶC SẢN TÂY NINH SIÊU THỊ BÁNH TRÁNG QUYÊN TÂY NINH \nBánh Tráng QUYÊN TÂY NINH\n✅ Cơ sở đạt chứng nhận vệ sinh an toàn thực phẩm HACCP.\n✅ Giao hàng hỏa tốc, nhanh chóng, cửa hàng mở bán 8h-22h mỗi ngày.\n✅ Đội ngũ CSKH luôn sẵn sàng chăm sóc,tận tình và chu đáo 24/7\n✅ Xưởng sản xuất quy mô lớn, đáp ứng nhu cầu sản lượng hàng đầu Việt Nam (Giá tại xưởng, được sản xuất không qua trung gian)\n✅ Sản phẩm đúng chuẩn vị Tây Ninh 100%, cả làng nghề Bánh Tráng sản xuất từ năm 1993\n✅ Thương hiệu, sản phẩm đã đăng ký bảo hộ độc quyền, nghiêm cấm sao chép tên, hình ảnh sản phẩm dưới mọi hình thức.\n\nCAM KẾT TỪ SHOP\n✔️ Hàng mới, đúng mô tả\n✔️ Đổi trả nếu sản phẩm lỗi do nhà sản xuất\n✔️ Hỗ trợ khách hàng nhanh chóng\n\nQuyên Tây Ninh rất mong được phục vụ quý khách !\n\n ĐẶC SẢN TÂY NINH SIÊU THỊ BÁNH TRÁNG QUYÊN TÂY NINH\nChuyên cung cấp sỉ lẻ các loại bánh tráng muối tôm Tây Ninh chính Gốc Gò Dầu\n\n#banhtrang#banhtrangtayninh#banhtrangdeo#banhtrangsate#banhtrangantoan#banhtranganlien#banhtrangphoisuong#banhtrangmuoitom#doanvat#doanvattayninh#anvatngon#anvathottrend#sieuthibanhtrang#banhtrangcay#banhtrangtomhanh#banhtrangtoi#banhtrangtron#foodreview#anvatmoingay#shiptoanquoc",
+   "brand": null,
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Đồ ăn vặt",
+    "Khác"
+   ],
+   "categoryIds": [
+    100629,
+    100646,
+    100793
+   ],
+   "priceVnd": 29000,
+   "priceMaxVnd": 110000,
+   "originalPriceVnd": 29000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miinutsakb9c61",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miikdl76lblz05",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miikj7d4uux2a5",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-82580-mqme1dbe2z2m23",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lwzvlfrc6zmj47",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-m0a2t77jyyrzd9",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miioug6cs8w4af",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miiowm16jymbd0",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miiowm177u9zd8"
+   ],
+   "tierVariations": [
+    {
+     "name": "Tên món",
+     "options": [
+      "Sốt Bò Tóp Mỡ",
+      "SATE TỎI M.Nhuyễn",
+      "Xike Ớt Mỡ Hành",
+      "Sate Hành Sốt ME",
+      "Sate TÔM Tỏi",
+      "Mỡ Hành Cay Sốt Me",
+      "ỚT Tỏi- Muối Nhuyễn",
+      "Mỡ Hành Tôm Rim",
+      "Tỏi Bò Giòn"
+     ]
+    },
+    {
+     "name": "Số lượng",
+     "options": [
+      "1 Bịch",
+      "2 Bịch",
+      "5 Bịch"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 147993170611,
+     "name": "SATE TỎI M.Nhuyễn,2 Bịch",
+     "tierIndex": [
+      1,
+      1
+     ],
+     "options": [
+      "SATE TỎI M.Nhuyễn",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miikdl76lblz05",
+     "priceVnd": 46000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 157993170613,
+     "name": "Tỏi Bò Giòn,1 Bịch",
+     "tierIndex": [
+      8,
+      0
+     ],
+     "options": [
+      "Tỏi Bò Giòn",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miiq3xfqed4y21",
+     "priceVnd": 35000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 149334119985,
+     "name": "Sate Hành Sốt ME,5 Bịch",
+     "tierIndex": [
+      3,
+      2
+     ],
+     "options": [
+      "Sate Hành Sốt ME",
+      "5 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mikce1ceb5s3b4",
+     "priceVnd": 105000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 157993170610,
+     "name": "Mỡ Hành Tôm Rim,1 Bịch",
+     "tierIndex": [
+      7,
+      0
+     ],
+     "options": [
+      "Mỡ Hành Tôm Rim",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miiq7w8lxlhi4a",
+     "priceVnd": 35000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 149334119991,
+     "name": "Mỡ Hành Cay Sốt Me,5 Bịch",
+     "tierIndex": [
+      5,
+      2
+     ],
+     "options": [
+      "Mỡ Hành Cay Sốt Me",
+      "5 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miijqf9u45qc84",
+     "priceVnd": 110000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 149334119993,
+     "name": "ỚT Tỏi- Muối Nhuyễn,2 Bịch",
+     "tierIndex": [
+      6,
+      1
+     ],
+     "options": [
+      "ỚT Tỏi- Muối Nhuyễn",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miinutsakb9c61",
+     "priceVnd": 40000,
+     "originalPriceVnd": 42000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 149334119989,
+     "name": "Mỡ Hành Cay Sốt Me,1 Bịch",
+     "tierIndex": [
+      5,
+      0
+     ],
+     "options": [
+      "Mỡ Hành Cay Sốt Me",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miijqf9u45qc84",
+     "priceVnd": 32000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 147993170612,
+     "name": "SATE TỎI M.Nhuyễn,5 Bịch",
+     "tierIndex": [
+      1,
+      2
+     ],
+     "options": [
+      "SATE TỎI M.Nhuyễn",
+      "5 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miikdl76lblz05",
+     "priceVnd": 102000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 149334119988,
+     "name": "Sate TÔM Tỏi,5 Bịch",
+     "tierIndex": [
+      4,
+      2
+     ],
+     "options": [
+      "Sate TÔM Tỏi",
+      "5 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miikep9x0l4z4d",
+     "priceVnd": 108000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 157993170615,
+     "name": "Tỏi Bò Giòn,5 Bịch",
+     "tierIndex": [
+      8,
+      2
+     ],
+     "options": [
+      "Tỏi Bò Giòn",
+      "5 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miiq3xfqed4y21",
+     "priceVnd": 96000,
+     "originalPriceVnd": 98000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 149334119990,
+     "name": "Mỡ Hành Cay Sốt Me,2 Bịch",
+     "tierIndex": [
+      5,
+      1
+     ],
+     "options": [
+      "Mỡ Hành Cay Sốt Me",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miijqf9u45qc84",
+     "priceVnd": 50000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 157993170612,
+     "name": "Mỡ Hành Tôm Rim,5 Bịch",
+     "tierIndex": [
+      7,
+      2
+     ],
+     "options": [
+      "Mỡ Hành Tôm Rim",
+      "5 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miiq7w8lxlhi4a",
+     "priceVnd": 110000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 147993170609,
+     "name": "Sốt Bò Tóp Mỡ,5 Bịch",
+     "tierIndex": [
+      0,
+      2
+     ],
+     "options": [
+      "Sốt Bò Tóp Mỡ",
+      "5 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miik0uimxeysb3",
+     "priceVnd": 108000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 149334119992,
+     "name": "ỚT Tỏi- Muối Nhuyễn,1 Bịch",
+     "tierIndex": [
+      6,
+      0
+     ],
+     "options": [
+      "ỚT Tỏi- Muối Nhuyễn",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miinutsakb9c61",
+     "priceVnd": 31000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 139485113888,
+     "name": "Sốt Bò Tóp Mỡ,1 Bịch",
+     "tierIndex": [
+      0,
+      0
+     ],
+     "options": [
+      "Sốt Bò Tóp Mỡ",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miik0uimxeysb3",
+     "priceVnd": 33000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 147993170617,
+     "name": "Sate Hành Sốt ME,2 Bịch",
+     "tierIndex": [
+      3,
+      1
+     ],
+     "options": [
+      "Sate Hành Sốt ME",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mikce1ceb5s3b4",
+     "priceVnd": 42000,
+     "originalPriceVnd": 44000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 149334119986,
+     "name": "Sate TÔM Tỏi,1 Bịch",
+     "tierIndex": [
+      4,
+      0
+     ],
+     "options": [
+      "Sate TÔM Tỏi",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miikep9x0l4z4d",
+     "priceVnd": 31000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 139485113889,
+     "name": "Sốt Bò Tóp Mỡ,2 Bịch",
+     "tierIndex": [
+      0,
+      1
+     ],
+     "options": [
+      "Sốt Bò Tóp Mỡ",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miik0uimxeysb3",
+     "priceVnd": 46000,
+     "originalPriceVnd": 47000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 157993170611,
+     "name": "Mỡ Hành Tôm Rim,2 Bịch",
+     "tierIndex": [
+      7,
+      1
+     ],
+     "options": [
+      "Mỡ Hành Tôm Rim",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miiq7w8lxlhi4a",
+     "priceVnd": 51000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 149334119987,
+     "name": "Sate TÔM Tỏi,2 Bịch",
+     "tierIndex": [
+      4,
+      1
+     ],
+     "options": [
+      "Sate TÔM Tỏi",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miikep9x0l4z4d",
+     "priceVnd": 48000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 147993170613,
+     "name": "Xike Ớt Mỡ Hành,1 Bịch",
+     "tierIndex": [
+      2,
+      0
+     ],
+     "options": [
+      "Xike Ớt Mỡ Hành",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lj47c0b1lj4c11",
+     "priceVnd": 29000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 157993170614,
+     "name": "Tỏi Bò Giòn,2 Bịch",
+     "tierIndex": [
+      8,
+      1
+     ],
+     "options": [
+      "Tỏi Bò Giòn",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miiq3xfqed4y21",
+     "priceVnd": 46000,
+     "originalPriceVnd": 48000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 147993170610,
+     "name": "SATE TỎI M.Nhuyễn,1 Bịch",
+     "tierIndex": [
+      1,
+      0
+     ],
+     "options": [
+      "SATE TỎI M.Nhuyễn",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miikdl76lblz05",
+     "priceVnd": 29700,
+     "originalPriceVnd": 31000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 147993170614,
+     "name": "Xike Ớt Mỡ Hành,2 Bịch",
+     "tierIndex": [
+      2,
+      1
+     ],
+     "options": [
+      "Xike Ớt Mỡ Hành",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lj47c0b1lj4c11",
+     "priceVnd": 46000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 147993170615,
+     "name": "Xike Ớt Mỡ Hành,5 Bịch",
+     "tierIndex": [
+      2,
+      2
+     ],
+     "options": [
+      "Xike Ớt Mỡ Hành",
+      "5 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lj47c0b1lj4c11",
+     "priceVnd": 92000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 147993170616,
+     "name": "Sate Hành Sốt ME,1 Bịch",
+     "tierIndex": [
+      3,
+      0
+     ],
+     "options": [
+      "Sate Hành Sốt ME",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mikce1ceb5s3b4",
+     "priceVnd": 34000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 157993170609,
+     "name": "ỚT Tỏi- Muối Nhuyễn,5 Bịch",
+     "tierIndex": [
+      6,
+      2
+     ],
+     "options": [
+      "ỚT Tỏi- Muối Nhuyễn",
+      "5 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miinutsakb9c61",
+     "priceVnd": 104000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "900941070:21188925492",
+   "shopId": "900941070",
+   "itemId": "21188925492",
+   "sourceUrl": "https://shopee.vn/product/900941070/21188925492",
+   "title": "[50 GÓI TỔNG HỢP] Snack bim bim oishi [GÓI MINI 6G] chính hãng, đồ ăn vặt",
+   "description": "ĂN VẶT HỒNG BÉ - MÊ ĂN VẶT HƠN MÊ TÍN\nChào mừng khách hàng đã ghé qua gian hàng ĂN VẶT HỒNG BÉ, cùng mua sắm ngay nào\n------------------------------------------\n🌺 TÊN SẢN PHẨM : [50 GÓI TỔNG HỢP] Snack bim bim oishi [GÓI MINI 6G] chính hãng, đồ ăn vặt\n✅ Xuất xứ : Việt Nam\n✅ Hương vị : Nhiều vị, khách chọn ở phân loại hàng ạ\n✅ Thành Phần : Đường, nước,bột mì, gia vị tổng hợp , vv....\n✅ NSX : IN TRÊN BAO BÌ - HSD : 6 THÁNG KỂ TỪ NGÀY SẢN XUẤT IN TRÊN BAO BÌ\n------------------------------------------\n🌺 HƯỚNG DẪN BẢO QUẢN\n✅ Bảo quản khô ráo, thoáng mát, tránh ánh sáng mặt trời\n✅ Dùng trực tiếp khi mở gói\n-------------------------------------\n🌺 SẢN PHẨM BÊN HỒNG BÉ :\n✅ Hình ảnh của sản phẩm nét, rõ ràng, đầy đủ\n✅ Luôn mong muốn khách hàng hài lòng về sản phẩm, dịch vụ bên shop.\n✅ Sản phẩm được vận chuyển nhanh nhất kể từ khi khách đặt hàng.\n#anvathongbe #comboanvat #doanvat #doanvatcongtruong #bimbim #oishi #snack #sidoanvat #anvatcongtruong #doanvat #anvattuoitho #anvatnoidiatrung #doanvat #anvat #combodoanvat #setdoanvat # doanvatcongtruong #doanvattuoitho # doanvattrung #anvatngon #snackanvat #snack #bimbim #doanvatcay #doanvatvietnam",
+   "brand": "oishi",
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Đồ ăn vặt",
+    "Khoai tây lát"
+   ],
+   "categoryIds": [
+    100629,
+    100646,
+    100788
+   ],
+   "priceVnd": 68000,
+   "priceMaxVnd": 68000,
+   "originalPriceVnd": 100000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m8pief05n4hu90",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m9qux6vs5i7ifa",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m9qux74dq3xqcc",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m9qux6vs6wry57",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m9qux6w22ae2b7",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m9qux6xg09ay14",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m9qux6ww12je41",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m9qux6y9z1im6d",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m9qux73tqx662b"
+   ],
+   "tierVariations": [
+    {
+     "name": "",
+     "options": [
+      ""
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 395422462709,
+     "name": "",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      ""
+     ],
+     "image": null,
+     "priceVnd": 68000,
+     "originalPriceVnd": 100000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "91680258:5429546535",
+   "shopId": "91680258",
+   "itemId": "5429546535",
+   "sourceUrl": "https://shopee.vn/product/91680258/5429546535",
+   "title": "Combo snack tăm cay đen, bim que cay đen Aluowa, đồ ăn vặt cổng trường (gói 20g)",
+   "description": "Tăm cay đen e sẵn nhiều nha 🍜🌶\n1 gói nhìn vậy mà nhiều lắm 25gram cơ ạ. Ăn xốp xốp, cay cay cực kì hay nhaa\n\nHSD: 6 tháng kể từ ngày sản xuất in trên bao bì\nXuất xứ: Việt Nam\n\n#doanvat #tamcay #shopanvatmegold",
+   "brand": null,
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Đồ ăn vặt",
+    "Khoai tây lát"
+   ],
+   "categoryIds": [
+    100629,
+    100646,
+    100788
+   ],
+   "priceVnd": 29000,
+   "priceMaxVnd": 39000,
+   "originalPriceVnd": 29000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lyun0wga7oel09",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lyz29c6s0rwtb7",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lyz2abioa3pp9e",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m0lm3zuv3bf3b1",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-meyfzr2pyjgke7",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbf7sfvgxyic7b"
+   ],
+   "tierVariations": [
+    {
+     "name": "SL",
+     "options": [
+      "Combo 5 gói",
+      "Combo 10 gói"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 282635103562,
+     "name": "Combo 10 gói",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "Combo 10 gói"
+     ],
+     "image": null,
+     "priceVnd": 39000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 282635103561,
+     "name": "Combo 5 gói",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "Combo 5 gói"
+     ],
+     "image": null,
+     "priceVnd": 29000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "59316560:25264125623",
+   "shopId": "59316560",
+   "itemId": "25264125623",
+   "sourceUrl": "https://shopee.vn/product/59316560/25264125623",
+   "title": "Bánh Tráng Xì Ke Muối Sặc Nhuyễn Siêu Cay Minh Nhựt Tây Ninh,MềmThơm Đậm Vị Cay Tê Dại,Ăn Vặt Ngon,Đặc Sản-Combo 10 bịch",
+   "description": "Mô tả\n\nBánh tráng MINH NHỰT xin giới thiệu sản phẩm: BÁNH TRÁNG MUỐI SẶC NHUYỄN sản xuất tại Tây Ninh.\n\nBÁNH TRÁNG MUỐI SẶC NHUYỄN của team MINH NHỰT là sự kết hợp chỉ với 2 nguyên liệu đơn giản là muối và bánh tráng nhưng được hòa quyện tinh tế, tạo nên hương vị cay mặn ngọt hoàn hảo. Sản phẩm này chính là sự lựa chọn tuyệt vời dành cho bạn.\n\nNguyên liệu được chọn từ những loại ít chất béo để mang lại cho người dùng trải nghiệm dinh dưỡng thoải mái khi sử dụng.\n\nSản phẩm túi gói tiện lợi khi mang theo đi du lịch.\n\nThành phần: Bánh tráng trắng, muối ớt.\n\nTrọng lượng: 30gam/gói\n\nHướng dẫn sử dụng: Lắc đều và sử dụng ngay sau khi mở.\n\n* Hướng dẫn bảo quản : Bảo quản nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp, nên sử dụng hết trong 1 lần ngay khi mở.\n\nHạn sử dụng: 10-20 ngày kể từ ngày đặt hàng\n\n*Lưu ý: không sử dụng sản phẩm khi có dấu hiệu bất thường như thay đổi màu sắc, mùi vị.\n\n#banhtrangmuoisacnhuyen #banhtrangtayninh #anvatngon #banhtrangsieucay #banhtrangcaytedai #banhtrangmuoi #banhtrangminhnhut #dacsantayninh",
+   "brand": "Bánh Tráng Minh Nhựt",
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Đồ ăn vặt",
+    "Khác"
+   ],
+   "categoryIds": [
+    100629,
+    100646,
+    100793
+   ],
+   "priceVnd": 39999,
+   "priceMaxVnd": 198000,
+   "originalPriceVnd": 39999,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mthxpb6fi03u07",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mnawahqqpvya28",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-81ztc-mrga7xztzwg521",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mldajw7g81z904",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mrzc8hj1h1q8b3",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-ml6fyd2srt3578",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-ml6fyd50rda911",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mrzcnxblp6vb57",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mrzcnzr0njsx18"
+   ],
+   "tierVariations": [
+    {
+     "name": "Số Lượng",
+     "options": [
+      "[ 10 SIÊU CAY NHÃN ]",
+      "[ 10 ÍT CAY NHÃN ]",
+      "[ 50 SIÊU CAY TRƠN ]",
+      "[ 50 ÍT CAY TRƠN ]",
+      "[ 10 KINHZI NHÃN ]",
+      "[ 5 IC + 5 SC ]",
+      "[ 5 SC + 5 KD ]",
+      "[ 5 IC + 5 KD ]",
+      "[ MIX 3 VỊ ]",
+      "[KHỔNG LỒ SIÊU CAY]",
+      "[KHỔNG LỒ ÍT CAY]",
+      "[KHỔNG LỒ KINH DỊ]"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 360584384102,
+     "name": "[ 50 ÍT CAY TRƠN ]",
+     "tierIndex": [
+      3
+     ],
+     "options": [
+      "[ 50 ÍT CAY TRƠN ]"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mrzcnzr0njsx18",
+     "priceVnd": 198000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 360584384101,
+     "name": "[ 50 SIÊU CAY TRƠN ]",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "[ 50 SIÊU CAY TRƠN ]"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mrzcnxblp6vb57",
+     "priceVnd": 198000,
+     "originalPriceVnd": 198000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 267556067121,
+     "name": "[ 10 KINHZI NHÃN ]",
+     "tierIndex": [
+      4
+     ],
+     "options": [
+      "[ 10 KINHZI NHÃN ]"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mnaw8mo8tszl6b",
+     "priceVnd": 39999,
+     "originalPriceVnd": 39999,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 401689847470,
+     "name": "[ 5 IC + 5 SC ]",
+     "tierIndex": [
+      5
+     ],
+     "options": [
+      "[ 5 IC + 5 SC ]"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mv16pmg6wufb15",
+     "priceVnd": 39999,
+     "originalPriceVnd": 39999,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 326735565857,
+     "name": "[KHỔNG LỒ SIÊU CAY]",
+     "tierIndex": [
+      9
+     ],
+     "options": [
+      "[KHỔNG LỒ SIÊU CAY]"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mviklp1z4yrod0",
+     "priceVnd": 67000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 346812992717,
+     "name": "[KHỔNG LỒ KINH DỊ]",
+     "tierIndex": [
+      11
+     ],
+     "options": [
+      "[KHỔNG LỒ KINH DỊ]"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mwca20wajax619",
+     "priceVnd": 67000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 401689847472,
+     "name": "[ 5 IC + 5 KD ]",
+     "tierIndex": [
+      7
+     ],
+     "options": [
+      "[ 5 IC + 5 KD ]"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mv16pozibzt3a5",
+     "priceVnd": 39999,
+     "originalPriceVnd": 39999,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 325310793379,
+     "name": "[ 10 ÍT CAY NHÃN ]",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "[ 10 ÍT CAY NHÃN ]"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mldajw7g81z904",
+     "priceVnd": 39999,
+     "originalPriceVnd": 39999,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 325310793378,
+     "name": "[ 10 SIÊU CAY NHÃN ]",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "[ 10 SIÊU CAY NHÃN ]"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mldarb7bcwsga4",
+     "priceVnd": 39999,
+     "originalPriceVnd": 39999,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 346812992716,
+     "name": "[KHỔNG LỒ ÍT CAY]",
+     "tierIndex": [
+      10
+     ],
+     "options": [
+      "[KHỔNG LỒ ÍT CAY]"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mwca1zh6jkec6f",
+     "priceVnd": 67000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 401689847473,
+     "name": "[ MIX 3 VỊ ]",
+     "tierIndex": [
+      8
+     ],
+     "options": [
+      "[ MIX 3 VỊ ]"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mv16prptgmpy0d",
+     "priceVnd": 39999,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 401689847471,
+     "name": "[ 5 SC + 5 KD ]",
+     "tierIndex": [
+      6
+     ],
+     "options": [
+      "[ 5 SC + 5 KD ]"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mv16pjktj0uhb2",
+     "priceVnd": 39999,
+     "originalPriceVnd": 39999,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "626294568:15536628136",
+   "shopId": "626294568",
+   "itemId": "15536628136",
+   "sourceUrl": "https://shopee.vn/product/626294568/15536628136",
+   "title": "Thùng 48 hộp sữa tươi tiệt trùng TH true MILK HILO vị tự nhiên 180 ml (180 ml x 48)",
+   "description": "Sữa tươi sạch TH True Milk HILO giàu canxi - ít béo là giải pháp dinh dưỡng đột phá từ sữa tươi sạch, vì sức khỏe cộng đồng. Với thiết kế bao bì hiện đại, bạn dễ dàng tận hưởng vị ngon bất tận ở mọi nơi.\nĐẶC ĐIỂM NỔI BẬT\n- Từ sữa tươi sạch của trang trại TH mang đến vị tự nhiên, không bổ sung đường, tốt hơn cho sức khoẻ\n- Bổ sung thêm 70% Canxi từ nguồn canxi sữa cao cấp, dễ hấp thu giúp xương chắc khoẻ\n- Giảm béo 60% giúp vóc dáng cân đối\n- Ít lactose, dễ tiêu hoá cho mọi người, thích hợp cho người khó dung nạp lactose trong sữa\nTHÀNH PHẦN\nSữa hoàn toàn từ sữa bò tươi tách béo (99,2%), canxi và khoáng chất tự nhiên từ sữa, chất ổn định (418, 471, 410), enzym lactase\nQUY CÁCH ĐÓNG GÓI\n1 thùng 48 hộp 180ml\nHƯỚNG DẪN SỬ DỤNG\n- Sử dụng ngay sau khi mở\n- Không dùng cho trẻ dưới 01 tuổi\nCÁCH BẢO QUẢN\n- Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng, mùi mạnh và các loại hóa chất\nXuất xứ: Việt Nam\nNơi sản xuất: Việt Nam\nHSD: 180 ngày kể từ ngày sản xuất\n  \nLƯU Ý\nTuỳ vào lô hàng nên ngày sản xuất và hạn sử dụng của mỗi sản phẩm có thể khác với mô tả. TH đảm bảo hạn sử dụng của sản phẩm TRÊN 02 THÁNG tính từ lúc nhận hàng.\nTHÔNG TIN THƯƠNG HIỆU\nKhao khát khai mở một con đường, một sứ mệnh nâng cao Tầm Vóc Việt, tập đoàn TH tự hào là đơn vị đặt viên gạch đầu tiên tạo nền móng cho ngành công nghiệp sữa sạch Việt Nam. Những dự án đầu tư của TH được hiện thực hoá một cách bài bản theo hướng ứng dụng công nghệ cao, khoa học công nghệ và khoa học quản trị đan xen vào nhau tạo ra những sản phẩm có chất lượng đột phá, góp phần nâng cao chất lượng cuộc sống con người và hướng tới sự phát triển bền vững của quốc gia.",
+   "brand": "TH true milk",
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Sữa - trứng",
+    "Sữa",
+    "Sữa tiệt trùng"
+   ],
+   "categoryIds": [
+    100629,
+    100652,
+    100838,
+    101594
+   ],
+   "priceVnd": 589961,
+   "priceMaxVnd": 589961,
+   "originalPriceVnd": 634366,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/sg-11134201-82590-mx3rrqdccc1u43",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mn2pbl46524i05",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mn2pbl6q598j91",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mn2pbjeuv7yba6",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mn2pbl98cu852a",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mn2pblcjfvgh20",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mn2pbkwowvlyea",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-824j5-mpx7k08l2ccu45",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-824g1-mpx7k09uvgnf0e"
+   ],
+   "tierVariations": [
+    {
+     "name": "",
+     "options": [
+      ""
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 96597644467,
+     "name": "",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      ""
+     ],
+     "image": null,
+     "priceVnd": 589961,
+     "originalPriceVnd": 634366,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "975865932:20677798610",
+   "shopId": "975865932",
+   "itemId": "20677798610",
+   "sourceUrl": "https://shopee.vn/product/975865932/20677798610",
+   "title": "Thùng 24 hộp Sữa hạt 9 loại hạt Vinamilk ít đường - hộp 180ml",
+   "description": "Sữa hạt 9 loại hạt Vinamilk ít đường, kết hợp từ 9 loại hạt thượng hạng (hạnh nhân, óc chó, yến mạch, đậu nành, đậu đỏ, đậu trắng, đậu xanh, đậu đen, đậu phộng) và công nghệ xay nguyên hạt, bổ sung thêm các vitamin (Canxi, Selen, Vitamin A, D3, E, B3, Omega-3) mang lại nguồn năng lượng xanh và dinh dưỡng cao từ thực vật. \nCông thức sáng tạo: Thơm ngon béo bùi kết hợp từ 9 loại hạt (>94% hàm lượng sữa hạt)​\n✔️Công nghệ xay nguyên hạt (đậu nành) đột phá: vị ngon béo bùi, trọn vẹn dinh dưỡng, giảm thiểu phụ phẩm ra môi trường\nHướng dẫn sử dụng:​\nLắc đều trước khi dùng; Nên dùng 2 hộp mỗi ngày; Dùng hết sau khi mở​\nNgon hơn khi uống lạnh​\nBảo quản nơi khô ráo và thoáng mát\nBao bì thay đổi theo từng đợt nhập hàng\n",
+   "brand": "Vinamilk",
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Đồ uống",
+    "Sữa thực vật"
+   ],
+   "categoryIds": [
+    100629,
+    100651,
+    100836
+   ],
+   "priceVnd": 291600,
+   "priceMaxVnd": 291600,
+   "originalPriceVnd": 349920,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mr9o57ncpde4cb",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lwy4zbzwiajfbf",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lwy53fnah9zt7f",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lwy53fnaiok911",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lwy53fnak34pb5",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lwy53fnalhp5cd",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lwy53fnamw9le8"
+   ],
+   "tierVariations": [
+    {
+     "name": "",
+     "options": [
+      ""
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 231408848648,
+     "name": "",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      ""
+     ],
+     "image": null,
+     "priceVnd": 291600,
+     "originalPriceVnd": 349920,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "380225859:8336946742",
+   "shopId": "380225859",
+   "itemId": "8336946742",
+   "sourceUrl": "https://shopee.vn/product/380225859/8336946742",
+   "title": "[O'FOOD VN] RONG BIỂN GIÒN TRỘN GIA VỊ - TRỘN CƠM CHÁO TIỆN LỢI",
+   "description": "🍙 Giới thiệu sản phẩm\nRong biển giòn trộn gia vị O’Food là món ăn vặt dinh dưỡng, giòn thơm, vị ngọt vừa ăn, phù hợp cho cả người lớn và trẻ nhỏ.\nĐược làm từ rong biển Hàn Quốc nguyên chất, kết hợp cùng vừng rang và dầu vừng, mang lại vị bùi béo, dễ ăn, tiện dùng mỗi ngày.\nCó thể dùng ăn liền hoặc rắc lên cơm, cháo, mì, salad – cực kỳ tiện lợi và ngon miệng.\nThích hợp cho bữa ăn gia đình, văn phòng hoặc picnic.\n\n🧂 Thành phần\nDầu ngô, rong biển, đường, vừng rang, dầu vừng, muối gia vị.\n\n🍽️ Hướng dẫn sử dụng\nĂn liền như món ăn vặt.\nRắc lên xôi, cháo, cơm, súp, salad…\nTrộn cùng cơm nắm, mì, khoai tây chiên, khô gà để tăng hương vị.\n\n📦 Hướng dẫn bảo quản\nBảo quản trong bao bì kín, nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp.\nMở túi nên dùng ngay để giữ độ giòn ngon.\n\n⚠️ Khuyến cáo\nKhông sử dụng cho người dị ứng với bất kỳ thành phần nào của sản phẩm.\nTrong sản phẩm có chứa gói hút ẩm, không ăn gói này.\n\n⏳ Hạn sử dụng: 12 tháng kể từ ngày sản xuất\n",
+   "brand": "O'food",
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Đồ ăn vặt",
+    "Các loại rong biển ăn liền"
+   ],
+   "categoryIds": [
+    100629,
+    100646,
+    100791
+   ],
+   "priceVnd": 32000,
+   "priceMaxVnd": 96500,
+   "originalPriceVnd": 35000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mwibfvfy39cedd",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mdd17r8zepb0b5",
+    "https://down-vn.img.susercontent.com/file/8535f840daf904ab54ecd97846a99aa3",
+    "https://down-vn.img.susercontent.com/file/c1c34a0d0389ad8ada72da26d0300cf3",
+    "https://down-vn.img.susercontent.com/file/35be31aec3d9b480e884c5159b565ebe",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mgp0mxpdzgndc3",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-monptb1xge1a85"
+   ],
+   "tierVariations": [
+    {
+     "name": "Trọng Lượng",
+     "options": [
+      "40g",
+      "27g",
+      "100g"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 233953377989,
+     "name": "40g",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      "40g"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-msxs3hqcffghcb",
+     "priceVnd": 41000,
+     "originalPriceVnd": 43000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 228252026529,
+     "name": "100g",
+     "tierIndex": [
+      2
+     ],
+     "options": [
+      "100g"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlbjn6ouapz4ca",
+     "priceVnd": 96500,
+     "originalPriceVnd": 120000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 233953377990,
+     "name": "27g",
+     "tierIndex": [
+      1
+     ],
+     "options": [
+      "27g"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m7g1ldjbjhzs2b",
+     "priceVnd": 32000,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "503724065:22752512653",
+   "shopId": "503724065",
+   "itemId": "22752512653",
+   "sourceUrl": "https://shopee.vn/product/503724065/22752512653",
+   "title": "Bánh Tráng Rìa Dẻo Trộn Mỡ Hành Cay Tóp Mỡ Muối Nhuyễn Tôm Siêu Ngon-Lilifood",
+   "description": "🛫🛫🛫 GIAO HỎA TỐC 2H NỘI THÀNH HCM.\nBánh Tráng Rìa Dẻo Mỏng Trộn Mỡ Hành Tóp Mỡ Muối Tôm Siêu Ngon-Lilifood - siêu phẩm bánh tráng trộn ăn siêu dính | LiliFood.\n👍 LiliFood cam kết:\n* Sản phẩm sử dụng nguyên liệu sạch từ nhà cung cấp uy tín nguồn gốc rõ ràng.\n* Quy trình chế biến và đóng gói đảm bảo vệ sinh an toàn thực phẩm.\n* Chuẩn bị hàng và giao hàng nhanh nhất.\n\n👍 Chính sách bảo hành:\n* Hoàn trả nếu sản phẩm sai mô tả.\n* Hoàn trả (1 đổi 1) với sản phẩm bị hư hỏng từ NBH.\n👍 Hạn sử dụng: 1 tháng- lưu ý: bánh tráng ps 5-7 ngày nhiết độ thường, bảo quản lạnh 15 ngày.\n\n--------------------------\n\n💕 LiliFood - Chuyên Sỉ & Lẻ bánh tráng Tây Ninh 💕\n\n💥 Đa dạng sản phẩm\n⭐ COMBO bánh tráng phơi sương đang HOTT trên thị trường.\n⭐ Bánh tráng phơi sương (bánh tròn, rìa mỏng, rìa dày...)\n⭐ Muối trộn bánh tráng (tôm hột, tôm nhuyễn, muối trộn bánh xì ke,...)\n⭐ Topping làm sẵn: Tép khô, hành phi, tỏi phi\n\n💥 Gia công bánh theo yêu cầu\n\n💥 Giá gốc tận xưởng\n\n--------------------------\n\n#banhtrangphoisuong#banhdeotombo #banhtrangchamme #banhxiketoi #deotomtuvi #deotomnguvi #otrimchamtat #chamsotme #topmohanh #satetom #satetomtoi #hanhphimuoinhuyen #deotomtoi#anvat#anvatngon#anvatvietnam#anvatbanhtrang#banhtrang#banhtrangtron#banhtrangbo#banhtrangxike#doanvat #banhtrangsate #banhtranglongan #banhtrangcuontom #banhtranglongan #banhtrangbo #banhtranganlien",
+   "brand": null,
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Đồ ăn vặt",
+    "Khác"
+   ],
+   "categoryIds": [
+    100629,
+    100646,
+    100793
+   ],
+   "priceVnd": 22000,
+   "priceMaxVnd": 72000,
+   "originalPriceVnd": 26000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-milbliylszk00e",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-milh7fbry5mv11",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mi2tzcbn2sjk04",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-milh7fbpoop082",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-milh7fbfkvls39",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mi2t43srtclg3f",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mijwzngpw4jm0c",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-milbliydc6bo39",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mi2tylbw9urn4d"
+   ],
+   "tierVariations": [
+    {
+     "name": "Loại Bánh",
+     "options": [
+      "Trộn Mỡ Hành Cay",
+      "Mỡ Hành Cay Tóp Mỡ",
+      "Mỡ Hành Cay Sốt Me",
+      "Trộn Mỡ Hành Tỏi Cay",
+      "Mỡ Hành Cay Khô Gà",
+      "Sa Tế Tóp Mỡ",
+      "Mỡ Hành Cay Tôm Rim",
+      "Hành Lá Muối Nhuyễn",
+      "Ớt Hành Muối Hột",
+      "Ớt Hành Muối Nhuyễn",
+      "Xì ke Ớt Hành",
+      "Tóp Mỡ Vip",
+      "Sốt bò tóp mỡ",
+      "SaTe Hành Phi",
+      "Sate dầu tỏi",
+      "Dẻo Bò Giòn"
+     ]
+    },
+    {
+     "name": "số lượng",
+     "options": [
+      "1 bịch",
+      "2 bịch"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 355631073705,
+     "name": "Trộn Mỡ Hành Cay,2 bịch",
+     "tierIndex": [
+      0,
+      1
+     ],
+     "options": [
+      "Trộn Mỡ Hành Cay",
+      "2 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mi2uvxdgjdoh73",
+     "priceVnd": 36000,
+     "originalPriceVnd": 39000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 355631073708,
+     "name": "Mỡ Hành Cay Sốt Me,1 bịch",
+     "tierIndex": [
+      2,
+      0
+     ],
+     "options": [
+      "Mỡ Hành Cay Sốt Me",
+      "1 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-milh7fbfkvls39",
+     "priceVnd": 30000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 272457868646,
+     "name": "Dẻo Bò Giòn,2 bịch",
+     "tierIndex": [
+      15,
+      1
+     ],
+     "options": [
+      "Dẻo Bò Giòn",
+      "2 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlvq1z39b94yad",
+     "priceVnd": 43000,
+     "originalPriceVnd": 44000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 355631073707,
+     "name": "Mỡ Hành Cay Tóp Mỡ,2 bịch",
+     "tierIndex": [
+      1,
+      1
+     ],
+     "options": [
+      "Mỡ Hành Cay Tóp Mỡ",
+      "2 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-milhcqu5gwzr35",
+     "priceVnd": 42000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 360631073547,
+     "name": "Ớt Hành Muối Nhuyễn,1 bịch",
+     "tierIndex": [
+      9,
+      0
+     ],
+     "options": [
+      "Ớt Hành Muối Nhuyễn",
+      "1 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlot96a02rk1f8",
+     "priceVnd": 26000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 360631073546,
+     "name": "Ớt Hành Muối Hột,2 bịch",
+     "tierIndex": [
+      8,
+      1
+     ],
+     "options": [
+      "Ớt Hành Muối Hột",
+      "2 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlot9h4gjr4f5e",
+     "priceVnd": 35000,
+     "originalPriceVnd": 36000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 360631073544,
+     "name": "Hành Lá Muối Nhuyễn,2 bịch",
+     "tierIndex": [
+      7,
+      1
+     ],
+     "options": [
+      "Hành Lá Muối Nhuyễn",
+      "2 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlotap7a09vzb2",
+     "priceVnd": 34000,
+     "originalPriceVnd": 36000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 310647249222,
+     "name": "Sate dầu tỏi,2 bịch",
+     "tierIndex": [
+      14,
+      1
+     ],
+     "options": [
+      "Sate dầu tỏi",
+      "2 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlvljeiutibnc5",
+     "priceVnd": 38000,
+     "originalPriceVnd": 40000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 360631073548,
+     "name": "Ớt Hành Muối Nhuyễn,2 bịch",
+     "tierIndex": [
+      9,
+      1
+     ],
+     "options": [
+      "Ớt Hành Muối Nhuyễn",
+      "2 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlot96a02rk1f8",
+     "priceVnd": 34000,
+     "originalPriceVnd": 36000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 360631073543,
+     "name": "Hành Lá Muối Nhuyễn,1 bịch",
+     "tierIndex": [
+      7,
+      0
+     ],
+     "options": [
+      "Hành Lá Muối Nhuyễn",
+      "1 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlotap7a09vzb2",
+     "priceVnd": 28000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 310647249219,
+     "name": "SaTe Hành Phi,1 bịch",
+     "tierIndex": [
+      13,
+      0
+     ],
+     "options": [
+      "SaTe Hành Phi",
+      "1 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlrbb004114x32",
+     "priceVnd": 28000,
+     "originalPriceVnd": 30000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 355631073713,
+     "name": "Mỡ Hành Cay Khô Gà,2 bịch",
+     "tierIndex": [
+      4,
+      1
+     ],
+     "options": [
+      "Mỡ Hành Cay Khô Gà",
+      "2 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-milhcbf1v1tuec",
+     "priceVnd": 41000,
+     "originalPriceVnd": 42000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 360631073549,
+     "name": "Xì ke Ớt Hành,1 bịch",
+     "tierIndex": [
+      10,
+      0
+     ],
+     "options": [
+      "Xì ke Ớt Hành",
+      "1 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mloumrf9kfewc2",
+     "priceVnd": 27000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 355631073712,
+     "name": "Mỡ Hành Cay Khô Gà,1 bịch",
+     "tierIndex": [
+      4,
+      0
+     ],
+     "options": [
+      "Mỡ Hành Cay Khô Gà",
+      "1 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-milhcbf1v1tuec",
+     "priceVnd": 31000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 360631073542,
+     "name": "Mỡ Hành Cay Tôm Rim,2 bịch",
+     "tierIndex": [
+      6,
+      1
+     ],
+     "options": [
+      "Mỡ Hành Cay Tôm Rim",
+      "2 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-milh7fbry5mv11",
+     "priceVnd": 42000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 360631073545,
+     "name": "Ớt Hành Muối Hột,1 bịch",
+     "tierIndex": [
+      8,
+      0
+     ],
+     "options": [
+      "Ớt Hành Muối Hột",
+      "1 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlot9h4gjr4f5e",
+     "priceVnd": 27000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 355631073709,
+     "name": "Mỡ Hành Cay Sốt Me,2 bịch",
+     "tierIndex": [
+      2,
+      1
+     ],
+     "options": [
+      "Mỡ Hành Cay Sốt Me",
+      "2 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-milh7fbfkvls39",
+     "priceVnd": 38000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 355631073714,
+     "name": "Sa Tế Tóp Mỡ,1 bịch",
+     "tierIndex": [
+      5,
+      0
+     ],
+     "options": [
+      "Sa Tế Tóp Mỡ",
+      "1 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-milh7fbpoop082",
+     "priceVnd": 27000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 310647249217,
+     "name": "Sốt bò tóp mỡ,1 bịch",
+     "tierIndex": [
+      12,
+      0
+     ],
+     "options": [
+      "Sốt bò tóp mỡ",
+      "1 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mm73pru7buv75c",
+     "priceVnd": 28000,
+     "originalPriceVnd": 30000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 360631073550,
+     "name": "Xì ke Ớt Hành,2 bịch",
+     "tierIndex": [
+      10,
+      1
+     ],
+     "options": [
+      "Xì ke Ớt Hành",
+      "2 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mloumrf9kfewc2",
+     "priceVnd": 38000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 360631073551,
+     "name": "Tóp Mỡ Vip,1 bịch",
+     "tierIndex": [
+      11,
+      0
+     ],
+     "options": [
+      "Tóp Mỡ Vip",
+      "1 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlot9m7r6wapfd",
+     "priceVnd": 39000,
+     "originalPriceVnd": 40000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 355631073716,
+     "name": "Mỡ Hành Cay Tôm Rim,1 bịch",
+     "tierIndex": [
+      6,
+      0
+     ],
+     "options": [
+      "Mỡ Hành Cay Tôm Rim",
+      "1 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-milh7fbry5mv11",
+     "priceVnd": 31000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 310647249220,
+     "name": "SaTe Hành Phi,2 bịch",
+     "tierIndex": [
+      13,
+      1
+     ],
+     "options": [
+      "SaTe Hành Phi",
+      "2 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlrbb004114x32",
+     "priceVnd": 36000,
+     "originalPriceVnd": 40000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 355631073715,
+     "name": "Sa Tế Tóp Mỡ,2 bịch",
+     "tierIndex": [
+      5,
+      1
+     ],
+     "options": [
+      "Sa Tế Tóp Mỡ",
+      "2 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-milh7fbpoop082",
+     "priceVnd": 40000,
+     "originalPriceVnd": 42000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 355631073711,
+     "name": "Trộn Mỡ Hành Tỏi Cay,2 bịch",
+     "tierIndex": [
+      3,
+      1
+     ],
+     "options": [
+      "Trộn Mỡ Hành Tỏi Cay",
+      "2 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-milhc3kt3x8k0f",
+     "priceVnd": 37000,
+     "originalPriceVnd": 38000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 310647249221,
+     "name": "Sate dầu tỏi,1 bịch",
+     "tierIndex": [
+      14,
+      0
+     ],
+     "options": [
+      "Sate dầu tỏi",
+      "1 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlvljeiutibnc5",
+     "priceVnd": 28000,
+     "originalPriceVnd": 30000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 310647249218,
+     "name": "Sốt bò tóp mỡ,2 bịch",
+     "tierIndex": [
+      12,
+      1
+     ],
+     "options": [
+      "Sốt bò tóp mỡ",
+      "2 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mm73pru7buv75c",
+     "priceVnd": 42000,
+     "originalPriceVnd": 49000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 355631073710,
+     "name": "Trộn Mỡ Hành Tỏi Cay,1 bịch",
+     "tierIndex": [
+      3,
+      0
+     ],
+     "options": [
+      "Trộn Mỡ Hành Tỏi Cay",
+      "1 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-milhc3kt3x8k0f",
+     "priceVnd": 29000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 355631073704,
+     "name": "Trộn Mỡ Hành Cay,1 bịch",
+     "tierIndex": [
+      0,
+      0
+     ],
+     "options": [
+      "Trộn Mỡ Hành Cay",
+      "1 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mi2uvxdgjdoh73",
+     "priceVnd": 22000,
+     "originalPriceVnd": 27000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 355631073706,
+     "name": "Mỡ Hành Cay Tóp Mỡ,1 bịch",
+     "tierIndex": [
+      1,
+      0
+     ],
+     "options": [
+      "Mỡ Hành Cay Tóp Mỡ",
+      "1 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-milhcqu5gwzr35",
+     "priceVnd": 31000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 360631073552,
+     "name": "Tóp Mỡ Vip,2 bịch",
+     "tierIndex": [
+      11,
+      1
+     ],
+     "options": [
+      "Tóp Mỡ Vip",
+      "2 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlot9m7r6wapfd",
+     "priceVnd": 72000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 310647249223,
+     "name": "Dẻo Bò Giòn,1 bịch",
+     "tierIndex": [
+      15,
+      0
+     ],
+     "options": [
+      "Dẻo Bò Giòn",
+      "1 bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlvq1z39b94yad",
+     "priceVnd": 30000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "987373161:16694648770",
+   "shopId": "987373161",
+   "itemId": "16694648770",
+   "sourceUrl": "https://shopee.vn/product/987373161/16694648770",
+   "title": "(Chọn Loại) Tương Ớt CHIN-SU (Bao bì có thể thay đổi theo đợt nhập hàng)",
+   "description": "(Chọn Loại) Tương Ớt CHIN-SU\n\n \n\n\n\n“Món gì cũng vậy, phải cay một chút thì ăn mới đã!!!” Tương ớt Chin-Su hảo hạng, được chế tác từ những trái ớt đỏ chín cây với hương thơm nồng của tỏi cùng sự biến tấu tinh tế của các loại gia vị để chiết rót nên từng dòng tương ớt sóng sánh, thơm cay tròn vị, quyện chặt vào từng món ăn. Khi chấm quệt cùng món chiên, trộn đều trong món xào/khô, khuấy quyện trong món nước và đặc biết là bí quyết nấu nướng các món kho, rim, xào, lẩu, nướng, hải sản thì tương ớt Chin-Su cũng sẽ làm bùng tỏa vị ngon của mọi món ăn khiến bạn hít hà và không ngừng thưởng thức.\n\n\n\nĐặc điểm nổi bật: \n\n● Nguyên liệu từ những trái ớt đỏ chín cây, trải qua quy trình lên men tự nhiên cho ra thành phẩm tương ớt sánh quyện, màu đỏ bắt mắt, mùi thơm đặc trưng và vị cay ngon hấp dẫn.\n\n● Tương ớt Chin-Su với, vị cay tự nhiên cho mọi món ăn đều trở nên thơm ngon hấp dẫn.\n\n● Được sản xuất công nghệ hoàn toàn mới, tuân thủ theo quy trình khép kín, từ khâu chọn nguyên liệu đến khâu đóng chai, đảm bảo đạt tiêu chuẩn vệ sinh an toàn thực phẩm.\n\n● Thiết kế dạng chai nắp bật đóng tiện lợi, chai nhỏ có thể bỏ túi sử dụng ở bất cứ nơi đâu.\n\n\n\nThành phần: \n\nNước, đường, ớt tươi, tỏi, cà chua cô đặc…..\n\n\n\nHướng dẫn sử dụng: \n\nDùng trực tiếp để chấm, nêm, nấu hay tẩm ướp với nhiều món ăn: khô mực, rau củ xào, gà rán, hải sản luộc/chiên, chả giò, khoai tây chiên, phở, mì,... thay thế cho ớt tươi.\n\n\n\nCách bảo quản: \n\nBảo quản nơi khô ráo, thoáng mát và tránh ánh nắng trực tiếp. Đậy nắp kín và nên bảo quản lạnh sau khi mở nắp.\n\n\n\nNgày sản xuất: Xem trên bao bì sản phẩm. \n\nHạn sử dụng: 9 tháng kể từ ngày sản xuất. \n\nXuất xứ: Việt Nam. \n\nNơi sản xuất: Việt Nam.\n\n\n\nThông tin thương hiệu\n\nCHIN-SU là một trong những thương hiệu nổi bật nhất được Masan cho ra mắt thị trường từ năm 2002. Trong hơn 20 năm qua, CHIN-SU luôn nỗ lực để không ngừng đột phá, cho ra đời những gia vị hảo hạng, đi cùng từng khâu chế biến tạo nên món ăn ngon - từ ướp, nấu đến chấm – cho hơn 90 triệu người tiêu dùng Việt Nam.\n\n\n\n#chinsu #tuongot #tuongotcay #tuongotchinsu #tuongchinsu #tuongotchainhua #tuongot250g #tuongotngon #tuongothaydung #tuongotphobien #tuongotchainho #tuongotchailon",
+   "brand": "CHIN-SU",
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Nguyên liệu nấu ăn",
+    "Gia vị & Hương liệu",
+    "Ớt & sa tế"
+   ],
+   "categoryIds": [
+    100629,
+    100648,
+    100804,
+    101588
+   ],
+   "priceVnd": 19000,
+   "priceMaxVnd": 63000,
+   "originalPriceVnd": 28000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mx0wfawmk2kg25",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-7ras8-mao1j71t6zfbc4",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-7ras8-mao1j72n5rkn63",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-7ras8-mao1j72d64jw39",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-7ras8-mao1j72x5bbg91",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-7ras8-mao1j72n5rrs8e",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-7ras8-mao1j77wy07g10",
+    "https://down-vn.img.susercontent.com/file/vn-11134201-7ras8-mao1j7376b4192"
+   ],
+   "tierVariations": [
+    {
+     "name": "Trọng lượng",
+     "options": [
+      "250G_BB thường",
+      "500G_BB thường",
+      "1KG_BB thường",
+      "250G_BB tết",
+      "500G_BB tết",
+      "1KG_BB tết"
+     ]
+    },
+    {
+     "name": "Kho",
+     "options": [
+      "Miền Nam",
+      "Miền Bắc"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 148983130403,
+     "name": "250G_BB thường,Miền Nam",
+     "tierIndex": [
+      0,
+      0
+     ],
+     "options": [
+      "250G_BB thường",
+      "Miền Nam"
+     ],
+     "image": null,
+     "priceVnd": 19000,
+     "originalPriceVnd": 28000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 148983130408,
+     "name": "1KG_BB thường,Miền Bắc",
+     "tierIndex": [
+      2,
+      1
+     ],
+     "options": [
+      "1KG_BB thường",
+      "Miền Bắc"
+     ],
+     "image": null,
+     "priceVnd": 63000,
+     "originalPriceVnd": 86000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 426822818928,
+     "name": "1KG_BB tết,Miền Bắc",
+     "tierIndex": [
+      5,
+      1
+     ],
+     "options": [
+      "1KG_BB tết",
+      "Miền Bắc"
+     ],
+     "image": null,
+     "priceVnd": 86000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 426822818927,
+     "name": "1KG_BB tết,Miền Nam",
+     "tierIndex": [
+      5,
+      0
+     ],
+     "options": [
+      "1KG_BB tết",
+      "Miền Nam"
+     ],
+     "image": null,
+     "priceVnd": 63000,
+     "originalPriceVnd": 86000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 148983130405,
+     "name": "500G_BB thường,Miền Nam",
+     "tierIndex": [
+      1,
+      0
+     ],
+     "options": [
+      "500G_BB thường",
+      "Miền Nam"
+     ],
+     "image": null,
+     "priceVnd": 37000,
+     "originalPriceVnd": 48000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 148983130406,
+     "name": "500G_BB thường,Miền Bắc",
+     "tierIndex": [
+      1,
+      1
+     ],
+     "options": [
+      "500G_BB thường",
+      "Miền Bắc"
+     ],
+     "image": null,
+     "priceVnd": 37000,
+     "originalPriceVnd": 48000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 426822818923,
+     "name": "250G_BB tết,Miền Nam",
+     "tierIndex": [
+      3,
+      0
+     ],
+     "options": [
+      "250G_BB tết",
+      "Miền Nam"
+     ],
+     "image": null,
+     "priceVnd": 28000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 426822818925,
+     "name": "500G_BB tết,Miền Nam",
+     "tierIndex": [
+      4,
+      0
+     ],
+     "options": [
+      "500G_BB tết",
+      "Miền Nam"
+     ],
+     "image": null,
+     "priceVnd": 48000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 426822818926,
+     "name": "500G_BB tết,Miền Bắc",
+     "tierIndex": [
+      4,
+      1
+     ],
+     "options": [
+      "500G_BB tết",
+      "Miền Bắc"
+     ],
+     "image": null,
+     "priceVnd": 48000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 148983130404,
+     "name": "250G_BB thường,Miền Bắc",
+     "tierIndex": [
+      0,
+      1
+     ],
+     "options": [
+      "250G_BB thường",
+      "Miền Bắc"
+     ],
+     "image": null,
+     "priceVnd": 28000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    },
+    {
+     "modelId": 426822818924,
+     "name": "250G_BB tết,Miền Bắc",
+     "tierIndex": [
+      3,
+      1
+     ],
+     "options": [
+      "250G_BB tết",
+      "Miền Bắc"
+     ],
+     "image": null,
+     "priceVnd": 20000,
+     "originalPriceVnd": 28000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 148983130407,
+     "name": "1KG_BB thường,Miền Nam",
+     "tierIndex": [
+      2,
+      0
+     ],
+     "options": [
+      "1KG_BB thường",
+      "Miền Nam"
+     ],
+     "image": null,
+     "priceVnd": 86000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": false,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "58447313:7326871009",
+   "shopId": "58447313",
+   "itemId": "7326871009",
+   "sourceUrl": "https://shopee.vn/product/58447313/7326871009",
+   "title": "chân gà cay tứ xuyên",
+   "description": "chân gà cay tứ xuyên \nmột siêu phẩm trong các món đồ ăn vặt \nchân gà có 2 loại màu đỏ cay nhiều \nmàu vàng cay ít \ntrọng lượng 32g \nngày in trên bao bì là ngày sản xuất \nhạn sử dụng 12 tháng sau ngày sx \nbảo quản ở nhiệt độ thường ",
+   "brand": null,
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Đồ chế biến sẵn",
+    "Khác"
+   ],
+   "categoryIds": [
+    100629,
+    100645,
+    100781
+   ],
+   "priceVnd": 35000,
+   "priceMaxVnd": 92000,
+   "originalPriceVnd": 35000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/a399162778ba2253eeb68592570651ea"
+   ],
+   "tierVariations": [
+    {
+     "name": "Màu sắc",
+     "options": [
+      "Đỏ cay nhiều",
+      "Vàng cay ít",
+      "Chân bách thảo",
+      "Tiềm ớt hiểm",
+      "Rút xương cung đình",
+      "Rút xơng hoa tiêu",
+      "Rút xương mixue",
+      "Chân đôi bigger"
+     ]
+    },
+    {
+     "name": "Combo",
+     "options": [
+      "Lẻ 3 cái",
+      "5 cái",
+      "10 cái"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 270626175555,
+     "name": "Chân bách thảo,Lẻ 3 cái",
+     "tierIndex": [
+      2,
+      0
+     ],
+     "options": [
+      "Chân bách thảo",
+      "Lẻ 3 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-loznjeap1rny0e",
+     "priceVnd": 40000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175558,
+     "name": "Tiềm ớt hiểm,Lẻ 3 cái",
+     "tierIndex": [
+      3,
+      0
+     ],
+     "options": [
+      "Tiềm ớt hiểm",
+      "Lẻ 3 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-loznjeap368e81",
+     "priceVnd": 40000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 305626173413,
+     "name": "Chân đôi bigger,5 cái",
+     "tierIndex": [
+      7,
+      1
+     ],
+     "options": [
+      "Chân đôi bigger",
+      "5 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lvgiuzwz2jd93d",
+     "priceVnd": 59000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175591,
+     "name": "Rút xương mixue,Lẻ 3 cái",
+     "tierIndex": [
+      6,
+      0
+     ],
+     "options": [
+      "Rút xương mixue",
+      "Lẻ 3 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lwhdxszo23ff08",
+     "priceVnd": 35000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 305626173414,
+     "name": "Chân đôi bigger,10 cái",
+     "tierIndex": [
+      7,
+      2
+     ],
+     "options": [
+      "Chân đôi bigger",
+      "10 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lvgiuzwz2jd93d",
+     "priceVnd": 92000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175554,
+     "name": "Vàng cay ít,10 cái",
+     "tierIndex": [
+      1,
+      2
+     ],
+     "options": [
+      "Vàng cay ít",
+      "10 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/c39b2c48a19b148637c8819855f1e0d8",
+     "priceVnd": 75000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175549,
+     "name": "Đỏ cay nhiều,Lẻ 3 cái",
+     "tierIndex": [
+      0,
+      0
+     ],
+     "options": [
+      "Đỏ cay nhiều",
+      "Lẻ 3 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/129305ea6388bae26a1f1db3c3906e5d",
+     "priceVnd": 35000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175563,
+     "name": "Rút xương cung đình,10 cái",
+     "tierIndex": [
+      4,
+      2
+     ],
+     "options": [
+      "Rút xương cung đình",
+      "10 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-loznjeap4ksu97",
+     "priceVnd": 85000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175565,
+     "name": "Rút xơng hoa tiêu,5 cái",
+     "tierIndex": [
+      5,
+      1
+     ],
+     "options": [
+      "Rút xơng hoa tiêu",
+      "5 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-loznjeap5zda2c",
+     "priceVnd": 59000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175550,
+     "name": "Đỏ cay nhiều,5 cái",
+     "tierIndex": [
+      0,
+      1
+     ],
+     "options": [
+      "Đỏ cay nhiều",
+      "5 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/129305ea6388bae26a1f1db3c3906e5d",
+     "priceVnd": 49000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175556,
+     "name": "Chân bách thảo,5 cái",
+     "tierIndex": [
+      2,
+      1
+     ],
+     "options": [
+      "Chân bách thảo",
+      "5 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-loznjeap1rny0e",
+     "priceVnd": 59000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 305626173412,
+     "name": "Chân đôi bigger,Lẻ 3 cái",
+     "tierIndex": [
+      7,
+      0
+     ],
+     "options": [
+      "Chân đôi bigger",
+      "Lẻ 3 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lvgiuzwz2jd93d",
+     "priceVnd": 40000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175553,
+     "name": "Vàng cay ít,5 cái",
+     "tierIndex": [
+      1,
+      1
+     ],
+     "options": [
+      "Vàng cay ít",
+      "5 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/c39b2c48a19b148637c8819855f1e0d8",
+     "priceVnd": 49000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175564,
+     "name": "Rút xơng hoa tiêu,Lẻ 3 cái",
+     "tierIndex": [
+      5,
+      0
+     ],
+     "options": [
+      "Rút xơng hoa tiêu",
+      "Lẻ 3 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-loznjeap5zda2c",
+     "priceVnd": 40000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175561,
+     "name": "Rút xương cung đình,Lẻ 3 cái",
+     "tierIndex": [
+      4,
+      0
+     ],
+     "options": [
+      "Rút xương cung đình",
+      "Lẻ 3 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-loznjeap4ksu97",
+     "priceVnd": 40000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 305626173410,
+     "name": "Rút xương mixue,5 cái",
+     "tierIndex": [
+      6,
+      1
+     ],
+     "options": [
+      "Rút xương mixue",
+      "5 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lwhdxszo23ff08",
+     "priceVnd": 50000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175551,
+     "name": "Đỏ cay nhiều,10 cái",
+     "tierIndex": [
+      0,
+      2
+     ],
+     "options": [
+      "Đỏ cay nhiều",
+      "10 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/129305ea6388bae26a1f1db3c3906e5d",
+     "priceVnd": 75000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175559,
+     "name": "Tiềm ớt hiểm,5 cái",
+     "tierIndex": [
+      3,
+      1
+     ],
+     "options": [
+      "Tiềm ớt hiểm",
+      "5 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-loznjeap368e81",
+     "priceVnd": 59000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175557,
+     "name": "Chân bách thảo,10 cái",
+     "tierIndex": [
+      2,
+      2
+     ],
+     "options": [
+      "Chân bách thảo",
+      "10 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-loznjeap1rny0e",
+     "priceVnd": 92000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175560,
+     "name": "Tiềm ớt hiểm,10 cái",
+     "tierIndex": [
+      3,
+      2
+     ],
+     "options": [
+      "Tiềm ớt hiểm",
+      "10 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-loznjeap368e81",
+     "priceVnd": 90000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 305626173411,
+     "name": "Rút xương mixue,10 cái",
+     "tierIndex": [
+      6,
+      2
+     ],
+     "options": [
+      "Rút xương mixue",
+      "10 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lwhdxszo23ff08",
+     "priceVnd": 75800,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175562,
+     "name": "Rút xương cung đình,5 cái",
+     "tierIndex": [
+      4,
+      1
+     ],
+     "options": [
+      "Rút xương cung đình",
+      "5 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-loznjeap4ksu97",
+     "priceVnd": 59000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175566,
+     "name": "Rút xơng hoa tiêu,10 cái",
+     "tierIndex": [
+      5,
+      2
+     ],
+     "options": [
+      "Rút xơng hoa tiêu",
+      "10 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-loznjeap5zda2c",
+     "priceVnd": 90000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 270626175552,
+     "name": "Vàng cay ít,Lẻ 3 cái",
+     "tierIndex": [
+      1,
+      0
+     ],
+     "options": [
+      "Vàng cay ít",
+      "Lẻ 3 cái"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/c39b2c48a19b148637c8819855f1e0d8",
+     "priceVnd": 35000,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "313173734:10214854511",
+   "shopId": "313173734",
+   "itemId": "10214854511",
+   "sourceUrl": "https://shopee.vn/product/313173734/10214854511",
+   "title": "Bánh tráng phơi sương Tây Ninh dẻo mềm sate hành phi hành lá muối nhuyễn đặc sản QUYÊN TÂY NINH",
+   "description": "🚀 GIAO HỎA TỐC 2H NỘI THÀNH HCM\nBÁNH TRÁNG DẺO PHƠI SƯƠNG TÂY NINH - MỀM DAI, ĐẬM VỊ, ĂN LIỀN SIÊU NGON\n\nBạn thèm món ăn vặt chuẩn vị Tây Ninh nhưng lo ngại mua phải loại bánh tráng bị cứng, khô đét hoặc sa tế quá cay nồng làm mất vị? Một bịch bánh tráng phơi sương không đạt chuẩn không chỉ làm giảm trải nghiệm thưởng thức mà còn khiến bạn thất vọng mỗi khi muốn giải tỏa cơn thèm ăn vặt cùng bạn bè.\nBánh tráng phơi sương Tây Ninh chính gốc từ thương hiệu QUYÊN TÂY NINH là lựa chọn hoàn hảo dành cho bạn. Sản phẩm giữ trọn độ dẻo mềm tự nhiên nhờ công đoạn phơi sương truyền thống, kết hợp cùng topping sa tế thơm béo, hành phi giòn rụm, hành lá sấy xanh mướt và muối nhuyễn đậm đà.\n\n📦 THÔNG TIN SẢN PHẨM\nBánh tráng dẻo phơi sương Tây Ninh là đặc sản nổi tiếng với độ mềm dai tự nhiên, không quá mặn, không chua, dễ ăn và phù hợp với nhiều cách thưởng thức như trộn, cuốn hoặc chấm. Bánh giữ được độ dẻo ngon, không bị nhũn khi trộn.\n- Xuất xứ: Tây Ninh\n- Cách dùng : ăn trực tiếp TRỘN, CUỐN, CHẤM\n- Hạn sử dụng: 7 - 10 ngày ở nhiệt độ thường kể từ ngày gửi hàng. Lúc nhận hàng muốn kéo dài hsd, khách bảo quản bánh trong tủ lạnh, nếu bánh đã có hiện tượng mốc vì quá 7 ngày thì không thể bỏ tủ lạnh nữa. Có thể bảo quản lên đến 30 ngày.\n\n📌 THÀNH PHẦN\n- Bánh tráng dẻo phơi sương mềm dai\n- Muối nhuyễn tôm đặc biệt\n- Tỏi phi nguyên chất giòn thơm\n- Dầu tỏi phi nhà làm\n- Sa tế cháy tỏi đậm vị\n\n🌟 ĐẶC ĐIỂM NỔI BẬT\n- Bánh tráng phơi sương chuẩn vị Tây Ninh\n- Mềm dai tự nhiên, dễ ăn, không quá mặn, không quá chua\n- Phù hợp ăn vặt, tụ tập bạn bè, xem phim\n- Đóng gói cẩn thận, đảm bảo vệ sinh an toàn thực phẩm\n- Nhiều phân loại sản phẩm để khách hàng dễ lựa chọn\n\n🍽️ HƯỚNG DẪN SỬ DỤNG\n- Xé nhỏ bánh tráng, trộn trực tiếp các gói gia vị (sa tế, muối, hành phi) hoặc chấm trực tiếp tùy sở thích.\n- Thưởng thức cùng các món ăn vặt yêu thích\n⚠️ Lưu ý: Sản phẩm cần được bảo quản trước khi hết hạn sử dụng để đảm bảo chất lượng tốt nhất.\n\n✅ CAM KẾT TỪ BÁNH TRÁNG QUYÊN TÂY NINH\n- Sản phẩm sản xuất tại cơ sở đạt tiêu chuẩn vệ sinh an toàn thực phẩm.\n- Hàng mới sản xuất liên tục, đúng như mô tả và hình ảnh cung cấp.\n- Hỗ trợ giao hỏa tốc trong 2 giờ đối với các đơn hàng tại nội thành Thành phố Hồ Chí Minh.\n- Hỗ trợ đổi trả theo quy định của Shopee trong vòng 15 ngày nếu sản phẩm có lỗi từ nhà sản xuất, thiếu số lượng hoặc chưa đúng mô tả\n- Đội ngũ tư vấn viên sẵn sàng hỗ trợ và giải đáp thắc mắc của khách hàng tận tình.\n\n🏭 Siêu Thị Bánh Tráng Quyên Tây Ninh - Chuyên sỉ và lẻ bánh tráng Tây Ninh, muối tôm và các loại gia vị chính gốc với giá tận xưởng, không qua trung gian.\n\n#banhtrang #banhtrangphoisuong #banhtrangtayninh #banhtrangdeo #banhtrangdeohanhphi #banhtrangsate #banhtranghanhphi #banhtrangmuoinhuyen #banhtrangquyen #dacsantayninh #banhtrangtron #banhtrangtoi #doanvat #doanvattayninh #anvat #banhtrangngon #muoitayninh #satehanhphi #quyentayninh",
+   "brand": null,
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Đồ ăn vặt",
+    "Khác"
+   ],
+   "categoryIds": [
+    100629,
+    100646,
+    100793
+   ],
+   "priceVnd": 28820,
+   "priceMaxVnd": 60000,
+   "originalPriceVnd": 31000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mi0z4u2z162s54",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miijqf9u45qc84",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miijqzx21bt085",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miijz4ayr11j3d",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miyotx1u3282e8",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mi0z2yalqebpf0",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-luyox8cbaqzp93",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mi0z7oqpu0p205",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mi0zg9mb67sz82"
+   ],
+   "tierVariations": [
+    {
+     "name": "Tên món",
+     "options": [
+      "Sate Hành Phi",
+      "Hành lá Muối Nhuyễn",
+      "Trộn Mỡ Hành Cay",
+      "Sate Hành Sốt Me",
+      "Sate Hành Dầu Tỏi",
+      "Mỡ Hành Cay Sốt Me",
+      "Mỡ Hành Tỏi Cay",
+      "Xike Mỡ Hành",
+      "Mỡ Hành Cay Tóp Mỡ",
+      "Sate Tóp Mỡ",
+      "Sốt Bò Tóp Mỡ",
+      "Tóp Mỡ Vip",
+      "Mỡ Hành Tôm Rim",
+      "Dẻo Bò Giòn"
+     ]
+    },
+    {
+     "name": "Số lượng",
+     "options": [
+      "1 Bịch",
+      "2 Bịch"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 345357484915,
+     "name": "Sate Hành Sốt Me,2 Bịch",
+     "tierIndex": [
+      3,
+      1
+     ],
+     "options": [
+      "Sate Hành Sốt Me",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mm5to96vifwgf7",
+     "priceVnd": 46000,
+     "originalPriceVnd": 47000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495405,
+     "name": "Dẻo Bò Giòn,1 Bịch",
+     "tierIndex": [
+      13,
+      0
+     ],
+     "options": [
+      "Dẻo Bò Giòn",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miioug6cs8w4af",
+     "priceVnd": 32000,
+     "originalPriceVnd": 33000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495401,
+     "name": "Tóp Mỡ Vip,1 Bịch",
+     "tierIndex": [
+      11,
+      0
+     ],
+     "options": [
+      "Tóp Mỡ Vip",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miik4r2k3g1ve7",
+     "priceVnd": 45000,
+     "originalPriceVnd": 48000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495406,
+     "name": "Dẻo Bò Giòn,2 Bịch",
+     "tierIndex": [
+      13,
+      1
+     ],
+     "options": [
+      "Dẻo Bò Giòn",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miioug6cs8w4af",
+     "priceVnd": 43710,
+     "originalPriceVnd": 52000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495389,
+     "name": "Mỡ Hành Cay Sốt Me,1 Bịch",
+     "tierIndex": [
+      5,
+      0
+     ],
+     "options": [
+      "Mỡ Hành Cay Sốt Me",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mi105xf4kged43",
+     "priceVnd": 32000,
+     "originalPriceVnd": 33000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495390,
+     "name": "Mỡ Hành Cay Sốt Me,2 Bịch",
+     "tierIndex": [
+      5,
+      1
+     ],
+     "options": [
+      "Mỡ Hành Cay Sốt Me",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mi105xf4kged43",
+     "priceVnd": 44100,
+     "originalPriceVnd": 47000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495394,
+     "name": "Xike Mỡ Hành,2 Bịch",
+     "tierIndex": [
+      7,
+      1
+     ],
+     "options": [
+      "Xike Mỡ Hành",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-moz7wi446qkh42",
+     "priceVnd": 43120,
+     "originalPriceVnd": 48000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 345357484908,
+     "name": "Sate Hành Phi,1 Bịch",
+     "tierIndex": [
+      0,
+      0
+     ],
+     "options": [
+      "Sate Hành Phi",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-moz7qql1ay3065",
+     "priceVnd": 28820,
+     "originalPriceVnd": 31000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495395,
+     "name": "Mỡ Hành Cay Tóp Mỡ,1 Bịch",
+     "tierIndex": [
+      8,
+      0
+     ],
+     "options": [
+      "Mỡ Hành Cay Tóp Mỡ",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miincre00hdw30",
+     "priceVnd": 33500,
+     "originalPriceVnd": 34000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495392,
+     "name": "Mỡ Hành Tỏi Cay,2 Bịch",
+     "tierIndex": [
+      6,
+      1
+     ],
+     "options": [
+      "Mỡ Hành Tỏi Cay",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miijz4ayr11j3d",
+     "priceVnd": 41560,
+     "originalPriceVnd": 47000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495388,
+     "name": "Sate Hành Dầu Tỏi,2 Bịch",
+     "tierIndex": [
+      4,
+      1
+     ],
+     "options": [
+      "Sate Hành Dầu Tỏi",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-moz7srsvdvke44",
+     "priceVnd": 41797,
+     "originalPriceVnd": 46000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495396,
+     "name": "Mỡ Hành Cay Tóp Mỡ,2 Bịch",
+     "tierIndex": [
+      8,
+      1
+     ],
+     "options": [
+      "Mỡ Hành Cay Tóp Mỡ",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miincre00hdw30",
+     "priceVnd": 51200,
+     "originalPriceVnd": 52000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495403,
+     "name": "Mỡ Hành Tôm Rim,1 Bịch",
+     "tierIndex": [
+      12,
+      0
+     ],
+     "options": [
+      "Mỡ Hành Tôm Rim",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miik4a3sxhq995",
+     "priceVnd": 35000,
+     "originalPriceVnd": 36000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495400,
+     "name": "Sốt Bò Tóp Mỡ,2 Bịch",
+     "tierIndex": [
+      10,
+      1
+     ],
+     "options": [
+      "Sốt Bò Tóp Mỡ",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mm5tw8iz2qysb9",
+     "priceVnd": 43000,
+     "originalPriceVnd": 47000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495387,
+     "name": "Sate Hành Dầu Tỏi,1 Bịch",
+     "tierIndex": [
+      4,
+      0
+     ],
+     "options": [
+      "Sate Hành Dầu Tỏi",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-moz7srsvdvke44",
+     "priceVnd": 33000,
+     "originalPriceVnd": 34000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495398,
+     "name": "Sate Tóp Mỡ,2 Bịch",
+     "tierIndex": [
+      9,
+      1
+     ],
+     "options": [
+      "Sate Tóp Mỡ",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-moz4got89q0xef",
+     "priceVnd": 51000,
+     "originalPriceVnd": 52000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 345357484909,
+     "name": "Sate Hành Phi,2 Bịch",
+     "tierIndex": [
+      0,
+      1
+     ],
+     "options": [
+      "Sate Hành Phi",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-moz7qql1ay3065",
+     "priceVnd": 44000,
+     "originalPriceVnd": 45000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 345357484913,
+     "name": "Trộn Mỡ Hành Cay,2 Bịch",
+     "tierIndex": [
+      2,
+      1
+     ],
+     "options": [
+      "Trộn Mỡ Hành Cay",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mikckzbxmhoo4e",
+     "priceVnd": 43500,
+     "originalPriceVnd": 45000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 345357484912,
+     "name": "Trộn Mỡ Hành Cay,1 Bịch",
+     "tierIndex": [
+      2,
+      0
+     ],
+     "options": [
+      "Trộn Mỡ Hành Cay",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mikckzbxmhoo4e",
+     "priceVnd": 30000,
+     "originalPriceVnd": 31000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495404,
+     "name": "Mỡ Hành Tôm Rim,2 Bịch",
+     "tierIndex": [
+      12,
+      1
+     ],
+     "options": [
+      "Mỡ Hành Tôm Rim",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miik4a3sxhq995",
+     "priceVnd": 51000,
+     "originalPriceVnd": 52000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 345357484910,
+     "name": "Hành lá Muối Nhuyễn,1 Bịch",
+     "tierIndex": [
+      1,
+      0
+     ],
+     "options": [
+      "Hành lá Muối Nhuyễn",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-moz7rd86esxube",
+     "priceVnd": 32500,
+     "originalPriceVnd": 33000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 345357484914,
+     "name": "Sate Hành Sốt Me,1 Bịch",
+     "tierIndex": [
+      3,
+      0
+     ],
+     "options": [
+      "Sate Hành Sốt Me",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mm5to96vifwgf7",
+     "priceVnd": 32500,
+     "originalPriceVnd": 33000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495397,
+     "name": "Sate Tóp Mỡ,1 Bịch",
+     "tierIndex": [
+      9,
+      0
+     ],
+     "options": [
+      "Sate Tóp Mỡ",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-moz4got89q0xef",
+     "priceVnd": 31662,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495391,
+     "name": "Mỡ Hành Tỏi Cay,1 Bịch",
+     "tierIndex": [
+      6,
+      0
+     ],
+     "options": [
+      "Mỡ Hành Tỏi Cay",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miijz4ayr11j3d",
+     "priceVnd": 32500,
+     "originalPriceVnd": 33000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495399,
+     "name": "Sốt Bò Tóp Mỡ,1 Bịch",
+     "tierIndex": [
+      10,
+      0
+     ],
+     "options": [
+      "Sốt Bò Tóp Mỡ",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mm5tw8iz2qysb9",
+     "priceVnd": 33800,
+     "originalPriceVnd": 35000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495393,
+     "name": "Xike Mỡ Hành,1 Bịch",
+     "tierIndex": [
+      7,
+      0
+     ],
+     "options": [
+      "Xike Mỡ Hành",
+      "1 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-moz7wi446qkh42",
+     "priceVnd": 29600,
+     "originalPriceVnd": 31000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 345357484911,
+     "name": "Hành lá Muối Nhuyễn,2 Bịch",
+     "tierIndex": [
+      1,
+      1
+     ],
+     "options": [
+      "Hành lá Muối Nhuyễn",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-moz7rd86esxube",
+     "priceVnd": 40000,
+     "originalPriceVnd": 45000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 400357495402,
+     "name": "Tóp Mỡ Vip,2 Bịch",
+     "tierIndex": [
+      11,
+      1
+     ],
+     "options": [
+      "Tóp Mỡ Vip",
+      "2 Bịch"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-miik4r2k3g1ve7",
+     "priceVnd": 60000,
+     "originalPriceVnd": 98000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "96767268:22040339733",
+   "shopId": "96767268",
+   "itemId": "22040339733",
+   "sourceUrl": "https://shopee.vn/product/96767268/22040339733",
+   "title": "[Combo 10 gói] Bánh tráng Miss, bánh tráng trộn sa tế các vị, đồ ăn vặt 1K",
+   "description": "[ SHOP CAM KẾT: BÁN GIÁ RẺ NHƯNG CHẤT LƯỢNG]\n\n     ❤️🛒 Xin chào khách iu đã đến với Shop Ăn Vặt Bé Trà 🥰\n\n◼️ Tên sản phẩm:\n◼️ Đặc điểm:\n◼️ Bảo quản: nơi khô ráo thoáng mát, tránh ánh nắng trực tiếp\n◼️ Xuất xứ: \n◼️ Hạn sử dụng: 12 tháng kể từ ngày sản xuất \n  ♦️ NSX IN TRÊN BAO BÌ nha mọi người, tránh nhầm lẫn với HSD nha!\n*** \n   \n✅ Tất cả sản phẩm đều được shop tự chụp nên khách yên tâm đặt hàng nhé ạaaa!!!\n✅ Đồ ăn đảm bảo, đa dạng, luôn có sẵn, sản phẩm được đóng gói trong thùng chắc chắn hạn chế sản phẩm bị bẹp - vỡ.\n✅ Tổng hợp các loại bánh kẹo đại lý, bách hoá - tổng hợp, quán ăn, căng-tin cổng trường.\n✅ Phù hợp mọi lứa tuổi, sản phẩm luôn được nhập mới liên tục đảm bảo chất lượng.\n\n⚠️ Mọi vấn đề thắc mắc cần giải quyết, khách nhắn tin cho shop, shop sẽ xử lý giải đáp nhanh nhất có thể ạ.!!!\n  \n☎️ Liên hệ Shopee: Shop ăn vặt Bé Trà\n\nShop luôn sẵn sàng tư vấn và phục vụ khách hàng một cách tốt nhất ạ 🥰\n\n#doanvatcaycay\n#doanvatgiare\n#snackanvat\n#anvatcongtruong\n#doanvat\n#anvatngon\n#bachhoa\n#shopbetra2k\n#anvat\n#sỉ_đồ_ăn_vặt #Đồ_ăn_vặt_cổng_trường #Đồ_ăn_vặt_trung #đồ_ăn_vặt_giá_rẻ #shop_ăn_vặt#đồ_ăn_vặt_tuổi_thơ #combo_đồ_ăn_vặt #đồ_ăn_vặt_cay_cay #đồ_ăn_vặt_combo #set_đồ_ăn_vặt #đồ_ăn_vặt_nội_địa #đồ_ăn_vặt_trung_quốc #ăn_vặt _tuổi_thơ",
+   "brand": null,
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Đồ ăn vặt",
+    "Khác"
+   ],
+   "categoryIds": [
+    100629,
+    100646,
+    100793
+   ],
+   "priceVnd": 18500,
+   "priceMaxVnd": 64900,
+   "originalPriceVnd": 26428,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m0j8wz3utjtb43",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m0j8zki63sod23",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxizxakwlr61",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxizx7ukuhb7",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxizy0vndaec",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxizzdnh8o0a",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lz091aye263172"
+   ],
+   "tierVariations": [
+    {
+     "name": "Hương vị",
+     "options": [
+      "Vị tôm",
+      "Vị bò",
+      "Vị chanh sả",
+      "Vị gà",
+      "Vị rong biển",
+      "Vị trâu gác bếp",
+      "Vị mực",
+      "Vị phomai",
+      "Chọn vị inbox shop",
+      "Ngẫu nhiên",
+      "Cua rang me"
+     ]
+    },
+    {
+     "name": "Số lượng",
+     "options": [
+      "(1 gói lẻ)",
+      "(5 gói)",
+      "(10 gói)"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 386463928853,
+     "name": "Vị trâu gác bếp,(5 gói)",
+     "tierIndex": [
+      5,
+      1
+     ],
+     "options": [
+      "Vị trâu gác bếp",
+      "(5 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxpdr0uebu28",
+     "priceVnd": 36900,
+     "originalPriceVnd": 52714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 391463928628,
+     "name": "Ngẫu nhiên,(1 gói lẻ)",
+     "tierIndex": [
+      9,
+      0
+     ],
+     "options": [
+      "Ngẫu nhiên",
+      "(1 gói lẻ)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxqc8ektftb3",
+     "priceVnd": 18500,
+     "originalPriceVnd": 26428,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928844,
+     "name": "Vị chanh sả,(5 gói)",
+     "tierIndex": [
+      2,
+      1
+     ],
+     "options": [
+      "Vị chanh sả",
+      "(5 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxozyruz2h72",
+     "priceVnd": 36900,
+     "originalPriceVnd": 52714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463937746,
+     "name": "Vị bò,(5 gói)",
+     "tierIndex": [
+      1,
+      1
+     ],
+     "options": [
+      "Vị bò",
+      "(5 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxox70zr480d",
+     "priceVnd": 36900,
+     "originalPriceVnd": 52714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928846,
+     "name": "Vị gà,(1 gói lẻ)",
+     "tierIndex": [
+      3,
+      0
+     ],
+     "options": [
+      "Vị gà",
+      "(1 gói lẻ)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxp2uw4lxl21",
+     "priceVnd": 18500,
+     "originalPriceVnd": 26428,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463937742,
+     "name": "Vị tôm,(1 gói lẻ)",
+     "tierIndex": [
+      0,
+      0
+     ],
+     "options": [
+      "Vị tôm",
+      "(1 gói lẻ)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxotwir7dbbd",
+     "priceVnd": 18500,
+     "originalPriceVnd": 26428,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928845,
+     "name": "Vị chanh sả,(10 gói)",
+     "tierIndex": [
+      2,
+      2
+     ],
+     "options": [
+      "Vị chanh sả",
+      "(10 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxozyruz2h72",
+     "priceVnd": 64900,
+     "originalPriceVnd": 92714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928851,
+     "name": "Vị rong biển,(10 gói)",
+     "tierIndex": [
+      4,
+      2
+     ],
+     "options": [
+      "Vị rong biển",
+      "(10 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxpaiw69zi2f",
+     "priceVnd": 64900,
+     "originalPriceVnd": 92714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 391463928629,
+     "name": "Ngẫu nhiên,(5 gói)",
+     "tierIndex": [
+      9,
+      1
+     ],
+     "options": [
+      "Ngẫu nhiên",
+      "(5 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxqc8ektftb3",
+     "priceVnd": 36900,
+     "originalPriceVnd": 52714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928854,
+     "name": "Vị trâu gác bếp,(10 gói)",
+     "tierIndex": [
+      5,
+      2
+     ],
+     "options": [
+      "Vị trâu gác bếp",
+      "(10 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxpdr0uebu28",
+     "priceVnd": 64900,
+     "originalPriceVnd": 92714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928857,
+     "name": "Vị mực,(10 gói)",
+     "tierIndex": [
+      6,
+      2
+     ],
+     "options": [
+      "Vị mực",
+      "(10 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxph6taoll4b",
+     "priceVnd": 64900,
+     "originalPriceVnd": 92714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928861,
+     "name": "Chọn vị inbox shop,(1 gói lẻ)",
+     "tierIndex": [
+      8,
+      0
+     ],
+     "options": [
+      "Chọn vị inbox shop",
+      "(1 gói lẻ)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxq8uq680e35",
+     "priceVnd": 18500,
+     "originalPriceVnd": 26428,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928849,
+     "name": "Vị rong biển,(1 gói lẻ)",
+     "tierIndex": [
+      4,
+      0
+     ],
+     "options": [
+      "Vị rong biển",
+      "(1 gói lẻ)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxpaiw69zi2f",
+     "priceVnd": 18500,
+     "originalPriceVnd": 26428,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928863,
+     "name": "Chọn vị inbox shop,(10 gói)",
+     "tierIndex": [
+      8,
+      2
+     ],
+     "options": [
+      "Chọn vị inbox shop",
+      "(10 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxq8uq680e35",
+     "priceVnd": 64900,
+     "originalPriceVnd": 92714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 391463928631,
+     "name": "Cua rang me,(1 gói lẻ)",
+     "tierIndex": [
+      10,
+      0
+     ],
+     "options": [
+      "Cua rang me",
+      "(1 gói lẻ)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-msnqfuupbuh6b1",
+     "priceVnd": 18500,
+     "originalPriceVnd": 26428,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 391463928633,
+     "name": "Cua rang me,(10 gói)",
+     "tierIndex": [
+      10,
+      2
+     ],
+     "options": [
+      "Cua rang me",
+      "(10 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-msnqfuupbuh6b1",
+     "priceVnd": 64900,
+     "originalPriceVnd": 92714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928855,
+     "name": "Vị mực,(1 gói lẻ)",
+     "tierIndex": [
+      6,
+      0
+     ],
+     "options": [
+      "Vị mực",
+      "(1 gói lẻ)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxph6taoll4b",
+     "priceVnd": 18500,
+     "originalPriceVnd": 26428,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928843,
+     "name": "Vị chanh sả,(1 gói lẻ)",
+     "tierIndex": [
+      2,
+      0
+     ],
+     "options": [
+      "Vị chanh sả",
+      "(1 gói lẻ)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxozyruz2h72",
+     "priceVnd": 18500,
+     "originalPriceVnd": 26428,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928848,
+     "name": "Vị gà,(10 gói)",
+     "tierIndex": [
+      3,
+      2
+     ],
+     "options": [
+      "Vị gà",
+      "(10 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxp2uw4lxl21",
+     "priceVnd": 64900,
+     "originalPriceVnd": 92714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928860,
+     "name": "Vị phomai,(10 gói)",
+     "tierIndex": [
+      7,
+      2
+     ],
+     "options": [
+      "Vị phomai",
+      "(10 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxpkoa9loo2b",
+     "priceVnd": 64900,
+     "originalPriceVnd": 92714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463937745,
+     "name": "Vị bò,(1 gói lẻ)",
+     "tierIndex": [
+      1,
+      0
+     ],
+     "options": [
+      "Vị bò",
+      "(1 gói lẻ)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxox70zr480d",
+     "priceVnd": 18500,
+     "originalPriceVnd": 26428,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928847,
+     "name": "Vị gà,(5 gói)",
+     "tierIndex": [
+      3,
+      1
+     ],
+     "options": [
+      "Vị gà",
+      "(5 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxp2uw4lxl21",
+     "priceVnd": 36900,
+     "originalPriceVnd": 52714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928859,
+     "name": "Vị phomai,(5 gói)",
+     "tierIndex": [
+      7,
+      1
+     ],
+     "options": [
+      "Vị phomai",
+      "(5 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxpkoa9loo2b",
+     "priceVnd": 36900,
+     "originalPriceVnd": 52714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928862,
+     "name": "Chọn vị inbox shop,(5 gói)",
+     "tierIndex": [
+      8,
+      1
+     ],
+     "options": [
+      "Chọn vị inbox shop",
+      "(5 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxq8uq680e35",
+     "priceVnd": 36900,
+     "originalPriceVnd": 52714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463937744,
+     "name": "Vị tôm,(10 gói)",
+     "tierIndex": [
+      0,
+      2
+     ],
+     "options": [
+      "Vị tôm",
+      "(10 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxotwir7dbbd",
+     "priceVnd": 64900,
+     "originalPriceVnd": 92714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928850,
+     "name": "Vị rong biển,(5 gói)",
+     "tierIndex": [
+      4,
+      1
+     ],
+     "options": [
+      "Vị rong biển",
+      "(5 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxpaiw69zi2f",
+     "priceVnd": 36900,
+     "originalPriceVnd": 52714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 391463928630,
+     "name": "Ngẫu nhiên,(10 gói)",
+     "tierIndex": [
+      9,
+      2
+     ],
+     "options": [
+      "Ngẫu nhiên",
+      "(10 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxqc8ektftb3",
+     "priceVnd": 64900,
+     "originalPriceVnd": 92714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928856,
+     "name": "Vị mực,(5 gói)",
+     "tierIndex": [
+      6,
+      1
+     ],
+     "options": [
+      "Vị mực",
+      "(5 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxph6taoll4b",
+     "priceVnd": 36900,
+     "originalPriceVnd": 52714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928858,
+     "name": "Vị phomai,(1 gói lẻ)",
+     "tierIndex": [
+      7,
+      0
+     ],
+     "options": [
+      "Vị phomai",
+      "(1 gói lẻ)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxpkoa9loo2b",
+     "priceVnd": 18500,
+     "originalPriceVnd": 26428,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463937743,
+     "name": "Vị tôm,(5 gói)",
+     "tierIndex": [
+      0,
+      1
+     ],
+     "options": [
+      "Vị tôm",
+      "(5 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxotwir7dbbd",
+     "priceVnd": 36900,
+     "originalPriceVnd": 52714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928852,
+     "name": "Vị trâu gác bếp,(1 gói lẻ)",
+     "tierIndex": [
+      5,
+      0
+     ],
+     "options": [
+      "Vị trâu gác bếp",
+      "(1 gói lẻ)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxpdr0uebu28",
+     "priceVnd": 18500,
+     "originalPriceVnd": 26428,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 391463928632,
+     "name": "Cua rang me,(5 gói)",
+     "tierIndex": [
+      10,
+      1
+     ],
+     "options": [
+      "Cua rang me",
+      "(5 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-msnqfuupbuh6b1",
+     "priceVnd": 36900,
+     "originalPriceVnd": 52714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 386463928842,
+     "name": "Vị bò,(10 gói)",
+     "tierIndex": [
+      1,
+      2
+     ],
+     "options": [
+      "Vị bò",
+      "(10 gói)"
+     ],
+     "image": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mglxox70zr480d",
+     "priceVnd": 64900,
+     "originalPriceVnd": 92714,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "10815808:19288005536",
+   "shopId": "10815808",
+   "itemId": "19288005536",
+   "sourceUrl": "https://shopee.vn/product/10815808/19288005536",
+   "title": "Sốt mỳ cay cô Tám  (chai 1KG)",
+   "description": "Xốt Mỳ Cay Cô Tám giúp nấu mì cay nhanh hơn, ngon hơn, phục vụ được nhiều khách cùng lúc hơn\n  \nThành Phần: Tương ớt hàn quốc, đường, tỏi, nước, hỗn hợp gia vị\nHướng dẫn sử dụng:\n\nĐun sôi 500g nước, cho gói gia vị mỳ KORENO vị kim chi vào, thêm 50g xốt mỳ cay cô Tám (muốn đậm thì tặng thêm 1gam hạt nêm). Sau đó cho topping, đun thêm 2 đến 3 phút là hoàn thành.\"\n\nVideo hướng dẫn chi tiết tại ",
+   "brand": null,
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Nguyên liệu nấu ăn",
+    "Sốt & súp ăn liền"
+   ],
+   "categoryIds": [
+    100629,
+    100648,
+    100807
+   ],
+   "priceVnd": 71990,
+   "priceMaxVnd": 71990,
+   "originalPriceVnd": 71990,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mq9z9oq476de51",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lxjmc828bil5bd",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lkrpeefgxnp722",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lkrpeefgz29n6a",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lfw2p3lvyl8784",
+    "https://down-vn.img.susercontent.com/file/sg-11134201-8258l-mqpyjuo3785pfd",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lfw2p3lvx6nr07"
+   ],
+   "tierVariations": [
+    {
+     "name": "",
+     "options": [
+      ""
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 235131629331,
+     "name": "",
+     "tierIndex": [
+      0
+     ],
+     "options": [
+      ""
+     ],
+     "image": null,
+     "priceVnd": 71990,
+     "originalPriceVnd": null,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  },
+  {
+   "source": "shopee.vn",
+   "sourceType": "product-detail",
+   "key": "733044730:28511912187",
+   "shopId": "733044730",
+   "itemId": "28511912187",
+   "sourceUrl": "https://shopee.vn/product/733044730/28511912187",
+   "title": "Bột Cần Tây Sấy Lạnh Nguyên Chất Hộp 500g Có Thành Phần 100% Từ Thiên Nhiên",
+   "description": "Bột Cần Tây Sấy Lạnh Nguyên Chất Hộp 500g Có Thành Phần 100% Từ Thiên Nhiên\n\n✔ Thành phần: 100% thuần chất từ rau rau cần tây tươi, dùng technology sấy lạnh hiện đại, cao cấp, đạt tiêu chuẩn ATVSTP\n✔ Xuất xứ: Việt Nam.\n✔ NSX và HSD: Xem trên vỏ hộp (12 tháng kể từ thời điểm ngày sản xuất).\n❗ Lưu ý: Không sử dụng item đã không còn hạn\n❗ Bảo quản: Nơi khô ráo, thoáng mát. Tránh tia nắng trực tiếp.\n-------------------------------------------------------------- \n📖 HƯỚNG DẪN SỬ DỤNG:\n✔ Cho 2 thìa bột cần tây vào 200ml nước hẩm (có thể gia giảm số lượng nước theo ý thích); ngày uống 2-3 lần trước mỗi bữa ăn 30 phút\n👉 rất có thể cho thêm nữa đường hoặc mật ong vào cho dễ uống và ngon hơn.\n✔ Ngoài ra, bột rau cần tây còn dùng trong số món trộn, soup, canh, sữa chua, dùng đắp mặt... và nhiều cách thức khác.\n-------------------------------------------------------------- \n\n📖 ƯU THẾ SẢN PHẨM:\n✔ Nguồn vật liệu thiên nhiên tự nhiên được tuyển khắt khe.\n✔ Thuần chất 100% từ rau rau cần tây tươi. \n✔ Cam kết: không bỏ thêm gia vị - Không dùng chất bảo quản.\n✔ Bột có tính mịn cao 120 – 150 mesh\n✔ Sản phẩm đạt yêu cầu tin cậy VSATTP\n\n#botcantay #rau #cu #raucu #tuoi #can #tay #say #lanh #nguyen #chat  #botcantay #cantay #organic #huuco #raucantay #detox#thaoduochoanggia",
+   "brand": null,
+   "categories": [
+    "Thực phẩm và đồ uống",
+    "Đồ uống",
+    "Bột pha"
+   ],
+   "categoryIds": [
+    100629,
+    100651,
+    100832
+   ],
+   "priceVnd": 160000,
+   "priceMaxVnd": 320000,
+   "originalPriceVnd": 220000,
+   "stock": null,
+   "stockDisplay": "IN STOCK",
+   "images": [
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m3lflbcskqw1bf",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m3kp1ihfskvc83",
+    "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mg7uyivehurs92"
+   ],
+   "tierVariations": [
+    {
+     "name": "hàng",
+     "options": [
+      "bột cần tây",
+      "bột rau má",
+      "bột diếp cá",
+      "bột tía tô"
+     ]
+    },
+    {
+     "name": "pl",
+     "options": [
+      "500gr",
+      "combo 2 hộp 1kg"
+     ]
+    }
+   ],
+   "models": [
+    {
+     "modelId": 205684728303,
+     "name": "bột rau má,combo 2 hộp 1kg",
+     "tierIndex": [
+      1,
+      1
+     ],
+     "options": [
+      "bột rau má",
+      "combo 2 hộp 1kg"
+     ],
+     "image": null,
+     "priceVnd": 320000,
+     "originalPriceVnd": 440000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 205684728304,
+     "name": "bột tía tô,combo 2 hộp 1kg",
+     "tierIndex": [
+      3,
+      1
+     ],
+     "options": [
+      "bột tía tô",
+      "combo 2 hộp 1kg"
+     ],
+     "image": null,
+     "priceVnd": 320000,
+     "originalPriceVnd": 440000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 205684728297,
+     "name": "bột cần tây,500gr",
+     "tierIndex": [
+      0,
+      0
+     ],
+     "options": [
+      "bột cần tây",
+      "500gr"
+     ],
+     "image": null,
+     "priceVnd": 160000,
+     "originalPriceVnd": 220000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 205684728298,
+     "name": "bột cần tây,combo 2 hộp 1kg",
+     "tierIndex": [
+      0,
+      1
+     ],
+     "options": [
+      "bột cần tây",
+      "combo 2 hộp 1kg"
+     ],
+     "image": null,
+     "priceVnd": 320000,
+     "originalPriceVnd": 440000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 205684728299,
+     "name": "bột rau má,500gr",
+     "tierIndex": [
+      1,
+      0
+     ],
+     "options": [
+      "bột rau má",
+      "500gr"
+     ],
+     "image": null,
+     "priceVnd": 160000,
+     "originalPriceVnd": 220000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 205684728300,
+     "name": "bột diếp cá,500gr",
+     "tierIndex": [
+      2,
+      0
+     ],
+     "options": [
+      "bột diếp cá",
+      "500gr"
+     ],
+     "image": null,
+     "priceVnd": 160000,
+     "originalPriceVnd": 220000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 205684728301,
+     "name": "bột diếp cá,combo 2 hộp 1kg",
+     "tierIndex": [
+      2,
+      1
+     ],
+     "options": [
+      "bột diếp cá",
+      "combo 2 hộp 1kg"
+     ],
+     "image": null,
+     "priceVnd": 320000,
+     "originalPriceVnd": 440000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    },
+    {
+     "modelId": 205684728302,
+     "name": "bột tía tô,500gr",
+     "tierIndex": [
+      3,
+      0
+     ],
+     "options": [
+      "bột tía tô",
+      "500gr"
+     ],
+     "image": null,
+     "priceVnd": 160000,
+     "originalPriceVnd": 220000,
+     "stock": null,
+     "inStock": true,
+     "sku": null
+    }
+   ],
+   "markethubCategory": "Bách hoá",
+   "categorySlug": "bach-hoa",
+   "shopeeCatid": 11036525
+  }
+ ]
+}

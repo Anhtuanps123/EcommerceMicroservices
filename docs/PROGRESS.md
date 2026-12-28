@@ -241,6 +241,12 @@ Ghi chú chạy test:
 
 ### Phase 9 – CI / Hiệu năng / Deploy 🔄
 
+- 🔄 9.64 CLI xuất JSON sản phẩm Shopee theo loại/từ khóa: thử tối đa 20 kết quả “tai nghe bluetooth” qua phiên Chrome riêng do chủ đăng nhập/giải CAPTCHA; ánh xạ, kiểm dữ liệu, chống trùng, checkpoint/resume; không nhập DB, không lưu cookie/HAR. Chỉ mở rộng sau khi chủ duyệt mẻ 20. 2026-12-28: CLI + test mapping 3/3 đã có; lần thử CDP đầu tiên dừng tại search API error 90309999, 0 sản phẩm, chờ chủ xử lý trên Chrome.
+- ✅ 9.64a Bỏ nhãn quảng cáo khỏi title thẻ tìm kiếm; `--detail` đọc get_pc cho đúng 20 sp đã xuất (mô tả, toàn bộ ảnh, phân loại, giá gốc, tồn kho nếu Shopee hiện) → `captures/shopee-tai-nghe-bluetooth-20-detail.json` 20/20
+- ✅ 9.64b Chế độ danh mục `--category <slug> | --all [--limit N]` theo `scripts/data/shopee-categories.json` (15 danh mục MarketHub ↔ danh mục Shopee): thẻ trang danh mục → `captures/shopee/<slug>.json`, chi tiết → `<slug>-detail.json`; gắn markethubCategory/categorySlug/shopeeCatid, chia limit đều, chống trùng mọi file đã có, bỏ thẻ Ad, lọc Bách hoá (tươi sống/đông lạnh/có cồn), checkpoint, dừng khi CAPTCHA; test 8/8; thử Thời trang nam 3/3
+- ✅ 9.64c Lọc lệch danh mục + lấy bù: `expectCategoryPattern` (danh mục cấp 1 trong get_pc) cho 15 danh mục, sp lệch chuyển sang `excluded` (giữ bản ghi + lý do); Máy tính & Laptop đổi sang Peripherals/Laptops/Data Storage; cuộn sâu + trang 2–3 khi thiếu thẻ, `--category a,b`; mẻ D đủ 300/300 hợp lệ, không trùng; test 9/9
+- 🔄 9.64d Nhập 300 sp detail vào MarketHub local: `scripts/import-shopee-detail.mjs` (`pnpm import:shopee:detail`, `--dry-run`, `--category`, `--limit`, `--rollback <log>`), `scripts/lib/markethub-api.mjs`, map thuần `toCreateProduct`/`productDtoErrors`/`uniqueName` + test 12/12; 6 shop (thêm `shop.thoitrangnam`), giá/giá gốc theo biến thể, stock null 50/sp · 20/biến thể · hết hàng 0, nhóm > 10 lựa chọn giữ 10 (ưu tiên còn hàng), log `captures/import-<ngày>.json` chống trùng shopId:itemId. Dry-run 300/300 0 lỗi. Nhập thử local Thời trang nam × 3 PASS (log `captures/import-2026-12-28.json`). Loại thêm 19 sp lệch theo tên (`scripts/data/shopee-title-excludes.json`: Nguồn Tivi, tay phanh, vòng bi, len, đồ chơi, bút sơn lốp xe, 13 hũ/chai chiết ở Thể thao) → còn 281. Còn: chủ duyệt kế hoạch đưa lên VM (commit dữ liệu, push main, backup + nhập trên VM, xử lý 20 sp demo)
+
 - ⬜ 9.63 Thanh toán chuyển khoản VietQR qua SePay (tiền về tài khoản ngân hàng cá nhân; chốt 2026-12-22, chưa làm). Kết quả mong muốn: checkout chọn "Chuyển khoản QR" → trang QR (số tiền + nội dung `MH<mã>`) → khách quét bằng app ngân hàng bất kỳ → SePay webhook → Payment/đơn PAID + `order.paid` → web tự báo thành công; quá 15 phút tự huỷ; thiếu tiền / sai nội dung → log xử lý tay; tiền đến sau khi huỷ → `REFUND_REQUIRED`, hoàn tiền tay.
   - ⬜ a. (Người dùng) Đăng ký my.sepay.vn, liên kết ngân hàng, tạo API Token, webhook `https://api.markethub.tuandev.me/payments/sepay/webhook` xác thực API Key, tiền tố mã thanh toán `MH`
   - ⬜ b. `PaymentMethod` thêm `BANK_TRANSFER` (shared + Prisma enum) + migration
@@ -512,13 +518,18 @@ Ghi chú chạy test:
 
 ## 4. Nhật ký (mới nhất ở trên)
 
-<<<<<<< HEAD
+### 2026-12-28 (9.64a/b — xuất Shopee theo danh mục)
+- `scripts/export-shopee-search.mjs`: `--detail` 20 tai nghe 20/20; chế độ `--category/--all` theo `scripts/data/shopee-categories.json`, ra `captures/shopee/<slug>(-detail).json`; test `node --test scripts/shopee-export-mapping.test.mjs` 8/8; thử Thời trang nam `--limit 3` 3/3, khớp UI. get_pc thường ẩn số tồn kho ("IN STOCK") → stock null.
+- 9.64c: loại 36 sp lệch (33 từ mẻ D + 3 lúc lấy bù; Máy tính 19, Điện gia dụng 9, Sắc đẹp 4, Máy ảnh 2, Phụ kiện 2), lấy bù 33 + Nhà cửa thêm 2 → 15 × 20 = 300 sp hợp lệ, 0 lỗi, không CAPTCHA; bản sao lưu trước khi lọc ở `captures/shopee-backup-20261228`.
+- 9.64d: viết import detail + dry-run 300 sp: 272 sp có phân loại (4.726 biến thể), 106 sp cắt nhóm > 10 lựa chọn, 215 có giá gốc, 28 dùng stock mặc định, 5 mô tả thay bằng tiêu đề, 0 lỗi theo giới hạn DTO. Docker local tắt (Gateway :3000 không phản hồi) → chưa nhập thử.
+- 9.64d bước C: bật Docker Desktop, start lại Postgres/Redis/RabbitMQ + 5 service của stack compose `D:\Ecommerce` (image có sẵn, không build); `GET /categories` 200. Nhập 3 sp Thời trang nam vào `shop.thoitrangnam`: giá / giá gốc / % giảm khớp nguồn (265k/350k −24%, 183k/300k −39%, 119k/150k −21%), 9/9 ảnh upload trả 200, phân loại 25/40/30 biến thể khớp `toCreateProduct` (0 lệch giá/kho), web `/products/:id` 200; chạy lại → bỏ qua 3.
+- 9.64d: rà tên 300 sp, 19 sp Shopee gắn sai danh mục (danh sách ở `scripts/data/shopee-title-excludes.json`), import bỏ qua; dry-run 281 sp 0 lỗi. Sửa merge marker cũ trong nhật ký. Điều tra VM (chỉ đọc): 20 sp demo / 7 danh mục / 12 đơn; push chỉ build image, nhập sp lên VM là bước riêng; captures/ gitignore nên VM chưa có dữ liệu.
+
 ### 2026-12-24 (9.48k — chat AI lỗi với câu không về sản phẩm)
 - Nguyên nhân: Hermes trả văn xuôi ở bước phân loại → `JSON.parse` lỗi → `generate` ném lỗi → lưu "Trợ lý đang gặp sự cố". Sửa `ai-chat.service.ts`: hàm thuần `parseProductQuery` (không ném lỗi), bọc lần gọi phân loại bằng try/catch (lỗi → không tra sản phẩm, log warn); lỗi ở lần gọi trả lời giữ hành vi cũ. Thêm `ai-chat.service.spec.ts`; realtime-service `pnpm test` 13/13, `pnpm build` PASS, lint không thêm warning. Còn: build lại realtime-service trên VM Azure, test web với "bạn biết mình là ai k", "Gợi ý tai nghe dưới 500k".
-=======
+
 ### 2026-12-25 (9.3k — CI/CD GHCR)
 - Thêm `.github/workflows/deploy.yml`, `infrastructure/docker-compose.ghcr.yml`, `scripts/deploy-vm.sh`, `docs/DEPLOY_CICD.md`. Build mọi image mỗi lần (cache gha) thay vì dò thay đổi vì shared/lockfile/Dockerfile dùng chung. Web lấy `NEXT_PUBLIC_API_URL` từ Repository variable `PUBLIC_API_URL`. Kiểm tra: actionlint 1.7.7 + shellcheck 0.10 PASS, `bash -n` PASS, `compose config` (gốc + prod + ghcr, `.env.prod.example`, `POSTGRES_PASSWORD` giả) PASS, compose local không đổi. Chưa chạy thật: chờ người dùng tạo secrets/variable/PAT và commit.
->>>>>>> vietnamese-reply-notes
 
 ### 2026-12-22 (9.49 — domain tuandev.me)
 - Thêm `tuandev.me` vào Cloudflare (Free), tạo A `markethub`, `api.markethub` → VM Azure (DNS only để Caddy tự lấy cert), Namecheap đổi sang Custom DNS Cloudflare; registry `.me` cập nhật sau ~15 phút. Trên VM: sao lưu `.env` (`.env.bak-sslip-*`), thay sslip.io → `markethub.tuandev.me`, build web từ worktree `08cf1ac` (`--env-file` chính + worktree), `up -d`. Kiểm tra: web 200, `/products` 200, CORS đúng origin, `/socket.io` 200, nút Google trỏ `api.markethub.tuandev.me`; sslip.io cũ ngừng. Còn: thêm redirect URI Google `https://api.markethub.tuandev.me/auth/google/callback` trên Google Console, IPN VNPay/MoMo đổi domain, test tay 9.3j; checkout chính trên VM vẫn `50ba44f` (chạy từ worktree).

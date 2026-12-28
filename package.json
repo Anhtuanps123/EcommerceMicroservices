@@ -9,7 +9,10 @@
     "build:shared": "pnpm --filter @ecommerce/shared build",
     "seed:demo": "node scripts/seed-demo.mjs",
     "lint": "pnpm -r lint",
-    "import:shopee": "node scripts/import-shopee.mjs"
+    "import:shopee": "node scripts/import-shopee.mjs",
+    "import:shopee:detail": "node scripts/import-shopee-detail.mjs",
+    "export:shopee:20": "node scripts/export-shopee-search.mjs",
+    "export:shopee:categories": "node scripts/export-shopee-search.mjs"
   },
   "keywords": [],
   "author": "",
@@ -22,5 +25,8 @@
     }
   },
   "packageManager": "pnpm@12.10.1",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
 }

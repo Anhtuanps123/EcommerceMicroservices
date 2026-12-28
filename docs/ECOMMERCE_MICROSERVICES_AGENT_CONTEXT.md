@@ -1136,6 +1136,19 @@ pnpm import:shopee   # env API_URL, ADMIN_EMAIL/PASSWORD
 - Danh mục Shopee cấp 1 → 15 danh mục MarketHub (thêm Thiết bị âm thanh, Điện gia dụng, Văn phòng phẩm, Máy ảnh & Flycam, Mẹ & Bé), chia 5 shop (thêm `shop.mypham`, `shop.nhacua`, `shop.tonghop` @markethub.vn)
 - Ảnh tải về rồi upload `/media/images` (volume `media_uploads`); phân loại → biến thể cùng giá (≤ 2 nhóm, ≤ 10 lựa chọn, stock 20 / biến thể); 429 → chờ `Retry-After`; trùng tên trong shop → bỏ qua
 
+## Xuất Shopee qua Chrome của chủ (`scripts/export-shopee-search.mjs`, 9.64)
+
+```bash
+pnpm export:shopee:categories -- --category thoi-trang-nam [--limit 3] | --all   # Chrome đã đăng nhập, mở --remote-debugging-port=9222
+```
+
+- `scripts/data/shopee-categories.json`: 15 danh mục MarketHub ↔ 1–2 danh mục Shopee (name, catid, url), limit 20 (chia đều); Bách hoá lọc theo tên danh mục chi tiết / tên sp
+- Đọc thẻ trang danh mục (DOM, bỏ thẻ Ad) → `captures/shopee/<slug>.json` (gấp đôi quota làm dự phòng), chi tiết `/api/v4/pdp/get_pc` (giãn 4–6s) → `<slug>-detail.json`; chống trùng shopId:itemId với mọi file trong `captures/`; checkpoint, CAPTCHA/90309999 → dừng + `stoppedAt`
+- Lọc `expectCategoryPattern` theo danh mục cấp 1 của get_pc (sp lệch → `excluded` + lý do, không xoá), thiếu thì cuộn sâu / trang 2–3 rồi lấy bù; `--category a,b` chạy nhiều slug
+- Mapping thuần + test: `scripts/shopee-export-mapping.mjs` (`node --test scripts/shopee-export-mapping.test.mjs`); get_pc thường ẩn tồn kho → `stock` null; catid trong get_pc là id nội bộ (100xxx), khác catid trang danh mục
+- Dữ liệu nhập (đã lọc, commit vào git để VM dùng): `scripts/data/shopee-detail/<slug>.json` (281 sp, bỏ `sourceRaw`), sp sai loại theo tên ở `scripts/data/shopee-title-excludes.json` (19)
+- Nhập: `pnpm import:shopee:detail -- [--dry-run] [--category slug,slug] [--limit N]` (`scripts/import-shopee-detail.mjs`, API chung `scripts/lib/markethub-api.mjs`; `import-shopee.mjs` giữ cho 66 sp cũ): 6 shop (thêm `shop.thoitrangnam`), map thuần `toCreateProduct` (giá / giá gốc theo biến thể, stock null 50/sp · 20/biến thể · hết hàng 0, ≤ 10 lựa chọn ưu tiên còn hàng, SKU `SPD-<itemId>-i-j`), trùng tên trong shop → hậu tố `#<5 số cuối itemId>`; log `captures/import-<ngày>.json` (key shopId:itemId → productId, chống nhập lại); `--rollback <log>` xoá sp bằng token shop (ảnh còn trong volume)
+
 # LOAD TEST (k6, `loadtest/`)
 
 ```bash
