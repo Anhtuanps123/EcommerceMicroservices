@@ -127,3 +127,46 @@ describe('AiChatService.ask', () => {
     expect(JSON.parse(fetch.mock.calls[2][1].body).messages[0].content).toContain('chưa tìm thấy sản phẩm phù hợp');
   });
 });
+
+describe('AiChatService products', () => {
+  const stored = (role: string, text: string, productIds: string[] | null) => ({ id: text, conversationId: 'c1', role, text, clientId: null, createdAt: new Date(), productIds });
+  const withRows = (rows: unknown[]) => new AiChatService(
+    { $queryRaw: vi.fn((strings: TemplateStringsArray) => Promise.resolve(strings.join('?').includes('"AiConversation"') ? [{ id: 'c1' }] : [...rows].reverse())) } as never,
+    { get: () => 'http://product' } as never,
+  );
+
+  it('saves at most 5 product ids and returns the products with the new answer', async () => {
+    const list = [1, 2, 3, 4, 5, 6].map((n) => ({ id: `p${n}`, name: `Tai nghe ${n}`, price: '450000' }));
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(hermesReply('{"productQuery": "tai nghe"}'))
+      .mockResolvedValueOnce(items(list))
+      .mockResolvedValueOnce(hermesReply('Có tai nghe.')));
+    const service = setup();
+    const { answer } = await service.ask('u1', { text: 'tai nghe', clientId: 'k1' } as never) as { answer: { text: string; products: unknown[] } };
+    expect(answer.text).toBe('Có tai nghe.');
+    expect(answer.products).toEqual(list.slice(0, 5).map((p) => ({ ...p, imageUrl: null })));
+    const { calls } = (service as unknown as { prisma: { $queryRaw: { mock: { calls: unknown[][] } } } }).prisma.$queryRaw.mock;
+    expect(calls.flat()).toContainEqual(['p1', 'p2', 'p3', 'p4', 'p5']);
+  });
+
+  it('loads current products for history in one call, skipping deleted ones', async () => {
+    const fetch = vi.fn().mockResolvedValue(items([{ id: 'p2', name: 'B', price: '2' }, { id: 'p1', name: 'A', price: '1' }]));
+    vi.stubGlobal('fetch', fetch);
+    const page = await withRows([stored('user', 'hỏi', []), stored('assistant', 'gợi ý', ['p1', 'p3', 'p2']), stored('assistant', 'lại', ['p1']), stored('assistant', 'tin cũ', null)]).messages('u1');
+    expect(fetch.mock.calls.map((c) => c[0])).toEqual(['http://product/products?ids=p1%2Cp3%2Cp2&limit=100']);
+    expect(page.items.map((m) => m.products.map((p) => p.name))).toEqual([[], ['A', 'B'], ['A'], []]);
+    expect(page.items[1]).not.toHaveProperty('productIds');
+  });
+
+  it('returns messages with empty products when Product Service fails', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('down')));
+    expect((await withRows([stored('assistant', 'gợi ý', ['p1'])]).messages('u1')).items).toMatchObject([{ text: 'gợi ý', products: [] }]);
+  });
+
+  it('does not call Product Service when no message has products', async () => {
+    const fetch = vi.fn();
+    vi.stubGlobal('fetch', fetch);
+    await withRows([stored('assistant', 'tin cũ', null)]).messages('u1');
+    expect(fetch).not.toHaveBeenCalled();
+  });
+});
